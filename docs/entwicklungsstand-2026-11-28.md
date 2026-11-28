@@ -42,3 +42,10 @@
 ## Teststatus
 
 Der lokale Nutzer bestätigte die grundlegende Konturauswahl, Maussteuerung und vorläufig die Innenkontur nach den Z-Korrekturen. Ein systematischer Windows-Grafiktest, eine vollständige Regression und eine Maschinenfreigabe liegen nicht vor.
+
+## Taschenfräsen – zusätzlicher Zwischenstand (28.11.2026)
+
+- Der neueste HTML-Stand enthält eine experimentelle **konturparallele Taschenräumung von innen nach außen** statt paralleler Zickzack-Räumbahnen.
+- Der Nutzer hat bestätigt, dass die Kanten erkannt werden, die Strategie aber noch **nicht wie gewünscht läuft**. Daher **nicht als fertig oder freigegeben betrachten**.
+- Der aktuelle HTML-Code wurde als separater Commit auf `main` gesichert; die vorherige Version bleibt über die Git-Historie abrufbar.
+- Offene Punkte: Bahnübergänge, Start-/Eintauchbewegungen, Zustellstrategie sowie sauberes Ausräumen und Schlichten der Taschenkontur prüfen. Keine reale Maschinenbearbeitung.
