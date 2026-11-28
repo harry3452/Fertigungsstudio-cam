@@ -69,7 +69,8 @@ const demoJson=fs.readFileSync(path.join(__dirname,'rust-facing-demo.json'),'utf
 JSON.parse(demoJson);
 html=html.replace('</html>',dialogs+extra+'<script id="rust-demo-data" type="application/json">'+demoJson+'</script><script>'+coreValidator+'</script><script>'+corePreview+'</script><script>'+camWorkbenchJs+'</script></html>');
 html=html.replace('</html>','<script>'+studioJs+'</script><script>'+facingModel+'</script><script>'+facingUi+'</script><script>'+meshGeometry+'</script><script>'+contourModel+'</script><script>'+contourUi+'</script><script>'+pathOverview+'</script><script>'+pathView+'</script><script>'+modelPicker+'</script></html>');
-fs.writeFileSync(path.join(__dirname,'fertigungsstudio-kacheln.html'),html,'utf8');
+const generatedOutput = process.env.FERTIGUNGSSTUDIO_BUILD_OUTPUT || path.join(__dirname,'fertigungsstudio-kacheln.html');
+fs.writeFileSync(generatedOutput,html,'utf8');
 for(const match of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) new (require('vm').Script)(match[1]);
 const legacyHtml=html.replace('<script>'+studioJs+'</script>','').replace('<script>'+facingModel+'</script>','').replace('<script>'+facingUi+'</script>','').replace('<script>'+meshGeometry+'</script>','').replace('<script>'+contourModel+'</script>','').replace('<script>'+contourUi+'</script>','').replace('<script>'+modelPicker+'</script>','').replace('<script>'+pathOverview+'</script>','').replace('<script>'+pathView+'</script>','');
 const ids=[...legacyHtml.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
