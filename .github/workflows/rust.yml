@@ -41,6 +41,8 @@ jobs:
       - name: Run experimental milling operations demo
         run: cargo +1.99.1 run --locked --offline --example milling_ops
       - name: Check preview data and builder
+        env:
+          FERTIGUNGSSTUDIO_BUILD_OUTPUT: ${{ runner.temp }}/fertigungsstudio-generated.html
         run: |
           node prototype/core-path-tests.cjs
           node prototype/tool-storage-tests.cjs
