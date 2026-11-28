@@ -1767,9 +1767,31 @@ line(map(vertices[a]),map(vertices[b]),'#ffd477',1.8,[5,3]);}function drawMesh(m
  // Selection overlay is drawn separately from the reduced preview mesh.
  // For STEP, triangle indices refer to the exact CAD-face ownership table.
  if(picking&&pickingKind==='face'&&hoverFace>=0){
-  const pickTriangles=loc.cad?.triangles||loc.fastTriangles;
-  const tri=pickTriangles?.[hoverFace];
-  if(tri)polygon(tri.map(map),'rgba(84,238,177,.88)','');
+  if(loc.cad){
+   // STEP B-Rep selection: highlight the *entire CAD face* and its actual wires,
+   // never the single triangle used internally for the ray/screen hit test.
+   const owner=loc.cad.owners[hoverFace];
+   if(owner&&owner.surface==='plane'&&owner.z!==null){
+    const projected=owner.triangles.map(tri=>{
+     const verts=tri.map(map).map(project);
+     return {verts,depth:verts.reduce((sum,v)=>sum+v.depth,0)/3};
+    }).sort((a,b)=>a.depth-b.depth);
+    for(const item of projected){
+     const v=item.verts;
+     ctx.beginPath();ctx.moveTo(v[0].x,v[0].y);ctx.lineTo(v[1].x,v[1].y);ctx.lineTo(v[2].x,v[2].y);ctx.closePath();
+     ctx.fillStyle='rgba(71,234,179,.42)';ctx.fill();
+    }
+    for(const wire of loc.cad.displayWires){
+     if(wire.faceId!==owner.id||wire.points.length<2)continue;
+     const points=wire.points.map(map);
+     for(let i=1;i<points.length;i++)line(points[i-1],points[i],'#4effc1',3.4);
+    }
+   }
+  }else{
+   // STL does not have CAD face ownership; a triangle remains the only hit target.
+   const tri=loc.fastTriangles?.[hoverFace];
+   if(tri)polygon(tri.map(map),'rgba(84,238,177,.88)','');
+  }
  }
  // Render STEP B-Rep edges independently of display tessellation.
  if(loc.cad?.displayWires){
@@ -1794,7 +1816,10 @@ line(map(vertices[a]),map(vertices[b]),'#ffd477',1.8,[5,3]);}function drawMesh(m
  return true;
 }
 const oldDraw=draw;draw=function(){if(!mesh){oldDraw();return;}let loc;try{loc=current()}catch(e){oldDraw();return;}if(coreData){oldDraw();return;}const w=scene.clientWidth,h=scene.clientHeight;ctx.clearRect(0,0,w,h);const map=p=>mapPoint(p,loc.stock);drawMesh(map);drawStock(p=>mapPoint(p,loc.stock),loc.stock);const title=document.getElementById('opTitle');if(title)title.textContent=(loc.cad?'STEP-CAD':mesh.format==='dxf'?'DXF-2D':'STL-Modell')+' · '+loc.pickLoops.length+' wählbare Konturen';document.getElementById('progressText').textContent=loc.cad?'STEP: echte CAD-Kanten sichtbar · Fräskonturen nur waagerecht · Werkzeugbahnen angenähert':mesh.format==='dxf'?'Importierte DXF-2D-Konturen · keine Z-Höhen':'Importiertes STL · tatsächliche Dreiecksgeometrie';};function projectLoop(loop,loc){const map=p=>mapPoint(p,loc.stock);return loop.points.map(v=>project(map([v[0],v[1],(mesh.format==='dxf'?loc.partTopZ:(loop.z??loc.partTopZ))])));}function distance(point,from,to){const dx=to.x-from.x,dy=to.y-from.y,len2=dx*dx+dy*dy;const t=len2?Math.max(0,Math.min(1,((point.x-from.x)*dx+(point.y-from.y)*dy)/len2)):0;return Math.hypot(point.x-(from.x+t*dx),point.y-(from.y+t*dy));}function candidate(x,y){const loc=current();if(!loc)return null;let closest=null,best=11,bestDepth=-Infinity;
- for(const loop of loc.pickLoops){const ps=projectLoop(loop,loc);
+ for(const loop of loc.pickLoops){
+  // During floor-edge selection ignore all upper wires (especially concentric STEP circles).
+  if(Number.isFinite(edgePickMaxZ)&&(!Number.isFinite(loop.z)||loop.z>=edgePickMaxZ))continue;
+  const ps=projectLoop(loop,loc);
   for(let i=0;i<ps.length;i++){
    const a=ps[i],b=ps[(i+1)%ps.length],d=distance({x,y},a,b);
    const depth=(a.depth+b.depth)/2;
@@ -1815,7 +1840,7 @@ const oldDraw=draw;draw=function(){if(!mesh){oldDraw();return;}let loc;try{loc=c
    z:f.z??hit.z,xyz:f.z!==null?[hit.xyz[0],hit.xyz[1],f.z]:hit.xyz};
  }
  return faceTools.pickVisible(precise?loc.triangles:(loc.fastTriangles||loc.surfaceTriangles||loc.triangles),t=>t.map(v=>project(map(v))),{x,y},loc.stock[2]);}
-let down=null,faceHoverTimer=null;
+let down=null,faceHoverTimer=null,edgePickMaxZ=null;
 scene.addEventListener('pointerdown',e=>{if(picking&&e.button===0){down={x:e.clientX,y:e.clientY};if(faceHoverTimer!==null){clearTimeout(faceHoverTimer);faceHoverTimer=null;}}});
 scene.addEventListener('pointermove',e=>{
  if(!picking||down)return;
@@ -1827,6 +1852,7 @@ scene.addEventListener('pointermove',e=>{
    const face=candidateFace(x,y);const next=face?.index??-1;
    if(hoverFace!==next){hoverFace=next;draw();}
    scene.style.cursor=face?.horizontal?'crosshair':'not-allowed';
+   if(face?.horizontal&&current()?.cad)hint.textContent='CAD-Bodenfläche Z '+face.z.toFixed(3)+' mm · gesamte STEP-Fläche auswählen';
   },90);
   return;
  }
@@ -1839,7 +1865,7 @@ scene.addEventListener('pointermove',e=>{
  const detail={kind:'plane-xy',z:face.z,point:face.xyz.slice(),triangleIndex:face.index,cadFaceId:face.cadFaceId||null,meshVersion,stockTop:loc.stock[2],modelTop:loc.partTopZ};
  const callback=onSelect;end();if(typeof callback==='function')callback(detail);return;
  }
- const loop=candidate(e.clientX-rect.left,e.clientY-rect.top);if(!loop){hint.textContent='Keine geschlossene Kontur getroffen. Bitte näher auf eine markierte Modellkante klicken.';return;}selected=loop.id;const detail={id:loop.id,side:loop.side,points:loop.points.map(p=>p.slice()),cadWireId:loop.cadWireId||null,cadFaceId:loop.cadFaceId||null,z:loop.z??current().partTopZ,analyticCircle:loop.analyticCircle||null,size:current().size,meshVersion};const callback=onSelect;end();if(typeof callback==='function')callback(detail);});scene.addEventListener('pointercancel',()=>{down=null});function end(){if(faceHoverTimer!==null){clearTimeout(faceHoverTimer);faceHoverTimer=null;}picking=false;onSelect=null;hover=null;hoverFace=-1;down=null;faceOptions={};pickingKind='edge';overlay.hidden=true;scene.style.cursor='';}function begin(callback){if(!mesh)throw Error('Zuerst ein STL- oder DXF-Modell über Datei → Bauteil laden importieren.');if(!current().pickLoops.length)throw Error('Keine geschlossenen wählbaren Konturen im Modell gefunden.');if(typeof callback!=='function')throw Error('Konturauswahl benötigt einen Empfänger.');globalThis.FertigungsstudioToolpath?.clear();onSelect=callback;picking=true;pickingKind='edge';hover=null;overlay.hidden=false;hint.textContent=current().cad?'Obere oder untere geschlossene Kontur anklicken · Hellblau: echte CAD-Kanten; Mesh-Ersatzkonturen gesondert gekennzeichnet':mesh.format==='dxf'?'Geschlossene DXF-Kontur anklicken · Ziehen dreht die Ansicht':'STL-Kanten auf allen waagerechten Ebenen anklicken · aktuelle Ansicht bleibt erhalten';}function beginFace(callback,options={}){
+ const loop=candidate(e.clientX-rect.left,e.clientY-rect.top);if(!loop){hint.textContent='Keine geschlossene Kontur getroffen. Bitte näher auf eine markierte Modellkante klicken.';return;}selected=loop.id;const detail={id:loop.id,side:loop.side,points:loop.points.map(p=>p.slice()),cadWireId:loop.cadWireId||null,cadFaceId:loop.cadFaceId||null,z:loop.z??current().partTopZ,analyticCircle:loop.analyticCircle||null,size:current().size,meshVersion};const callback=onSelect;end();if(typeof callback==='function')callback(detail);});scene.addEventListener('pointercancel',()=>{down=null});function end(){if(faceHoverTimer!==null){clearTimeout(faceHoverTimer);faceHoverTimer=null;}picking=false;onSelect=null;hover=null;hoverFace=-1;down=null;faceOptions={};edgePickMaxZ=null;pickingKind='edge';overlay.hidden=true;scene.style.cursor='';}function begin(callback,options={}){if(!mesh)throw Error('Zuerst ein STL- oder DXF-Modell über Datei → Bauteil laden importieren.');if(!current().pickLoops.length)throw Error('Keine geschlossenen wählbaren Konturen im Modell gefunden.');if(typeof callback!=='function')throw Error('Konturauswahl benötigt einen Empfänger.');globalThis.FertigungsstudioToolpath?.clear();onSelect=callback;picking=true;pickingKind='edge';edgePickMaxZ=Number.isFinite(options.maxZ)?options.maxZ:null;hover=null;overlay.hidden=false;hint.textContent=current().cad?'Obere oder untere geschlossene Kontur anklicken · Hellblau: echte CAD-Kanten; Mesh-Ersatzkonturen gesondert gekennzeichnet':mesh.format==='dxf'?'Geschlossene DXF-Kontur anklicken · Ziehen dreht die Ansicht':'STL-Kanten auf allen waagerechten Ebenen anklicken · aktuelle Ansicht bleibt erhalten';}function beginFace(callback,options={}){
  if(mesh?.format==='dxf')throw Error('DXF-2D enthält keine Bodenhöhe: Frästiefe im Reiter einstellen.');
  if(!mesh)throw Error('Zuerst ein STL-Bauteil importieren.');
  if(typeof callback!=='function')throw Error('Flächenauswahl benötigt einen Empfänger.');
@@ -1847,7 +1873,7 @@ scene.addEventListener('pointermove',e=>{
  current();globalThis.FertigungsstudioToolpath?.clear();
  onSelect=callback;picking=true;pickingKind='face';faceOptions={belowTop:!!options.belowTop};hoverFace=-1;
  overlay.hidden=false;overlay.querySelector('strong').textContent='Modellfläche wählen';
- hint.textContent='Waagerechte Zielfläche anklicken · Ziehen dreht das Modell · Esc bricht ab';
+ hint.textContent=current().cad?'Waagerechte STEP-CAD-Fläche anklicken (nicht einzelne Dreiecke) · Esc bricht ab':'Waagerechte Zielfläche anklicken · Esc bricht ab';
 }
 function setMesh(parsed,bytes){const copy=new Uint8Array(bytes instanceof ArrayBuffer?bytes:bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength)).slice();if(copy.length>(parsed.format==='stl'?geo.MAX_STL_BYTES:8_000_000))throw Error('Modellgröße überschreitet das Importlimit.');end();meshFileBytes=copy;mesh=parsed;selected=null;stockKey='';located=null;meshVersion++;globalThis.FertigungsstudioToolpath?.clear();if(typeof resize==='function')resize();return {triangles:mesh.triangles.length,loops:mesh.loops.length,size:mesh.size,warnings:mesh.warnings||[]};}
 function load(bytes){const parsed=geo.parse(bytes);parsed.format='stl';return setMesh(parsed,bytes);}
@@ -1913,7 +1939,7 @@ function resolveFace(reference){
  }
  return null;
 }
-globalThis.FertigungsstudioSTLPicker={load,loadDxf,modelFormat:()=>mesh?.format||null,begin,beginFace,end,clear,invalidatePlacement,hasModel:()=>!!mesh,modelVersion:()=>meshVersion,modelBytes:()=>meshFileBytes?.slice()||null,resolveLoop,resolveFace,findBlindFloor,fitStock:()=>mesh?geo.fitStock(mesh):null,modelSize:()=>mesh?.size.slice()||null,drawMesh,drawStock,renderStockPreview,selected:()=>selected,loops:()=>{try{return current()?.pickLoops||[];}catch{return []}}};})();
+globalThis.FertigungsstudioSTLPicker={load,loadDxf,modelFormat:()=>!mesh?null:(studio.project().stlInfo?.format==='step'?'step':mesh.format),begin,beginFace,end,clear,invalidatePlacement,hasModel:()=>!!mesh,modelVersion:()=>meshVersion,modelBytes:()=>meshFileBytes?.slice()||null,resolveLoop,resolveFace,findBlindFloor,fitStock:()=>mesh?geo.fitStock(mesh):null,modelSize:()=>mesh?.size.slice()||null,drawMesh,drawStock,renderStockPreview,selected:()=>selected,loops:()=>{try{return current()?.pickLoops||[];}catch{return []}}};})();
 
 
 
@@ -2146,7 +2172,156 @@ function verify(data,poly,islands=[]){
  if(Math.abs(prev[2]-data.clearance_z)>1e-8)throw Error('Rückzug fehlt.');
  return true;
 }
-root.CamPolygonPocket={normalize,calculate,verify,clearPoint,clearSegment,validateIslands};
+// Polygon-Taschen: kontrollierter Rand-Schlichtumlauf nach der Flaechenraeumung.
+// Nur streng konvexe geschlossene Konturen; bei komplexen Konturen niemals
+// unkontrolliert durch Material oder Inseln fahren.
+function finishConvexBoundary(path,{points,islands=[]}={}){
+ const poly=normalize(points).points,holes=validateIslands(poly,islands);
+ const n=poly.length;
+ const twiceArea=poly.reduce((a,p,i)=>{const q=poly[(i+1)%n];return a+p[0]*q[1]-q[0]*p[1];},0);
+ const direction=twiceArea>=0?1:-1;
+ const isConvex=poly.every((p,i)=>{
+  const prev=poly[(i+n-1)%n],next=poly[(i+1)%n];
+  return direction*orient(prev,p,next)>1e-9;
+ });
+ if(!isConvex){return {...path,boundary_finish:'unsupported-nonconvex',boundary_finish_segments:0};}
+ const radius=path.tool_diameter/2+0.012;
+ if(!Number.isFinite(radius)||radius<=0)throw Error('Konturschlichten: Ungueltiger Werkzeugradius.');
+ // Intersection of consecutive edges, offset by the exact tool-centre radius.
+ const line=(a,b)=>{
+  const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
+  if(len<1e-10)throw Error('Konturschlichten: Nullkante.');
+  const nx=direction*(-dy/len),ny=direction*(dx/len);
+  return {p:[a[0]+nx*radius,a[1]+ny*radius],d:[dx,dy]};
+ };
+ const lines=poly.map((p,i)=>line(p,poly[(i+1)%n]));
+ const contour=[];
+ for(let i=0;i<n;i++){
+  const a=lines[(i+n-1)%n],b=lines[i];
+  const cross=a.d[0]*b.d[1]-a.d[1]*b.d[0];
+  if(Math.abs(cross)<1e-12)return {...path,boundary_finish:'unsupported-parallel',boundary_finish_segments:0};
+  const diff=[b.p[0]-a.p[0],b.p[1]-a.p[1]];
+  const t=(diff[0]*b.d[1]-diff[1]*b.d[0])/cross;
+  contour.push([a.p[0]+t*a.d[0],a.p[1]+t*a.d[1]]);
+ }
+ // Do not approximate an invalid contour by another one. Validate every segment
+ // against both the pocket wall and all selected islands at full tool radius.
+ const r2=(path.tool_diameter/2+0.0009)**2;
+ for(let i=0;i<n;i++){
+  if(!clearSegment(contour[i],contour[(i+1)%n],poly,r2,holes))
+   return {...path,boundary_finish:'unsafe-offset',boundary_finish_segments:0};
+ }
+ const levels=[];
+ let prior=path.start;
+ for(const move of path.moves){
+  const z=move.to?.[2];
+  // Ramp moves contain intermediate Z values: these are NOT cutting layers.
+  const horizontal=move.motion==='feed'&&Number.isFinite(z)&&Math.abs(z-prior[2])<1e-6&&
+   Math.hypot(move.to[0]-prior[0],move.to[1]-prior[1])>1e-6;
+  if(horizontal&&z<path.clearance_z-1e-6&&!levels.some(old=>Math.abs(old-z)<1e-6))levels.push(z);
+  prior=move.to;
+ }
+ levels.sort((a,b)=>b-a);
+ const extra=(n+3)*levels.length;
+ if(path.moves.length+extra>MAX_PATH)throw Error('Konturschlichten: Zu viele Bewegungen.');
+ const result={...path,moves:path.moves.slice()};
+ const safe=path.clearance_z;
+ for(const z of levels){
+  const first=contour[0];
+  result.moves.push({to:[first[0],first[1],safe],motion:'rapid'});
+  result.moves.push({to:[first[0],first[1],z],motion:'feed'});
+  for(let i=1;i<n;i++)result.moves.push({to:[contour[i][0],contour[i][1],z],motion:'feed'});
+  result.moves.push({to:[first[0],first[1],z],motion:'feed'});
+  result.moves.push({to:[first[0],first[1],safe],motion:'rapid'});
+ }
+ result.boundary_finish='convex-offset';
+ result.boundary_finish_segments=n*levels.length;
+ verify(result,poly,holes);
+ return result;
+}
+// Konturparallele 2,5D-Taschenraeumung: von innen nach aussen.
+// Fuer streng konvexe, insellose Taschen; komplexe Topologie wird abgelehnt.
+function calculateConcentric(opts){
+ const {points,stock,diameter,depth,stepdown,stepover,clearance,feed,plunge,toolNumber,cuttingLength,islands=[]}=opts;
+ const poly=normalize(points).points;
+ if(islands.length)throw Error('Konturparalleles Ausraeumen mit Inseln ist noch nicht implementiert. Keine Bahn ausgegeben.');
+ if(!Array.isArray(stock)||stock.length!==3||!stock.every(n=>Number.isFinite(n)&&n>0))throw Error('Rohteil ungueltig.');
+ for(const [name,n] of Object.entries({diameter,depth,stepdown,stepover,clearance,feed,plunge,cuttingLength}))
+  if(!Number.isFinite(n)||n<=0)throw Error('Ungueltige Eingabe: '+name);
+ if(!Number.isInteger(toolNumber)||toolNumber<1||toolNumber>9999)throw Error('Werkzeugnummer ungueltig.');
+ if(depth>stock[2]||depth>cuttingLength||stepover>diameter/2)
+  throw Error('Taschentiefe oder seitliche Zustellung ungueltig.');
+ const n=poly.length,twice=poly.reduce((a,p,i)=>a+p[0]*poly[(i+1)%n][1]-poly[(i+1)%n][0]*p[1],0),direction=twice>=0?1:-1;
+ // Exakte 2D-Versatzschnittpunkte auf den CAD-Polygonsegmenten.
+ // Unkonvexe Taschen erfordern eine andere Offset-/Medial-Axis-Engine.
+ const edges=[];
+ let sx=0,sy=0,area=0;
+ for(let i=0;i<n;i++){
+  const a=poly[i],b=poly[(i+1)%n],c=poly[(i+2)%n],dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy);
+  if(!length)throw Error('Nullkante in Tasche.');
+  const cross=direction*orient(a,b,c);
+  if(cross < -1e-7)throw Error('Die Tasche ist nicht konvex. Konturparalleles Ausraeumen hier noch nicht unterstuetzt.');
+  edges.push({a,d:[dx/length,dy/length],normal:[direction*(-dy/length),direction*(dx/length)]});
+  const k=a[0]*b[1]-b[0]*a[1];sx+=(a[0]+b[0])*k;sy+=(a[1]+b[1])*k;area+=k;
+ }
+ if(Math.abs(area)<1e-8)throw Error('Leere Taschenkontur.');
+ const center=[sx/(3*area),sy/(3*area)];
+ const limit=Math.min(...edges.map(e=>(center[0]-e.a[0])*e.normal[0]+(center[1]-e.a[1])*e.normal[1]));
+ const r=diameter/2,wall=r+0.012;
+ if(limit<=wall+0.001)throw Error('Fuer diesen Fraeser ist kein konturparalleler Taschenweg moeglich.');
+ const inward=limit-Math.min(stepover/2,r/2);
+ if(inward<=wall)throw Error('Tasche zu schmal fuer eine konzentrische Ausraeumung.');
+ const steps=Math.max(1,Math.ceil((inward-wall)/stepover));
+ const offset=d=>{
+  const lines=edges.map(e=>({p:[e.a[0]+e.normal[0]*d,e.a[1]+e.normal[1]*d],v:e.d}));
+  const result=[];
+  for(let i=0;i<n;i++){
+   const a=lines[(i+n-1)%n],b=lines[i],cross=a.v[0]*b.v[1]-a.v[1]*b.v[0];
+   if(Math.abs(cross)<1e-10)throw Error('Parallele benachbarte Taschenkonturen nicht eindeutig.');
+   const diff=[b.p[0]-a.p[0],b.p[1]-a.p[1]];
+   const t=(diff[0]*b.v[1]-diff[1]*b.v[0])/cross;
+   result.push([a.p[0]+t*a.v[0],a.p[1]+t*a.v[1]]);
+  }
+  return result;
+ };
+ const rings=[];
+ const r2=(r+0.0009)**2;
+ for(let j=0;j<=steps;j++){
+  const d=inward-(inward-wall)*j/steps,ring=offset(d);
+  for(let k=0;k<n;k++)if(!clearSegment(ring[k],ring[(k+1)%n],poly,r2,[]))
+   throw Error('Konturparalleler Werkzeugweg verletzt den Fraeserradius-Abstand.');
+  rings.push(ring);
+ }
+ const passes=Math.ceil(depth/stepdown);
+ if(passes*(n+1)*rings.length+passes*5>MAX_PATH)throw Error('Zu viele konturparallele Bahnsegmente.');
+ const safe=stock[2]+clearance,first=rings[0][0],moves=[];
+ for(let pass=1;pass<=passes;pass++){
+  const z=stock[2]-Math.min(depth,pass*stepdown);
+  // Zu Beginn jeder Tiefenlage sicher anfahren; der vertikale Eintritt
+  // benoetigt vorab eine freie/pilotierte Stelle und ist NICHT kollisionsgeprueft.
+  moves.push({to:[first[0],first[1],safe],motion:'rapid'});
+  moves.push({to:[first[0],first[1],z],motion:'feed'});
+  for(let j=0;j<rings.length;j++){
+   const ring=rings[j];
+   if(j>0)moves.push({to:[ring[0][0],ring[0][1],z],motion:'feed'});
+   for(let k=1;k<n;k++)moves.push({to:[ring[k][0],ring[k][1],z],motion:'feed'});
+   moves.push({to:[ring[0][0],ring[0][1],z],motion:'feed'});
+  }
+  const last=rings.at(-1)[0];
+  moves.push({to:[last[0],last[1],safe],motion:'rapid'});
+ }
+ const path={format:'fertigungsstudio-toolpath-v1',operation:'pocket',units:'mm',
+  stock:{min:[0,0,0],max:stock.slice()},tool_diameter:diameter,
+  bottom_z:stock[2]-depth,clearance_z:safe,start:[first[0],first[1],safe],moves,
+  tool_number:toolNumber,cutting_length:cuttingLength,cutting_feed:feed,plunge_feed:plunge,
+  geometry_source:'contour-parallel-convex-pocket',preview_only:true,
+  depth_passes:passes,ring_count:rings.length,pocket_strategy:'inside-out-contour-parallel',
+  polygon_vertex_count:n};
+ verify(path,poly,[]);
+ return path;
+}
+
+root.CamPolygonPocket={normalize,calculate,calculateConcentric,verify,clearPoint,clearSegment,validateIslands,finishConvexBoundary};
 if(typeof module==='object'&&module.exports)module.exports=root.CamPolygonPocket;
 })(typeof globalThis==='object'?globalThis:this);
 
@@ -2270,7 +2445,7 @@ let controller=null,active=false,seq=0,selectedPocket=null,selectedIslands=[],se
 // Keep selected geometry in each operation instead of losing it with the tab/dialog.
 function selectionSnapshot(){
  if(!selectedPocket)return null;
- const ring=o=>({id:o.id,cadWireId:o.cadWireId||null,cadFaceId:o.cadFaceId||null,side:o.side||'inside',points:o.points.map(v=>v.slice())});
+ const ring=o=>({id:o.id,cadWireId:o.cadWireId||null,cadFaceId:o.cadFaceId||null,side:o.side||'inside',z:o.z,points:o.points.map(v=>v.slice())});
  return {version:1,outer:ring(selectedPocket),islands:selectedIslands.map(ring),
   floor:selectedFloor?{cadFaceId:selectedFloor.cadFaceId||null,z:selectedFloor.z,depth:selectedFloor.depth,point:selectedFloor.point.slice()}:null};
 }
@@ -2358,8 +2533,9 @@ function pickShape(detail){
  if(!poly)throw Error('Freiform-Taschenbahnmodul nicht verfügbar.');
  let rect=null;
  try{rect=rectangle(detail);}catch(e){/* Nonrectangular inside loops use the polygon preview engine. */}
+ if(!Number.isFinite(detail.z))throw Error('Die gewählte Taschenkante besitzt keine gültige Z-Höhe.');
  return {kind:rect?'rectangle':'polygon',rect:rect||poly.bounds,
-  points:poly.points,id:detail.id,meshVersion:detail.meshVersion,positionKey:positionKey()};
+  points:poly.points,id:detail.id,z:detail.z,cadWireId:detail.cadWireId||null,cadFaceId:detail.cadFaceId||null,meshVersion:detail.meshVersion,positionKey:positionKey()};
 }
 // Explicitly selected preserved areas. These are 2D exclusion boundaries,
 // not inferred physical islands from the height/depth of the STL model.
@@ -2393,7 +2569,7 @@ function prepare(){
  const source=$('pocket-source').value;
  let mx,my,rect,dx=0,dy=0,kind='rectangle',points=null,islands=[];
  if(source==='model'){
-  if(!selectedPocket)throw Error('Bitte im Reiter „Tasche auswählen“ eine geschlossene Innenkante am STL anklicken.');
+  if(!selectedPocket)throw Error('Bitte im Reiter „Tasche auswählen“ eine geschlossene Innenkante am Modell anklicken.');
   rect=selectedPocket.rect;kind=selectedIslands.length?'polygon':(selectedPocket.kind||'rectangle');points=selectedPocket.points||null;
   if(!picker()?.hasModel()||selectedPocket.meshVersion!==picker().modelVersion()||selectedPocket.positionKey!==positionKey())
    throw Error('Rohteil oder Modellposition wurde geändert. Tasche bitte erneut anklicken.');
@@ -2415,6 +2591,12 @@ function prepare(){
  mx=(w-rect.width)/2;my=(h-rect.height)/2;
  dx=(rect.minX+rect.maxX-w)/2;dy=(rect.minY+rect.maxY-h)/2;
  const depth=positive('pocket-depth','Taschentiefe'),step=positive('pocket-step','Tiefenzustellung');
+ const startZ=source==='model'?Number(selectedPocket.z):z;
+ const targetZ=startZ-depth;
+ if(!Number.isFinite(startZ)||startZ>z+0.00005||startZ<0)throw Error('Die ausgewählte Taschenoberkante liegt außerhalb des Rohteils.');
+ if(targetZ < -0.00005)throw Error('Die Zielhöhe liegt unter dem Rohteil.');
+ if(source==='model'&&selectedFloor&&Math.abs(targetZ-selectedFloor.z)>0.0005)
+  throw Error('Die Taschentiefe passt nicht zum gewählten Boden. Taschenboden erneut wählen oder die Zielhöhe kontrollieren.');
  const stepover=positive('pocket-ae','Seitliche Zustellung'),clear=positive('pocket-clear','Sicherheitshöhe');
  const feed=positive('pocket-feed','Schnittvorschub'),plunge=positive('pocket-plunge','Eintauchvorschub');
  const entry=$('pocket-entry').value, entryAngle=number('pocket-angle','Eintauchwinkel'),helixRadius=positive('pocket-radius','Helix-Bahnradius');
@@ -2425,30 +2607,30 @@ function prepare(){
  if(entry==='helix'&&kind!=='rectangle')throw Error('Helix ist derzeit nur für rechteckige Taschen freigegeben. Für Freiformtaschen bitte Rampe wählen.');
  if(mx<=0||my<=0||mx*2>=w||my*2>=h)throw Error('Die gewählte Tasche liegt nicht vollständig innerhalb des Rohteils.');
  if(rect.width<d||rect.height<d)throw Error('Tasche ist für den Fräser zu klein.');
- if(depth>z||depth>fl)throw Error('Taschentiefe überschreitet Rohteil oder Schneidenlänge.');
+ if(depth>z||z-targetZ>fl)throw Error('Die Zielhöhe überschreitet Rohteil oder Schneidenlänge ab Rohteiloberkante. Die Schaftfreiheit wird noch nicht geprüft.');
  if(stepover>d/2)throw Error('Seitliche Zustellung höchstens halber Fräserdurchmesser.');
  if(z+clear>1000000)throw Error('Sicherheitshöhe zu groß.');
  const passes=Math.ceil(depth/step),rows=Math.ceil(Math.max(0,rect.height-d)/stepover)+1;
  if(kind==='polygon'&&!globalThis.CamPolygonPocket)throw Error('Freiform-Taschenbahnmodul fehlt.');
  if(passes*(rows*2+2)>100000)throw Error('Zu viele Bahnbewegungen. Zustellungen vergrößern.');
- return {t,w,h,z,d,fl,mx,my,rect,dx,dy,source,kind,points,islands,depth,step,stepover,clear,feed,plunge,entry,entryAngle,helixRadius,linkMode,passes,rows,
+ return {t,w,h,z,startZ,targetZ,d,fl,mx,my,rect,dx,dy,source,kind,points,islands,depth,step,stepover,clear,feed,plunge,entry,entryAngle,helixRadius,linkMode,passes,rows,
    numbers:[w,h,z,depth,d,step,stepover,t.id,fl,feed,plunge,mx,my]};
 }
 function preview(){
  const e=$('pocket-summary');if(!e)return;
- try{const q=prepare();e.textContent=(q.kind==='polygon'?'Freiform-Modelltasche ':q.source==='model'?'Modell-Rechtecktasche ':'Rechtecktasche ')+round(q.rect.width)+' × '+round(q.rect.height)+' mm · Start X'+round(q.rect.minX)+'/Y'+round(q.rect.minY)+' · '+q.passes+' Tiefenlagen · '+(q.kind==='polygon'?'experimentelle Freiformbahn':q.rows+' Bahnen/Lage')+' · Inseln: '+q.islands.length+' · Bahn: '+(q.kind==='polygon'?(q.linkMode==='link'?'verbinden wenn frei':'Sicherheitsrückzug je Bahn'):'Rust-Zickzack')+' · Eintauchen: '+({plunge:'senkrecht',ramp:'Rampe',helix:'Helix'})[q.entry];notice('');}
+ try{const q=prepare();e.textContent=(q.kind==='polygon'?'Freiform-Modelltasche ':q.source==='model'?'Modell-Rechtecktasche ':'Rechtecktasche ')+round(q.rect.width)+' × '+round(q.rect.height)+' mm · Start X'+round(q.rect.minX)+'/Y'+round(q.rect.minY)+' · '+q.passes+' Tiefenlagen · '+(q.kind==='polygon'?'experimentelle Freiformbahn':q.rows+' Bahnen/Lage')+' · Inseln: '+q.islands.length+' · Bahn: '+(!q.islands.length?'konturparallel innen → außen':(q.linkMode==='link'?'Raster verbinden wenn frei':'Raster-Sicherheitsrueckzug'))+' · Eintauchen: '+({plunge:'senkrecht',ramp:'Rampe',helix:'Helix'})[q.entry];notice('');}
  catch(error){e.textContent='Einstellungen prüfen';notice(error.message,true)}
 }
 function refreshSource(){
  const model=$('pocket-source').value==='model';
  $('pocket-manual').hidden=model;
  $('pocket-model').hidden=!model;const floorPanel=$('pocket-floor-section');if(floorPanel)floorPanel.hidden=!model;
- $('pocket-picked').textContent=selectedPocket?(selectedPocket.kind==='polygon'?'Freiformkontur ('+selectedPocket.points.length+' Punkte) · ':'Rechteck · ')+'X '+round(selectedPocket.rect.minX)+'…'+round(selectedPocket.rect.maxX)+' mm, Y '+round(selectedPocket.rect.minY)+'…'+round(selectedPocket.rect.maxY)+' mm.':
+ $('pocket-picked').textContent=selectedPocket?(selectedPocket.kind==='polygon'?'Freiformkontur ('+selectedPocket.points.length+' Punkte) · ':'Rechteck · ')+'X '+round(selectedPocket.rect.minX)+'…'+round(selectedPocket.rect.maxX)+' mm, Y '+round(selectedPocket.rect.minY)+'…'+round(selectedPocket.rect.maxY)+' mm · Oberkante Z '+round(selectedPocket.z)+' mm.':
    'Noch keine Innenkante ausgewählt. Auf „Tasche am Modell anklicken“ klicken.';
  $('pocket-island-controls').hidden=!model||!selectedPocket;
  $('pocket-island-count').textContent=selectedIslands.length+' Insel(n) ausgewählt – bleiben bei der Taschenbearbeitung stehen. Für Änderungen am STL bitte neu auswählen.';
  $('pocket-remove-island').disabled=!selectedIslands.length;
- const floor=$('pocket-floor-picked');if(floor){floor.textContent=selectedFloor?('Bodenhöhe Z '+round(selectedFloor.z)+' mm · übernommene Frästiefe '+round(selectedFloor.depth)+' mm (ab Rohteiloberseite).'):'Noch kein Taschenboden am Modell ausgewählt.';const btn=$('pocket-pick-floor');if(btn)btn.disabled=!model||!selectedPocket;}
+ const floor=$('pocket-floor-picked');if(floor){floor.textContent=selectedFloor?('Bodenhöhe Z '+round(selectedFloor.z)+' mm · Frästiefe ab gewählter Kontur '+round(selectedPocket.z-selectedFloor.z)+' mm.'):'Noch kein Taschenboden am Modell ausgewählt.';const btn=$('pocket-pick-floor');if(btn){btn.disabled=!model||!selectedPocket;btn.hidden=picker()?.modelFormat?.()!=='step';}const autoBtn=$('pocket-pick-floor-auto');if(autoBtn){autoBtn.disabled=!model||!selectedPocket;autoBtn.hidden=picker()?.modelFormat?.()!=='step';}const faceBtn=$('pocket-pick-floor-face');if(faceBtn){faceBtn.disabled=!model||!selectedPocket;faceBtn.hidden=false;}}
  preview();
 }
 function persist(q){
@@ -2456,10 +2638,27 @@ function persist(q){
  op.pocket={...fields(),toolId:q.t.id,marginX:q.mx,marginY:q.my,depth:q.depth,stepdown:q.step,
   stepover:q.stepover,clearance:q.clear,cuttingFeed:q.feed,plungeFeed:q.plunge,
   source:q.source,startX:q.rect.minX,startY:q.rect.minY,sizeX:q.rect.width,sizeY:q.rect.height,
-  selectedBounds:q.source==='model'?{...q.rect}:null,selectionType:q.kind,islandCount:q.islands.length,modelSelection:q.source==='model'?selectionSnapshot():null,measuredFloorZ:q.source==='model'?selectedFloor?.z??null:null,measuredFloorDepth:q.source==='model'?selectedFloor?.depth??null:null};
+  selectedBounds:q.source==='model'?{...q.rect}:null,selectionType:q.kind,islandCount:q.islands.length,modelSelection:q.source==='model'?selectionSnapshot():null,measuredFloorZ:q.source==='model'?selectedFloor?.z??null:null,measuredFloorDepth:q.source==='model'?selectedFloor?.depth??null:null,startZ:q.startZ,targetZ:q.targetZ};
  studio.selectTool(q.t.id);studio.touch();studio.render();return op;
 }
 function save(){try{const q=prepare();persist(q);notice('Taschenparameter gespeichert. Datei → Speichern sichert das Projekt.');}catch(e){notice(e.message,true)}}
+function shiftPocketZ(raw,q){
+ // Both planners initially use the upper stock surface as their reference.
+ // Move only the cutting levels, NEVER safe rapid traverses or clearance.
+ const offset=q.startZ-q.z;
+ if(Math.abs(offset)<0.000001)return raw;
+ const safe=raw.clearance_z;
+ if(!Number.isFinite(safe)||safe<=q.z)throw Error('Sicherheitshöhe der Tasche ungültig.');
+ const adjust=p=>{
+  if(!Array.isArray(p)||p.length!==3||!p.every(Number.isFinite))throw Error('Ungültige Taschenkoordinaten.');
+  return [p[0],p[1],p[2]<q.z-0.000001?p[2]+offset:p[2]];
+ };
+ raw.start=adjust(raw.start);
+ raw.moves=raw.moves.map(m=>({...m,to:adjust(m.to)}));
+ raw.bottom_z=q.targetZ;
+ raw.pocket_start_z=q.startZ;raw.pocket_target_z=q.targetZ;
+ return raw;
+}
 function shiftPath(raw,q){
  // Both manually positioned and STL-selected rectangles need translation.
  // The returned shape bounds and every move are checked after translation.
@@ -2480,12 +2679,13 @@ async function run(){
  if(controller)return;if(!connected()){notice('Rust-Server nicht verbunden.',true);return}
  let q;try{q=prepare();persist(q)}catch(e){notice(e.message,true);return}
  const mine=++seq,ctl=new AbortController();controller=ctl;
- $('pocket-run').disabled=true;$('pocket-save').disabled=true;notice(q.kind==='polygon'?'Experimenteller Freiform-Bahnplaner berechnet Tasche …':'Rust berechnet die Rechtecktasche …');
+ $('pocket-run').disabled=true;$('pocket-save').disabled=true;notice(!q.islands.length?'Konturparallele Innen-nach-Aussen-Bahnen werden berechnet …':'Experimentelle Insel-Tasche wird berechnet …');
  try{
   let corrected;
-  if(q.kind==='polygon'){
-   // Separate original preview algorithm: no Rust/freeform machine-output claims.
-   corrected=globalThis.CamPolygonPocket.calculate({points:q.points,stock:[q.w,q.h,q.z],diameter:q.d,
+  if(!q.islands.length){
+   // Konvexe Innenkonturen: innere Versatzringe nach aussen, keine Zickzack-Fuellung.
+   const boundary=q.points||[[q.rect.minX,q.rect.minY],[q.rect.maxX,q.rect.minY],[q.rect.maxX,q.rect.maxY],[q.rect.minX,q.rect.maxY]];
+   corrected=globalThis.CamPolygonPocket.calculateConcentric({points:boundary,stock:[q.w,q.h,q.z],diameter:q.d,
     depth:q.depth,stepdown:q.step,stepover:q.stepover,clearance:q.clear,feed:q.feed,
     plunge:q.plunge,toolNumber:q.t.id,cuttingLength:q.fl,islands:q.islands});
   }else{
@@ -2498,15 +2698,21 @@ async function run(){
    corrected=shiftPath(raw,q);
   }
   if(ctl.signal.aborted||seq!==mine)return;
+  corrected=shiftPocketZ(corrected,q);
   // Keep the Rust rectangle planner unchanged; only the experimental polygon
   // raster can safely identify disconnected segments and link them.
-  if(q.kind==='polygon'){
+  if(q.islands.length){
    if(!globalThis.CamPocketPathOptimizer?.optimize)throw Error('Bahnverbindungsmodul fehlt.');
    corrected=globalThis.CamPocketPathOptimizer.optimize(corrected,{points:q.points,islands:q.islands,mode:q.linkMode});
   }
+  if(!q.islands.length&&q.entry!=='plunge')throw Error('Konturparallele Taschen: Rampe und Helix sind noch nicht geprueft. Bitte senkrechtes Eintauchen nur bei vorgebohrter/freier Eintrittsstelle waehlen.');
   if(!globalThis.CamPocketEntry?.apply)throw Error('Eintauchbahnmodul fehlt.');
-  corrected=globalThis.CamPocketEntry.apply(corrected,{type:q.entry,angle:q.entryAngle,radius:q.helixRadius,stockTop:q.z,toolDiameter:q.d,stepdown:q.step,shape:q.kind,bounds:[q.rect.minX,q.rect.minY,q.rect.maxX,q.rect.maxY]});
-  if(q.kind==='polygon')globalThis.CamPolygonPocket.verify(corrected,q.points,q.islands);
+  corrected=globalThis.CamPocketEntry.apply(corrected,{type:q.entry,angle:q.entryAngle,radius:q.helixRadius,stockTop:q.startZ,toolDiameter:q.d,stepdown:q.step,shape:q.kind,bounds:[q.rect.minX,q.rect.minY,q.rect.maxX,q.rect.maxY]});
+  if(q.islands.length){
+   corrected=globalThis.CamPolygonPocket.finishConvexBoundary(corrected,{points:q.points,islands:q.islands});
+   if(corrected.boundary_finish!=='convex-offset')throw Error('Diese Taschenkontur kann noch nicht sicher randgeschlichtet werden ('+corrected.boundary_finish+'). Keine unvollständige Taschenbahn ausgegeben.');
+   globalThis.CamPolygonPocket.verify(corrected,q.points,q.islands);
+  }
   // Shared validator also checks safe rapid travel and complete retracts.
   if(!globalThis.CamPathData?.validate)throw Error('Werkzeugbahnprüfung fehlt.');
   globalThis.CamPathData.validate(corrected);
@@ -2541,7 +2747,7 @@ function open(){
   '<div id="pocket-model"><button type="button" id="pocket-pick-model">Tasche am Modell anklicken</button><p id="pocket-picked"></p><p>Auf die geschlossene Tascheninnenkante klicken. Danach bei Bedarf weitere geschlossene Kanten als stehen bleibende Inseln anklicken. Die Inseln sind 2D-Sperrflächen über die gesamte Frästiefe.</p><div id="pocket-island-controls"><button type="button" id="pocket-pick-island">Inselkante anklicken (+)</button> <button type="button" id="pocket-remove-island">Letzte Insel entfernen</button><p id="pocket-island-count"></p></div></div>'+
   '<div class="studio-modal-grid"><label>Gespeicherte Modellkante<select id="pocket-shared-edge">'+sharedOptions(sharedEdges)+'</select></label><button type="button" id="pocket-use-edge">Als Taschengrenze übernehmen</button><button type="button" id="pocket-use-island">Als Insel übernehmen</button></div>'+ 
   '<div id="pocket-manual"><p>Rechtecktasche frei im Rohteil platzieren. Nullpunkt der Maße: linke vordere Rohteilecke (X/Y).</p><div class="studio-modal-grid">'+input('X-Start (mm)','pocket-x',initialX)+input('Y-Start (mm)','pocket-y',initialY)+input('Breite X (mm)','pocket-width',initialW)+input('Länge Y (mm)','pocket-height',initialH)+'</div></div>';
- const cut='<div id="pocket-floor-section"><button type="button" id="pocket-pick-floor">Taschenboden am Modell anklicken</button><p id="pocket-floor-picked"></p><div class="studio-modal-grid"><label>Gespeicherte Ebene<select id="pocket-shared-face">'+sharedOptions(sharedFaces)+'</select></label><button type="button" id="pocket-use-face">Ebene als Taschenboden übernehmen</button></div></div><div class="studio-modal-grid">'+input('Taschentiefe ab Rohteiloberseite (mm)','pocket-depth',v('depth',2))+input('Tiefenzustellung (mm)','pocket-step',v('stepdown',1))+input('Seitliche Zustellung (mm)','pocket-ae',v('stepover',round(Number(t?.diameter||8)/3)))+input('Schnittvorschub (mm/min)','pocket-feed',v('cuttingFeed',suggested?round(suggested.feed):400))+input('Sicherheitshöhe über Rohteil (mm)','pocket-clear',v('clearance',5))+'</div><div class="studio-modal-grid"><label>Bahnverbindung bei Freiformtaschen<select id="pocket-link-mode"><option value="link" '+(v('linkMode','link')==='link'?'selected':'')+'>Benachbarte Bahnen verbinden, wenn frei</option><option value="retract" '+(v('linkMode','link')==='retract'?'selected':'')+'>Nach jedem Streifen abheben</option></select></label></div><p>Bahnführung: Zickzack. Bei Freiformtaschen mit oder ohne Inseln werden nur geometrisch geprüfte Streifen auf gleicher Tiefe verbunden; andernfalls bleibt der Sicherheitsrückzug. Für Rust-Rechtecktaschen bleibt die bisherige Bahnführung erhalten. Keine Materialabtrags-, Halter- oder 3D-Kollisionsprüfung.</p>';
+ const cut='<div id="pocket-floor-section"><button type="button" id="pocket-pick-floor">Untere Taschenkontur anklicken (STEP)</button> <button type="button" id="pocket-pick-floor-auto">STEP-Boden automatisch erkennen</button> <button type="button" id="pocket-pick-floor-face">Bodenfläche anklicken (STEP/STL)</button><p id="pocket-floor-picked"></p><div class="studio-modal-grid"><label>Gespeicherte Ebene<select id="pocket-shared-face">'+sharedOptions(sharedFaces)+'</select></label><button type="button" id="pocket-use-face">Ebene als Taschenboden übernehmen</button></div></div><div class="studio-modal-grid">'+input(source==='model'?'Taschentiefe ab gewählter Oberkante (mm)':'Taschentiefe ab Rohteiloberseite (mm)','pocket-depth',v('depth',2))+input('Tiefenzustellung (mm)','pocket-step',v('stepdown',1))+input('Seitliche Zustellung (mm)','pocket-ae',v('stepover',round(Number(t?.diameter||8)/3)))+input('Schnittvorschub (mm/min)','pocket-feed',v('cuttingFeed',suggested?round(suggested.feed):400))+input('Sicherheitshöhe über Rohteil (mm)','pocket-clear',v('clearance',5))+'</div><div class="studio-modal-grid"><label>Bahnverbindung bei Freiformtaschen<select id="pocket-link-mode"><option value="link" '+(v('linkMode','link')==='link'?'selected':'')+'>Benachbarte Bahnen verbinden, wenn frei</option><option value="retract" '+(v('linkMode','link')==='retract'?'selected':'')+'>Nach jedem Streifen abheben</option></select></label></div><p>Bahnführung: Zickzack. Bei Freiformtaschen mit oder ohne Inseln werden nur geometrisch geprüfte Streifen auf gleicher Tiefe verbunden; andernfalls bleibt der Sicherheitsrückzug. Für Rust-Rechtecktaschen bleibt die bisherige Bahnführung erhalten. Keine Materialabtrags-, Halter- oder 3D-Kollisionsprüfung. Bei einer tieferliegenden Startkontur wird die darüberliegende Tasche als bereits ausgeräumt vorausgesetzt.</p>';
  const tool='<div class="studio-modal-grid"><label>Schaftfräser aus Werkzeugliste<select id="pocket-tool">'+ts.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===t?.id?'selected':'')+'>T'+x.id+' · '+esc(x.name)+' · Ø'+round(x.diameter)+'</option>').join('')+'</select></label></div><p id="pocket-tool-details"></p>';
  const entry='<div class="studio-modal-grid"><label>Eintauchart<select id="pocket-entry"><option value="plunge" '+(v('entry','plunge')==='plunge'?'selected':'')+'>Senkrecht (Testbetrieb)</option><option value="ramp" '+(v('entry','plunge')==='ramp'?'selected':'')+'>Schräge Rampe</option><option value="helix" '+(v('entry','plunge')==='helix'?'selected':'')+'>Spiralförmig (Helix, Rechteck)</option></select></label>'+input('Eintauchwinkel (Grad)','pocket-angle',v('entryAngle',2))+input('Helix-Bahnradius (mm)','pocket-radius',v('helixRadius',2))+input('Eintauchvorschub (mm/min)','pocket-plunge',v('plungeFeed',100))+'</div><p class="studio-op-note"><strong>Nur geometrische Vorschau:</strong> Rampe innerhalb des ersten Fräsabschnitts jeder Bahn; Helix nur bei Rechtecktaschen ohne Inseln mit genügend Randabstand. Wird der benötigte Platz nicht erreicht, erscheint ein Fehler. Kein Nachweis von freiem Material, Halterfreiheit oder Kollisionsschutz.</p>';
  studio.showDialog('Taschenfräsen · Geometrie-Vorschau',
@@ -2597,10 +2803,116 @@ function reuseFace(){
    if(!geo.contains(selectedPocket.points,xy))throw Error('Die gespeicherte Ebene liegt nicht innerhalb der gewählten Tasche.');
    if(selectedIslands.some(island=>geo.contains(island.points,xy)))throw Error('Die Ebene liegt auf einer stehen bleibenden Insel.');
    const depth=globalThis.FertigungsstudioSurfaceGeometry.faceDepth({z:face.z,horizontal:true},face.stockTop,face.modelTop,true);
+   if(face.z>=selectedPocket.z-0.00001)throw Error('Taschenboden muss unterhalb der gewählten Taschenoberkante liegen.');
    selectedFloor={cadFaceId:face.cadFaceId||null,z:face.z,depth,meshVersion:face.meshVersion,positionKey:positionKey(),point:face.point.slice()};
-   pendingFields={...fields(),source:'model',depth:String(round(depth))};saveSelection();resumeTab='cut';
+   pendingFields={...fields(),source:'model',depth:String(round(selectedPocket.z-face.z))};saveSelection();resumeTab='cut';
    studio.closeDialog();open();notice('Gespeicherte Ebene Z '+round(face.z)+' mm als Taschenboden übernommen.');
   }catch(error){notice(error.message,true)}
+ }
+ // STEP: read the true selectable CAD wire Z instead of relying on mesh triangles.
+ // Only accept an edge that follows the selected pocket footprint (boundary included).
+ function pocketEdgeOverlap(points){
+  if(!Array.isArray(points)||points.length<3||!selectedPocket)return false;
+  const outer=selectedPocket.points,geo=globalThis.FertigungsstudioMeshGeometry;
+  const tolerance=0.08; // mm; intended only for tessellation/round-off at identical boundaries
+  const segmentDistance=(p,a,b)=>{
+   const dx=b[0]-a[0],dy=b[1]-a[1],d=dx*dx+dy*dy;
+   const t=d?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/d)):0;
+   return Math.hypot(p[0]-a[0]-dx*t,p[1]-a[1]-dy*t);
+  };
+  const onBoundary=p=>outer.some((a,i)=>segmentDistance(p,a,outer[(i+1)%outer.length])<=tolerance);
+  return points.every(p=>geo.contains(outer,p)||onBoundary(p));
+ }
+ function pocketInteriorPoint(){
+  const geo=globalThis.FertigungsstudioMeshGeometry,r=selectedPocket.rect;
+  const allowed=p=>geo.contains(selectedPocket.points,p)&&!selectedIslands.some(i=>geo.contains(i.points,p));
+  for(let n=0;n<17;n++)for(let m=0;m<17;m++){
+   const p=[r.minX+r.width*(n+0.5)/17,r.minY+r.height*(m+0.5)/17];
+   if(allowed(p))return p;
+  }
+  throw Error('Keine sichere XY-Referenz innerhalb der Tasche gefunden.');
+ }
+ // STEP: derive the floor from matching closed CAD wires. This is a real
+ // geometric match, not a guessed drilling depth or a ray hit on STL triangles.
+ function findMatchingStepFloor(){
+  if(!selectedPocket||!picker()?.hasModel()||picker()?.modelFormat?.()!=='step')
+   throw Error('Bitte zuerst eine geschlossene STEP-Tascheninnenkante auswählen.');
+  const loops=picker().loops().filter(w=>w.cadWireId&&Number.isFinite(w.z)&&
+    w.z<selectedPocket.z-0.00001&&Array.isArray(w.points)&&w.points.length>=3);
+  const top=selectedPocket.points,eps=0.08;
+  const bounds=points=>{
+   const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+   return [Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)];
+  };
+  const segmentDistance=(p,a,b)=>{
+   const dx=b[0]-a[0],dy=b[1]-a[1],sq=dx*dx+dy*dy;
+   const u=sq?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/sq)):0;
+   return Math.hypot(p[0]-a[0]-u*dx,p[1]-a[1]-u*dy);
+  };
+  const boundaryMatches=(a,b)=>{
+   const steps=Math.max(1,Math.floor(a.length/64));
+   for(let i=0;i<a.length;i+=steps){
+    if(!b.some((v,j)=>segmentDistance(a[i],v,b[(j+1)%b.length])<=eps))return false;
+   }
+   return true;
+  };
+  const a=bounds(top),matches=loops.filter(w=>{
+   const b=bounds(w.points);
+   if(a.some((v,i)=>Math.abs(v-b[i])>eps))return false;
+   return boundaryMatches(top,w.points)&&boundaryMatches(w.points,top);
+  }).sort((x,y)=>y.z-x.z);
+  if(!matches.length)throw Error('Unter dieser STEP-Kontur gibt es keinen geometrisch passenden geschlossenen Taschenboden. Bitte Bodenfläche wählen oder Frästiefe manuell eingeben.');
+  const highest=matches[0].z;
+  if(matches.some(m=>Math.abs(m.z-highest)<0.00001&&!boundaryMatches(m.points,matches[0].points)))
+   throw Error('Mehrere unterschiedliche STEP-Kanten auf derselben Bodenhöhe. Bitte Bodenfläche gezielt wählen.');
+  return matches[0];
+ }
+ function pickModelFloorAutomatic(){
+  try{
+   const floor=findMatchingStepFloor();
+   if(selectedPocket.meshVersion!==picker().modelVersion()||selectedPocket.positionKey!==positionKey())
+    throw Error('Modell oder Rohteil wurde geändert. Taschenkontur neu auswählen.');
+   const xy=pocketInteriorPoint(),stockTop=studio.project().stock.z;
+   if(floor.z< -0.00001||floor.z>=stockTop)
+    throw Error('Gefundener Taschenboden liegt außerhalb des Rohteils.');
+   const v={...fields(),source:'model'};
+   selectedFloor={cadFaceId:floor.cadFaceId||null,z:floor.z,depth:stockTop-floor.z,
+    meshVersion:selectedPocket.meshVersion,positionKey:positionKey(),point:[...xy,floor.z]};
+   pendingFields={...v,depth:String(round(selectedPocket.z-floor.z)),source:'model'};
+   saveSelection();resumeTab='cut';studio.closeDialog();open();
+   notice('STEP-Boden '+floor.cadWireId+' erkannt: Z '+round(floor.z)+' mm · Bearbeitungstiefe '+round(selectedPocket.z-floor.z)+' mm.');
+  }catch(error){notice(error.message,true);}
+ }
+ function pickModelFloorEdge(){
+  if(!selectedPocket){notice('Zuerst die Tascheninnenkante auswählen.',true);return;}
+  if(picker()?.modelFormat?.()!=='step'){notice('CAD-Kantenauswahl ist nur für STEP verfügbar. Für STL Bodenfläche wählen.',true);return;}
+  pendingFields={...fields(),source:'model'};resumeTab='cut';
+  studio.closeDialog();
+  try{
+   picker().begin(edge=>{
+    pickingPocket=false;
+    try{
+     if(!selectedPocket||edge.meshVersion!==selectedPocket.meshVersion||selectedPocket.positionKey!==positionKey())
+      throw Error('Taschenkontur wurde geändert. Bitte erneut auswählen.');
+     if(!Number.isFinite(edge.z)||edge.z>=selectedPocket.z-0.00001)
+      throw Error('Eine geschlossene untere STEP-Kante unterhalb der Taschenoberkante wählen.');
+     if(!pocketEdgeOverlap(edge.points))
+      throw Error('Diese untere STEP-Kante gehört nicht zur ausgewählten Tasche.');
+     const xy=pocketInteriorPoint(),stockTop=studio.project().stock.z;
+     if(edge.z< -0.00001||edge.z>=stockTop)
+      throw Error('Taschenboden liegt außerhalb des Rohteils.');
+     const depth=stockTop-edge.z;
+     selectedFloor={cadFaceId:null,z:edge.z,depth,meshVersion:edge.meshVersion,positionKey:positionKey(),point:[...xy,edge.z]};
+     pendingFields={...pendingFields,depth:String(round(selectedPocket.z-edge.z)),source:'model'};
+     saveSelection();pendingError='';
+    }catch(error){pendingError=error.message;}
+    open();if(pendingError){notice(pendingError,true);pendingError='';}
+   },{maxZ:selectedPocket.z-0.00001});
+   pickingPocket=true;
+   const overlay=$('studioModelPickHint');
+   if(overlay){overlay.querySelector('strong').textContent='STEP-Taschenboden-Kante auswählen';
+    overlay.querySelector('span').textContent='Nur Kanten unterhalb der gewählten Taschenoberkante · auch untere Kreiskanten';}
+  }catch(error){pickingPocket=false;open();notice(error.message,true);}
  }
 function pickModelFloor(){
   if(!selectedPocket){notice('Zuerst die Tascheninnenkante auswählen.',true);return;}
@@ -2617,22 +2929,25 @@ function pickModelFloor(){
      if(!geo.contains(selectedPocket.points,xy))throw Error('Die angeklickte Bodenfläche liegt nicht innerhalb der ausgewählten Tasche.');
      if(selectedIslands.some(island=>geo.contains(island.points,xy)))throw Error('Die gewählte Fläche liegt auf einer stehen bleibenden Insel.');
      const depth=globalThis.FertigungsstudioSurfaceGeometry.faceDepth({z:face.z,horizontal:true},face.stockTop,face.modelTop,true);
+     if(face.z>=selectedPocket.z-0.00001)throw Error('Taschenboden muss unterhalb der gewählten Taschenoberkante liegen.');
      selectedFloor={cadFaceId:face.cadFaceId||null,z:face.z,depth,meshVersion:face.meshVersion,positionKey:positionKey(),point:face.point.slice()};
-     try{shared()?.recordFace(face);}catch(error){console.warn('Geometrieablage: '+error.message);}pendingFields={...pendingFields,depth:String(round(depth)),source:'model'};
+     try{shared()?.recordFace(face);}catch(error){console.warn('Geometrieablage: '+error.message);}pendingFields={...pendingFields,depth:String(round(selectedPocket.z-face.z)),source:'model'};
      saveSelection();pendingError='';
     }catch(err){pendingError=err.message;}
     open();if(pendingError){notice(pendingError,true);pendingError='';}
    },{belowTop:true});
    pickingPocket=true;
    const overlay=$('studioModelPickHint');
-   if(overlay){overlay.querySelector('strong').textContent='Taschenboden auswählen';overlay.querySelector('span').textContent='Waagerechte Bodenfläche innerhalb der Tasche anklicken';}
+   if(overlay){overlay.querySelector('strong').textContent=picker()?.modelFormat?.()==='step'?'STEP-Taschenbodenfläche auswählen':'Taschenboden auswählen';overlay.querySelector('span').textContent=picker()?.modelFormat?.()==='step'?'Auf die Bodenfläche klicken · gesamte CAD-Fläche wird grün markiert':'Waagerechte Bodenfläche innerhalb der Tasche anklicken';}
   }catch(err){pickingPocket=false;open();notice(err.message,true);}
  }
  $('pocket-use-edge').onclick=()=>reuseEdge('outer');
  $('pocket-use-island').onclick=()=>reuseEdge('island');
  $('pocket-use-face').onclick=reuseFace;
  $('pocket-pick-model').onclick=()=>pickModelEdge('outer');
- $('pocket-pick-floor').onclick=pickModelFloor;
+ $('pocket-pick-floor').onclick=pickModelFloorEdge;
+ $('pocket-pick-floor-auto').onclick=pickModelFloorAutomatic;
+ $('pocket-pick-floor-face').onclick=pickModelFloor;
  $('pocket-pick-island').onclick=()=>pickModelEdge('island');
  $('pocket-remove-island').onclick=()=>{selectedIslands.pop();saveSelection();refreshSource();};
  $('pocket-save').onclick=save;$('pocket-run').onclick=run;$('pocket-close').onclick=()=>studio.closeDialog();
