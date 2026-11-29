@@ -1,0 +1,48 @@
+CNC PathForge Studio - Halterverwaltung mit STEP-Import
+Update vom 29.11.2026
+
+INSTALLATION
+1. CNC PathForge Studio schliessen.
+2. ZIP vollstaendig entpacken.
+3. Update-starten.cmd doppelt anklicken.
+4. Nach der Erfolgsmeldung das Programm neu starten.
+
+BEDIENUNG
+Werkzeugliste oeffnen und oben Halter anklicken.
+Links die Bibliothek waehlen, rechts Halter anlegen, bearbeiten oder loeschen.
+Im Halterdialog mit STEP importieren eine .step- oder .stp-Datei auswaehlen.
+Die vorhandene lokale CAD-Komponente importiert die Geometrie. Es wird
+eine drehbare 3D-Vorschau angezeigt. Originaldatei und Vorschau werden beim
+Speichern des Halters lokal gespeichert. STEP exportieren gibt die Originaldatei aus.
+Maximale STEP-Dateigroesse: 8 MB. Das Programm ueber den Windows-Starter starten.
+Abmessungen stammen aus der STEP-Ausrichtung und koennen korrigiert werden.
+
+Unter Werkzeuge > Bearbeiten wird der gespeicherte Halter ausgewaehlt.
+Ein Halter kann mehreren Werkzeugen zugeordnet werden. Namensaenderungen
+werden fuer die zugeordneten Werkzeuge im aktuellen Projekt uebernommen.
+Zum Loeschen zuerst alle Werkzeugzuordnungen auf Kein Halter umstellen.
+Bibliotheken mit Haltern koennen erst geloescht werden, wenn die Halter
+verschoben oder geloescht wurden.
+
+BESTEHENDE DATEN
+Vorhandene Halterbezeichnungen werden uebernommen. Frueher gespeicherte
+Dateinamen enthalten keine Geometrie; diese Dateien bitte einmal neu importieren.
+Haltermetadaten und Werkzeugzuordnungen liegen im lokalen Programmspeicher,
+STEP-Originale und Vorschauen separat in IndexedDB desselben Browserprofils.
+Der JSON-Bibliotheksexport enthaelt Haltermetadaten, jedoch keine STEP-Dateien.
+Fuer eine separate Sicherung der Originaldatei STEP exportieren verwenden.
+Die STEP-Vorschau ersetzt noch kein Kollisionsmodell in der Simulation.
+
+SICHERHEIT DES UPDATES
+Das Paket enthaelt auch die vorherige Explorer-Werkzeugverwaltung.
+Es unterstuetzt die beiden zuletzt bereitgestellten HTML-Ausgangsstaende.
+Der Updater prueft die Dateien und erstellt vor dem Austausch eine Sicherung
+neben der bisherigen Programmdatei mit .bak-halterverwaltung-Datum-Uhrzeit.
+Abweichende Versionen werden nicht ueberschrieben. Projektdateien bleiben erhalten.
+
+GETESTET
+31 ausfuehrbare JavaScript-Bloecke auf Syntax geprueft.
+Im isolierten Edge-Browser mit installierter Open-CASCADE-CAD-Komponente:
+Halter anlegen/bearbeiten/loeschen, Migration bisheriger Halter, echter STEP-
+Import, Speicherung von Original und Vorschau, Werkzeugzuordnung,
+Loeschschutz sowie Persistenz nach Neustart.

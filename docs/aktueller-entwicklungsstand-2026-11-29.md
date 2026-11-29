@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM / CNC PathForge Studio – Entwicklungsstand 29.11.2026
 
+**Neuester Windows-Stand: Halterverwaltung mit echtem STEP-Import.** [Update-ZIP, aktuelle Pr?fsumme, Datenablage und Tests](windows-halterverwaltung-2026-11-29.md).
+
 **Neuester Windows-Stand: Werkzeugbibliotheken im Explorer-Stil.** [Quellcode, Update-ZIP, aktuelle Pr?fsumme und Testumfang](windows-werkzeugbibliotheken-2026-11-29.md). Dieser Nachtrag ersetzt fr?here Versionsangaben f?r die Windows-HTML.
 
 > **Wegweiser für Mitentwickler.** Dies ist der aktuelle zusammenfassende Projektstand. Ältere Anleitungen unter `docs/` bleiben als versionsgebundene Entwicklungsprotokolle erhalten; insbesondere Aussagen von früheren Prototypen gelten nicht automatisch für die Windows-Testinstallation.
@@ -9,7 +11,7 @@
 | Bereich | Zweck | Stand |
 | --- | --- | --- |
 | `prototype/` | Browser-/Rust-Prototyp, Module, vorhandene GitHub-Actions-Checks | Eigenständiger, nicht mit der Windows-Installation identischer Entwicklungszweig |
-| `windows/CNC-PathForge-Studio.html` | Vollst?ndige Windows-HTML mit Explorer-Werkzeugbibliotheken | SHA-256 `ee56d8a9681fdb97b8c01c9998b247bfe78a8a954c2e555dc7036b0b8cfbec53`; siehe neuesten Nachtrag |
+| `windows/CNC-PathForge-Studio.html` | Windows-HTML mit Werkzeug-/Halterverwaltung und STEP-Import | SHA-256 `6f7ef15bf4c5016235d0f434d4c267092735723d485c6c0ed712b50098613163`; siehe neuesten Nachtrag |
 | `windows/assets/` | Grafiken, Startbild, Icons | Auf GitHub vorhanden |
 | `windows/dragdrop-operation-tree.js` | Nachtrag zur getesteten Drag-&-Drop-Funktion | Quelltext vorhanden |
 | `windows/apply-dragdrop-update.cjs` | Prüfsummenabhängige Rekonstruktion aus passendem Windows-Ausgangsstand | Kein allgemeiner Windows-Build |
