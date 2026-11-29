@@ -108,3 +108,6 @@ Dies ist **experimentelle CAM-Entwicklung**. Weder der lokale Windows-Test noch 
 - Abtastpunkt-Obergrenze **3.000.000 → 12.000.000**; Bahnabtastungsfaktor **0,45 → 0,35**.
 - Aktualisierungsmarker `CPF_SIM_EDGE_QUALITY_20261129` ist im Windows-Quellcode enthalten; das ursprüngliche Skript hatte einen Fehler beim Einsetzen des Markers, der im FIX-Update behoben wurde.
 - **Grenzen:** 2,5D-Rastersimulation, keine exakte volumetrische Simulation; höhere Rechenzeit und Speicherauslastung möglich. Keine Maschinenfreigabe. Der Windows-Laufzeit-/Installer-Gleichstand mit GitHub bleibt separat zu prüfen.
+
+
+Simulation-Temposkala: bisherige 10 x wird neue 1 x, Standard/Minimum 1 x; bis 10 x mit Zwischenstufen. Interne API speed bleibt der Vorschubmultiplikator, displaySpeed ist die Anzeige. Neue Speicherung v2. Am 29.11.2026 vom Benutzer bestaetigt. Numerische Timingtests, Browserpruefungen und Updater-Test an Dateikopie erfolgreich.

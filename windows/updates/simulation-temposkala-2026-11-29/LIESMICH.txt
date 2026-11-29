@@ -1,0 +1,5 @@
+CNC PathForge Studio - Simulation-Temposkala
+Programm schliessen, ZIP entpacken und Update-starten.cmd starten.
+Neue 1 x entspricht bisheriger 10 x. Stufen: 1 / 1,5 / 2 / 2,5 / 3 / 4 / 5 / 6 / 7,5 / 10 x.
+Startwert 1 x; Auswahl wird gespeichert. Bestehende Vorschubwerte bleiben unveraendert.
+Ausgangsversion: bestaetigtes Simulation-Tempo-Update. Automatisch geprueft und am 29.11.2026 vom Benutzer bestaetigt.

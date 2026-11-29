@@ -170,3 +170,6 @@ Die lokale Testversion heißt **CNC PathForge Studio**. Ihr aktueller Entwicklun
 ### Simulation: feinere Materialabtragskanten (Test 29.11.2026)
 
 Die vom Anwender unter Windows getestete Verbesserung der 2,5D-Rastersimulation ist in `windows/CNC-PathForge-Studio.html` übernommen. Die Qualitätsstufen Schnell/Normal/Hoch verwenden jetzt Rasterwerte **100/220/320** (vorher 80/140/180). Abtastung und Maximalzahl der Abtastpunkte sind erhöht. Rückmeldung: **sichtbar besser, noch nicht perfekt**; weitere Optimierung ist offen. Das korrigierte Update-Skript behebt einen Fehler beim Setzen des Update-Markers. Siehe [Entwicklungsstand 29.11.2026](docs/aktueller-entwicklungsstand-2026-11-29.md). Eine vollständig reproduzierte Windows-Installation aus dem Repo ist damit noch nicht belegt.
+
+
+Temposkala am 29.11.2026 vom Benutzer bestaetigt: bisherige 10 x = neue 1 x; Zwischenstufen bis 10 x. Standard und Minimum 1 x, Auswahl wird gespeichert.
