@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+**Aktueller bestätigter Windows-Stand (29.11.2026): Programmeinstellungen.** Die neue Kachel bietet Design, Akzentfarbe, Oberflächengröße, kompakte Kacheln und Baumbreite mit dauerhafter Speicherung. Vom Anwender in der installierten Version erfolgreich getestet. [Update-ZIP, aktuelle Prüfsumme und Testumfang](docs/windows-einstellungen-2026-11-29.md). Dieser Stand ersetzt die älteren Windows-Prüfsummen weiter unten.
+
 **Benutzertest bestätigt (29.11.2026):** Die Halterverwaltung mit STEP-Import funktioniert laut Rückmeldung des Anwenders in der installierten Windows-Version. [Teststatus und Update](docs/windows-halterverwaltung-2026-11-29.md).
 
 **Neu: Halterverwaltung mit STEP-Import (29.11.2026).** Unter Werkzeugliste ? Halter sind Neu, Bearbeiten, L?schen, STEP-Import und eine drehbare Vorschau verf?gbar. [Update-ZIP, Datenablage und Testumfang](docs/windows-halterverwaltung-2026-11-29.md). Dieser Stand ist die neueste Windows-HTML.

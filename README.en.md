@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+**Latest user-confirmed Windows update (29 November 2026): application settings.** The new tile provides persistent theme, accent color, interface scaling, compact tiles and operation-tree width. The user confirmed it works in the installed application. [Update package, current checksum and validation (German)](docs/windows-einstellungen-2026-11-29.md). This version supersedes older Windows checksums below.
+
 **User test confirmed (29 November 2026):** The user tested holder management with STEP import in the installed Windows application and reported that it works. [Validation record and update (German)](docs/windows-halterverwaltung-2026-11-29.md).
 
 **Latest Windows update: holder management and STEP import (29 November 2026).** Create, edit and delete holders, assign them to tools, and import/export STEP originals with an independent rotatable preview. [Update package, persistence and validation (German)](docs/windows-halterverwaltung-2026-11-29.md).
