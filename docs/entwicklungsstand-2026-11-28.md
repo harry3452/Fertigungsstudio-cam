@@ -1,5 +1,8 @@
 # Fertigungsstudio CAM – Entwicklungsstand 28.11.2026
 
+> **Historisches Entwicklungsprotokoll, Stand 28.11.2026.** Nicht als aktuelle, vollständige Funktionsliste der Windows-Installation verwenden. Die [Gesamtübersicht vom 29.11.2026](aktueller-entwicklungsstand-2026-11-29.md) enthält aktuelle Nutzerbestätigungen, den Drag-&-Drop-Test und die Trennung zwischen Windows/Desktop und Rust-/Browser-Prototyp.
+
+
 ## Quellen und Versionsstand
 
 - Aktueller Oberflächen-Quellcode: `prototype/fertigungsstudio-kacheln.html`, übernommen aus dem zuletzt bereitgestellten **Zurück-zur-Bearbeitung-FIX**-Paket vom 28.11.2026.
