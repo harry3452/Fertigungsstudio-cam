@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+**Aktuell: Werkzeugbibliotheken im Explorer-Stil (29.11.2026).** Links Bibliotheken, rechts Werkzeuge; Neu, Bearbeiten und L?schen f?r beide Bereiche. Vom Nutzer positiv bewertet. [Update-ZIP, Quellcode und Testumfang](docs/windows-werkzeugbibliotheken-2026-11-29.md). Dieser Stand ersetzt die unten genannten ?lteren Windows-Pr?fsummen.
+
 **Deutsch** · [English](README.en.md)
 
 Ein gemeinschaftlich zu entwickelndes CAM mit zwei geplanten Zugängen: als

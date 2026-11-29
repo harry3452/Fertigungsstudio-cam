@@ -1,0 +1,37 @@
+CNC PathForge Studio - Werkzeugbibliotheken
+Update vom 29.11.2026, Grundlage: GitHub-Stand 582ea23
+
+INSTALLATION
+1. CNC PathForge Studio schliessen.
+2. Dieses ZIP vollstaendig entpacken.
+3. Update-starten.cmd doppelt anklicken und Meldung lesen.
+4. Programm neu starten und Werkzeugliste oeffnen.
+
+NEU
+Links stehen die Bibliotheken, rechts die zugehoerigen Werkzeuge.
+Beide Seiten haben Neu, Bearbeiten und Loeschen.
+Ein Werkzeug durch Anklicken auswaehlen und mit Bearbeiten oeffnen.
+Im Werkzeugdialog kann auch die Bibliothek geaendert werden.
+Geometrie, Halter und Material-Schnittwerte bleiben im bisherigen Editor.
+Vorhandene Werkzeuge erscheinen anfangs unter Meine Werkzeuge.
+Leere Bibliotheken sind erlaubt. Eine Bibliothek und ein Werkzeug bleiben
+mindestens erhalten. Bibliotheken mit Werkzeugen sowie Werkzeuge, die noch
+in Bearbeitungen verwendet werden, sind gegen Loeschen geschuetzt.
+Bibliotheken werden im lokalen Browser-Speicher des Programms gespeichert.
+Der Export enthaelt alle Werkzeuge, Materialien und Bibliotheksnamen.
+
+SICHERUNG
+Der Updater prueft Quell- und Zieldatei und ersetzt nur den passenden Stand.
+Die bisherige HTML-Datei wird direkt daneben mit dem Zusatz
+.bak-werkzeugbibliotheken-Datum-Uhrzeit gesichert.
+Projektdateien werden nicht veraendert. Die Sicherung kann bei geschlossenem
+Programm wieder unter dem urspruenglichen HTML-Dateinamen eingesetzt werden.
+
+Standardpfad:
+%LOCALAPPDATA%\Programs\Fertigungsstudio CAM\Quellcode\fertigungsstudio-oberflaeche.html
+
+PRUEFUNG
+Alle 31 JavaScript-Bloecke auf Syntax geprueft. Im isolierten Edge-Test:
+Programmstart, vorhandene Werkzeuge, neue Bibliothek, Werkzeug anlegen und
+bearbeiten, Neustart mit gespeicherten Daten, Loeschfunktionen geprueft.
+Die installierte Anwendung wurde durch die Erstellung des ZIP nicht ersetzt.

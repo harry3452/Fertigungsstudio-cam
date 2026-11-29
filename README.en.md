@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+**Latest Windows update (29 November 2026):** Explorer-style tool libraries, with libraries on the left, tools on the right and create/edit/delete actions for both. Positively reviewed by the user. [Update ZIP, source checksum and validation record (German)](docs/windows-werkzeugbibliotheken-2026-11-29.md). This version supersedes the older Windows checksums below.
+
 [Deutsch](README.md) · **English**
 
 A proposed community CAM project with a shared core, a standalone application
