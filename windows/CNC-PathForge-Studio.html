@@ -1083,7 +1083,7 @@ function recordFace(detail){
  if(detail?.meshVersion!==picker.modelVersion()||!finite(detail.z)||!Array.isArray(detail.point)||detail.point.length!==3||!detail.point.every(finite))throw Error('Fläche stammt nicht vom aktuellen STL-Modell.');
  const actual=picker.resolveFace?.(detail);
  if(!actual)throw Error('Die gewählte waagerechte Fläche ist im STL nicht mehr vorhanden.');
- const state=view(true),index=state.faces.findIndex(e=>Math.abs(e.ref.z-actual.z)<1e-5&&e.ref.point.every((v,j)=>Math.abs(v-actual.point[j])<1e-5));
+ const state=view(true),index=state.faces.findIndex(e=>actual.cadFaceId&&e.ref.cadFaceId===actual.cadFaceId||Math.abs(e.ref.z-actual.z)<1e-5&&e.ref.point.every((v,j)=>Math.abs(v-actual.point[j])<1e-5));
  if(index>=0)return state.faces[index].id;
  if(state.faces.length>=LIMIT)throw Error('Maximal 48 gespeicherte Modellflächen.');
  const id='F'+(state.faces.reduce((m,e)=>Math.max(m,Number(e.id.slice(1))||0),0)+1);
@@ -1193,7 +1193,9 @@ if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
 </script><script>// First editable 2D rectangular contour operation; numerical Rust toolpaths only.
 (()=>{'use strict';const studio=globalThis.FertigungsstudioStudio;const simplifier=globalThis.FertigungsstudioContourSimplify;const shared=()=>globalThis.FertigungsstudioSharedGeometry;const model=globalThis.FertigungsstudioContourModel;const facing=globalThis.FertigungsstudioFacingModel;if(!studio||!model||!facing)return;const $=id=>document.getElementById(id);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','&#39;':'&#39;'}[c]));const fmt=v=>Number(v).toLocaleString('de-DE',{maximumFractionDigits:3});const errors={InvalidNumbers:'Ungültige Zahl.',InvalidNumberCount:'Falsche Anzahl an Parametern.',InvalidStock:'Rohteilmaße ungültig.',InvalidTool:'Werkzeugdaten ungültig.',InvalidToolNumber:'Werkzeugnummer ungültig.',InvalidBounds:'Konturgeometrie ungültig oder zu wenig Platz.',InvalidDirection:'Ungültige Umlaufrichtung.',InvalidDepth:'Abtragstiefe oder Schneidenlänge ungültig.',InvalidStep:'Tiefenzustellung ungültig.',InvalidFeed:'Vorschub ungültig.',InvalidClearance:'Sicherheitshöhe ungültig.',TooManyMoves:'Zu viele Bewegungen.',CoordinateLimit:'Koordinatengrenze überschritten.',Cancelled:'Berechnung abgebrochen.'
-};let controller=null,revision=0,activeDialog=false;let selectedContour=null,selectedOperationId=null,pendingContour=null,pickingContourZ=false;const connected=()=>$('camRuntimeStatus')?.dataset.live==='true';const eligible=()=>studio.project().tools.filter(model.eligible);const current=()=>studio.currentOperation();const round=n=>Math.round(n*1000)/1000;function contourStartZ(){const top=Number(studio.project().stock.z);if(!selectedContour||!Number.isFinite(Number(selectedContour.z)))return top;return Number(selectedContour.z);}function qualityReport(form){if(form.source!=='model')return null;if(!simplifier)throw Error('Konturvereinfachung fehlt.');return simplifier.simplify(form.points,Number(form.tolerance??0));}function fields(){const v=id=>$(id)?.value??'';if(selectedContour?.meshVersion!==undefined&&selectedContour.meshVersion!==globalThis.FertigungsstudioSTLPicker?.modelVersion())selectedContour=null;return {source:v('contour-source'),points:v('contour-source')==='model'?selectedContour?.points:null,toolId:Number(v('contour-tool')),side:v('contour-side'),direction:v('contour-direction'),spindle:v('contour-spindle'),depth:v('contour-depth'),startZ:contourStartZ(),stepdown:v('contour-stepdown'),clearance:v('contour-clearance'),cuttingFeed:v('contour-feed'),plungeFeed:v('contour-plunge'),marginX:v('contour-margin-x'),marginY:v('contour-margin-y'),tolerance:v('contour-tolerance')};}function toolSelected(){return studio.project().tools.find(t=>t.id===Number($('contour-tool')?.value))}function message(msg,error=false){const e=$('contour-message');if(!e)return;e.textContent=msg;e.classList.toggle('studio-error',error);}function setToolInfo(reset=false){const p=studio.project(),t=toolSelected();if(!t)return;$('contour-tool-info').textContent=t.name+' · Ø'+fmt(t.diameter)+' mm · Ø Schaft '+fmt(t.shaftDiameter??t.diameter)+' mm · Schneidenlänge '+fmt(t.cutLength)+' mm';const rates=model.recommendedFeed(t,p.stock.materialId);$('contour-material-info').textContent=rates
+};let controller=null,revision=0,activeDialog=false;let selectedContour=null,selectedOperationId=null,pendingContour=null,pickingContourZ=false;const connected=()=>$('camRuntimeStatus')?.dataset.live==='true';const eligible=()=>studio.project().tools.filter(model.eligible);const current=()=>studio.currentOperation();const round=n=>Math.round(n*1000)/1000;function contourStartZ(){const top=Number(studio.project().stock.z);if(!selectedContour||!Number.isFinite(Number(selectedContour.z)))return top;return Number(selectedContour.z);}function qualityReport(form){if(form.source!=='model')return null;if(!simplifier)throw Error('Konturvereinfachung fehlt.');return simplifier.simplify(form.points,Number(form.tolerance??0));}function selectedTargetFaceId(){const id=$('contour-shared-face')?.value;if(!id)return '';try{const face=shared().getFace(id),target=contourStartZ()-Number($('contour-depth')?.value);return Math.abs(face.z-target)<.0005?id:'';}catch{return '';}}
+function showContourHeights(){requestAnimationFrame(()=>document.querySelector('#studioDialogBody [data-v3-extra="heights"]')?.click());}
+function fields(){const v=id=>$(id)?.value??'';if(selectedContour?.meshVersion!==undefined&&selectedContour.meshVersion!==globalThis.FertigungsstudioSTLPicker?.modelVersion())selectedContour=null;return {source:v('contour-source'),points:v('contour-source')==='model'?selectedContour?.points:null,toolId:Number(v('contour-tool')),side:v('contour-side'),direction:v('contour-direction'),spindle:v('contour-spindle'),depth:v('contour-depth'),startZ:contourStartZ(),stepdown:v('contour-stepdown'),clearance:v('contour-clearance'),cuttingFeed:v('contour-feed'),plungeFeed:v('contour-plunge'),marginX:v('contour-margin-x'),marginY:v('contour-margin-y'),tolerance:v('contour-tolerance'),targetFaceId:selectedTargetFaceId()};}function toolSelected(){return studio.project().tools.find(t=>t.id===Number($('contour-tool')?.value))}function message(msg,error=false){const e=$('contour-message');if(!e)return;e.textContent=msg;e.classList.toggle('studio-error',error);}function setToolInfo(reset=false){const p=studio.project(),t=toolSelected();if(!t)return;$('contour-tool-info').textContent=t.name+' · Ø'+fmt(t.diameter)+' mm · Ø Schaft '+fmt(t.shaftDiameter??t.diameter)+' mm · Schneidenlänge '+fmt(t.cutLength)+' mm';const rates=model.recommendedFeed(t,p.stock.materialId);$('contour-material-info').textContent=rates
 ?'Materialprofil: n ≈ '+fmt(Math.round(rates.rpm))+' 1/min · F ≈ '+fmt(round(rates.feed))+' mm/min. Nur rechnerisch.'
 :'Kein vollständiges Vc-/fz-Profil. Schnitt- und Eintauchvorschub selbst eingeben.';if(reset){$('contour-feed').value=rates?round(rates.feed):'';$('contour-plunge').value='';}}function refreshSide(){const modelSource=$('contour-source').value==='model';const inside=$('contour-side').value==='inside';$('contour-side').disabled=modelSource;$('contour-margins').hidden=!inside||modelSource;$('contour-picked').textContent=modelSource?(selectedContour?
 'Start-Z aus ausgewählter Modellkontur: '+fmt(selectedContour.z)+' mm · Ziel-Z: '+fmt(Number(selectedContour.z)-Number($('contour-depth').value))+' mm · '+selectedContour.points.length+' Punkte · '+(selectedContour.side==='inside'?'Innenkontur':'Außenkontur'):
@@ -1219,7 +1221,7 @@ opt('contour-side','inside','Innenkontur · Rechteck',side)+'</select></label>'+
 '<label>Schaftfräser aus Werkzeugliste<select id="contour-tool">'+tools.map(x=>
 '<option value="'+esc(x.id)+'" '+(x.id===t?.id?'selected':'')+'>T'+x.id+' · '+esc(x.name)+' · Ø'+fmt(x.diameter)+'</option>').join('')+'</select></label></div>'+
 '<p id="contour-tool-info"></p><div class="studio-modal-grid">'+
-'<p id="contour-z-reference">Start-Z der Kontur: '+fmt(selectedContour?.z??Number(p.stock.z))+' mm · Ziel-Z = Start-Z minus Bearbeitungstiefe</p>'+input('Bearbeitungstiefe ab Konturebene (mm)','contour-depth',depth)+input('Konturvereinfachung max. Abweichung (mm), 0 = Original','contour-tolerance',tol)+'<button type="button" id="contour-pick-z">Zielhöhe am Modell anklicken</button>'+
+'<p id="contour-z-reference">Start-Z der Kontur: '+fmt(selectedContour?.z??Number(p.stock.z))+' mm · Ziel-Z = Start-Z minus Bearbeitungstiefe</p>'+input('Bearbeitungstiefe ab Konturebene (mm)','contour-depth',depth)+input('Konturvereinfachung max. Abweichung (mm), 0 = Original','contour-tolerance',tol)+'<button type="button" id="contour-pick-z">Zielfläche wählen</button><button type="button" id="contour-pick-z-edge">Zielhöhe über Kante</button>'+
 '<div class="studio-modal-grid"><label>Gespeicherte Ebene<select id="contour-shared-face">'+sharedOptions(sharedFaces)+'</select></label><button type="button" id="contour-use-face">Ebene übernehmen</button></div>'+
 input('Tiefenzustellung je Lage (mm)','contour-stepdown',stepdown)+
 input('Sicherheitshöhe über Rohteil (mm)','contour-clearance',clearance)+
@@ -1249,53 +1251,45 @@ input('Randabstand Y für Innenkontur (mm)','contour-margin-y',my)+'</div>'+
  const op=current();op.contour={...(op.contour||{}),source:'model',side:detail.side,modelSelection:{id:detail.id,cadWireId:detail.cadWireId||null,cadFaceId:detail.cadFaceId||null,side:detail.side,z:detail.z,points:detail.points.map(p=>p.slice())}};
  studio.touch();studio.closeDialog();open();message('Kontur '+detail.id+' aus der gemeinsamen Geometrieablage übernommen.');
  }catch(e){message(e.message,true)}};
+if(saved.targetFaceId&&sharedFaces.some(f=>f.id===saved.targetFaceId))$('contour-shared-face').value=saved.targetFaceId;
 $('contour-use-face').onclick=()=>{try{
  const face=shared().getFace($('contour-shared-face').value);
  const start=contourStartZ(),depth=start-Number(face.z);
  if(!(depth>0&&depth<=start))throw Error('Zielhöhe muss unter der gewählten Konturebene und innerhalb des Rohteils liegen.');
- pendingContour={...fields(),depth:String(round(depth))};studio.closeDialog();open();document.querySelector('[data-page="parameters"]')?.click();
+ pendingContour={...fields(),depth:String(round(depth)),targetFaceId:$('contour-shared-face').value};studio.closeDialog();open();showContourHeights();
  message('Gespeicherte Modellhöhe Z '+fmt(face.z)+' mm als Tiefe '+fmt(depth)+' mm übernommen.');
  }catch(e){message(e.message,true)}};
-$('contour-pick-model').onclick=()=>{const picker=globalThis.FertigungsstudioSTLPicker;if(!picker?.hasModel()){message('Zuerst Datei → Bauteil laden mit einer STL-Datei verwenden.',true);return;}try{pendingContour=fields();studio.closeDialog();picker.begin(detail=>{try{shared()?.recordEdge(detail);}catch(error){console.warn('Geometrieablage: '+error.message);}selectedContour=detail;pendingContour={...pendingContour,source:'model',side:detail.side,...{depth:String(round(Math.min(Number(pendingContour.depth)||1,Math.max(0.001,Number(detail.z)))))}};const op=current();if(op){selectedOperationId=op.id;op.contour={...(op.contour||{}),source:'model',side:detail.side,modelSelection:{id:detail.id,cadWireId:detail.cadWireId||null,cadFaceId:detail.cadFaceId||null,side:detail.side,z:detail.z,points:detail.points.map(p=>p.slice())}};studio.touch();}open();});}catch(e){message(e.message,true);if(!$('studioDialog').open)open()}};$('contour-pick-z').onclick=()=>{
+$('contour-pick-model').onclick=()=>{const picker=globalThis.FertigungsstudioSTLPicker;if(!picker?.hasModel()){message('Zuerst Datei → Bauteil laden mit einer STL-Datei verwenden.',true);return;}try{pendingContour=fields();studio.closeDialog();picker.begin(detail=>{try{shared()?.recordEdge(detail);}catch(error){console.warn('Geometrieablage: '+error.message);}selectedContour=detail;pendingContour={...pendingContour,source:'model',side:detail.side,...{depth:String(round(Math.min(Number(pendingContour.depth)||1,Math.max(0.001,Number(detail.z)))))}};const op=current();if(op){selectedOperationId=op.id;op.contour={...(op.contour||{}),source:'model',side:detail.side,modelSelection:{id:detail.id,cadWireId:detail.cadWireId||null,cadFaceId:detail.cadFaceId||null,side:detail.side,z:detail.z,points:detail.points.map(p=>p.slice())}};studio.touch();}open();});}catch(e){message(e.message,true);if(!$('studioDialog').open)open()}};function chooseTargetHeight(mode){
  const picker=globalThis.FertigungsstudioSTLPicker;
  if(!picker?.hasModel()){message('Zuerst ein STEP- oder STL-Modell importieren.',true);return;}
- const isStep=studio.project().stlInfo?.format==='step';
  pendingContour=fields();studio.closeDialog();
- const acceptHeight=(z,description)=>{
+ const acceptHeight=(z,description,face=null)=>{
   pickingContourZ=false;
   try{
    const top=contourStartZ(),depth=top-Number(z);
    if(!Number.isFinite(depth)||depth<=0.00001||depth>top+0.00001)throw Error('Zielhöhe muss unter der gewählten Startkontur und innerhalb des Rohteils liegen.');
-   pendingContour={...pendingContour,depth:String(round(depth))};
-   open();document.querySelector('[data-page="parameters"]')?.click();
-   message(description+' Z '+fmt(z)+' mm übernommen · Abtragstiefe '+fmt(depth)+' mm.');
-  }catch(err){open();message(err.message,true);}
+   let faceId='';if(face){if(!shared())throw Error('Geometrieablage ist nicht verfügbar.');faceId=shared().recordFace(face);}
+   pendingContour={...pendingContour,depth:String(round(depth)),targetFaceId:faceId};
+   open();showContourHeights();
+   message(description+' Z '+fmt(z)+' mm übernommen · Tiefe '+fmt(depth)+' mm.'+(faceId?' Als Ebene '+faceId+' gespeichert.':''));
+  }catch(err){open();showContourHeights();message(err.message,true);}
  };
  try{
-  if(isStep){
-   // STEP: reuse the already working exact CAD contour picker instead of
-   // relying on the triangulated surface-face selection for target height.
-   picker.begin(edge=>acceptHeight(edge.z,'STEP-Konturkante'));
-  }else{
-   picker.beginFace(face=>{
-    try{shared()?.recordFace(face);}catch(error){console.warn('Geometrieablage: '+error.message);}
-    acceptHeight(face.z,'Modellfläche');
-   },{belowTop:true});
-  }
+  if(mode==='face')picker.beginFace(face=>acceptHeight(face.z,'Modellfläche',face),{belowTop:false});
+  else picker.begin(edge=>acceptHeight(edge.z,'Konturkante'),{maxZ:contourStartZ()-.00001});
   pickingContourZ=true;
   const overlay=$('studioModelPickHint');
-  if(overlay){
-   overlay.querySelector('strong').textContent='Kontur-Zielhöhe wählen';
-   overlay.querySelector('span').textContent=isStep?'Geschlossene STEP-Kante auf gewünschter Z-Höhe anklicken':'Waagerechte Zielfläche anklicken';
-  }
- }catch(err){pickingContourZ=false;open();message(err.message,true);}
-};
-function restoreContourPick(){if(!pickingContourZ)return;pickingContourZ=false;open();document.querySelector('[data-page="parameters"]')?.click();message('Flächenauswahl abgebrochen. Die Eingaben wurden beibehalten.');}
+  if(overlay){overlay.querySelector('strong').textContent=mode==='face'?'Zielfläche wählen':'Zielhöhe über Kante';overlay.querySelector('span').textContent=mode==='face'?'Auf eine sichtbare waagerechte Modellfläche klicken · Esc bricht ab':'Waagerechte Konturkante unter der Startkontur anklicken · Esc bricht ab';}
+ }catch(err){pickingContourZ=false;open();showContourHeights();message(err.message,true);}
+}
+$('contour-pick-z').onclick=()=>chooseTargetHeight('face');
+$('contour-pick-z-edge').onclick=()=>chooseTargetHeight('edge');
+function restoreContourPick(){if(!pickingContourZ)return;pickingContourZ=false;open();showContourHeights();message('Flächenauswahl abgebrochen. Die Eingaben wurden beibehalten.');}
 document.getElementById('studioModelPickCancel')?.addEventListener('click',restoreContourPick);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pickingContourZ){picker?.end();restoreContourPick();e.stopPropagation();}},true);
 $('contour-side').onchange=()=>{if($('contour-side').value==='inside'&&Number($('contour-margin-x').value)===0){$('contour-margin-x').value=round(p.stock.x/8);$('contour-margin-y').value=round(p.stock.y/8);}refreshSide();};for(const id of ['contour-depth','contour-tolerance','contour-stepdown','contour-clearance','contour-margin-x','contour-margin-y'])
-$(id).addEventListener('input',countPreview);$('contour-direction').onchange=countPreview;$('contour-spindle').onchange=countPreview;$('contour-save').onclick=save;$('contour-close').onclick=()=>studio.closeDialog();$('contour-run').onclick=calculate;setToolInfo(false);refreshSide();}function persist(values){const p=studio.project(),t=toolSelected(),op=current();if(!op||op.kind!=='contour')throw Error('Konturbearbeitung wurde gewechselt.');const q=qualityReport(values);model.prepare(p,t,{...values,points:q?.points||values.points,cuttingFeed:1,plungeFeed:1});for(const key of ['cuttingFeed','plungeFeed']){if(values[key]!==''&&(!Number.isFinite(Number(values[key]))||Number(values[key])<=0))
-throw Error('Schnitt- und Eintauchvorschub müssen positiv oder leer sein.');}op.contour={toolId:t.id,source:values.source,vertexCount:values.source==='model'?values.points?.length||0:0,tolerance:Number(values.tolerance??0),modelSelection:values.source==='model'&&selectedContour?{id:selectedContour.id,cadWireId:selectedContour.cadWireId||null,cadFaceId:selectedContour.cadFaceId||null,side:selectedContour.side,points:selectedContour.points.map(p=>p.slice())}:null,side:values.side,direction:values.direction,spindle:values.spindle,depth:Number(values.depth),startZ:Number(values.startZ),targetZ:Number(values.startZ)-Number(values.depth),stepdown:Number(values.stepdown),clearance:Number(values.clearance),marginX:Number(values.marginX),marginY:Number(values.marginY),cuttingFeed:values.cuttingFeed===''?'':Number(values.cuttingFeed),plungeFeed:values.plungeFeed===''?'':Number(values.plungeFeed)};op.name=values.side==='inside'?'Innenkontur':'Außenkontur';studio.selectTool(t.id);studio.touch();studio.render();return op.contour;}function save(){try{persist(fields());message('Konturparameter im Projekt gespeichert. Datei → Speichern sichert sie dauerhaft.')}catch(e){message(e.message,true)}}async function calculate(){if(controller)return;if(!connected()){message('Rust-Server nicht verbunden.',true);return;}const p=studio.project(),t=toolSelected(),values=fields();let prepared;try{const q=qualityReport(values);prepared=model.prepare(p,t,{...values,points:q?.points||values.points});persist(values)}catch(e){message(e.message,true);return}const mine=++revision,active=new AbortController();controller=active;$('contour-run').disabled=true;$('contour-save').disabled=true;message('Rust berechnet rechteckige '+(values.side==='inside'?'Innen-':'Außen-')+'kontur …');try{const requestBody=prepared.numbers.join(' ');
+$(id).addEventListener('input',countPreview);$('contour-depth').addEventListener('input',()=>{if(!selectedTargetFaceId())$('contour-shared-face').value='';});$('contour-direction').onchange=countPreview;$('contour-spindle').onchange=countPreview;$('contour-save').onclick=save;$('contour-close').onclick=()=>studio.closeDialog();$('contour-run').onclick=calculate;setToolInfo(false);refreshSide();}function persist(values){const p=studio.project(),t=toolSelected(),op=current();if(!op||op.kind!=='contour')throw Error('Konturbearbeitung wurde gewechselt.');const q=qualityReport(values);model.prepare(p,t,{...values,points:q?.points||values.points,cuttingFeed:1,plungeFeed:1});for(const key of ['cuttingFeed','plungeFeed']){if(values[key]!==''&&(!Number.isFinite(Number(values[key]))||Number(values[key])<=0))
+throw Error('Schnitt- und Eintauchvorschub müssen positiv oder leer sein.');}op.contour={toolId:t.id,source:values.source,vertexCount:values.source==='model'?values.points?.length||0:0,tolerance:Number(values.tolerance??0),modelSelection:values.source==='model'&&selectedContour?{id:selectedContour.id,cadWireId:selectedContour.cadWireId||null,cadFaceId:selectedContour.cadFaceId||null,side:selectedContour.side,points:selectedContour.points.map(p=>p.slice())}:null,side:values.side,direction:values.direction,spindle:values.spindle,depth:Number(values.depth),startZ:Number(values.startZ),targetZ:Number(values.startZ)-Number(values.depth),targetFaceId:values.targetFaceId||null,stepdown:Number(values.stepdown),clearance:Number(values.clearance),marginX:Number(values.marginX),marginY:Number(values.marginY),cuttingFeed:values.cuttingFeed===''?'':Number(values.cuttingFeed),plungeFeed:values.plungeFeed===''?'':Number(values.plungeFeed)};op.name=values.side==='inside'?'Innenkontur':'Außenkontur';studio.selectTool(t.id);studio.touch();studio.render();return op.contour;}function save(){try{persist(fields());message('Konturparameter im Projekt gespeichert. Datei → Speichern sichert sie dauerhaft.')}catch(e){message(e.message,true)}}async function calculate(){if(controller)return;if(!connected()){message('Rust-Server nicht verbunden.',true);return;}const p=studio.project(),t=toolSelected(),values=fields();let prepared;try{const q=qualityReport(values);prepared=model.prepare(p,t,{...values,points:q?.points||values.points});persist(values)}catch(e){message(e.message,true);return}const mine=++revision,active=new AbortController();controller=active;$('contour-run').disabled=true;$('contour-save').disabled=true;message('Rust berechnet rechteckige '+(values.side==='inside'?'Innen-':'Außen-')+'kontur …');try{const requestBody=prepared.numbers.join(' ');
 // The updated Rust server accepts 64 KiB for a polygon contour.
 // Original geometry remains saved; only explicitly configured tolerance is used for the toolpath.
 const requestBytes=new TextEncoder().encode(requestBody).length;
@@ -4441,7 +4435,7 @@ body.studio-ready .studio-scene {min-width:0}
     heightPane.hidden=true;
     heightPane.append(heading('Bearbeitungshöhen'));
     if(isContour){
-      relocate(heightPane,['contour-z-reference','contour-depth','contour-clearance','contour-pick-z','contour-shared-face','contour-use-face']);
+      relocate(heightPane,['contour-z-reference','contour-depth','contour-clearance','contour-pick-z','contour-pick-z-edge','contour-shared-face','contour-use-face']);
       heightPane.append(note('Frästiefe, Tiefenzustellung und Sicherheitshöhe bleiben mit der bestehenden Konturberechnung verbunden.'));
     }else{
       relocate(heightPane,['face-depth','face-stepdown','face-clearance']);
@@ -4929,7 +4923,8 @@ body.studio-ready .studio-scene {min-width:0}
  'contour-margin-y':['Randabstand Y (mm)','Abstand des manuell definierten Innenrechtecks zum Rohteilrand in Y.','contour'],
  'contour-depth':['Tiefe (mm)','Abstand von der Start-Konturebene zur Zielhöhe. Eine größere Tiefe legt das Bearbeitungsende tiefer.','depth','contour-z-reference'],
  'contour-clearance':['Sicherheitshöhe (mm)','Abstand über der Rohteiloberseite für die vorgesehenen sicheren Verfahrbewegungen.','clearance'],
- 'contour-pick-z':['Zielhöhe wählen','Wähle am Modell eine untere Kante oder Fläche. Daraus wird die Bearbeitungstiefe ab der Start-Konturebene berechnet.','depth'],
+ 'contour-pick-z':['Zielfläche wählen','Klicke eine waagerechte Modellfläche an. Ihre Z-Höhe wird als Ziel übernommen und die Fläche als wiederverwendbare Ebene gespeichert.','depth'],
+ 'contour-pick-z-edge':['Zielhöhe über Kante','Alternative: Wähle eine waagerechte Konturkante unter der Startkontur. Daraus wird nur die Zielhöhe übernommen, keine Fläche gespeichert.','depth'],
  'contour-shared-face':['Gespeicherte Ebene','Wähle eine gespeicherte Modellfläche als Bezug für die Zielhöhe.','depth'],
  'contour-use-face':['Ebene übernehmen','Übernimmt die Z-Höhe der gewählten Fläche als Ziel. Die Bearbeitungstiefe wird daraus berechnet.','depth'],
  'contour-stepdown':['Tiefenzustellung (mm)','Maximale Zustellung je Tiefenlage. Die letzte Lage kann kleiner sein, um die Zielhöhe zu erreichen.','step'],

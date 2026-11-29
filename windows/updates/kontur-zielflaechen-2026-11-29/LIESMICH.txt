@@ -1,0 +1,36 @@
+CNC PathForge Studio - Kontur: echte Zielflaechen und Ebenen
+Update vom 29.11.2026
+
+Programm schliessen, ZIP vollstaendig entpacken und Update-starten.cmd ausfuehren.
+Danach Programm neu starten, das Teil laden und die Aussenkontur bearbeiten.
+
+Im Reiter Hoehen gibt es zwei getrennte Auswahlmoeglichkeiten:
+- Zielflaeche waehlen: auf eine sichtbare waagerechte Flaeche des STEP-/STL-Teils
+  klicken. Bei Bedarf das Teil drehen, um die gewuenschte Flaeche zu sehen.
+  Die Z-Hoehe wird als Ziel uebernommen und die Flaeche als Ebene gespeichert.
+- Zielhoehe ueber Kante: bisherige Konturkanten-Auswahl als Alternative.
+
+Nach Flaechenauswahl kehrt der Dialog zum Reiter Hoehen zurueck.
+Die Ebene steht unter Gespeicherte Ebene und kann mit Ebene uebernehmen
+wiederverwendet werden. Parameter speichern uebernimmt den Bezug fuer die
+Bearbeitung; Datei > Speichern sichert das gesamte Projekt einschliesslich
+Modell, Geometrieablage und Ebenenbezug.
+
+Eine manuell geaenderte Tiefe bleibt erlaubt. Passt sie nicht mehr zur Ebene,
+wird die angezeigte Ebenenzuordnung geloest. Die Ebene bleibt in der Ablage.
+Die Zielflaeche muss unter der Start-Konturebene und innerhalb des Rohteils
+liegen. Schraege oder senkrechte Flaechen liefern keine gemeinsame Z-Ebene
+und werden fuer diese 3-Achs-Zielhoehe nicht angenommen.
+Abbrechen oder Escape erhaelt die bisherigen Eingaben.
+
+Das Update setzt die zuletzt bereitgestellte kompakte Kontur-/Feldhilfe-Version
+voraus. Ausgangsdatei wird geprueft und vor Austausch gesichert. Bereits
+installiert wird erkannt. Installierte Software wurde beim Erstellen des
+Pakets nicht ersetzt. Die zurueckgestellte SpacePilot-Funktion bleibt unveraendert.
+
+GETESTET
+Echte STEP-Datei durch Open CASCADE konvertiert, B-Rep-Flaeche im Testbrowser
+per echtem Bildschirmklick ausgewaehlt, Tiefe berechnet, Ebene gespeichert und
+wiederverwendet. Ebenenbezug nach Projekt-Speichern/Laden erhalten. Manuelle
+Tiefenaenderung, ungueltige Zielhoehe, Kantenauswahl und Abbrechen geprueft.
+35 ausfuehrbare Skripte syntaktisch geprueft. Benutzertest steht noch aus.

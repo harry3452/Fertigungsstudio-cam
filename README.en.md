@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+**Open issue:** Direct target-face selection is not yet reliable according to the user. Edge-based height selection remains available. [Status (German)](docs/windows-kontur-zielflaechen-2026-11-29.md).
+
 **Latest menu test (29 November 2026):** The user confirmed compact contour tabs and optional illustrated field help. [Details (German)](docs/windows-kontur-feldhilfen-2026-11-29.md). Direct STEP target-face selection remains open; the existing STEP height workflow selects a contour edge. SpacePilot navigation remains experimental and deferred.
 
 **Experimental SpacePilot work in progress (29 November 2026):** The driver connects, but the user reports no camera movement. Real hardware navigation is not working as confirmed by the user; further work is deferred at their request. Disabled by default. [Known issue and test limits (German)](docs/windows-spacepilot-2026-11-29.md). The previous user-confirmed application revision is `e8efcbe`.

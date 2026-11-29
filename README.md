@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+**Offene Ebenenauswahl:** Die neue direkte Ziel-Flächenauswahl funktioniert beim Anwender noch nicht zuverlässig. Die Kantenauswahl bleibt als Alternative. [Fehlerstatus](docs/windows-kontur-zielflaechen-2026-11-29.md).
+
 **Aktueller Menüstest (29.11.2026):** Kompakte Außenkontur-Reiter und abschaltbare Feldhilfen mit Skizzen vom Anwender bestätigt. [Details](docs/windows-kontur-feldhilfen-2026-11-29.md). Direkte STEP-Flächenauswahl für Zielhöhen ist noch eine offene Folgearbeit; bisher wird dort eine Konturkante gewählt. SpacePilot bleibt experimentell und zurückgestellt.
 
 **Experimenteller SpacePilot-Zwischenstand (29.11.2026):** Verbindung zum 3Dconnexion-Treiber möglich, aber laut Benutzertest keine Kamerabewegung. Die Unterstützung ist noch nicht funktionsfähig bestätigt und auf Benutzerwunsch zurückgestellt. Standardmäßig deaktiviert. [Bekannter Fehler und Testgrenzen](docs/windows-spacepilot-2026-11-29.md). Der vorherige bestätigte Programmstand ist `e8efcbe`.
