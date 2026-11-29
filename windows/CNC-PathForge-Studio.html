@@ -1861,7 +1861,59 @@ line(map(vertices[a]),map(vertices[b]),'#ffd477',1.8,[5,3]);}function drawMesh(m
  }
  return true;
 }
-const oldDraw=draw;draw=function(){if(!mesh){oldDraw();return;}let loc;try{loc=current()}catch(e){oldDraw();return;}if(coreData){oldDraw();return;}const w=scene.clientWidth,h=scene.clientHeight;ctx.clearRect(0,0,w,h);const map=p=>mapPoint(p,loc.stock);drawMesh(map);drawStock(p=>mapPoint(p,loc.stock),loc.stock);const title=document.getElementById('opTitle');if(title)title.textContent=(loc.cad?'STEP-CAD':mesh.format==='dxf'?'DXF-2D':'STL-Modell')+' · '+loc.pickLoops.length+' wählbare Konturen';document.getElementById('progressText').textContent=loc.cad?'STEP: echte CAD-Kanten sichtbar · Fräskonturen nur waagerecht · Werkzeugbahnen angenähert':mesh.format==='dxf'?'Importierte DXF-2D-Konturen · keine Z-Höhen':'Importiertes STL · tatsächliche Dreiecksgeometrie';};function projectLoop(loop,loc){const map=p=>mapPoint(p,loc.stock);return loop.points.map(v=>project(map([v[0],v[1],(mesh.format==='dxf'?loc.partTopZ:(loop.z??loc.partTopZ))])));}function distance(point,from,to){const dx=to.x-from.x,dy=to.y-from.y,len2=dx*dx+dy*dy;const t=len2?Math.max(0,Math.min(1,((point.x-from.x)*dx+(point.y-from.y)*dy)/len2)):0;return Math.hypot(point.x-(from.x+t*dx),point.y-(from.y+t*dy));}function candidate(x,y){const loc=current();if(!loc)return null;let closest=null,best=11,bestDepth=-Infinity;
+// Display-only WCS origin marker. World position is stored in stock-local millimetres.
+// It uses exactly the same mapPoint/project transform as the loaded STEP/STL model.
+function drawConfiguredWorkOrigin(loc){
+ const cfg=studio.project();
+ if(!cfg||!cfg.origin||!cfg.stock||!$('axes').checked)return;
+ const o=cfg.origin,stock=cfg.stock;
+ const values=[o.x,o.y,o.z,stock.x,stock.y,stock.z];
+ if(!values.every(Number.isFinite))return;
+ const rotation=Number(o.rotation);
+ if(![0,90,180,270].includes(rotation))return;
+ const rad=rotation*Math.PI/180,c=Math.cos(rad),ss=Math.sin(rad);
+ const maxdim=Math.max(stock.x,stock.y,stock.z,1);
+ const size=Math.min(maxdim*.22,Math.max(maxdim*.10,8));
+ const locpoint=p=>mapPoint(p,loc.stock);
+ const base=[o.x,o.y,o.z];
+ const endpoints=[
+  {name:'X',vector:[c,ss,0],color:'#e44949'},
+  {name:'Y',vector:[-ss,c,0],color:'#159454'},
+  {name:'Z',vector:[0,0,o.reverseZ?-1:1],color:'#1269de'}
+ ];
+ const center=project(locpoint(base));
+ ctx.save();
+ ctx.lineCap='round';ctx.lineJoin='round';
+ // Outline keeps the axis directions visible on both light and dark geometry.
+ for(const a of endpoints){
+  const end=project(locpoint(base.map((v,i)=>v+a.vector[i]*size)));
+  const dx=end.x-center.x,dy=end.y-center.y,len=Math.hypot(dx,dy);
+  if(len<1)continue;
+  const ux=dx/len,uy=dy/len;
+  ctx.beginPath();ctx.moveTo(center.x,center.y);ctx.lineTo(end.x,end.y);
+  ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=6;ctx.stroke();
+  ctx.strokeStyle=a.color;ctx.lineWidth=3.3;ctx.stroke();
+  ctx.beginPath();ctx.moveTo(end.x,end.y);
+  ctx.lineTo(end.x-ux*9-uy*4.2,end.y-uy*9+ux*4.2);
+  ctx.lineTo(end.x-ux*9+uy*4.2,end.y-uy*9-ux*4.2);
+  ctx.closePath();ctx.fillStyle=a.color;ctx.fill();
+  const tx=end.x+ux*11,ty=end.y+uy*11;
+  ctx.font='bold 13px Segoe UI,Arial,sans-serif';
+  ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.95)';
+  ctx.strokeText(a.name,tx,ty);ctx.fillStyle=a.color;ctx.fillText(a.name,tx,ty);
+ }
+ ctx.beginPath();ctx.arc(center.x,center.y,5,0,Math.PI*2);
+ ctx.fillStyle='#ffffff';ctx.fill();ctx.strokeStyle='#172e47';ctx.lineWidth=2;ctx.stroke();
+ // Include G54..G59 in the drawing to distinguish it from the view compass.
+ const wcs=typeof cfg.wcs==='string'&&/^G5[4-9]$/.test(cfg.wcs)?cfg.wcs:'G54';
+ ctx.font='bold 12px Segoe UI,Arial,sans-serif';
+ const width=ctx.measureText(wcs).width+14;
+ const tx=center.x+9,ty=center.y+18;
+ ctx.fillStyle='rgba(20,40,61,.89)';ctx.fillRect(tx,ty-14,width,19);
+ ctx.fillStyle='#fff';ctx.fillText(wcs,tx+7,ty);
+ ctx.restore();
+}
+const oldDraw=draw;draw=function(){if(!mesh){oldDraw();return;}let loc;try{loc=current()}catch(e){oldDraw();return;}if(coreData){oldDraw();return;}const w=scene.clientWidth,h=scene.clientHeight;ctx.clearRect(0,0,w,h);const map=p=>mapPoint(p,loc.stock);drawMesh(map);drawStock(p=>mapPoint(p,loc.stock),loc.stock);drawConfiguredWorkOrigin(loc);const title=document.getElementById('opTitle');if(title)title.textContent=(loc.cad?'STEP-CAD':mesh.format==='dxf'?'DXF-2D':'STL-Modell')+' · '+loc.pickLoops.length+' wählbare Konturen';document.getElementById('progressText').textContent=loc.cad?'STEP: echte CAD-Kanten sichtbar · Fräskonturen nur waagerecht · Werkzeugbahnen angenähert':mesh.format==='dxf'?'Importierte DXF-2D-Konturen · keine Z-Höhen':'Importiertes STL · tatsächliche Dreiecksgeometrie';};function projectLoop(loop,loc){const map=p=>mapPoint(p,loc.stock);return loop.points.map(v=>project(map([v[0],v[1],(mesh.format==='dxf'?loc.partTopZ:(loop.z??loc.partTopZ))])));}function distance(point,from,to){const dx=to.x-from.x,dy=to.y-from.y,len2=dx*dx+dy*dy;const t=len2?Math.max(0,Math.min(1,((point.x-from.x)*dx+(point.y-from.y)*dy)/len2)):0;return Math.hypot(point.x-(from.x+t*dx),point.y-(from.y+t*dy));}function candidate(x,y){const loc=current();if(!loc)return null;let closest=null,best=11,bestDepth=-Infinity;
  for(const loop of loc.pickLoops){
   // During floor-edge selection ignore all upper wires (especially concentric STEP circles).
   if(Number.isFinite(edgePickMaxZ)&&(!Number.isFinite(loop.z)||loop.z>=edgePickMaxZ))continue;
