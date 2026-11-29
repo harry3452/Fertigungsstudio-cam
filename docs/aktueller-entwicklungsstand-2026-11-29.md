@@ -81,3 +81,14 @@ Dies ist **experimentelle CAM-Entwicklung**. Weder der lokale Windows-Test noch 
 - [Entwicklungsprotokoll 28.11.](entwicklungsstand-2026-11-28.md)
 - [Architektur](ARCHITECTURE.md)
 - [Mitarbeit](../CONTRIBUTING.md) und [Aufgaben](../TASKS.md)
+
+
+## Simulationskanten – bestätigter Windows-Test (29.11.2026, Nachtrag)
+
+- Das korrigierte ZIP-Update **CNC-PathForge-Studio-Sim-Kanten-Update-FIX.zip** wurde beim Anwender erfolgreich ausgeführt.
+- Rückmeldung: **„besser, nicht perfekt“**. Verbesserte Darstellung bestätigt; weitere Verbesserung der Kanten-/Oberflächenqualität ist offen.
+- Die Änderungen wurden danach in `windows/CNC-PathForge-Studio.html` auf `main` übernommen (Commit `3a1846f`).
+- Materialabtrag-Raster: Schnell **80 → 100**, Normal **140 → 220**, Hoch **180 → 320**; zulässiges Maximum **180 → 360**.
+- Abtastpunkt-Obergrenze **3.000.000 → 12.000.000**; Bahnabtastungsfaktor **0,45 → 0,35**.
+- Aktualisierungsmarker `CPF_SIM_EDGE_QUALITY_20261129` ist im Windows-Quellcode enthalten; das ursprüngliche Skript hatte einen Fehler beim Einsetzen des Markers, der im FIX-Update behoben wurde.
+- **Grenzen:** 2,5D-Rastersimulation, keine exakte volumetrische Simulation; höhere Rechenzeit und Speicherauslastung möglich. Keine Maschinenfreigabe. Der Windows-Laufzeit-/Installer-Gleichstand mit GitHub bleibt separat zu prüfen.
