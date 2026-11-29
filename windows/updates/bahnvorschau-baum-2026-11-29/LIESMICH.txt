@@ -1,0 +1,33 @@
+CNC PathForge Studio - Bahnvorschau und Bearbeitungsbaum
+Update vom 29.11.2026
+
+INSTALLATION
+Programm schliessen, ZIP vollstaendig entpacken und Update-starten.cmd ausfuehren.
+Nach der Erfolgsmeldung Programm neu starten.
+
+BEARBEITUNGSBAUM
+Ein Klick auf den Namen einer Strategie waehlt sie aus und zeigt ihre bereits
+berechnete Werkzeugbahn als angehaltene Vorschau. Er oeffnet keinen Editor.
+Der kleine Stift neben der Strategie oeffnet die Bearbeitung.
+Die Auf-/Abwaertspfeile sind entfernt. Verschieben erfolgt per Drag-and-drop.
+Simulieren, Kopieren, Loeschen und Sichtbarkeit bleiben verfuegbar.
+Ist eine Bahn noch nicht berechnet oder nach Parameteraenderung veraltet,
+zeigt das Programm einen Hinweis. Die vorige Bahn wird dann nicht weiter angezeigt.
+Nach dem Laden eines Projekts muessen Bahnen wie bisher neu berechnet werden.
+
+BAHNVORSCHAU
+Die 3D-Bahnvorschau verwendet fuer passende Rohteilkoordinaten dieselbe
+vollstaendige Modelldarstellung mit Tiefenpuffer wie die normale Modellansicht.
+Dadurch fehlen bei dichten Modellen keine Flaechen durch Dreiecksausduennung.
+Auch die Software-Ersatzdarstellung kann das gesamte Modell verwenden.
+Werkzeugbahnen sind duenner gezeichnet, damit sie das Werkstueck weniger verdecken.
+Die eigentliche Bahngeometrie und die CAM-Berechnung sind unveraendert.
+
+SICHERUNG UND TESTSTATUS
+Voraussetzung ist das letzte Werkzeugdaten-Update. Der Updater prueft den
+Ausgangsstand und sichert die Programmdatei vor dem Austausch.
+33 ausfuehrbare JavaScript-Bloecke syntaktisch geprueft. Browserpruefung fuer
+Auswahl, Bearbeiten, Bahnwechsel, fehlende/veraltete Bahnen, Drag-and-drop,
+ein dichtes Modell mit 26240 Dreiecken sowie Kameraskalierung erfolgreich.
+Werkzeugdaten-Dialogtests fuer alle vier Strategien weiterhin erfolgreich.
+Die Grundfunktionen wurden vom Benutzer bestaetigt. Fuer den gemeldeten Sichtbarkeitsfehler anschliessend das Bahnsichtbarkeit-Update installieren; diese Korrektur wurde ebenfalls bestaetigt.

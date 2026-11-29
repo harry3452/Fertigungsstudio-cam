@@ -1,0 +1,23 @@
+CNC PathForge Studio - Korrektur Bahn ein-/ausblenden
+Update vom 29.11.2026
+
+Programm schliessen, ZIP vollstaendig entpacken und Update-starten.cmd ausfuehren.
+Nach der Erfolgsmeldung Programm neu starten.
+
+Der Punkt am Ende der Baumzeile schaltet jetzt auch in der angewaehlten
+Einzelvorschau die Werkzeugbahn sichtbar/unsichtbar. Das Werkstueck bleibt sichtbar.
+Das gilt fuer 3D-Werkstueck und Bahnen-Draufsicht.
+In der Setup-Vorschau schaltet er nur die Bahn der betreffenden Bearbeitung;
+die anderen Bahnen bleiben sichtbar. Alle Bahnen und Keine Bahnen funktionieren
+ebenfalls. Zum Wiedereinblenden muss nicht neu berechnet werden.
+Auswahl, Stift zum Bearbeiten und Drag-and-drop bleiben wie im letzten Update.
+
+Voraussetzung: das unmittelbar vorherige Bahnvorschau-/Baum-Update.
+Der Updater prueft die Ausgangsdatei und sichert sie vor dem Austausch mit
+.bak-bahnsichtbarkeit-Datum-Uhrzeit. Bereits installiert wird erkannt.
+Projektdateien und lokale Bibliotheken werden nicht veraendert.
+
+Automatisiert geprueft: 3D-Einzelvorschau, keine Zeichenbefehle fuer verborgene
+Bahnlinien, Draufsicht, zwei Setup-Bearbeitungen mit unabhhaengiger Sichtbarkeit,
+Alle Bahnen und Keine Bahnen. Keine unbehandelten JavaScript-Fehler.
+Der Benutzer hat den Sichtbarkeitsschalter am 29.11.2026 als funktionierend bestaetigt.
