@@ -143,3 +143,8 @@ ansehen und sich dort zur Mitarbeit melden.
 ## Aktueller Windows-Stand (29.11.2026)
 
 Die lokale Testversion heißt **CNC PathForge Studio**. Ihr aktueller Entwicklungsstand ist in [Windows-Stand vom 29.11.2026](docs/windows-stand-2026-11-29.md) dokumentiert. Die aktualisierte Windows-HTML-Datei ist unter [`windows/CNC-PathForge-Studio.html`](windows/CNC-PathForge-Studio.html) synchronisiert. Grafik-Assets befinden sich unter `windows/assets/`. Ein vollständiger Installer-/Laufzeitvergleich ist separat zu prüfen; die Windows-Dateien sind nicht mit dem modularen Prototyp unter `prototype/` zu verwechseln. Der bestehende GitHub-Actions-Build bleibt unverändert.
+
+
+### Simulation: feinere Materialabtragskanten (Test 29.11.2026)
+
+Die vom Anwender unter Windows getestete Verbesserung der 2,5D-Rastersimulation ist in `windows/CNC-PathForge-Studio.html` übernommen. Die Qualitätsstufen Schnell/Normal/Hoch verwenden jetzt Rasterwerte **100/220/320** (vorher 80/140/180). Abtastung und Maximalzahl der Abtastpunkte sind erhöht. Rückmeldung: **sichtbar besser, noch nicht perfekt**; weitere Optimierung ist offen. Das korrigierte Update-Skript behebt einen Fehler beim Setzen des Update-Markers. Siehe [Entwicklungsstand 29.11.2026](docs/aktueller-entwicklungsstand-2026-11-29.md). Eine vollständig reproduzierte Windows-Installation aus dem Repo ist damit noch nicht belegt.
