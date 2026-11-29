@@ -1226,7 +1226,7 @@ function create(path,options={}){
  if(wx<=0||wy<=0||height<=0||[wx,wy,height].some(x=>x>1e6))fail('Ungültige Rohteilmaße.');
  if(path.moves.length>100000)fail('Zu viele Werkzeugbewegungen für die Vorschau.');
  const resolution=Number(options.resolution??110);
- if(!Number.isInteger(resolution)||resolution<30||resolution>180)fail('Ungültige Rasterauflösung.');
+ if(!Number.isInteger(resolution)||resolution<30||resolution>360)fail('Ungültige Rasterauflösung.');
  const pitch=Math.max(wx,wy)/resolution;
  const nx=Math.max(1,Math.ceil(wx/pitch)),ny=Math.max(1,Math.ceil(wy/pitch));
  const dx=wx/nx,dy=wy/ny;
@@ -1235,7 +1235,8 @@ function create(path,options={}){
  const cellArea=dx*dy;
  let cursor=0;
  let sampleCount=0;
- const maximumSamples=3000000;
+ /* CPF_SIM_EDGE_QUALITY_20261129 */
+const maximumSamples=12000000;
  levels.fill(top);
  for(const m of path.moves){if(!m||!point(m.to)||!['rapid','feed'].includes(m.motion))fail('Ungültige Werkzeugbewegung.');}
  function dab(x,y,z,radius){
@@ -1254,7 +1255,7 @@ function create(path,options={}){
  function cutSegment(a,b,radius){
   if(Math.min(a[2],b[2])>=top)return;
   const length=Math.hypot(b[0]-a[0],b[1]-a[1]);
-  const n=Math.max(1,Math.ceil(length/(Math.min(dx,dy)*.45)));
+  const n=Math.max(1,Math.ceil(length/(Math.min(dx,dy)*.35)));
   // Extremely large imported moves are rejected instead of freezing the browser.
   if(sampleCount+n+1>maximumSamples)fail('Zu viele Rasterberechnungen. Auflösung reduzieren oder Bahn vereinfachen.');
   sampleCount+=n+1;
@@ -1336,7 +1337,7 @@ const btn=document.createElement('button');btn.id='studioViewMaterial';btn.type=
 const panel=document.createElement('section');panel.id='studioMaterialPanel';panel.hidden=true;panel.setAttribute('aria-label','Simulierter Materialabtrag mit Restmaterialkarte');
 panel.innerHTML=`<div class="studio-material-options">
 <label>Ansicht <select id="studioMaterialCamera"><option value="iso">Isometrisch</option><option value="top">Draufsicht</option></select></label>
-<label>Qualität <select id="studioMaterialResolution"><option value="80">Schnell</option><option value="140">Normal</option><option value="180" selected>Hoch</option></select></label>
+<label>Qualität <select id="studioMaterialResolution"><option value="100">Schnell</option><option value="220">Normal</option><option value="320" selected>Hoch</option></select></label>
 <label>Material <select id="studioMaterialFinish"><option value="aluminium">Aluminium</option><option value="graphit">Graphit</option><option value="technisch">Technisch</option></select></label>
 <span class="studio-material-legend"><span class="studio-material-swatches"></span> Glatte Flächen · reale Rasterhöhe</span>
 </div><div class="studio-material-stage"><canvas id="studioMaterialCanvas" aria-label="Berechnetes verbleibendes Material"></canvas><div class="studio-material-caption">2,5D-Restmaterial · optische Darstellung, keine Kollisionsprüfung</div></div><div id="studioMaterialStats" role="status">Materialabtrag noch nicht berechnet.</div>`;
