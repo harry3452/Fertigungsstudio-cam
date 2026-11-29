@@ -99,3 +99,8 @@ No SolidCraft/CamCraft code or earlier Rust patches are bundled.
 The [repository](https://github.com/harry3452/Fertigungsstudio-cam) is public.
 Browse the [open issues](https://github.com/harry3452/Fertigungsstudio-cam/issues)
 and join a task discussion if you would like to contribute.
+
+
+### Windows simulation edge-quality update (29 November 2026)
+
+The Windows 2.5D material-removal simulation in `windows/CNC-PathForge-Studio.html` now uses higher raster settings: Fast/Normal/High **100/220/320** (previously 80/140/180), with denser path sampling and a higher sample cap. The user tested the corrected Windows updater and confirmed it looks **better, but not perfect**; further visual refinement remains open. The update-marker insertion failure was fixed in the corrected updater. See [current development status (German)](docs/aktueller-entwicklungsstand-2026-11-29.md). A full installer/runtime reproduction from GitHub has not yet been verified.
