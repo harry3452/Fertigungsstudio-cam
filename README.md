@@ -11,9 +11,9 @@ Fertigungsstudio ist ein Arbeitsname und kein offizielles SolidCraft-Projekt.
 
 **Aktuelle, für Mitentwickler maßgebliche Übersicht:** [Entwicklungsstand 29.11.2026](docs/aktueller-entwicklungsstand-2026-11-29.md). Die früheren Bedien- und Rust-Prototypabschnitte dieser README sind **historisch bzw. versionsabhängig** und dürfen nicht als vollständige Beschreibung der lokalen Desktopversion verstanden werden.
 
-**Bestätigter Simulationsfortschritt (29.11.2026):** Die Windows-Testinstallation kann das gesamte Setup und einzelne Bearbeitungen getrennt simulieren. Der Anwender hat das Update als funktionierend bestätigt. [Testdokumentation mit Versionsprüfung und Einschränkungen](docs/windows-setup-und-einzel-simulation-2026-11-29.md). Noch nicht als identischer kompletter Desktop-Build aus GitHub bestätigt.
+**Bestätigter Simulationsfortschritt (29.11.2026):** Die Windows-Testinstallation kann das gesamte Setup und einzelne Bearbeitungen getrennt simulieren. Der Anwender hat das Update als funktionierend bestätigt. [Testdokumentation mit Versionsprüfung und Einschränkungen](docs/windows-setup-und-einzel-simulation-2026-11-29.md). Die **aktuelle Windows-HTML** ist unter [`windows/CNC-PathForge-Studio.html`](windows/CNC-PathForge-Studio.html) bytegenau mit dem bestätigten Update synchronisiert (Git-Blob `2f5f0273919def573261c94baa76e18bbdcaf9f9`); ein vollständig reproduzierbarer Windows-Installer samt Laufzeit ist damit noch nicht nachgewiesen.
 
-**Windows-Teststand (29.11.2026):** Das Drag-&-Drop-Verschieben der Bearbeitungen wurde vom Anwender in der installierten CNC PathForge Studio-Version erfolgreich getestet. [Windows-Update, Installationsverfahren und Versionsabgrenzung](docs/windows-dragdrop-test-2026-11-29.md). Die getestete Desktop-HTML ist ein anderer Stand als die kleinere Browser-Prototyp-Datei.
+**Windows-Teststand (29.11.2026):** Das Drag-&-Drop-Verschieben der Bearbeitungen wurde vom Anwender in der installierten CNC PathForge Studio-Version erfolgreich getestet. [Windows-Update, Installationsverfahren und Versionsabgrenzung](docs/windows-dragdrop-test-2026-11-29.md). Die **getestete Desktop-HTML** ist jetzt separat und vollständig unter [`windows/CNC-PathForge-Studio.html`](windows/CNC-PathForge-Studio.html) auf GitHub vorhanden; sie ist weiterhin nicht mit dem kleineren Browser-Prototyp identisch.
 
 **Browser-/Rust-Prototyp-Quellcode:** [`prototype/fertigungsstudio-kacheln.html`](prototype/fertigungsstudio-kacheln.html) und die 21 zugehörigen Quellcode-Module unter [`prototype/modules/`](prototype/modules/). Das historische [Entwicklungsprotokoll vom 28.11.2026](docs/entwicklungsstand-2026-11-28.md) beschreibt STEP-Kantenerkennung, Konturfräsen, Z-Höhen-Korrekturen, Simulationssteuerung, Materialdarstellung und offene Prüfungen. **Die weiter unten stehenden früheren Einschränkungen dokumentieren ältere Zwischenstände und sind nicht durchgehend auf den aktuellen Windows-Prototyp übertragbar.**
 
@@ -23,9 +23,9 @@ Fertigungsstudio ist ein Arbeitsname und kein offizielles SolidCraft-Projekt.
 
 ## Entwicklungszweige und Testversionen
 
-- **Desktop-Testinstallation des Anwenders:** CNC PathForge Studio. Der letzte Drag-&-Drop-Test wurde unter Windows bestätigt; der vollständige aktuelle Desktopquellstand ist noch nicht als identischer, aus GitHub reproduzierbarer Build nachgewiesen.
+- **Desktop-Testinstallation des Anwenders:** CNC PathForge Studio. Die vollständige aktuelle HTML-Oberfläche wurde nach den bestätigten Windows-Tests mit GitHub abgeglichen (SHA-256 `a85637c18bdf83c333857e1e04b2713fca7265576d9dc811782a76022a650213`); ein Installer mit allen Laufzeitdateien wurde noch nicht als reproduzierbarer GitHub-Build bestätigt.
 - **GitHub-Prototyp:** `prototype/` und der bestehende Rust-GitHub-Actions-Build. Dieser kann von Mitentwicklern separat getestet werden; er enthält **nicht automatisch alle Windows-Funktionen**.
-- **Windows-Quellen und Nachträge:** `windows/` mit einem früheren Desktop-Snapshot, Assets und dem Drag-&-Drop-Quellcode. Vor einer Weiterentwicklung die [Versionstrennung](docs/aktueller-entwicklungsstand-2026-11-29.md) lesen.
+- **Windows-Quellen und Nachträge:** `windows/` mit der vollständigen aktualisierten Desktop-HTML, bereits vorhandenen Assets und dem Drag-&-Drop-Quellcode. Vor einer Weiterentwicklung die [Versionstrennung](docs/aktueller-entwicklungsstand-2026-11-29.md) lesen.
 
 ## Vorschau starten
 
@@ -140,4 +140,4 @@ ansehen und sich dort zur Mitarbeit melden.
 
 ## Aktueller Windows-Stand (29.11.2026)
 
-Die lokale Testversion heißt **CNC PathForge Studio**. Ihr aktueller Entwicklungsstand ist in [Windows-Stand vom 29.11.2026](docs/windows-stand-2026-11-29.md) dokumentiert. Die komplette Windows-HTML-Datei und Grafik-Assets gehören nach `windows/` und werden separat synchronisiert; sie sind nicht mit dem modularen Prototyp unter `prototype/` zu verwechseln. Der bestehende GitHub-Actions-Build bleibt unverändert.
+Die lokale Testversion heißt **CNC PathForge Studio**. Ihr aktueller Entwicklungsstand ist in [Windows-Stand vom 29.11.2026](docs/windows-stand-2026-11-29.md) dokumentiert. Die aktualisierte Windows-HTML-Datei ist unter [`windows/CNC-PathForge-Studio.html`](windows/CNC-PathForge-Studio.html) synchronisiert. Grafik-Assets befinden sich unter `windows/assets/`. Ein vollständiger Installer-/Laufzeitvergleich ist separat zu prüfen; die Windows-Dateien sind nicht mit dem modularen Prototyp unter `prototype/` zu verwechseln. Der bestehende GitHub-Actions-Build bleibt unverändert.
