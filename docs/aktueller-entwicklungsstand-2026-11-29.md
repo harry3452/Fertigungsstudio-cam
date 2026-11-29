@@ -7,7 +7,7 @@
 | Bereich | Zweck | Stand |
 | --- | --- | --- |
 | `prototype/` | Browser-/Rust-Prototyp, Module, vorhandene GitHub-Actions-Checks | Eigenständiger, nicht mit der Windows-Installation identischer Entwicklungszweig |
-| `windows/CNC-PathForge-Studio.html` | Vollständige Desktop-HTML aus dem zuletzt bestätigten Windows-Simulationsupdate | **Bytegenau synchronisiert**, Git-Blob `2f5f0273919def573261c94baa76e18bbdcaf9f9`, SHA-256 `a85637c18bdf83c333857e1e04b2713fca7265576d9dc811782a76022a650213` |
+| `windows/CNC-PathForge-Studio.html` | Vollständige zuletzt getestete Windows-HTML nach CAD-Darstellungsupdate | **Bytegenau synchronisiert**, Git-Blob `59f40ff6521b7b37b19aa9a4718bd299f1318c19`, SHA-256 `7d8b2c70502d408df991a9eca407c35889d7840f6f8cd87293b2f750a68400bb` |
 | `windows/assets/` | Grafiken, Startbild, Icons | Auf GitHub vorhanden |
 | `windows/dragdrop-operation-tree.js` | Nachtrag zur getesteten Drag-&-Drop-Funktion | Quelltext vorhanden |
 | `windows/apply-dragdrop-update.cjs` | Prüfsummenabhängige Rekonstruktion aus passendem Windows-Ausgangsstand | Kein allgemeiner Windows-Build |
@@ -31,6 +31,7 @@
 | Bearbeitungsbaum: Drag & Drop | **Am 29.11.2026 vom Anwender nach Windows-Update erfolgreich bestätigt.** Operationen per Maus umsortierbar, Einfügeposition markiert, Projektdatei speichert die Reihenfolge |
 | Bearbeitungsbaum: Leerer Anfangszustand | Als eigenständiges Windows-Update bereitgestellt; Stand zum 29.11. noch nicht ausdrücklich einzeln bestätigt, aber Voraussetzung der nachfolgend erfolgreich getesteten Setup-Simulation |
 | Simulation: Setup und Einzeloperation | **Am 29.11.2026 vom Anwender als funktionierend bestätigt.** Jede Bearbeitung einzeln oder alle in Baumreihenfolge; nur vorher berechnete gültige Bahnen. [Testdokumentation](windows-setup-und-einzel-simulation-2026-11-29.md) |
+| Modellvorschau: glatte CAD-Darstellung | **29.11.: Nutzer bestätigt sichtbare Verbesserung** („viel besser“); GPU-Tiefentest, geglättete Beleuchtung, verdeckte STEP-Kanten. Konturselektion und Werkzeugbahnen nach Update noch separat zu prüfen. [Testbericht](windows-cad-darstellung-2026-11-29.md) |
 | Bearbeitungsbaum beim Start | Gewünschtes Verhalten: nur Setup, keine automatisch hinzugefügten Strategien. **Nicht als vollständig implementiert oder getestet bestätigt** |
 | Strategiemenüs / Bohren | Beschlossenes Bedienkonzept: Frässtrategien und Bohren getrennt, Bohroperationen frei mit Fräsoperationen kombinierbar; **nicht als vollständig implementiert oder getestet bestätigt** |
 
@@ -76,6 +77,7 @@ Dies ist **experimentelle CAM-Entwicklung**. Weder der lokale Windows-Test noch 
 - [Windows-Desktopstand (historischer Snapshot vom 29.11.)](windows-stand-2026-11-29.md)
 - [Drag-&-Drop-Windows-Test vom 29.11.](windows-dragdrop-test-2026-11-29.md)
 - [Setup- und Einzelsimulation: bestätigter Windows-Test vom 29.11.](windows-setup-und-einzel-simulation-2026-11-29.md)
+- [CAD-Darstellung: vom Nutzer bestätigte visuelle Verbesserung vom 29.11.](windows-cad-darstellung-2026-11-29.md)
 - [Entwicklungsprotokoll 28.11.](entwicklungsstand-2026-11-28.md)
 - [Architektur](ARCHITECTURE.md)
 - [Mitarbeit](../CONTRIBUTING.md) und [Aufgaben](../TASKS.md)
