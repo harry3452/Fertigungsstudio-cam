@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM / CNC PathForge Studio – Entwicklungsstand 29.11.2026
 
+**Neuester Teststatus (29.11.2026):** Der Anwender hat die Halterverwaltung mit STEP-Import in seiner installierten Version getestet und als funktionierend bestätigt. [Benutzerbestätigung](windows-halterverwaltung-2026-11-29.md).
+
 **Neuester Windows-Stand: Halterverwaltung mit echtem STEP-Import.** [Update-ZIP, aktuelle Pr?fsumme, Datenablage und Tests](windows-halterverwaltung-2026-11-29.md).
 
 **Neuester Windows-Stand: Werkzeugbibliotheken im Explorer-Stil.** [Quellcode, Update-ZIP, aktuelle Pr?fsumme und Testumfang](windows-werkzeugbibliotheken-2026-11-29.md). Dieser Nachtrag ersetzt fr?here Versionsangaben f?r die Windows-HTML.

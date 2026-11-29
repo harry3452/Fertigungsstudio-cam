@@ -19,3 +19,7 @@ Aktuelle [Windows-HTML](../windows/CNC-PathForge-Studio.html): SHA-256 6f7ef15bf
 Alle 31 ausf?hrbaren Inline-JavaScript-Bl?cke wurden auf Syntax gepr?ft. Im isolierten Edge-Profil wurden Migration, Halter anlegen, Bearbeiten, Zuordnung zu Werkzeugen, Schutz vor L?schen zugeordneter Halter sowie L?schen nach dem L?sen gepr?ft. Eine echte STEP-Testdatei wurde ?ber den installierten Open-CASCADE-Konverter trianguliert; positive Ma?e, gespeicherte Originalbytes und Vorschau sowie unver?ndertes Werkst?ck wurden gepr?ft. Halter und STEP-Zuordnung blieben nach Browser-Neustart erhalten. Es traten keine unbehandelten JavaScript-Fehler auf.
 
 Der Updater wurde auf einer Kopie des vorherigen Stands einschlie?lich Sicherung und wiederholtem Aufruf gepr?ft. Die installierte Anwendung wurde nicht automatisch ersetzt. Ein neuer vollst?ndiger Installer wurde nicht erstellt. Der Browser-/Rust-Prototyp bleibt unver?ndert.
+
+## Benutzerbestätigung vom 29.11.2026
+
+Der Anwender hat die Halterverwaltung mit STEP-Import in seiner installierten Version getestet und bestätigt: „ja hab ich und funktioniert“. Der Stand aus Commit 6c4096f ist damit zusätzlich zum automatisierten Entwicklertest durch einen erfolgreichen Benutzertest bestätigt. Ein gesondertes Protokoll zu jedem einzelnen Bedienfall wurde nicht gemeldet. Diese Bestätigung betrifft die Halterverwaltung mit STEP-Import; sie ist keine Freigabe für NC-Ausgabe oder Kollisionsprüfung.

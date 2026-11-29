@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+**Benutzertest bestätigt (29.11.2026):** Die Halterverwaltung mit STEP-Import funktioniert laut Rückmeldung des Anwenders in der installierten Windows-Version. [Teststatus und Update](docs/windows-halterverwaltung-2026-11-29.md).
+
 **Neu: Halterverwaltung mit STEP-Import (29.11.2026).** Unter Werkzeugliste ? Halter sind Neu, Bearbeiten, L?schen, STEP-Import und eine drehbare Vorschau verf?gbar. [Update-ZIP, Datenablage und Testumfang](docs/windows-halterverwaltung-2026-11-29.md). Dieser Stand ist die neueste Windows-HTML.
 
 **Aktuell: Werkzeugbibliotheken im Explorer-Stil (29.11.2026).** Links Bibliotheken, rechts Werkzeuge; Neu, Bearbeiten und L?schen f?r beide Bereiche. Vom Nutzer positiv bewertet. [Update-ZIP, Quellcode und Testumfang](docs/windows-werkzeugbibliotheken-2026-11-29.md). Dieser Stand ersetzt die unten genannten ?lteren Windows-Pr?fsummen.

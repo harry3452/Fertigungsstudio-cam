@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+**User test confirmed (29 November 2026):** The user tested holder management with STEP import in the installed Windows application and reported that it works. [Validation record and update (German)](docs/windows-halterverwaltung-2026-11-29.md).
+
 **Latest Windows update: holder management and STEP import (29 November 2026).** Create, edit and delete holders, assign them to tools, and import/export STEP originals with an independent rotatable preview. [Update package, persistence and validation (German)](docs/windows-halterverwaltung-2026-11-29.md).
 
 **Latest Windows update (29 November 2026):** Explorer-style tool libraries, with libraries on the left, tools on the right and create/edit/delete actions for both. Positively reviewed by the user. [Update ZIP, source checksum and validation record (German)](docs/windows-werkzeugbibliotheken-2026-11-29.md). This version supersedes the older Windows checksums below.
