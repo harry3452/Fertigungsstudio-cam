@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+**Mitentwickler gesucht:** [Aktuelle Aufgaben und bekannte Fehler](TASKS.md) – SpacePilot, STEP-Ebenenauswahl, Simulationsprüfung und Windows-Build. Meldet euch gern im jeweiligen Issue; auch Testmodelle und Geräteprüfungen helfen.
+
 **Offene Ebenenauswahl:** Die neue direkte Ziel-Flächenauswahl funktioniert beim Anwender noch nicht zuverlässig. Die Kantenauswahl bleibt als Alternative. [Fehlerstatus](docs/windows-kontur-zielflaechen-2026-11-29.md).
 
 **Aktueller Menüstest (29.11.2026):** Kompakte Außenkontur-Reiter und abschaltbare Feldhilfen mit Skizzen vom Anwender bestätigt. [Details](docs/windows-kontur-feldhilfen-2026-11-29.md). Direkte STEP-Flächenauswahl für Zielhöhen ist noch eine offene Folgearbeit; bisher wird dort eine Konturkante gewählt. SpacePilot bleibt experimentell und zurückgestellt.

@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+**Contributors welcome:** [Current tasks and known issues](TASKS.md) cover SpacePilot input, STEP face selection, playback validation and Windows packaging. Please coordinate in the issue; reproducible models and hardware tests are welcome too.
+
 **Open issue:** Direct target-face selection is not yet reliable according to the user. Edge-based height selection remains available. [Status (German)](docs/windows-kontur-zielflaechen-2026-11-29.md).
 
 **Latest menu test (29 November 2026):** The user confirmed compact contour tabs and optional illustrated field help. [Details (German)](docs/windows-kontur-feldhilfen-2026-11-29.md). Direct STEP target-face selection remains open; the existing STEP height workflow selects a contour edge. SpacePilot navigation remains experimental and deferred.

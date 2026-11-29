@@ -1,4 +1,35 @@
-# Erste Entwicklungspakete / Initial development tasks
+# Aufgaben und offene Fehler / Tasks and known issues
+
+Stand: 29.11.2026. Beiträge sind willkommen. Bitte vor Arbeitsbeginn im passenden Issue kurz melden, damit wir uns abstimmen und keine Doppelarbeit entsteht. Die Issues beschreiben den bekannten Fehler, vorhandene Ansätze und Abnahmekriterien.
+
+Contributors welcome: coordinate in the issue before starting. Each current issue includes an English summary, source pointers and reviewable acceptance criteria. Browser tests do not replace testing on the user's actual part or device.
+
+## Aktuelle Aufgaben / Current work
+
+| Aufgabe / Task | Status | Passende Mithilfe / Help needed |
+| --- | --- | --- |
+| [#21 SpacePilot verbindet, steuert aber nicht / connects without navigation](https://github.com/harry3452/Fertigungsstudio-cam/issues/21) | Bestätigter Fehler; vom Inhaber zurückgestellt, Beiträge willkommen | Windows COM/TDxInput, Fokus, Kamera-Neuzeichnung, echtes Gerät |
+| [#22 STEP-Zielflächen und gespeicherte Ebenen / unreliable target-face selection](https://github.com/harry3452/Fertigungsstudio-cam/issues/22) | Am Anwenderteil noch unzuverlässig; einfache Entwickler-Fixture besteht | Open CASCADE, Face-Picking, reproduzierbare STEP-Testfälle |
+| [#23 Simulation: gleichmäßiges Abspielen / consistent playback speed](https://github.com/harry3452/Fertigungsstudio-cam/issues/23) | Korrektur lokal vorbereitet und entwicklergetestet; Benutzertest offen, noch nicht im veröffentlichten Quellstand | Review/Praxistests; vor paralleler Umsetzung mit Maintainer abstimmen |
+| [#24 Aktuellen Windows-Stand reproduzierbar bauen / reproducible desktop build](https://github.com/harry3452/Fertigungsstudio-cam/issues/24) | Vollständiger reproduzierbarer Build/Installer noch nicht nachgewiesen | Windows-Paketierung, Rust, Python/Open-CASCADE, CI |
+
+## Bereits bestehende Aufgaben / Existing issues
+
+- [#3 Deutsch/Englisch und Übersetzungsgrundlage / multilingual UI](https://github.com/harry3452/Fertigungsstudio-cam/issues/3)
+- [#4 Oberfläche und Bearbeitungsdialoge / interface and operation editors](https://github.com/harry3452/Fertigungsstudio-cam/issues/4) — ursprüngliche Aufgabe; die Windows-Oberfläche wurde inzwischen weiterentwickelt. Vor Beginn den aktuellen Quellstand lesen.
+- [#2 Optionale SolidCraft-Anbindung untersuchen / optional integration research](https://github.com/harry3452/Fertigungsstudio-cam/issues/2)
+- [#1 Ersten CAM-Meilenstein abgrenzen / milestone scope](https://github.com/harry3452/Fertigungsstudio-cam/issues/1) — historischer Planungsauftrag; nicht als vollständige Beschreibung der heutigen Windows-Version verstehen.
+
+## Einstieg für Mitentwickler / Contributor entry point
+
+Die führende Windows-Oberfläche ist [windows/CNC-PathForge-Studio.html](windows/CNC-PathForge-Studio.html). **prototype/** und der bisherige Rust-Vorschau-Build sind ein separater älterer Stand. Vor Änderungen den [Entwicklungswegweiser](docs/aktueller-entwicklungsstand-2026-11-29.md) lesen. Neue Funktionen und Korrekturen bleiben offen, bis der tatsächliche Prüfstand dokumentiert ist; ein bestandener Test an einfacher Geometrie ist keine Bestätigung für alle Anwenderteile.
+
+Gefragt sind nicht nur fertige Patches: nachvollziehbare Fehlerbeschreibungen, geeignete frei weitergebbare Testmodelle, Geräteprüfungen, Reviews und Übersetzungen helfen ebenfalls. Keine privaten Dateien oder Gerätedaten veröffentlichen, die zur Reproduktion nicht benötigt werden.
+
+## Historische erste Planung / Historical initial plan
+
+Die folgende ursprüngliche Liste bleibt zur Nachvollziehbarkeit erhalten. Sie ist kein aktueller Fehlerstatus; dafür sind die oben verlinkten Issues maßgeblich.
+
 
 These are proposed tasks, not claims or implementation promises. The project
 license is Apache 2.0. Create one issue per task before starting development.
