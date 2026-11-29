@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+**Aktueller Menüstest (29.11.2026):** Kompakte Außenkontur-Reiter und abschaltbare Feldhilfen mit Skizzen vom Anwender bestätigt. [Details](docs/windows-kontur-feldhilfen-2026-11-29.md). Direkte STEP-Flächenauswahl für Zielhöhen ist noch eine offene Folgearbeit; bisher wird dort eine Konturkante gewählt. SpacePilot bleibt experimentell und zurückgestellt.
+
 **Experimenteller SpacePilot-Zwischenstand (29.11.2026):** Verbindung zum 3Dconnexion-Treiber möglich, aber laut Benutzertest keine Kamerabewegung. Die Unterstützung ist noch nicht funktionsfähig bestätigt und auf Benutzerwunsch zurückgestellt. Standardmäßig deaktiviert. [Bekannter Fehler und Testgrenzen](docs/windows-spacepilot-2026-11-29.md). Der vorherige bestätigte Programmstand ist `e8efcbe`.
 
 **Aktueller Windows-Stand (29.11.2026): Bahnvorschau und Bearbeitungsbaum.** Strategie auswählen zeigt berechnete Bahnen, ein eigener Stift öffnet die Bearbeitung. Verschiebepfeile entfallen zugunsten von Drag-and-drop. Die Vorschau nutzt die vollständige Modelldarstellung; der Sichtbarkeitspunkt funktioniert wieder. Grundfunktionen und Sichtbarkeitskorrektur vom Anwender bestätigt. [Vorschau/Baum](docs/windows-bahnvorschau-baum-2026-11-29.md), [Sichtbarkeitskorrektur und aktuelle Prüfsumme](docs/windows-bahnsichtbarkeit-2026-11-29.md). Dieser Stand ersetzt ältere Windows-Prüfsummen weiter unten.

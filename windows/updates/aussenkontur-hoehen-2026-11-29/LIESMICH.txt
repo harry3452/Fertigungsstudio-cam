@@ -1,0 +1,28 @@
+CNC PathForge Studio - Aussenkontur: Hoehen im eigenen Reiter
+Update vom 29.11.2026
+
+Programm schliessen, ZIP vollstaendig entpacken und Update-starten.cmd ausfuehren.
+Danach Programm neu starten und Aussenkontur ueber den Stift bearbeiten.
+
+Im Reiter Hoehen stehen jetzt zusammen:
+- Anzeige der Start-Z-/Ziel-Z-Beziehung
+- Bearbeitungstiefe
+- Tiefenzustellung je Lage
+- Sicherheitshoehe
+- Zielhoehe am Modell anklicken
+- Gespeicherte Ebene auswaehlen und Ebene uebernehmen
+
+Konturauswahl und Konturgeometrie bleiben im Reiter Geometrie.
+Die vorhandenen Bedienelemente werden verschoben, nicht kopiert. Ihre
+Funktionen und gespeicherten Werte bleiben erhalten. Ein Aufbaufehler wurde
+mit behoben, damit der Hoehen-Reiter nach dem Aufbau der Konturreiter erscheint.
+
+Der Updater erwartet den zuletzt installierten SpacePilot-Zwischenstand,
+prueft die HTML-Datei und erstellt vor dem Austausch eine Sicherung.
+Die zurueckgestellte SpacePilot-Anbindung wurde nicht weiter veraendert.
+Projektdateien, Werkzeuge und Halter bleiben erhalten.
+
+Pruefung: 34 ausfuehrbare JavaScript-Bloecke syntaktisch geprueft.
+Im Browser: alle sieben Hoehenbedienelemente im Hoehen-Reiter, Konturauswahl
+weiterhin in Geometrie, urspruengliche Auswahlfunktionen erhalten, Parameter
+speichern und erneut oeffnen erfolgreich. Benutzertest steht noch aus.

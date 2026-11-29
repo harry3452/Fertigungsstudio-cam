@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM / CNC PathForge Studio – Entwicklungsstand 29.11.2026
 
+**Bestätigt: kompakte Konturreiter und grafische Feldhilfen.** [Teststatus](windows-kontur-feldhilfen-2026-11-29.md). Noch offen: direkte STEP-Ebenenauswahl als Zielhöhe. SpacePilot weiterhin zurückgestellt.
+
 **Offen und zurückgestellt: SpacePilot.** Experimentelle Anbindung verbindet sich, steuert aber beim Benutzertest die Ansicht nicht. Keine funktionierende 3D-Maus-Unterstützung behaupten. [Fehlerstatus](windows-spacepilot-2026-11-29.md). Bestätigter Kernstand vor dieser Erweiterung: `e8efcbe`.
 
 **Neuester Windows-Stand: Bahnvorschau, Baum und Sichtbarkeit.** Auswahl zeigt die Bahn; Bearbeiten per Stift. Vollständige Modelldarstellung in der Bahnvorschau, Drag-and-drop und korrigiertes Ein-/Ausblenden. Vom Anwender nach Tests bestätigt. [Baum/Vorschau](windows-bahnvorschau-baum-2026-11-29.md), [Sichtbarkeit und aktuelle Prüfsumme](windows-bahnsichtbarkeit-2026-11-29.md).

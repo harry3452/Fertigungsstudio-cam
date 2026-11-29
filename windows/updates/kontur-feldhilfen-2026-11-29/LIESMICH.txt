@@ -1,0 +1,38 @@
+CNC PathForge Studio - kompakte Aussenkontur mit grafischen Feldhilfen
+Update vom 29.11.2026
+
+Programm schliessen, ZIP vollstaendig entpacken und Update-starten.cmd ausfuehren.
+Danach Programm neu starten und die Aussenkontur ueber den Stift bearbeiten.
+
+EINSTELLUNGEN
+Einstellungen > Feldhilfen anzeigen > Ein oder Aus > Speichern.
+Die Auswahl bleibt nach Programmneustart erhalten. Standard ist Ein.
+Aus blendet sowohl die Info-Symbole als auch die Hilfefenster aus.
+Die kurzen Feldbezeichnungen bleiben in beiden Faellen erhalten.
+
+FELDHILFEN
+Ein Feld kurz mit der Maus ueberfahren: Erklaerung und passende Skizze erscheinen.
+Mit der Tastatur ins Feld wechseln zeigt die Hilfe ebenfalls.
+Auf das kleine Info-Symbol klicken haelt die Hilfe offen.
+Mit Escape oder dem X im Hilfefenster schliessen.
+Die grafischen Feldhilfen sind zunaechst fuer die Aussenkontur umgesetzt.
+Fehler- und Validierungsmeldungen bleiben direkt im Dialog sichtbar.
+
+REITER
+Werkzeug: Werkzeugauswahl, Schnittwerte und Spindelrichtung.
+Geometrie: Konturquelle, Modellkontur und gespeicherte Kanten.
+Hoehen: Tiefe, Sicherheitshoehe, Zielhoehe waehlen und Ebene uebernehmen.
+Bahnen: Tiefenzustellung, Fraesrichtung und Konturtoleranz.
+Anfahrt: Eintauchvorschub.
+Die Tiefenzustellung gehoert jetzt zu Bahnen. Konturtoleranz ist ebenfalls dort.
+Die bestehenden Parameter, Auswahlfunktionen und Berechnung bleiben erhalten.
+
+SICHERUNG UND TEST
+Das Paket enthaelt auch das vorherige Hoehen-Reiter-Update. Der Updater akzeptiert
+den SpacePilot-Zwischenstand oder das anschliessende Aussenkontur-Hoehen-Update,
+prueft die Dateien und sichert die alte Programmdatei vor Austausch.
+35 ausfuehrbare JavaScript-Bloecke syntaktisch geprueft. Browserpruefung fuer
+Reiter, grafische Hilfen, Fixieren, Escape, Tastaturfokus, Info aus/ein,
+Neustartpersistenz, Parameterspeicherung und 125-Prozent-Oberflaeche erfolgreich.
+Benutzertest dieses Pakets steht noch aus. Die SpacePilot-Einschraenkung
+(Verbindung ohne Bewegung) bleibt unveraendert und zurueckgestellt.
