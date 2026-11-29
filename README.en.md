@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+**Experimental SpacePilot work in progress (29 November 2026):** The driver connects, but the user reports no camera movement. Real hardware navigation is not working as confirmed by the user; further work is deferred at their request. Disabled by default. [Known issue and test limits (German)](docs/windows-spacepilot-2026-11-29.md). The previous user-confirmed application revision is `e8efcbe`.
+
 **Latest Windows update (29 November 2026): path preview and operation tree.** Selecting an operation displays computed paths; a separate pencil button opens editing. Drag-and-drop replaces move arrows. The preview uses full model rendering, and visibility toggles work again. The user confirmed the basic behavior and the visibility fix. [Preview/tree record (German)](docs/windows-bahnvorschau-baum-2026-11-29.md), [visibility fix and current checksum (German)](docs/windows-bahnsichtbarkeit-2026-11-29.md). This supersedes older Windows checksums below.
 
 **Latest Windows update (29 November 2026): tool data in machining strategies.** Facing, contouring, pocketing and drilling use material-specific tool values while preserving editable operation overrides. The user reported initial success; broader practical testing remains open. [Update and validation record (German)](docs/windows-werkzeugdaten-strategien-2026-11-29.md). Its checksum supersedes older Windows checksums below.

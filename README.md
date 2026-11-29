@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+**Experimenteller SpacePilot-Zwischenstand (29.11.2026):** Verbindung zum 3Dconnexion-Treiber möglich, aber laut Benutzertest keine Kamerabewegung. Die Unterstützung ist noch nicht funktionsfähig bestätigt und auf Benutzerwunsch zurückgestellt. Standardmäßig deaktiviert. [Bekannter Fehler und Testgrenzen](docs/windows-spacepilot-2026-11-29.md). Der vorherige bestätigte Programmstand ist `e8efcbe`.
+
 **Aktueller Windows-Stand (29.11.2026): Bahnvorschau und Bearbeitungsbaum.** Strategie auswählen zeigt berechnete Bahnen, ein eigener Stift öffnet die Bearbeitung. Verschiebepfeile entfallen zugunsten von Drag-and-drop. Die Vorschau nutzt die vollständige Modelldarstellung; der Sichtbarkeitspunkt funktioniert wieder. Grundfunktionen und Sichtbarkeitskorrektur vom Anwender bestätigt. [Vorschau/Baum](docs/windows-bahnvorschau-baum-2026-11-29.md), [Sichtbarkeitskorrektur und aktuelle Prüfsumme](docs/windows-bahnsichtbarkeit-2026-11-29.md). Dieser Stand ersetzt ältere Windows-Prüfsummen weiter unten.
 
 **Neuester Windows-Stand (29.11.2026): Werkzeugdaten in Strategien.** Planen, Kontur, Tasche und Bohren übernehmen materialbezogene Werkzeugwerte; manuelle Änderungen bleiben möglich und gespeichert. Vom Anwender nach erstem Test vorläufig als funktionierend bestätigt; weitere Praxistests stehen aus. [Update und Teststatus](docs/windows-werkzeugdaten-strategien-2026-11-29.md). Die dortige Prüfsumme ersetzt ältere Windows-Prüfsummen weiter unten.

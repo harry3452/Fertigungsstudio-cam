@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM / CNC PathForge Studio – Entwicklungsstand 29.11.2026
 
+**Offen und zurückgestellt: SpacePilot.** Experimentelle Anbindung verbindet sich, steuert aber beim Benutzertest die Ansicht nicht. Keine funktionierende 3D-Maus-Unterstützung behaupten. [Fehlerstatus](windows-spacepilot-2026-11-29.md). Bestätigter Kernstand vor dieser Erweiterung: `e8efcbe`.
+
 **Neuester Windows-Stand: Bahnvorschau, Baum und Sichtbarkeit.** Auswahl zeigt die Bahn; Bearbeiten per Stift. Vollständige Modelldarstellung in der Bahnvorschau, Drag-and-drop und korrigiertes Ein-/Ausblenden. Vom Anwender nach Tests bestätigt. [Baum/Vorschau](windows-bahnvorschau-baum-2026-11-29.md), [Sichtbarkeit und aktuelle Prüfsumme](windows-bahnsichtbarkeit-2026-11-29.md).
 
 **Neuester Windows-Stand: Werkzeugdaten in Strategien.** Automatische materialbezogene Übernahme mit editierbaren Werten. Rückmeldung des Anwenders am 29.11.2026: funktioniert zunächst; weitere Praxistests offen. [Details, Update und aktuelle Prüfsumme](windows-werkzeugdaten-strategien-2026-11-29.md).
@@ -19,7 +21,7 @@
 | Bereich | Zweck | Stand |
 | --- | --- | --- |
 | `prototype/` | Browser-/Rust-Prototyp, Module, vorhandene GitHub-Actions-Checks | Eigenständiger, nicht mit der Windows-Installation identischer Entwicklungszweig |
-| `windows/CNC-PathForge-Studio.html` | Windows-HTML mit bestätigter Vorschau, Baum und Sichtbarkeitskorrektur | SHA-256 `6fdf88c6dc55ca660ad57f6b0682d6f3a81f9a9121f610f7ab5f6088e6874545`; siehe neuesten Nachtrag |
+| `windows/CNC-PathForge-Studio.html` | Windows-HTML mit experimenteller, noch nicht funktionierender SpacePilot-Erweiterung (standardmäßig aus) | SHA-256 `f2981f2ba3caeda95597d4d0a9ed6c54a5a882caaf1398f5d44c3a4a19ddaed5`; bestätigter vorheriger Kernstand `e8efcbe` |
 | `windows/assets/` | Grafiken, Startbild, Icons | Auf GitHub vorhanden |
 | `windows/dragdrop-operation-tree.js` | Nachtrag zur getesteten Drag-&-Drop-Funktion | Quelltext vorhanden |
 | `windows/apply-dragdrop-update.cjs` | Prüfsummenabhängige Rekonstruktion aus passendem Windows-Ausgangsstand | Kein allgemeiner Windows-Build |

@@ -1,0 +1,58 @@
+CNC PathForge Studio - erste 3Dconnexion SpacePilot-Anbindung
+Update vom 29.11.2026
+
+INSTALLATION UND ERSTER TEST
+1. CNC PathForge Studio schliessen.
+2. Dieses ZIP vollstaendig entpacken und Update-starten.cmd ausfuehren.
+3. Programm starten.
+4. Aus dem entpackten Update-Ordner 3D-Maus-starten.cmd doppelt anklicken.
+   Dieses Verbindungsfenster waehrend der Benutzung offen lassen.
+5. Im Programm Einstellungen > 3D-Maus oeffnen, 3D-Maus aktivieren ankreuzen
+   und Speichern. Den Dialog schliessen und in die 3D-Modellansicht klicken.
+6. Die Kappe bewegen und die Richtung pruefen. Bei Bedarf die Achsen in den
+   3D-Maus-Einstellungen umkehren oder die Geschwindigkeit anpassen.
+
+Die Verbindungshilfe muss fuer jede Sitzung gestartet werden. Sie wird mit
+Strg+C in ihrem Fenster beendet. Die beiden Dateien 3D-Maus-starten.cmd und
+SpacePilot-Bridge.ps1 zusammen im entpackten Ordner aufbewahren.
+Zum normalen Programmstart ist die Verbindungshilfe nicht erforderlich.
+Die bestehenden Werkzeuge, Halter und Projektdateien bleiben erhalten.
+
+UMFANG
+Modell- und 3D-Bahnansicht: seitlich/hoch/runter verschieben, zoomen, neigen,
+drehen und optional rollen. Standardmaessig ist Rollen gesperrt, um den
+Horizont beizubehalten. Geschwindigkeit, Ruhebereich und jede Achsenrichtung
+lassen sich einstellen und werden auf diesem PC gespeichert.
+Navigation pausiert bei inaktivem Programm, offenem Dialog, Verbindungsabbruch
+und in anderen Ansichten. Die separate Materialabtragsansicht wird noch nicht
+gesteuert. SpacePilot-Zusatztasten und LCD sind noch nicht belegt.
+Die vorhandenen normalen Mausfunktionen bleiben erhalten.
+
+TECHNIK
+Vorhandener 3DxWare-Treiber mit TDxInput.Device wird verwendet. Auf diesem PC
+wurden COM-Verbindung und Geraetetyp 29 (SpacePilot) erfolgreich erkannt.
+Kein Treiberupdate, keine Treibereinstellungen oder Registry-Eintraege werden
+installiert. Die Verbindungshilfe laeuft nur lokal auf 127.0.0.1:47633.
+Erlaubte Programm-Urspruenge: http://127.0.0.1:47632 und :48632.
+Die Benutzeroberflaeche muss ueber ihren Windows-Starter laufen; direktes
+Oeffnen der HTML-Datei unter file:// ist fuer die echte Verbindung ungeeignet.
+
+PRUEFSTATUS
+34 ausfuehrbare Skripte auf Syntax geprueft. Eingabeverarbeitung und Kamera mit
+simulierten Sensordaten geprueft: Bewegung, Neutralstellung, Achsenumkehr,
+Geschwindigkeit, Horizontsperre, Dialogpause, Verbindungsabbruch und Neustart.
+Vollstaendige Modell-/Bahndarstellung und Baum-Bedienung weiterhin geprueft.
+Die lokale echte Verbindung meldete verbunden, Typ 29 und neutrale Achsen.
+Die Bewegung mit dem echten SpacePilot muss jetzt vom Benutzer getestet werden.
+
+SICHERUNG
+Voraussetzung ist der zuletzt bestaetigte Bahnsichtbarkeits-Stand. Der Updater
+prueft die HTML-Dateien und erstellt vor Austausch eine Sicherung. Die
+Verbindungshilfe bleibt separat im entpackten Ordner; sie wird nicht automatisch
+installiert oder gestartet. Die laufende Testsoftware wurde bei der Erstellung
+dieses Pakets nicht ersetzt.
+BEKANNTER FEHLER NACH BENUTZERTEST
+Verbindung wird hergestellt, aber die Kappe bewegt die Ansicht nicht.
+Reale Navigation ist damit noch nicht funktionsfaehig bestaetigt.
+Die weitere Bearbeitung wurde vom Benutzer vorerst zurueckgestellt.
+Dieses Paket ist ein experimenteller Zwischenstand, keine fertige 3D-Maus-Unterstuetzung.
