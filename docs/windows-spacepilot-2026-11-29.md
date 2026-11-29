@@ -1,5 +1,7 @@
 # Erste SpacePilot-Anbindung - 29.11.2026
 
+[Deutsch](windows-spacepilot-2026-11-29.md) · [English](windows-spacepilot-2026-11-29.en.md)
+
 Status: Experimenteller Zwischenstand. Benutzertest: Verbindung wird hergestellt, aber die Kappe bewegt die Ansicht nicht. Keine funktionierende Hardware-Navigation bestätigt; weitere Arbeit auf Benutzerwunsch vorerst zurückgestellt.
 
 Zielgerät laut Benutzerscreenshot: 3Dconnexion SpacePilot, Firmware 3.12, 3DxWare 10.4.3, 3DxWinCore 17.4.3.12962. Lokal sind TDxInput.Device und die vom Treiber installierten COM-Komponenten vorhanden. Die eigene Verbindungshilfe unter windows/spacemouse/SpacePilot-Bridge.ps1 verwendet ausschließlich diese installierte Schnittstelle. Es werden keine Hersteller-SDK-Bibliotheken mitgeliefert, keine Treiber installiert und keine Registrierung geändert.

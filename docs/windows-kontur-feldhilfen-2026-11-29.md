@@ -1,5 +1,7 @@
 # Kompakte Konturreiter und Feldhilfen - 29.11.2026
 
+[Deutsch](windows-kontur-feldhilfen-2026-11-29.md) · [English](windows-kontur-feldhilfen-2026-11-29.en.md)
+
 Status: Vom Anwender als gewünschtes Verhalten bestätigt. Zusätzlich gemeldete Einschränkung: Bei STEP wird die Zielhöhe bisher über Konturkanten gewählt; direkte Ebenenauswahl wird als Folgearbeit ergänzt.
 
 Auf Wunsch des Anwenders ist die Außenkontur nach Werkzeug, Geometrie, Höhen, Bahnen und Anfahrt geordnet. Schnittvorschub und Spindelrichtung liegen unter Werkzeug; Tiefenzustellung, Fräsrichtung und Konturvereinfachung unter Bahnen. Höhenauswahl, gespeicherte Ebenen und deren Übernahme bleiben unter Höhen. Es werden die vorhandenen DOM-Elemente und Handler verwendet, keine zweite Parameterhaltung.

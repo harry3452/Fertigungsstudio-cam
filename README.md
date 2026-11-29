@@ -1,8 +1,10 @@
 # Fertigungsstudio CAM
 
-**Simulation bestätigt:** Gleichmäßige Bewegung nach Weg und Vorschub sowie Tempoauswahl funktionieren beim Anwender. [Testnachweis](docs/windows-simulation-tempo-2026-11-29.md). Eine höhere Mindestgeschwindigkeit ab 10 × ist als anschließende Anpassung gewünscht. Ebenenauswahl und SpacePilot bleiben offen.
+[Dokumentation: Deutsch/Englisch](docs/README.en.md) · [Aufgaben auf Englisch](TASKS.en.md)
 
-**Mitentwickler gesucht:** [Aktuelle Aufgaben und bekannte Fehler](TASKS.md) – SpacePilot, STEP-Ebenenauswahl, Simulationsprüfung und Windows-Build. Meldet euch gern im jeweiligen Issue; auch Testmodelle und Geräteprüfungen helfen.
+**Simulation bestätigt:** Gleichmäßige Bewegung nach Weg und Vorschub sowie Tempoauswahl funktionieren beim Anwender. [Testnachweis](docs/windows-simulation-tempo-2026-11-29.md). Die Folgeskala ist ebenfalls bestätigt (465c6b3): bisherige 10 × = neue 1 ×, mit Zwischenstufen bis 10 ×. Ebenenauswahl und SpacePilot bleiben offen.
+
+**Mitentwickler gesucht:** [Aktuelle Aufgaben und bekannte Fehler](TASKS.md) – SpacePilot, STEP-Ebenenauswahl und Windows-Build. Meldet euch gern im jeweiligen Issue; auch Testmodelle und Geräteprüfungen helfen.
 
 **Offene Ebenenauswahl:** Die neue direkte Ziel-Flächenauswahl funktioniert beim Anwender noch nicht zuverlässig. Die Kantenauswahl bleibt als Alternative. [Fehlerstatus](docs/windows-kontur-zielflaechen-2026-11-29.md).
 

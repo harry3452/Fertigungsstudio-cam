@@ -1,5 +1,7 @@
 # Programmeinstellungen - 29.11.2026
 
+[Deutsch](windows-einstellungen-2026-11-29.md) · [English](windows-einstellungen-2026-11-29.en.md)
+
 Status: Implementiert, automatisiert geprüft und am 29.11.2026 vom Anwender in der installierten Version als funktionierend bestätigt.
 
 Die obere Kachelleiste enthält nach Post den neuen Eintrag Einstellungen. Der eigene modale Dialog bietet Hell/Dunkel/Windows-Design, Akzentfarbe, Oberflächengröße (90/100/110/125 Prozent), normale/kompakte Kacheln und die Breite des Bearbeitungsbaums. Speichern übernimmt die Auswahl und persistiert sie unter cpf-program-settings-v1 in localStorage. Abbrechen verändert nichts. Standardwerte werden erst durch Speichern übernommen. Die bisherigen Design-Schnellschalter bleiben synchronisiert.

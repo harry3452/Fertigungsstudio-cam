@@ -1,5 +1,7 @@
 # CNC PathForge Studio – Windows-Entwicklungsstand vom 29.11.2026
 
+[Deutsch](windows-stand-2026-11-29.md) · [English](windows-stand-2026-11-29.en.md)
+
 > **Versionshinweis (29.11.2026):** Die unten bezeichnete ZIP/Prüfsumme dokumentiert einen **älteren Windows-Zwischenstand**, nicht den letzten erfolgreich getesteten Drag-&-Drop-Stand. Aktuelle, übergreifende Informationen: [Entwicklungsstand 29.11.2026](aktueller-entwicklungsstand-2026-11-29.md). Den bestätigten Drag-&-Drop-Windows-Test und die zugehörige Dateiprüfung dokumentiert [dieser Bericht](windows-dragdrop-test-2026-11-29.md). Der vollständige neueste Desktop-Stand ist auf GitHub noch nicht als identischer Build belegt.
 
 

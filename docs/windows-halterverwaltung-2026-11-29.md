@@ -1,5 +1,7 @@
 # Halterverwaltung und STEP-Import ? 29.11.2026
 
+[Deutsch](windows-halterverwaltung-2026-11-29.md) · [English](windows-halterverwaltung-2026-11-29.en.md)
+
 Die Windows-Werkzeugliste hat jetzt zwei Ansichten: Werkzeuge und Halter. Beide verwenden links Bibliotheken und rechts deren Inhalt. Halter k?nnen angelegt, bearbeitet und gel?scht sowie mehreren Werkzeugen zugeordnet werden. Bereits vorhandene Bezeichnungen und Dateiverweise werden ?bernommen. Ein Dateiverweis allein enth?lt noch keine Geometrie.
 
 ## STEP und Datenablage

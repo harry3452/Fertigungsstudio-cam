@@ -1,26 +1,28 @@
 # Fertigungsstudio CAM
 
-**Playback confirmed by the user:** Distance/feed-based motion and speed selection work. [Validation record (German)](docs/windows-simulation-tempo-2026-11-29.md). A higher minimum speed of 10 × is a follow-up request. Target-face selection and SpacePilot remain open.
+[English documentation index](docs/README.en.md) · [Current Windows status](docs/aktueller-entwicklungsstand-2026-11-29.en.md) · [Tasks](TASKS.en.md)
 
-**Contributors welcome:** [Current tasks and known issues](TASKS.md) cover SpacePilot input, STEP face selection, playback validation and Windows packaging. Please coordinate in the issue; reproducible models and hardware tests are welcome too.
+**Playback confirmed by the user:** Distance/feed-based motion and speed selection work. [Validation record (English)](docs/windows-simulation-tempo-2026-11-29.en.md). The revised scale is confirmed in 465c6b3: previous 10 × = new displayed 1 ×, with intermediate steps up to 10 ×. Target-face selection and SpacePilot remain open.
 
-**Open issue:** Direct target-face selection is not yet reliable according to the user. Edge-based height selection remains available. [Status (German)](docs/windows-kontur-zielflaechen-2026-11-29.md).
+**Contributors welcome:** [Current tasks and known issues](TASKS.en.md) cover SpacePilot input, STEP face selection, Windows packaging. Please coordinate in the issue; reproducible models and hardware tests are welcome too.
 
-**Latest menu test (29 November 2026):** The user confirmed compact contour tabs and optional illustrated field help. [Details (German)](docs/windows-kontur-feldhilfen-2026-11-29.md). Direct STEP target-face selection remains open; the existing STEP height workflow selects a contour edge. SpacePilot navigation remains experimental and deferred.
+**Open issue:** Direct target-face selection is not yet reliable according to the user. Edge-based height selection remains available. [Status (English)](docs/windows-kontur-zielflaechen-2026-11-29.en.md).
 
-**Experimental SpacePilot work in progress (29 November 2026):** The driver connects, but the user reports no camera movement. Real hardware navigation is not working as confirmed by the user; further work is deferred at their request. Disabled by default. [Known issue and test limits (German)](docs/windows-spacepilot-2026-11-29.md). The previous user-confirmed application revision is `e8efcbe`.
+**Latest menu test (29 November 2026):** The user confirmed compact contour tabs and optional illustrated field help. [Details (English)](docs/windows-kontur-feldhilfen-2026-11-29.en.md). Direct STEP target-face selection remains open; the existing STEP height workflow selects a contour edge. SpacePilot navigation remains experimental and deferred.
 
-**Latest Windows update (29 November 2026): path preview and operation tree.** Selecting an operation displays computed paths; a separate pencil button opens editing. Drag-and-drop replaces move arrows. The preview uses full model rendering, and visibility toggles work again. The user confirmed the basic behavior and the visibility fix. [Preview/tree record (German)](docs/windows-bahnvorschau-baum-2026-11-29.md), [visibility fix and current checksum (German)](docs/windows-bahnsichtbarkeit-2026-11-29.md). This supersedes older Windows checksums below.
+**Experimental SpacePilot work in progress (29 November 2026):** The driver connects, but the user reports no camera movement. Real hardware navigation is not working as confirmed by the user; further work is deferred at their request. Disabled by default. [Known issue and test limits (English)](docs/windows-spacepilot-2026-11-29.en.md). The previous user-confirmed application revision is `e8efcbe`.
 
-**Latest Windows update (29 November 2026): tool data in machining strategies.** Facing, contouring, pocketing and drilling use material-specific tool values while preserving editable operation overrides. The user reported initial success; broader practical testing remains open. [Update and validation record (German)](docs/windows-werkzeugdaten-strategien-2026-11-29.md). Its checksum supersedes older Windows checksums below.
+**Latest Windows update (29 November 2026): path preview and operation tree.** Selecting an operation displays computed paths; a separate pencil button opens editing. Drag-and-drop replaces move arrows. The preview uses full model rendering, and visibility toggles work again. The user confirmed the basic behavior and the visibility fix. [Preview/tree record (English)](docs/windows-bahnvorschau-baum-2026-11-29.en.md), [visibility fix and current checksum (English)](docs/windows-bahnsichtbarkeit-2026-11-29.en.md). This supersedes older Windows checksums below.
 
-**Latest user-confirmed Windows update (29 November 2026): application settings.** The new tile provides persistent theme, accent color, interface scaling, compact tiles and operation-tree width. The user confirmed it works in the installed application. [Update package, current checksum and validation (German)](docs/windows-einstellungen-2026-11-29.md). This version supersedes older Windows checksums below.
+**Latest Windows update (29 November 2026): tool data in machining strategies.** Facing, contouring, pocketing and drilling use material-specific tool values while preserving editable operation overrides. The user reported initial success; broader practical testing remains open. [Update and validation record (English)](docs/windows-werkzeugdaten-strategien-2026-11-29.en.md). Its checksum supersedes older Windows checksums below.
 
-**User test confirmed (29 November 2026):** The user tested holder management with STEP import in the installed Windows application and reported that it works. [Validation record and update (German)](docs/windows-halterverwaltung-2026-11-29.md).
+**Latest user-confirmed Windows update (29 November 2026): application settings.** The new tile provides persistent theme, accent color, interface scaling, compact tiles and operation-tree width. The user confirmed it works in the installed application. [Update package, current checksum and validation (English)](docs/windows-einstellungen-2026-11-29.en.md). This version supersedes older Windows checksums below.
 
-**Latest Windows update: holder management and STEP import (29 November 2026).** Create, edit and delete holders, assign them to tools, and import/export STEP originals with an independent rotatable preview. [Update package, persistence and validation (German)](docs/windows-halterverwaltung-2026-11-29.md).
+**User test confirmed (29 November 2026):** The user tested holder management with STEP import in the installed Windows application and reported that it works. [Validation record and update (English)](docs/windows-halterverwaltung-2026-11-29.en.md).
 
-**Latest Windows update (29 November 2026):** Explorer-style tool libraries, with libraries on the left, tools on the right and create/edit/delete actions for both. Positively reviewed by the user. [Update ZIP, source checksum and validation record (German)](docs/windows-werkzeugbibliotheken-2026-11-29.md). This version supersedes the older Windows checksums below.
+**Latest Windows update: holder management and STEP import (29 November 2026).** Create, edit and delete holders, assign them to tools, and import/export STEP originals with an independent rotatable preview. [Update package, persistence and validation (English)](docs/windows-halterverwaltung-2026-11-29.en.md).
+
+**Latest Windows update (29 November 2026):** Explorer-style tool libraries, with libraries on the left, tools on the right and create/edit/delete actions for both. Positively reviewed by the user. [Update ZIP, source checksum and validation record (English)](docs/windows-werkzeugbibliotheken-2026-11-29.en.md). This version supersedes the older Windows checksums below.
 
 [Deutsch](README.md) · **English**
 
@@ -29,13 +31,13 @@ and optional integration into SolidCraft. Clear workflows and a multilingual
 interface are central requirements. Fertigungsstudio is a working name, not
 an official SolidCraft project.
 
-**Development status as of 29 November 2026:** Experimental CAM software, not approved for real CNC machining. Read the [current development overview (German)](docs/aktueller-entwicklungsstand-2026-11-29.md) before contributing. It distinguishes the locally tested **CNC PathForge Studio** Windows desktop application from the separate GitHub browser/Rust prototype and identifies what is actually confirmed versus planned. The following older feature descriptions are prototype-specific and may not represent the latest desktop build.
+**Development status as of 29 November 2026:** Experimental CAM software, not approved for real CNC machining. Read the [current development overview (English)](docs/aktueller-entwicklungsstand-2026-11-29.en.md) before contributing. It distinguishes the locally tested **CNC PathForge Studio** Windows desktop application from the separate GitHub browser/Rust prototype and identifies what is actually confirmed versus planned. The following older feature descriptions are prototype-specific and may not represent the latest desktop build.
 
-**Updated desktop CAD rendering (29 November 2026):** The user confirmed a clear visual improvement with smoother, depth-tested shading. The complete tested Windows HTML is now byte-identical to [`windows/CNC-PathForge-Studio.html`](windows/CNC-PathForge-Studio.html). [Version/checksum and remaining checks (German)](docs/windows-cad-darstellung-2026-11-29.md). Toolpath and contour-selection regressions have not yet been revalidated.
+**Updated desktop CAD rendering (29 November 2026):** The user confirmed a clear visual improvement with smoother, depth-tested shading. The complete tested Windows HTML is now byte-identical to [`windows/CNC-PathForge-Studio.html`](windows/CNC-PathForge-Studio.html). [Version/checksum and remaining checks (English)](docs/windows-cad-darstellung-2026-11-29.en.md). Toolpath and contour-selection regressions have not yet been revalidated.
 
-**Confirmed Windows simulation update (29 November 2026):** The user confirmed that the Windows desktop can simulate either the entire setup or an individual operation. Precomputed toolpaths are required for every participating operation. [Versioned test record (German)](docs/windows-setup-und-einzel-simulation-2026-11-29.md). The complete, user-tested Windows **HTML source** is now synchronized as [`windows/CNC-PathForge-Studio.html`](windows/CNC-PathForge-Studio.html) (SHA-256 `a85637c18bdf83c333857e1e04b2713fca7265576d9dc811782a76022a650213`). A complete reproducible desktop installer/runtime build remains unverified.
+**Confirmed Windows simulation update (29 November 2026):** The user confirmed that the Windows desktop can simulate either the entire setup or an individual operation. Precomputed toolpaths are required for every participating operation. [Versioned test record (English)](docs/windows-setup-und-einzel-simulation-2026-11-29.en.md). The complete, user-tested Windows **HTML source** is now synchronized as [`windows/CNC-PathForge-Studio.html`](windows/CNC-PathForge-Studio.html) (SHA-256 `a85637c18bdf83c333857e1e04b2713fca7265576d9dc811782a76022a650213`). A complete reproducible desktop installer/runtime build remains unverified.
 
-**Windows user test:** Drag-and-drop ordering in the operation tree was confirmed on the user's installation on 29 November 2026. The updated desktop HTML has been verified byte-for-byte against the GitHub source; this is not yet a complete, reproducible installer/runtime build. The `Fertigungsstudio-CAM-Windows-Test` GitHub Actions artifact is a separate Rust preview, not necessarily the user-tested desktop application. [Windows test record](docs/windows-dragdrop-test-2026-11-29.md).
+**Windows user test:** Drag-and-drop ordering in the operation tree was confirmed on the user's installation on 29 November 2026. The updated desktop HTML has been verified byte-for-byte against the GitHub source; this is not yet a complete, reproducible installer/runtime build. The `Fertigungsstudio-CAM-Windows-Test` GitHub Actions artifact is a separate Rust preview, not necessarily the user-tested desktop application. [Windows test record](docs/windows-dragdrop-test-2026-11-29.en.md).
 
 ![Fertigungsstudio CAM: German ribbon tiles, operation tree and schematic part preview](docs/images/fertigungsstudio-preview.jpg)
 
@@ -62,13 +64,13 @@ full-clearance retracts between pecks. These operations are connected to the
 shared machining plan and are available in the local Rust preview under
 **Live-Bearbeitung → Bearbeitungsart**. This is experimental neutral motion,
 not machine output. Run `cargo run --locked --offline --example milling_ops`
-to inspect motion counts. See [live UI](docs/live-milling-preview.md). [Scope and limitations](docs/milling-operations.md).
+to inspect motion counts. See [live UI](docs/live-milling-preview.en.md). [Scope and limitations](docs/milling-operations.md).
 
 The modular Rust extension in PR #7 introduces machine, tool, setup and
 operation records for milling, turning and laser. An explicit adapter validates
 a 3-axis facing request and reuses the existing bounded facing planner and tool
 library. Turning, laser and 5-axis operations remain **data contracts only**.
-See the [architecture document](docs/ARCHITECTURE.md).
+See the [architecture document](docs/ARCHITECTURE.en.md).
 
 **Facing feed-direction control:** Facing now offers one-way climb or conventional passes with a direct XY rapid return only after a safety-Z retract, as well as semicircular zigzag turns at cutting depth. The climb/conventional classification is conditional on M3/M4 and material engagement at the +Y tool edge, not automatically proven for full-width face milling.
 
@@ -76,7 +78,7 @@ See the [architecture document](docs/ARCHITECTURE.md).
 
 **Visible real toolpaths:** Calculated Rust facing paths now open in a dedicated high-contrast XY plan view with individual depth layers and a toggle back to the 3D stock. Green marks feed cuts, dashed red rapid traverses, yellow entries. The 2D view uses the actual numeric Rust moves, not schematic mock paths.
 
-**Initial end-to-end facing workflow:** With the local Rust preview server, choose rectangular stock and a flat milling tool from the new studio setup, set depth/stepdown/stepover/clearance and manual or material-derived feeds, then calculate and inspect a **neutral facing path**. Export the path as JSON for numerical inspection, not as NC/G-code. Custom work origins and rotations are still not applied to the path. [Workflow (German)](docs/facing-workflow.md).
+**Initial end-to-end facing workflow:** With the local Rust preview server, choose rectangular stock and a flat milling tool from the new studio setup, set depth/stepdown/stepover/clearance and manual or material-derived feeds, then calculate and inspect a **neutral facing path**. Export the path as JSON for numerical inspection, not as NC/G-code. Custom work origins and rotations are still not applied to the path. [Workflow (English)](docs/facing-workflow.en.md).
 
 There is no CAD import, general machining toolpath calculation, stock-removal or
 collision verification, usable NC output, or SolidCraft integration. Do not
@@ -102,7 +104,7 @@ original or properly licensed, without copied vendor interfaces or assets.
 ## Join the development
 
 We welcome future collaborators in Rust, interface development, machining,
-verification, post processors and translations. See [TASKS.md](TASKS.md) for
+verification, post processors and translations. See [TASKS.md](TASKS.en.md) for
 bounded initial work and [CONTRIBUTING.md](CONTRIBUTING.md) for the proposed workflow.
 No tasks have been assigned yet.
 
@@ -125,7 +127,7 @@ and join a task discussion if you would like to contribute.
 
 ### Windows simulation edge-quality update (29 November 2026)
 
-The Windows 2.5D material-removal simulation in `windows/CNC-PathForge-Studio.html` now uses higher raster settings: Fast/Normal/High **100/220/320** (previously 80/140/180), with denser path sampling and a higher sample cap. The user tested the corrected Windows updater and confirmed it looks **better, but not perfect**; further visual refinement remains open. The update-marker insertion failure was fixed in the corrected updater. See [current development status (German)](docs/aktueller-entwicklungsstand-2026-11-29.md). A full installer/runtime reproduction from GitHub has not yet been verified.
+The Windows 2.5D material-removal simulation in `windows/CNC-PathForge-Studio.html` now uses higher raster settings: Fast/Normal/High **100/220/320** (previously 80/140/180), with denser path sampling and a higher sample cap. The user tested the corrected Windows updater and confirmed it looks **better, but not perfect**; further visual refinement remains open. The update-marker insertion failure was fixed in the corrected updater. See [current development status (English)](docs/aktueller-entwicklungsstand-2026-11-29.en.md). A full installer/runtime reproduction from GitHub has not yet been verified.
 
 
 Playback scale confirmed by the user on 29 November 2026: previous 10 x = new 1 x, intermediate steps up to 10 x. Default and minimum 1 x; selection persists.

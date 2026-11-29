@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM — gemeinsame Rust-Architektur
 
+[Deutsch](ARCHITECTURE.md) · [English](ARCHITECTURE.en.md)
+
 **Stand:** Ein eingeschränkter 3-Achs-Planfräsalgorithmus mit Live-Vorschau
 existiert. Im neuen Entwicklungszweig kommen experimentelle rechteckige
 Kontur-, Taschen- und Bohrbahnen hinzu. Die Datentypen für 5-Achs-Fräsen, Drehen und

@@ -1,5 +1,7 @@
 # Bahnvorschau und Bearbeitungsbaum - 29.11.2026
 
+[Deutsch](windows-bahnvorschau-baum-2026-11-29.md) · [English](windows-bahnvorschau-baum-2026-11-29.en.md)
+
 Status: Grundfunktionen vom Anwender bestätigt. Der zusätzlich gemeldete Sichtbarkeitsfehler ist im nachfolgenden Update behoben und ebenfalls vom Anwender bestätigt.
 
 Auslöser: Der Anwender meldete sichtbare Dreiecksartefakte beziehungsweise fehlende Flächen des Werkstücks in der 3D-Bahnvorschau. Im Baum sollte Auswahl nur die Bahn anzeigen; Bearbeiten sollte einen eigenen Schalter bekommen und die Verschiebepfeile zugunsten von Drag-and-drop entfallen.

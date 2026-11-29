@@ -1,5 +1,7 @@
 # Aufgaben und offene Fehler / Tasks and known issues
 
+[Deutsch](TASKS.md) · [English](TASKS.en.md)
+
 Stand: 29.11.2026. Beiträge sind willkommen. Bitte vor Arbeitsbeginn im passenden Issue kurz melden, damit wir uns abstimmen und keine Doppelarbeit entsteht. Die Issues beschreiben den bekannten Fehler, vorhandene Ansätze und Abnahmekriterien.
 
 Contributors welcome: coordinate in the issue before starting. Each current issue includes an English summary, source pointers and reviewable acceptance criteria. Browser tests do not replace testing on the user's actual part or device.
@@ -14,7 +16,7 @@ Contributors welcome: coordinate in the issue before starting. Each current issu
 
 ## Erledigt / Completed
 
-- [#23 Gleichmäßige Simulationswiedergabe mit Tempoauswahl](https://github.com/harry3452/Fertigungsstudio-cam/issues/23) – durch Entwickler- und Benutzertest bestätigt. Höhere Mindestgeschwindigkeit als Folgeanpassung gewünscht.
+- [#23 Gleichmäßige Simulationswiedergabe mit Tempoauswahl](https://github.com/harry3452/Fertigungsstudio-cam/issues/23) – durch Entwickler- und Benutzertest bestätigt. Folgeskala ebenfalls bestätigt: bisher 10 x = neue 1 x (465c6b3).
 
 ## Bereits bestehende Aufgaben / Existing issues
 

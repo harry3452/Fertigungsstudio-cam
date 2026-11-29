@@ -1,5 +1,7 @@
 # Werkzeugdaten in Strategien - 29.11.2026
 
+[Deutsch](windows-werkzeugdaten-strategien-2026-11-29.md) · [English](windows-werkzeugdaten-strategien-2026-11-29.en.md)
+
 Status: Entwicklertests erfolgreich; vom Anwender am 29.11.2026 nach erstem Test vorläufig als funktionierend bestätigt.
 
 Die gemeinsame Logik unter windows/modules/tool-strategy-data.js ist in die aktuelle Windows-HTML eingebettet. Sie ergänzt Planen, Kontur, Tasche und Bohren um die Übernahme materialabhängiger Werkzeugdaten. Geometrie kommt weiterhin aus dem ausgewählten Werkzeug. Vc, fz und Schneidenzahl liefern n = 1000 Vc / (pi D) und F = n fz z. Die fz-Einheit ist dieselbe wie im Werkzeugeditor (auch bei Bohrern). ap und ae werden in die vorhandenen Strategiefelder übernommen, soweit diese existieren. Fehlende Profile werden sichtbar benannt; der Eintauchvorschub wird nicht erfunden.

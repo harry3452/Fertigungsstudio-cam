@@ -1,5 +1,9 @@
 # Fertigungsstudio CAM / CNC PathForge Studio – Entwicklungsstand 29.11.2026
 
+**Aktuell bestätigt: 465c6b3, Simulation mit neuer Temposkala.** Bisher 10 x = neue 1 x. Aktuelle HTML SHA-256: `32726536f3038fb6cb574cd6dafb52cb70094bec88d4069ee69cb0db96813010`. Nachfolgende ältere Versionsangaben sind historische Zwischenstände. [English current status](aktueller-entwicklungsstand-2026-11-29.en.md).
+
+[Deutsch](aktueller-entwicklungsstand-2026-11-29.md) · [English](aktueller-entwicklungsstand-2026-11-29.en.md)
+
 **Bestätigt: kompakte Konturreiter und grafische Feldhilfen.** [Teststatus](windows-kontur-feldhilfen-2026-11-29.md). Noch offen: direkte STEP-Ebenenauswahl als Zielhöhe. SpacePilot weiterhin zurückgestellt.
 
 **Offen und zurückgestellt: SpacePilot.** Experimentelle Anbindung verbindet sich, steuert aber beim Benutzertest die Ansicht nicht. Keine funktionierende 3D-Maus-Unterstützung behaupten. [Fehlerstatus](windows-spacepilot-2026-11-29.md). Bestätigter Kernstand vor dieser Erweiterung: `e8efcbe`.

@@ -1,5 +1,7 @@
 # Planfräsen – erster durchgängiger Arbeitsablauf
 
+[Deutsch](facing-workflow.md) · [English](facing-workflow.en.md)
+
 **Status:** Experimentelle 3-Achs-Rust-Werkzeugbahnberechnung für einen rechteckigen
 Rohblock. Keine NC-Ausgabe, keine Kollisions- oder Spannmittelprüfung.
 

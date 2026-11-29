@@ -1,5 +1,7 @@
 # Windows-Teststand: Bearbeitungsbaum per Drag & Drop (29.11.2026)
 
+[Deutsch](windows-dragdrop-test-2026-11-29.md) · [English](windows-dragdrop-test-2026-11-29.en.md)
+
 ## Anwenderbestätigung
 Der Anwender hat das Paket `CNC-PathForge-Studio-DragDrop-Update.zip` am 29.11.2026 auf seiner Windows-Installation eingespielt und anschließend gemeldet: „geht doch funktioniert“.
 

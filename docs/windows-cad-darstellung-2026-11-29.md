@@ -1,5 +1,7 @@
 # Windows-Test: glattere CAD-Darstellung (29.11.2026)
 
+[Deutsch](windows-cad-darstellung-2026-11-29.md) · [English](windows-cad-darstellung-2026-11-29.en.md)
+
 ## Anwenderprüfung
 
 Der Anwender hat das Update `CNC-PathForge-Studio-Glatte-CAD-Darstellung-Update.zip` in der installierten Windows-Version getestet und die Darstellung mit „viel besser“ bewertet. **Bestätigt ist die sichtbare Verbesserung der Modellanzeige**, nicht eine vollständige Funktions- oder Genauigkeitsprüfung.

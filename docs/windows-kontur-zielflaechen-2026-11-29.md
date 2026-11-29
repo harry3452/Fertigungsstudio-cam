@@ -1,5 +1,7 @@
 # Kontur-Zielflächen und gespeicherte Ebenen - 29.11.2026
 
+[Deutsch](windows-kontur-zielflaechen-2026-11-29.md) · [English](windows-kontur-zielflaechen-2026-11-29.en.md)
+
 Status: Entwicklerprüfung mit einfacher STEP-Testdatei erfolgreich, aber Anwender meldet: funktioniert noch nicht richtig. Keine Bestätigung für zuverlässige Ebenenauswahl am Anwenderteil; weiterer Ausbau vorerst zurückgestellt.
 
 Der Anwender bestätigte die kompakten Menüs/Feldhilfen, meldete aber: Ebenen seien nicht erkennbar, nur Konturen. Ursache: Bei STEP wurde im Zielhöhen-Button ausdrücklich picker.begin für Konturkanten statt der vorhandenen Flächenauswahl verwendet. Eine STEP-Kante wurde deshalb auch nicht als Fläche in der Geometrieablage gespeichert.

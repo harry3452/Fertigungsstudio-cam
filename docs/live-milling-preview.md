@@ -1,5 +1,7 @@
 # Live-Auswahl für Fräsbearbeitungen (experimentell)
 
+[Deutsch](live-milling-preview.md) · [English](live-milling-preview.en.md)
+
 Der lokale Rust-Vorschauserver zeigt jetzt **Planfräsen, rechteckige
 Außenkontur, rechteckige Tasche und Bohren** in derselben 3D-Bahnansicht.
 Über der 3D-Vorschau gibt es vier auffällige, direkt anklickbare Schaltflächen.

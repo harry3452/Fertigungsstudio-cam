@@ -1,5 +1,7 @@
 # Windows-Test: Setup- und Einzelsimulation (29.11.2026)
 
+[Deutsch](windows-setup-und-einzel-simulation-2026-11-29.md) · [English](windows-setup-und-einzel-simulation-2026-11-29.en.md)
+
 ## Bestätigung und Versionsstand
 
 Der Anwender hat das Windows-Update `CNC-PathForge-Studio-Setup-und-Einzel-Simulation-Update.zip` eingespielt und am **29.11.2026** mit „ok funktioniert“ bestätigt. Der praktische Test bestätigt die vom Anwender geprüfte Bedienung, **keine** umfassende geometrische Validierung oder Maschinenfreigabe.

@@ -1,5 +1,7 @@
 # 2D-Kontur – Rechteckige Außen- und Innenkontur (Testfunktion)
 
+[Deutsch](contour-workflow.md) · [English](contour-workflow.en.md)
+
 **Status:** Echte numerische Werkzeugbahnberechnung im Rust-Kern für
 rechteckige Konturen. Keine CAD-Konturerkennung, keine NC-/G-Code-Ausgabe und
 **keine Freigabe für eine reale CNC-Bearbeitung**.

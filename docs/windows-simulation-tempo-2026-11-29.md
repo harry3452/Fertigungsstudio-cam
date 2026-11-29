@@ -1,5 +1,9 @@
 # Weg-/vorschubbasierte Simulationswiedergabe - 29.11.2026
 
+**Aktueller Nachtrag:** Temposkala am 29.11.2026 bestätigt (465c6b3): bisherige 10 x = neue 1 x. Stufen 1/1,5/2/2,5/3/4/5/6/7,5/10 x, Standard/Minimum 1 x. Aktuelles Paket simulation-temposkala-2026-11-29; SHA-256 32726536f3038fb6cb574cd6dafb52cb70094bec88d4069ee69cb0db96813010. Die unten beschriebenen alten Geschwindigkeitsbezeichnungen gehören zur vorherigen Fassung.
+
+[Deutsch](windows-simulation-tempo-2026-11-29.md) · [English](windows-simulation-tempo-2026-11-29.en.md)
+
 Status: Entwicklertests und Benutzertest erfolgreich. Anwender bestätigt Bewegung und Tempoauswahl; anschließend höhere Tempostufen ab 10 x gewünscht. Die gemeldete unzuverlässige Ebenenauswahl ist separat als offener Zwischenstand c5aba26 gesichert und wird hier nicht behoben.
 
 Benutzerproblem: Geraden rasen vorbei, Kurven werden sehr langsam abgespielt. Ursache: Die bisherige Animation lief unabhängig von der Geometrie über 20 Sekunden, gleichmäßig nach Bewegungsanzahl. Viele approximierende Kurvensegmente erhielten dadurch zusammen unverhältnismäßig viel Zeit, während eine lange Gerade nur den Anteil einer einzigen Bewegung bekam.

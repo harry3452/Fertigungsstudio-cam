@@ -1,5 +1,7 @@
 # Windows-Werkzeugbibliotheken ? 29.11.2026
 
+[Deutsch](windows-werkzeugbibliotheken-2026-11-29.md) · [English](windows-werkzeugbibliotheken-2026-11-29.en.md)
+
 Die Werkzeugliste verwendet jetzt eine Explorer-Aufteilung: links Bibliotheken, rechts die Werkzeuge der gew?hlten Bibliothek. Beide Bereiche bieten Neu, Bearbeiten und L?schen. Die Gestaltung folgt dem bestehenden Hell-/Dunkel-Design.
 
 Der bestehende Werkzeugeditor mit Geometrie, Haltern und Material-Schnittwerten bleibt erhalten und enth?lt zus?tzlich eine Bibliotheksauswahl. Vorhandene Werkzeuge werden zun?chst ?Meine Werkzeuge? zugeordnet. Bibliotheksnamen und Werkzeugzuordnungen werden lokal gespeichert; der Bibliotheksexport enth?lt auch die Namen.

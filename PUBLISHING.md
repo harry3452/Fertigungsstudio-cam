@@ -1,5 +1,9 @@
 # Veröffentlichung vorbereiten
 
+[Deutsch](PUBLISHING.md) · [English](PUBLISHING.en.md)
+
+**Historischer Startplan:** Das Repository ist inzwischen öffentlich. Aktuellen Funktions- und Teststand im Entwicklungswegweiser nachlesen.
+
 ## Bereits vorbereitet
 
 - Deutsche und englische Projektbeschreibung.

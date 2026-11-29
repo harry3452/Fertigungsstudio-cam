@@ -28,3 +28,7 @@ personal files without permission.
 
 The HTML prototype may be changed independently from the future Rust app.
 Keep the reference snapshot intact. Document any new run/build steps.
+
+## Documentation languages
+
+Maintain German and English for new or changed public documentation, release/update descriptions and contributor tasks. Update both versions in the same change, link them, preserve technical identifiers and keep test status/limitations equivalent. An English summary alone does not replace an actionable English issue scope and acceptance criteria. Dated archives remain historical; link to current status. Documentation translations do not imply translated application UI.

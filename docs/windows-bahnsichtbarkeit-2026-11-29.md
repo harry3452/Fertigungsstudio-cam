@@ -1,5 +1,7 @@
 # Korrektur der Bahnsichtbarkeit - 29.11.2026
 
+[Deutsch](windows-bahnsichtbarkeit-2026-11-29.md) · [English](windows-bahnsichtbarkeit-2026-11-29.en.md)
+
 Status: Entwicklertest erfolgreich und am 29.11.2026 vom Anwender in seiner installierten Version als funktionierend bestätigt.
 
 Der Anwender bestätigte das vorige Bahnvorschau-/Baum-Update grundsätzlich als funktionierend, meldete aber: Der Punkt zum Ein-/Ausblenden der Bahn funktioniere nicht. Diese Teilrückmeldung ist keine uneingeschränkte Bestätigung des vorigen Updates.

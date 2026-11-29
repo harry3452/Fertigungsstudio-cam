@@ -1,5 +1,7 @@
 # Außenkontur: Höhenbedienelemente zusammenfassen - 29.11.2026
 
+[Deutsch](windows-aussenkontur-hoehen-2026-11-29.md) · [English](windows-aussenkontur-hoehen-2026-11-29.en.md)
+
 Status: Implementiert und im Browser geprüft; Benutzertest in der installierten Version offen.
 
 Auf Wunsch des Anwenders stehen alle höhenbezogenen Bedienelemente der Kontur im Reiter Höhen. Zusätzlich zu Bearbeitungstiefe, Tiefenzustellung und Sicherheitshöhe werden die Start-/Ziel-Z-Referenz, Zielhöhe am Modell anklicken, Gespeicherte Ebene sowie Ebene übernehmen dorthin verschoben. Die eigentliche Konturauswahl bleibt unter Geometrie. Es werden dieselben DOM-Elemente samt IDs und Ereignisfunktionen verwendet; keine zweite Datenhaltung.

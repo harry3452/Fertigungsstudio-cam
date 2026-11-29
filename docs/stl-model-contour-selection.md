@@ -1,5 +1,7 @@
 # STL-Kontur am 3D-Modell anklicken (Teststand)
 
+[Deutsch](stl-model-contour-selection.md) · [English](stl-model-contour-selection.en.md)
+
 Fertigungsstudio CAM importiert jetzt echte **ASCII- und Binär-STL-Meshes**
 (maximal 8 MB und 20.000 Dreiecke). Aus den Dreiecken werden geschlossene
 Kantenketten auf der **höchsten waagerechten Fläche** gebildet. Der Benutzer

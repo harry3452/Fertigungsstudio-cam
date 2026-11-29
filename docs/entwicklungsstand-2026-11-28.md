@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM – Entwicklungsstand 28.11.2026
 
+[Deutsch](entwicklungsstand-2026-11-28.md) · [English](entwicklungsstand-2026-11-28.en.md)
+
 > **Historisches Entwicklungsprotokoll, Stand 28.11.2026.** Nicht als aktuelle, vollständige Funktionsliste der Windows-Installation verwenden. Die [Gesamtübersicht vom 29.11.2026](aktueller-entwicklungsstand-2026-11-29.md) enthält aktuelle Nutzerbestätigungen, den Drag-&-Drop-Test und die Trennung zwischen Windows/Desktop und Rust-/Browser-Prototyp.
 
 
