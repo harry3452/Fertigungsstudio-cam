@@ -125,3 +125,7 @@ enthalten. Deren Wiederverwendung muss separat geprüft werden.
 Das [GitHub-Repository](https://github.com/harry3452/Fertigungsstudio-cam) ist
 öffentlich. Interessierte können die [offenen Aufgaben](https://github.com/harry3452/Fertigungsstudio-cam/issues)
 ansehen und sich dort zur Mitarbeit melden.
+
+## Aktueller Windows-Stand (29.11.2026)
+
+Die lokale Testversion heißt **CNC PathForge Studio**. Ihr aktueller Entwicklungsstand ist in [Windows-Stand vom 29.11.2026](docs/windows-stand-2026-11-29.md) dokumentiert. Die komplette Windows-HTML-Datei und Grafik-Assets gehören nach `windows/` und werden separat synchronisiert; sie sind nicht mit dem modularen Prototyp unter `prototype/` zu verwechseln. Der bestehende GitHub-Actions-Build bleibt unverändert.
