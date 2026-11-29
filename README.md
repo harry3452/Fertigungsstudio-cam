@@ -6,16 +6,24 @@ Ein gemeinschaftlich zu entwickelndes CAM mit zwei geplanten Zugängen: als
 eigenständiges Programm und optional direkt in SolidCraft. Die Oberfläche soll
 übersichtlich, mehrsprachig und auf den Arbeitsablauf in der Werkstatt ausgelegt sein.
 
-**Status (28.11.2026): Lokaler Windows-CAM-Prototyp mit STEP/STL-Import, grundlegenden Fräsbahnen und experimenteller Simulation. Nicht für reale CNC-Bearbeitung freigegeben.**
+**Stand: 29.11.2026 – experimentelle CAM-Entwicklung, keine Freigabe für reale CNC-Bearbeitung.**
 Fertigungsstudio ist ein Arbeitsname und kein offizielles SolidCraft-Projekt.
+
+**Aktuelle, für Mitentwickler maßgebliche Übersicht:** [Entwicklungsstand 29.11.2026](docs/aktueller-entwicklungsstand-2026-11-29.md). Die früheren Bedien- und Rust-Prototypabschnitte dieser README sind **historisch bzw. versionsabhängig** und dürfen nicht als vollständige Beschreibung der lokalen Desktopversion verstanden werden.
 
 **Windows-Teststand (29.11.2026):** Das Drag-&-Drop-Verschieben der Bearbeitungen wurde vom Anwender in der installierten CNC PathForge Studio-Version erfolgreich getestet. [Windows-Update, Installationsverfahren und Versionsabgrenzung](docs/windows-dragdrop-test-2026-11-29.md). Die getestete Desktop-HTML ist ein anderer Stand als die kleinere Browser-Prototyp-Datei.
 
-**Aktueller Quellcode:** [`prototype/fertigungsstudio-kacheln.html`](prototype/fertigungsstudio-kacheln.html) und die 21 zugehörigen Quellcode-Module unter [`prototype/modules/`](prototype/modules/). Der vollständige [Entwicklungsstand vom 28.11.2026](docs/entwicklungsstand-2026-11-28.md) beschreibt STEP-Kantenerkennung, Konturfräsen, Z-Höhen-Korrekturen, Simulationssteuerung, Materialdarstellung und offene Prüfungen. **Die weiter unten stehenden früheren Einschränkungen dokumentieren ältere Zwischenstände und sind nicht durchgehend auf den aktuellen Windows-Prototyp übertragbar.**
+**Browser-/Rust-Prototyp-Quellcode:** [`prototype/fertigungsstudio-kacheln.html`](prototype/fertigungsstudio-kacheln.html) und die 21 zugehörigen Quellcode-Module unter [`prototype/modules/`](prototype/modules/). Das historische [Entwicklungsprotokoll vom 28.11.2026](docs/entwicklungsstand-2026-11-28.md) beschreibt STEP-Kantenerkennung, Konturfräsen, Z-Höhen-Korrekturen, Simulationssteuerung, Materialdarstellung und offene Prüfungen. **Die weiter unten stehenden früheren Einschränkungen dokumentieren ältere Zwischenstände und sind nicht durchgehend auf den aktuellen Windows-Prototyp übertragbar.**
 
 ![Fertigungsstudio CAM: deutsche Symbolkacheln, Bearbeitungsbaum und schematische Werkstückvorschau](docs/images/fertigungsstudio-preview.jpg)
 
 *Das Bild zeigt den früheren Bedienentwurf vom 24. November 2026. Die aktuelle Oberfläche mit einreihiger Symbolleiste, Bearbeitungsbaum links und erweiterbarem Setup ist noch nicht abgebildet.*
+
+## Entwicklungszweige und Testversionen
+
+- **Desktop-Testinstallation des Anwenders:** CNC PathForge Studio. Der letzte Drag-&-Drop-Test wurde unter Windows bestätigt; der vollständige aktuelle Desktopquellstand ist noch nicht als identischer, aus GitHub reproduzierbarer Build nachgewiesen.
+- **GitHub-Prototyp:** `prototype/` und der bestehende Rust-GitHub-Actions-Build. Dieser kann von Mitentwicklern separat getestet werden; er enthält **nicht automatisch alle Windows-Funktionen**.
+- **Windows-Quellen und Nachträge:** `windows/` mit einem früheren Desktop-Snapshot, Assets und dem Drag-&-Drop-Quellcode. Vor einer Weiterentwicklung die [Versionstrennung](docs/aktueller-entwicklungsstand-2026-11-29.md) lesen.
 
 ## Vorschau starten
 
