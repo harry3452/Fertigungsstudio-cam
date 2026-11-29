@@ -100,9 +100,9 @@ globalThis.FertigungsstudioNavigation={
 $('iso').onclick=reset;$('reset').onclick=reset;$('top').onclick=()=>{yaw=0;pitch=0;viewRoll=0};$('bottom').onclick=()=>{yaw=0;pitch=Math.PI;viewRoll=0};document.querySelectorAll('.mode').forEach(btn=>btn.onclick=()=>{mode=btn.dataset.mode;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b===btn));$('angle').disabled=mode==='3';$('angle').value=mode==='3'?0:30;$('angleValue').textContent=$('angle').value+'°';$('setupName').textContent=mode==='3'?'Aufspannung 1 · Oberseite':'Aufspannung 1 · Ausrichtungsvorschau';$('explanation').textContent=mode==='3'?'Die Bahnen sind illustrative Muster. Keine Materialabtrags-, Kollisions- oder Maschinenprüfung. Schnittwerte sind Beispielwerte.':'3+2-Konzept: Der Regler zeigt nur die Werkzeugrichtung. Beispielbahnen werden nicht für den Winkel neu berechnet. Keine Kinematik oder sichere Schwenkbewegung simuliert.';});$('depth').oninput=()=>{$('depthValue').textContent=$('depth').value+' mm';makePath()};$('angle').oninput=()=>{$('angleValue').textContent=$('angle').value+'°'};$('tool').onchange=()=>toast('Werkzeugauswahl geändert. Die Beispielbahn wird dadurch nicht neu berechnet.');$('play').onclick=()=>{playing=!playing;if(progress>=1&&playing)progress=0;$('play').textContent=playing?'Ⅱ Pause':'▶ Abspielen'};$('restart').onclick=()=>{progress=0;$('progress').value=0};$('progress').oninput=()=>progress=Number($('progress').value)/1000;$('setupButton').onclick=()=>{document.querySelector('[data-mode="32"]').click();$('angle').focus();toast('Geschwenkte Ausrichtung geöffnet. Rechts kannst du den Winkel verändern.')};$('toolButton').onclick=()=>{$('tool').focus();toast('Wähle rechts das Werkzeug für die Konzeptdarstellung.')};$('export').onclick=()=>{const data={type:'CAM interface concept — not a machining program',operation:ops[selected].name,mode,tool:$('tool').value,feed:Number($('feed').value),rpm:Number($('rpm').value),illustrationDepth:Number($('depth').value),illustrationAngle:Number($('angle').value),warning:'Illustrative paths only. No verified toolpaths, collision checks or machine commands.'};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='cam-konzept.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Konzept gespeichert – keine NC-Datei.')};let sceneDirty=true,lastSceneKey='',lastPaintAt=-Infinity;
 for(const evt of ['click','input','change'])document.addEventListener(evt,()=>{sceneDirty=true;},true);
 function tick(time){
- if(playing){progress=Math.min(1,progress+Math.max(0,Math.min(100,time-last))/20000);$('progress').value=Math.round(progress*1000);if(progress>=1)playing=false;}
+ if(playing){const dt=Math.max(0,Math.min(100,time-last))/1000;if(globalThis.FertigungsstudioPlayback?.advance)globalThis.FertigungsstudioPlayback.advance(dt);else{progress=Math.min(1,progress+dt/20);$('progress').value=Math.round(progress*1000);if(progress>=1)playing=false;}}
  last=time;
- globalThis.FertigungsstudioPlayback?.onFrame(progress,playing);
+ globalThis.FertigungsstudioPlayback?.onFrame();
  // Inspect camera and UI state cheaply, only repaint when the image changes.
  const key=[yaw,pitch,zoom,progress,selected,mode,!!drag,
   canvas.clientWidth,canvas.clientHeight,
@@ -1696,7 +1696,7 @@ function showIso(w,h){
    paintPoly([p(x0,y0,z),p(x1,y0,z),p(x1,y1,z),p(x0,y1,z)],shade);
  }
 }
-function progressPosition(){return path?Math.max(0,Math.min(path.moves.length,Number($('progress').value)/1000*path.moves.length)):0;}
+function progressPosition(){const exact=root.FertigungsstudioPlayback?.getState?.().progress;return path?Math.max(0,Math.min(path.moves.length,(Number.isFinite(exact)?exact:Number($('progress').value)/1000)*path.moves.length)):0;}
 function render(){
  if(panel.hidden||!path||!sim)return;
  const stage=canvas.parentElement,w=stage.clientWidth,h=stage.clientHeight;
@@ -1707,7 +1707,7 @@ function render(){
   const ratio=Math.min(2,Math.max(1,root.devicePixelRatio||1));
   canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
   if(polished){try{polished.draw(sim,w,h,ratio,camera);}catch(glError){console.warn('WebGL fallback:',glError);glCanvas.style.display='none';canvas.style.visibility='visible';polished=null;camera==='top'?showTop(w,h):showIso(w,h);}}else{camera==='top'?showTop(w,h):showIso(w,h);}
-  $('studioMaterialStats').textContent=`Bearbeitung ${round(stats.progress*100)} % · Abtrag ca. ${round(stats.removedMm3)} mm³ (${round(stats.removedPercent)} %) · Restmaterial ca. ${round(stats.remainingMm3)} mm³ · Auflösung ${round(stats.cellSizeX)} × ${round(stats.cellSizeY)} mm`;
+  $('studioMaterialStats').textContent=`Bearbeitung ${round((root.FertigungsstudioPlayback?.getState?.().timeFraction??stats.progress)*100)} % · Abtrag ca. ${round(stats.removedMm3)} mm³ (${round(stats.removedPercent)} %) · Restmaterial ca. ${round(stats.remainingMm3)} mm³ · Auflösung ${round(stats.cellSizeX)} × ${round(stats.cellSizeY)} mm`;
  }catch(e){$('studioMaterialStats').textContent='Simulation angehalten: '+e.message;btn.disabled=true;}
 }
 const load=pathView.onPathLoaded,unload=pathView.onPathCleared;
@@ -4029,79 +4029,45 @@ globalThis.FertigungsstudioDrillingUI={open};
  * nicht einem Pixel, einem Zeitschritt oder einem G-Code-Satz.
  * Die Geometrie, Zustaende und Bahndaten werden nicht veraendert.
  */
+/* Preview timing from geometric length and mm/min feed. No acceleration model. */
 (function(root){'use strict';
- const get=id=>document.getElementById(id);
- const playButton=get('play'),slider=get('progress'),studioSlider=get('studioProgress');
- const startButtons=[playButton,get('studioPlay')].filter(Boolean);
- const pauseButtons=[get('legacyPause'),get('studioPause')].filter(Boolean);
- const stopButtons=[get('legacyStop'),get('studioStop')].filter(Boolean);
- const backwardButtons=[get('legacyBack'),get('studioBack')].filter(Boolean);
- const forwardButtons=[get('legacyForward'),get('studioForward')].filter(Boolean);
- const readout=get('studioStepReadout');
- let shownProgress=-1,shownPlaying=null,shownCount=-1;
- // Read the active toolpath without materializing new geometry.
- const count=()=>{
-  const work=root.FertigungsstudioToolpath?.get();
-  return work&&Array.isArray(work.moves)?work.moves.length:Math.max(0,path.length-1);
- };
- const clamp=x=>Math.max(0,Math.min(1,Number.isFinite(x)?x:0));
- function update(force=false){
-  const n=count(),v=clamp(progress),running=!!playing;
-  if(!force&&shownProgress===v&&shownPlaying===running&&shownCount===n)return;
-  shownProgress=v;shownPlaying=running;shownCount=n;
-  const position=n*v;
-  const step=Math.min(n,Math.floor(position+1e-7));
-  if(slider)slider.value=String(Math.round(v*1000));
-  if(studioSlider)studioSlider.value=String(Math.round(v*1000));
-  if(readout)readout.textContent='Schritt '+step+' / '+n;
-  const caption=running?'▶ Läuft':v>=1?'↻ Wiederholen':v>0?'▶ Fortsetzen':'▶ Start';
-  for(const b of startButtons){b.textContent=caption;b.disabled=running||n===0;}
-  for(const b of pauseButtons)b.disabled=!running;
-  for(const b of stopButtons)b.disabled=!running&&v===0;
-  for(const b of backwardButtons)b.disabled=n===0||v<=1e-12;
-  for(const b of forwardButtons)b.disabled=n===0||v>=1-1e-12;
+ const valid=n=>typeof n==='number'&&Number.isFinite(n),positive=n=>valid(Number(n))&&Number(n)>0&&Number(n)<=1000000?Number(n):null;
+ function build(data){if(!data||!Array.isArray(data.moves)||data.moves.length>100000||!Array.isArray(data.start)||data.start.length!==3||!data.start.every(valid))throw Error('Invalid preview path');const ends=new Float64Array(data.moves.length+1);let from=data.start,assumed=false;
+  for(let i=0;i<data.moves.length;i++){const m=data.moves[i],to=m.to;if(!Array.isArray(to)||to.length!==3||!to.every(valid)||!from.every(valid))throw Error('Invalid preview point');const length=Math.hypot(to[0]-from[0],to[1]-from[1],to[2]-from[2]);let rate;
+   if(m.motion==='rapid')rate=positive(m.sim_rapid_feed)??positive(data.rapid_feed);
+   else if(Math.abs(to[2]-from[2])>1e-9)rate=positive(m.sim_plunge_feed)??positive(data.plunge_feed)??positive(m.sim_cutting_feed)??positive(data.cutting_feed);
+   else rate=positive(m.sim_cutting_feed)??positive(data.cutting_feed);
+   if(!rate){rate=m.motion==='rapid'?1800:Math.abs(to[2]-from[2])>1e-9?180:600;if(length>0)assumed=true;}
+   ends[i+1]=ends[i]+length*60/rate;from=to;
+  }
+  return {ends,count:data.moves.length,duration:ends[ends.length-1],assumed};
  }
- function changed(){
-  update(true);
-  // The 2.5D material view uses exact fractional progress, not slider rounding.
-  document.dispatchEvent(new Event('fertigungsstudio:simulation-position-changed'));
- }
- function pause(){playing=false;changed();}
- function start(){
-  if(playing)return;
-  if(!count())return;
-  if(progress>=1-1e-12)progress=0;
-  playing=true;
-  // 'last' is shared with the existing requestAnimationFrame player.
-  last=performance.now();
-  changed();
- }
- function stop(){playing=false;progress=0;changed();}
+ function at(model,seconds){const n=model.count,t=Math.max(0,Math.min(model.duration,seconds));if(!n||t>=model.duration)return n;let lo=0,hi=n;while(lo<hi){const mid=(lo+hi)>>1;if(model.ends[mid+1]<=t)lo=mid+1;else hi=mid;}if(lo>=n)return n;const dt=model.ends[lo+1]-model.ends[lo];return lo+(dt>0?(t-model.ends[lo])/dt:0);}
+ function time(model,position){const p=Math.max(0,Math.min(model.count,position)),i=Math.floor(p);return i>=model.count?model.duration:model.ends[i]+(p-i)*(model.ends[i+1]-model.ends[i]);}
+ root.FertigungsstudioPlaybackTiming={build,at,time};if(typeof module==='object'&&module.exports)module.exports={build,at,time};
+})(globalThis);
+/* Playback preserves move-index progress for geometry, uses elapsed feed time for motion. */
+(function(root){'use strict';
+ const get=id=>document.getElementById(id),slider=get('progress'),studioSlider=get('studioProgress');
+ const starts=[get('play'),get('studioPlay')].filter(Boolean),pauses=[get('legacyPause'),get('studioPause')].filter(Boolean),stops=[get('legacyStop'),get('studioStop')].filter(Boolean),backs=[get('legacyBack'),get('studioBack')].filter(Boolean),forwards=[get('legacyForward'),get('studioForward')].filter(Boolean),readout=get('studioStepReadout');
+ const rates=[.1,.25,.5,1,2,5,10],key='cpf-playback-speed-v1',model=root.FertigungsstudioPlaybackTiming;let speed=1;try{const v=Number(localStorage.getItem(key));if(rates.includes(v))speed=v;}catch{}
+ const tempo=document.createElement('label');tempo.textContent='Tempo ';const choice=document.createElement('select');choice.id='studioPlaybackSpeed';choice.setAttribute('aria-label','Wiedergabegeschwindigkeit');choice.title='1 × folgt den Vorschubwerten. Kleiner als 1 × spielt langsamer ab.';for(const r of rates)choice.add(new Option(r.toLocaleString('de-DE')+' ×',String(r)));choice.value=String(speed);tempo.appendChild(choice);const clock=document.createElement('output');clock.id='studioPlaybackTime';clock.title='Vorschauzeit ohne Maschinenbeschleunigung. Fehlende Vorschübe werden nur für die Anzeige geschätzt.';readout?.insertAdjacentElement('afterend',tempo);tempo.insertAdjacentElement('afterend',clock);
+ let workRef=null,cached=null,shownProgress=-1,shownPlaying=null,shownCount=-1;
+ const count=()=>{const work=root.FertigungsstudioToolpath?.get();return work?.moves?.length??Math.max(0,path.length-1);},clamp=x=>Math.max(0,Math.min(1,Number.isFinite(x)?x:0));
+ function timing(){const work=root.FertigungsstudioToolpath?.get()||null;if(work!==workRef){workRef=work;cached=null;if(work)try{cached=model.build(work);}catch(e){console.warn('Playback timing:',e.message);}}return cached;}
+ function seconds(){const t=timing();return t?model.time(t,clamp(progress)*t.count):clamp(progress)*20;}
+ function fraction(){const t=timing();return t?(t.duration>0?seconds()/t.duration:clamp(progress)):clamp(progress);}
+ const format=value=>{const n=Math.max(0,Math.floor(value)),s=String(n%60).padStart(2,'0'),m=Math.floor(n/60);return m+':'+s;};
+ function update(force=false){const n=count(),v=clamp(progress),running=!!playing;if(!force&&shownProgress===v&&shownPlaying===running&&shownCount===n)return;shownProgress=v;shownPlaying=running;shownCount=n;const step=Math.min(n,Math.floor(n*v+1e-7)),f=fraction();if(slider)slider.value=String(Math.round(f*1000));if(studioSlider)studioSlider.value=String(Math.round(f*1000));if(readout)readout.textContent='Schritt '+step+' / '+n;clock.textContent=format(seconds())+' / '+format(timing()?.duration??20);clock.dataset.assumed=String(timing()?.assumed??true);const caption=running?'▶ Läuft':v>=1?'↻ Wiederholen':v>0?'▶ Fortsetzen':'▶ Start';for(const b of starts){b.textContent=caption;b.disabled=running||n===0;}for(const b of pauses)b.disabled=!running;for(const b of stops)b.disabled=!running&&v===0;for(const b of backs)b.disabled=n===0||v<=1e-12;for(const b of forwards)b.disabled=n===0||v>=1-1e-12;}
+ function changed(){update(true);document.dispatchEvent(new Event('fertigungsstudio:simulation-position-changed'));}
+ function pause(){playing=false;changed();}function start(){if(playing||!count())return;if(progress>=1-1e-12)progress=0;playing=true;last=performance.now();changed();}function stop(){playing=false;progress=0;changed();}
  function seek(v){playing=false;progress=clamp(v);changed();}
- function step(delta){
-  const n=count();
-  if(!n)return;
-  playing=false;
-  const pos=clamp(progress)*n;
-  // From a mid-move scrub position, go to the next/previous move boundary.
-  const nearest=Math.round(pos);
-  const atBoundary=Math.abs(pos-nearest)<1e-7;
-  const next=delta>0
-   ?(atBoundary?nearest+1:Math.ceil(pos-1e-7))
-   :(atBoundary?nearest-1:Math.floor(pos+1e-7));
-  progress=Math.max(0,Math.min(n,next))/n;
-  changed();
- }
- for(const b of startButtons)b.onclick=start;
- for(const b of pauseButtons)b.onclick=pause;
- for(const b of stopButtons)b.onclick=stop;
- for(const b of backwardButtons)b.onclick=()=>step(-1);
- for(const b of forwardButtons)b.onclick=()=>step(1);
- get('restart').onclick=stop;
- if(slider)slider.oninput=()=>seek(Number(slider.value)/1000);
- if(studioSlider)studioSlider.oninput=()=>seek(Number(studioSlider.value)/1000);
- root.FertigungsstudioPlayback={start,pause,stop,step,seek,onFrame:update,onPathLoaded:stop,getState(){return {progress,playing,count:count()};}};
- update(true);
+ function seekTime(v){const t=timing(),f=clamp(v);seek(t&&t.count?(f<=0?0:model.at(t,f*t.duration)/t.count):f);}
+ function step(delta){const n=count();if(!n)return;playing=false;const pos=clamp(progress)*n,nearest=Math.round(pos),boundary=Math.abs(pos-nearest)<1e-7,next=delta>0?(boundary?nearest+1:Math.ceil(pos-1e-7)):(boundary?nearest-1:Math.floor(pos+1e-7));progress=Math.max(0,Math.min(n,next))/n;changed();}
+ function advance(dt){if(!playing||!Number.isFinite(dt)||dt<=0)return;const t=timing();if(t&&t.count){const next=Math.min(t.duration,seconds()+dt*speed);progress=t.duration>0?model.at(t,next)/t.count:1;}else progress=Math.min(1,progress+dt*speed/20);if(progress>=1-1e-12){progress=1;playing=false;}}
+ function setSpeed(value){const v=Number(value);if(!rates.includes(v))return;speed=v;choice.value=String(v);last=performance.now();try{localStorage.setItem(key,String(v));}catch{}changed();}
+ choice.onchange=()=>setSpeed(choice.value);for(const b of starts)b.onclick=start;for(const b of pauses)b.onclick=pause;for(const b of stops)b.onclick=stop;for(const b of backs)b.onclick=()=>step(-1);for(const b of forwards)b.onclick=()=>step(1);get('restart').onclick=stop;if(slider)slider.oninput=()=>seekTime(Number(slider.value)/1000);if(studioSlider)studioSlider.oninput=()=>seekTime(Number(studioSlider.value)/1000);
+ root.FertigungsstudioPlayback={start,pause,stop,step,seek,seekTime,setSpeed,advance,onFrame:update,onPathLoaded:stop,getState(){return {progress,playing,count:count(),elapsed:seconds(),duration:timing()?.duration??20,timeFraction:fraction(),speed,assumedRates:timing()?.assumed??true};}};update(true);
 })(globalThis);
 </script>
 
@@ -4679,7 +4645,7 @@ body.studio-ready .studio-scene {min-width:0}
   let here=[first.start[0],first.start[1],clearance];
   const add=(to,motion,part)=>{
    if(here.every((v,i)=>v===to[i]))return;
-   moves.push({motion,to:[...to],sim_operation:part.op.id,sim_tool_diameter:part.data.tool_diameter,sim_tool_number:part.data.tool_number,sim_cutting_length:part.data.cutting_length});
+   moves.push({motion,to:[...to],sim_operation:part.op.id,sim_tool_diameter:part.data.tool_diameter,sim_tool_number:part.data.tool_number,sim_cutting_length:part.data.cutting_length,sim_cutting_feed:part.data.cutting_feed,sim_plunge_feed:part.data.plunge_feed,sim_rapid_feed:part.data.rapid_feed});
    here=[...to];
   };
   for(const part of entries){
@@ -4690,7 +4656,7 @@ body.studio-ready .studio-scene {min-width:0}
    add([d.start[0],d.start[1],clearance],'rapid',part);
    if(d.start[2]<clearance)add([d.start[0],d.start[1],d.start[2]],'feed',part);
    for(const move of d.moves){
-    moves.push({...move,to:[...move.to],sim_operation:part.op.id,sim_tool_diameter:d.tool_diameter,sim_tool_number:d.tool_number,sim_cutting_length:d.cutting_length});
+    moves.push({...move,to:[...move.to],sim_operation:part.op.id,sim_tool_diameter:d.tool_diameter,sim_tool_number:d.tool_number,sim_cutting_length:d.cutting_length,sim_cutting_feed:d.cutting_feed,sim_plunge_feed:d.plunge_feed,sim_rapid_feed:d.rapid_feed});
    }
    here=[...d.moves[d.moves.length-1].to];
    sections.push({name:part.op.name,start:sectionStart,end:moves.length});

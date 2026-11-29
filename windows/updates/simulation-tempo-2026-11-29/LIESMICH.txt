@@ -1,0 +1,37 @@
+CNC PathForge Studio - gleichmaessige Simulation und Tempo
+Update vom 29.11.2026
+
+Programm schliessen, ZIP vollstaendig entpacken und Update-starten.cmd ausfuehren.
+Danach Programm neu starten und eine Werkzeugbahn berechnen/anzeigen.
+
+Unter den Simulationsbuttons gibt es jetzt Tempo und eine Zeitanzeige.
+Zum genauen Beobachten 0,5 x oder 0,25 x waehlen; auch 0,1 x ist moeglich.
+Die Auswahl bleibt nach Neustart gespeichert.
+
+Die Wiedergabe richtet sich jetzt nach der Laenge jeder Bewegung und dem
+Schnitt-/Eintauchvorschub, nicht mehr nach der Anzahl der Segmente. Eine
+lange Gerade und dieselbe Strecke aus vielen kurzen Stuecken brauchen bei
+gleichem Vorschub gleich lange. Kurven werden nicht mehr wegen vieler
+kleiner Segmente kuenstlich verlangsamt.
+
+Pause, Stopp und Schritt vor/zurueck bleiben erhalten. Ein Schritt bleibt eine
+Bewegung. Der Schieberegler zeigt jetzt den zeitlichen Ablauf. Werkzeug und
+Materialabtrag verwenden weiterhin dieselbe exakte Position auf der Bahn.
+Bei Setup-Simulationen gelten die Vorschuebe der jeweiligen Bearbeitung.
+Die numerischen Bahnkoordinaten und die CAM-Berechnung werden nicht geaendert.
+
+VORSCHAUZEIT
+1 x folgt gespeicherten Vorschueben, ohne Maschinenbeschleunigung zu simulieren.
+Fehlende Vorschuebe werden nur fuer die Vorschau ersetzt: Schnitt 600 mm/min,
+Eintauchen 180 mm/min (oder vorhandener Schnittvorschub), Eilgang 1800 mm/min.
+Die Zeitanzeige ist dadurch keine verifizierte Maschinenlaufzeit.
+
+SICHERUNG UND TEST
+Der Updater erwartet das letzte Ziel-Flaechen-Update, prueft den Stand und
+sichert die Programmdatei vor Austausch. Bereits installiert wird erkannt.
+35 ausfuehrbare Skripte syntaktisch geprueft. Numerisch getestet: Segmentierung,
+Kurvenlaenge, Vorschuebe, Nullbewegungen und 100000-Bewegungs-Bahn.
+Browserpruefung fuer Tempo, Pause, Schritte, Zeitschieber, exakte Materialposition,
+Setup-Vorschubwechsel und Neustart erfolgreich. Benutzertest steht noch aus.
+Die gemeldete unzuverlaessige Ebenenauswahl wird mit diesem Update nicht behoben;
+sie bleibt als offene Folgearbeit dokumentiert. SpacePilot bleibt zurueckgestellt.

@@ -10,8 +10,11 @@ Contributors welcome: coordinate in the issue before starting. Each current issu
 | --- | --- | --- |
 | [#21 SpacePilot verbindet, steuert aber nicht / connects without navigation](https://github.com/harry3452/Fertigungsstudio-cam/issues/21) | Bestätigter Fehler; vom Inhaber zurückgestellt, Beiträge willkommen | Windows COM/TDxInput, Fokus, Kamera-Neuzeichnung, echtes Gerät |
 | [#22 STEP-Zielflächen und gespeicherte Ebenen / unreliable target-face selection](https://github.com/harry3452/Fertigungsstudio-cam/issues/22) | Am Anwenderteil noch unzuverlässig; einfache Entwickler-Fixture besteht | Open CASCADE, Face-Picking, reproduzierbare STEP-Testfälle |
-| [#23 Simulation: gleichmäßiges Abspielen / consistent playback speed](https://github.com/harry3452/Fertigungsstudio-cam/issues/23) | Korrektur lokal vorbereitet und entwicklergetestet; Benutzertest offen, noch nicht im veröffentlichten Quellstand | Review/Praxistests; vor paralleler Umsetzung mit Maintainer abstimmen |
 | [#24 Aktuellen Windows-Stand reproduzierbar bauen / reproducible desktop build](https://github.com/harry3452/Fertigungsstudio-cam/issues/24) | Vollständiger reproduzierbarer Build/Installer noch nicht nachgewiesen | Windows-Paketierung, Rust, Python/Open-CASCADE, CI |
+
+## Erledigt / Completed
+
+- [#23 Gleichmäßige Simulationswiedergabe mit Tempoauswahl](https://github.com/harry3452/Fertigungsstudio-cam/issues/23) – durch Entwickler- und Benutzertest bestätigt. Höhere Mindestgeschwindigkeit als Folgeanpassung gewünscht.
 
 ## Bereits bestehende Aufgaben / Existing issues
 

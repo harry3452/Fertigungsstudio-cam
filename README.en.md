@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+**Playback confirmed by the user:** Distance/feed-based motion and speed selection work. [Validation record (German)](docs/windows-simulation-tempo-2026-11-29.md). A higher minimum speed of 10 × is a follow-up request. Target-face selection and SpacePilot remain open.
+
 **Contributors welcome:** [Current tasks and known issues](TASKS.md) cover SpacePilot input, STEP face selection, playback validation and Windows packaging. Please coordinate in the issue; reproducible models and hardware tests are welcome too.
 
 **Open issue:** Direct target-face selection is not yet reliable according to the user. Edge-based height selection remains available. [Status (German)](docs/windows-kontur-zielflaechen-2026-11-29.md).
