@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+**Neuester Windows-Stand (29.11.2026): Werkzeugdaten in Strategien.** Planen, Kontur, Tasche und Bohren übernehmen materialbezogene Werkzeugwerte; manuelle Änderungen bleiben möglich und gespeichert. Vom Anwender nach erstem Test vorläufig als funktionierend bestätigt; weitere Praxistests stehen aus. [Update und Teststatus](docs/windows-werkzeugdaten-strategien-2026-11-29.md). Die dortige Prüfsumme ersetzt ältere Windows-Prüfsummen weiter unten.
+
 **Aktueller bestätigter Windows-Stand (29.11.2026): Programmeinstellungen.** Die neue Kachel bietet Design, Akzentfarbe, Oberflächengröße, kompakte Kacheln und Baumbreite mit dauerhafter Speicherung. Vom Anwender in der installierten Version erfolgreich getestet. [Update-ZIP, aktuelle Prüfsumme und Testumfang](docs/windows-einstellungen-2026-11-29.md). Dieser Stand ersetzt die älteren Windows-Prüfsummen weiter unten.
 
 **Benutzertest bestätigt (29.11.2026):** Die Halterverwaltung mit STEP-Import funktioniert laut Rückmeldung des Anwenders in der installierten Windows-Version. [Teststatus und Update](docs/windows-halterverwaltung-2026-11-29.md).

@@ -1,0 +1,37 @@
+CNC PathForge Studio - Werkzeugdaten in Bearbeitungsstrategien
+Update vom 29.11.2026
+
+INSTALLATION
+Programm schliessen, ZIP vollstaendig entpacken und Update-starten.cmd ausfuehren.
+Danach CNC PathForge Studio neu starten.
+
+BEDIENUNG
+In der Werkzeugbibliothek beim Werkzeug das zum Rohteilmaterial passende Profil
+mit Vc, fz, ap, ae und Kuehlung eintragen und speichern.
+Beim Anlegen von Planen, Kontur, Tasche oder Bohren werden die passenden Werte
+vorgeschlagen: Schnittvorschub, Tiefenzustellung und seitliche Zustellung, soweit
+die jeweilige Strategie sie nutzt. Werkzeugdurchmesser und Schneidenzahl stammen
+weiterhin aus dem ausgewaehlten Werkzeug.
+
+Im Werkzeugreiter der Bearbeitung stehen zusaetzlich Vc, fz, Drehzahl und Kuehlung.
+Diese Werte bleiben aenderbar. Eine Aenderung an Vc oder fz berechnet Drehzahl und
+Schnittvorschub neu. Der Eintauchvorschub wird separat von Hand festgelegt.
+Die fz-Einheit entspricht dem Werkzeugeditor: mm/Zahn, auch bei Bohrwerkzeugen.
+
+Manuell geaenderte Werte mit Parameter speichern uebernehmen. Sie bleiben beim
+erneuten Oeffnen erhalten; Datei > Speichern sichert die Bearbeitung im Projekt.
+Die Bibliothekswerte werden durch Aenderungen in der Strategie nicht veraendert.
+Werkzeugwerte uebernehmen laedt die Werte aus der Bibliothek bewusst erneut.
+Beim Werkzeugwechsel wird das Profil des neuen Werkzeugs verwendet.
+Bestehende gespeicherte Bearbeitungswerte werden beim Oeffnen beibehalten.
+Fehlende Materialprofile werden angezeigt; fehlende Schnittwerte manuell ergaenzen.
+Drehzahl und Kuehlung sind gespeicherte Bearbeitungsdaten; es gibt weiterhin keine
+Maschinensteuerung oder verifizierte NC-Ausgabe durch dieses Update.
+
+SICHERUNG UND PRUEFUNG
+Voraussetzung ist das zuletzt getestete Einstellungen-Update. Der Updater prueft
+Quell- und Zieldatei, erstellt eine Sicherung und erkennt erneute Installation.
+33 JavaScript-Bloecke auf Syntax geprueft. Berechnungen sowie alle vier Strategien
+mit Uebernahme, manuellen Aenderungen, Speichern, erneutem Oeffnen, Neuladen der
+Bibliothekswerte, Werkzeugwechsel und Materialwechsel automatisiert geprueft.
+Der Benutzer meldet am 29.11.2026 nach erstem Test: funktioniert erst mal. Weitere Praxistests bleiben offen.

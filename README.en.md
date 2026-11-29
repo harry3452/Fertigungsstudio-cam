@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+**Latest Windows update (29 November 2026): tool data in machining strategies.** Facing, contouring, pocketing and drilling use material-specific tool values while preserving editable operation overrides. The user reported initial success; broader practical testing remains open. [Update and validation record (German)](docs/windows-werkzeugdaten-strategien-2026-11-29.md). Its checksum supersedes older Windows checksums below.
+
 **Latest user-confirmed Windows update (29 November 2026): application settings.** The new tile provides persistent theme, accent color, interface scaling, compact tiles and operation-tree width. The user confirmed it works in the installed application. [Update package, current checksum and validation (German)](docs/windows-einstellungen-2026-11-29.md). This version supersedes older Windows checksums below.
 
 **User test confirmed (29 November 2026):** The user tested holder management with STEP import in the installed Windows application and reported that it works. [Validation record and update (German)](docs/windows-halterverwaltung-2026-11-29.md).
