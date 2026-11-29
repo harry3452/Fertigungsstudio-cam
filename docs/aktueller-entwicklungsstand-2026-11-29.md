@@ -29,6 +29,8 @@
 | Taschenfräsen | Konturparallele Strategie experimentell; Bahnablauf noch nicht als korrekt bestätigt |
 | Simulation | Start/Pause/Stopp, Vor-/Zurück-Einzelschritt; 2,5D-Abtragsdarstellung optisch verbessert, kein Kollisionsnachweis |
 | Bearbeitungsbaum: Drag & Drop | **Am 29.11.2026 vom Anwender nach Windows-Update erfolgreich bestätigt.** Operationen per Maus umsortierbar, Einfügeposition markiert, Projektdatei speichert die Reihenfolge |
+| Bearbeitungsbaum: Leerer Anfangszustand | Als eigenständiges Windows-Update bereitgestellt; Stand zum 29.11. noch nicht ausdrücklich einzeln bestätigt, aber Voraussetzung der nachfolgend erfolgreich getesteten Setup-Simulation |
+| Simulation: Setup und Einzeloperation | **Am 29.11.2026 vom Anwender als funktionierend bestätigt.** Jede Bearbeitung einzeln oder alle in Baumreihenfolge; nur vorher berechnete gültige Bahnen. [Testdokumentation](windows-setup-und-einzel-simulation-2026-11-29.md) |
 | Bearbeitungsbaum beim Start | Gewünschtes Verhalten: nur Setup, keine automatisch hinzugefügten Strategien. **Nicht als vollständig implementiert oder getestet bestätigt** |
 | Strategiemenüs / Bohren | Beschlossenes Bedienkonzept: Frässtrategien und Bohren getrennt, Bohroperationen frei mit Fräsoperationen kombinierbar; **nicht als vollständig implementiert oder getestet bestätigt** |
 
@@ -50,13 +52,17 @@ Aussagen zu **geplanter Bedienung** sind keine Nachweise für implementierte CAM
 4. Vorherige Datei anhand SHA-256 validieren und sichern, dann Änderung anwenden und Ergebnis prüfen.
 5. Die Installation liegt im bisherigen Updateverfahren unter `%LOCALAPPDATA%\Programs\Fertigungsstudio CAM`; HTML: `Quellcode\fertigungsstudio-oberflaeche.html`.
 
-Letzte vom Anwender erfolgreich bestätigte Drag-&-Drop-Aktualisierung: `CNC-PathForge-Studio-DragDrop-Update.zip`. Details einschließlich Versionsprüfung: [Windows-Drag-&-Drop-Test](windows-dragdrop-test-2026-11-29.md).
+Zuvor bestätigte Drag-&-Drop-Aktualisierung: `CNC-PathForge-Studio-DragDrop-Update.zip`. Details einschließlich Versionsprüfung: [Windows-Drag-&-Drop-Test](windows-dragdrop-test-2026-11-29.md).
+
+## Letzter bestätigter Windows-Test
+
+**29.11.2026: Setup- und Einzelsimulation funktioniert nach Nutzerprüfung.** Die Projektoperationen können über ▶ einzeln oder als Setup in der aktuellen Reihenfolge simuliert werden. Der Test gilt für das separat verteilte Windows-Update, nicht automatisch für den GitHub-Rust-Prototyp. HTML-SHA-256: `a85637c18bdf83c333857e1e04b2713fca7265576d9dc811782a76022a650213`. [Details, Prüfumfang, Grenzen](windows-setup-und-einzel-simulation-2026-11-29.md).
 
 ## Offene technische Arbeiten
 
 1. **Synchronisierung:** Vollständige zuletzt getestete Windows-HTML-Datei samt passender Laufzeit/Assets als eindeutig versionierten Stand auf GitHub bereitstellen; Unterschiede zum Rust-/Browser-Prototyp nachvollziehbar halten.
 2. **Reproduzierbarkeit:** Aus dem veröffentlichten Quellcode den gleichen Windows-Desktop-Teststand bauen und separat testen können.
-3. **Bearbeitungsbaum:** Leeren Anfangszustand, mehrfaches Hinzufügen derselben Strategie, getrennten Bohr-Button und die Operationenfolge über alle Verarbeitungsschritte prüfen.
+3. **Bearbeitungsbaum:** Leeren Anfangszustand, mehrfaches Hinzufügen derselben Strategie und getrennten Bohr-Button prüfen; Zusammenstellung der Simulationsbahnen wurde lokal bestätigt, nicht aber Maschinen- oder NC-Ausgabe.
 4. **CAM-Strategien:** Taschenräumung, Innen-/Außenkonturen, Ein-/Ausfahrten, Z-Ebenen, Aufmaße und Bahnübergänge anhand verschiedener CAD-Testkörper verifizieren.
 5. **Sicherheit:** Spindel- und Werkzeuggeometrie, Kollisionsräume, Spannmittel, Maschinenverfahrwege, Materialabtrag und NC-Postprozessoren validieren; derzeit keine Maschinenfreigabe.
 6. **Dokumentation:** Ältere Funktionsbeschreibungen datiert lassen und bei Freigabe einer neuen Version durch aktuelle Tests ersetzen.
@@ -69,6 +75,7 @@ Dies ist **experimentelle CAM-Entwicklung**. Weder der lokale Windows-Test noch 
 
 - [Windows-Desktopstand (historischer Snapshot vom 29.11.)](windows-stand-2026-11-29.md)
 - [Drag-&-Drop-Windows-Test vom 29.11.](windows-dragdrop-test-2026-11-29.md)
+- [Setup- und Einzelsimulation: bestätigter Windows-Test vom 29.11.](windows-setup-und-einzel-simulation-2026-11-29.md)
 - [Entwicklungsprotokoll 28.11.](entwicklungsstand-2026-11-28.md)
 - [Architektur](ARCHITECTURE.md)
 - [Mitarbeit](../CONTRIBUTING.md) und [Aufgaben](../TASKS.md)
