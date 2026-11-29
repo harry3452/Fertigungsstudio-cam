@@ -8,7 +8,7 @@ Der Anwender hat das Windows-Update `CNC-PathForge-Studio-Setup-und-Einzel-Simul
 - SHA-256 vor dem Update: `cfffffc8dad1c5762c595c2704602e5ae605834ac82d2987a692bd74364e4141`
 - SHA-256 nach dem Update: `a85637c18bdf83c333857e1e04b2713fca7265576d9dc811782a76022a650213`
 - Letzte lokale Windows-Version mit zuvor installiertem leeren Bearbeitungsbaum und Drag & Drop als Updatevoraussetzung.
-- Stand auf GitHub: Änderungen am Browser-/Rust-Prototyp und Windows-Desktop-HTML sind zu unterscheiden; die vollständige neue Windows-HTML ist **noch nicht als identischer, reproduzierbarer GitHub-Stand abgeglichen**.
+- Stand auf GitHub: Änderungen am Browser-/Rust-Prototyp und Windows-Desktop-HTML sind zu unterscheiden; die vollständige neue Windows-HTML wurde **bytegenau unter `windows/CNC-PathForge-Studio.html` mit GitHub synchronisiert** (Git-Blob `2f5f0273919def573261c94baa76e18bbdcaf9f9`). Ein kompletter reproduzierbarer Installer-/Laufzeit-Build ist weiterhin offen.
 
 ## Bedienung und Verhalten
 
