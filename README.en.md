@@ -7,7 +7,9 @@ and optional integration into SolidCraft. Clear workflows and a multilingual
 interface are central requirements. Fertigungsstudio is a working name, not
 an official SolidCraft project.
 
-**Current status: interface prototype and first experimental Rust core, not usable CAM.**
+**Development status as of 29 November 2026:** Experimental CAM software, not approved for real CNC machining. Read the [current development overview (German)](docs/aktueller-entwicklungsstand-2026-11-29.md) before contributing. It distinguishes the locally tested **CNC PathForge Studio** Windows desktop application from the separate GitHub browser/Rust prototype and identifies what is actually confirmed versus planned. The following older feature descriptions are prototype-specific and may not represent the latest desktop build.
+
+**Windows user test:** Drag-and-drop ordering in the operation tree was confirmed on the user's installation on 29 November 2026. The matching current desktop HTML has **not yet been proven identical to a complete, reproducible build from this repository**. The `Fertigungsstudio-CAM-Windows-Test` GitHub Actions artifact is a separate Rust preview, not necessarily the user-tested desktop application. [Windows test record](docs/windows-dragdrop-test-2026-11-29.md).
 
 ![Fertigungsstudio CAM: German ribbon tiles, operation tree and schematic part preview](docs/images/fertigungsstudio-preview.jpg)
 
