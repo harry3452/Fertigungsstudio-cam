@@ -1,7 +1,4 @@
-// CNC PathForge Studio: tested Windows operation-tree drag & drop.
-// Source change from the Windows update accepted by the user on 2026-11-29.
-// This module is intended to be inserted into the original inline Studio script
-// immediately before its existing studioOperations click handler.
+// Operationen per Maus verschieben. Das Setup selbst bleibt an seiner festen Position.
 const dragTree=$('studioOperations');
 let draggedOp=null;
 function clearDragIndicators(){
