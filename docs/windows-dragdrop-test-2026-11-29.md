@@ -25,3 +25,7 @@ Die vom Anwender getestete Windows-Update-HTML-Datei ist nicht mit dem kleineren
 - Vorherige HTML-SHA256: `28f4835fcc8f1ddc54086ee7b04f4ed981f09c8e84391fb86f69c5a62fd350f7`
 
 Der praktische Windows-Test ersetzt keine Freigabe für die Maschinenbearbeitung.
+
+## Reproduzierbarer Windows-Quellcode
+Die genaue, durch den Nutzer getestete Drag-and-Drop-Erweiterung liegt jetzt unter [windows/dragdrop-operation-tree.js](../windows/dragdrop-operation-tree.js).
+Das Prüfsummen-kontrollierte Quellcode-Aufbauskript [windows/apply-dragdrop-update.cjs](../windows/apply-dragdrop-update.cjs) erzeugt aus der exakt bezeichneten Windows-HTML-Ausgangsdatei die aktualisierte HTML-Datei (Node.js erforderlich). Bei einer abweichenden Eingangsversion wird abgebrochen. Das ist **kein vollautomatischer Neuaufbau aller Windows-Bestandteile** und ersetzt noch nicht das Einchecken der vollständigen aktualisierten HTML.
