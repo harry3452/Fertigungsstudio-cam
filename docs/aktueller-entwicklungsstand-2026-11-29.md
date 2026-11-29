@@ -1,0 +1,74 @@
+# Fertigungsstudio CAM / CNC PathForge Studio – Entwicklungsstand 29.11.2026
+
+> **Wegweiser für Mitentwickler.** Dies ist der aktuelle zusammenfassende Projektstand. Ältere Anleitungen unter `docs/` bleiben als versionsgebundene Entwicklungsprotokolle erhalten; insbesondere Aussagen von früheren Prototypen gelten nicht automatisch für die Windows-Testinstallation.
+
+## Projekt und Quellcode
+
+| Bereich | Zweck | Stand |
+| --- | --- | --- |
+| `prototype/` | Browser-/Rust-Prototyp, Module, vorhandene GitHub-Actions-Checks | Eigenständiger, nicht mit der Windows-Installation identischer Entwicklungszweig |
+| `windows/CNC-PathForge-Studio.html` | Am 29.11. auf GitHub gesicherter Windows-HTML-Snapshot | **Nicht als identisch mit der neuesten lokal getesteten Windows-Datei bestätigt** |
+| `windows/assets/` | Grafiken, Startbild, Icons | Auf GitHub vorhanden |
+| `windows/dragdrop-operation-tree.js` | Nachtrag zur getesteten Drag-&-Drop-Funktion | Quelltext vorhanden |
+| `windows/apply-dragdrop-update.cjs` | Prüfsummenabhängige Rekonstruktion aus passendem Windows-Ausgangsstand | Kein allgemeiner Windows-Build |
+| `docs/` | Entwicklung, Bedienung, bekannte Grenzen, Einzeltests | Dieses Dokument ist der aktuelle Einstieg |
+
+**Wichtig:** Der GitHub-Actions-Workflow `.github/workflows/rust.yml` bietet das Artefakt `Fertigungsstudio-CAM-Windows-Test` an. Das ist ein **separater Rust-Vorschau-Build**, nicht automatisch die identische Windows-Desktopinstallation des Anwenders. Einen vollständig reproduzierbaren Build oder ein öffentliches Windows-Release mit *allen* zuletzt getesteten Desktopfunktionen kann die vorliegende Synchronisierung noch nicht belegen.
+
+## Zuletzt in der Windows-Installation ausprobiert oder bestätigt
+
+| Funktion | Sachstand |
+| --- | --- |
+| Oberfläche und Windows-Start | Lokal installiert und benutzt; Branding CNC PathForge Studio |
+| Modellimport | STEP-/STL-Import im lokalen Windows-Teststand erarbeitet; konturbezogene STEP-CAD-Kanten statt ausschließlich STL-Dreieckskanten |
+| Rohteil / Bauteil | Rohteilgrößen und Positionierung des Modells im Setup, grafische Kontrolle |
+| Nullpunktanzeige | G54–G59-Anzeige am 3D-Werkstück, konfigurierte XYZ-Position, XY-Drehung und Z-Richtung; zuvor als funktionierend bestätigt |
+| Werkzeuge | Werkzeugbibliothek; Fräserschaftdurchmesser und Schneidenlänge ergänzt |
+| Planfräsen | Grundlegende Werkzeugbahnen funktionieren im bisherigen Test; Wendebogen und Rückfahrtvarianten sind prototypisch vorhanden |
+| Außen- und Innenkontur | Konturauswahl und grundlegende Berechnung vorhanden, weitere Geometrietests notwendig |
+| Taschenfräsen | Konturparallele Strategie experimentell; Bahnablauf noch nicht als korrekt bestätigt |
+| Simulation | Start/Pause/Stopp, Vor-/Zurück-Einzelschritt; 2,5D-Abtragsdarstellung optisch verbessert, kein Kollisionsnachweis |
+| Bearbeitungsbaum: Drag & Drop | **Am 29.11.2026 vom Anwender nach Windows-Update erfolgreich bestätigt.** Operationen per Maus umsortierbar, Einfügeposition markiert, Projektdatei speichert die Reihenfolge |
+| Bearbeitungsbaum beim Start | Gewünschtes Verhalten: nur Setup, keine automatisch hinzugefügten Strategien. **Nicht als vollständig implementiert oder getestet bestätigt** |
+| Strategiemenüs / Bohren | Beschlossenes Bedienkonzept: Frässtrategien und Bohren getrennt, Bohroperationen frei mit Fräsoperationen kombinierbar; **nicht als vollständig implementiert oder getestet bestätigt** |
+
+Aussagen zu **geplanter Bedienung** sind keine Nachweise für implementierte CAM-Funktionen. Die im Rust-Prototyp vorhandenen begrenzten Rechteck-Berechnungen und die lokale Windows-Konturbearbeitung sind getrennt zu betrachten.
+
+## Aktueller Bearbeitungsbaum – Anforderungen
+
+- Beim Öffnen eines neuen Projekts nur das Setup anzeigen; keine automatisch vorgegebenen Bearbeitungen.
+- Nur tatsächlich hinzugefügte Operationen im Baum anzeigen, auch mehrmals dieselbe Strategie, wenn benötigt.
+- Drag & Drop: links festhalten, auf Zielposition ziehen, loslassen; visuelle Einfügemarkierung.
+- Reihenfolge im gespeicherten Projekt und in zukünftigen berechneten Abläufen respektieren. **Die vollständige durchgängige Reihenfolge für mehrere Werkzeugbahnen, Simulation und NC-Ausgabe ist noch nicht unabhängig nachgewiesen.**
+- Setup bleibt fest. Bohren erhält einen eigenen Menüknopf, bleibt aber eine normale Operation im selben Ablauf.
+
+## Windows-Updateverfahren (vom Anwender gewünscht)
+
+1. Aktualisierungs-ZIP in **separatem** Ordner entpacken.
+2. `Update-CNC-PathForge.cmd` ausführen.
+3. Das Update findet die vorhandene Installation automatisch; **keinen Ordner manuell auswählen**.
+4. Vorherige Datei anhand SHA-256 validieren und sichern, dann Änderung anwenden und Ergebnis prüfen.
+5. Die Installation liegt im bisherigen Updateverfahren unter `%LOCALAPPDATA%\Programs\Fertigungsstudio CAM`; HTML: `Quellcode\fertigungsstudio-oberflaeche.html`.
+
+Letzte vom Anwender erfolgreich bestätigte Drag-&-Drop-Aktualisierung: `CNC-PathForge-Studio-DragDrop-Update.zip`. Details einschließlich Versionsprüfung: [Windows-Drag-&-Drop-Test](windows-dragdrop-test-2026-11-29.md).
+
+## Offene technische Arbeiten
+
+1. **Synchronisierung:** Vollständige zuletzt getestete Windows-HTML-Datei samt passender Laufzeit/Assets als eindeutig versionierten Stand auf GitHub bereitstellen; Unterschiede zum Rust-/Browser-Prototyp nachvollziehbar halten.
+2. **Reproduzierbarkeit:** Aus dem veröffentlichten Quellcode den gleichen Windows-Desktop-Teststand bauen und separat testen können.
+3. **Bearbeitungsbaum:** Leeren Anfangszustand, mehrfaches Hinzufügen derselben Strategie, getrennten Bohr-Button und die Operationenfolge über alle Verarbeitungsschritte prüfen.
+4. **CAM-Strategien:** Taschenräumung, Innen-/Außenkonturen, Ein-/Ausfahrten, Z-Ebenen, Aufmaße und Bahnübergänge anhand verschiedener CAD-Testkörper verifizieren.
+5. **Sicherheit:** Spindel- und Werkzeuggeometrie, Kollisionsräume, Spannmittel, Maschinenverfahrwege, Materialabtrag und NC-Postprozessoren validieren; derzeit keine Maschinenfreigabe.
+6. **Dokumentation:** Ältere Funktionsbeschreibungen datiert lassen und bei Freigabe einer neuen Version durch aktuelle Tests ersetzen.
+
+## Sicherheit / Lizenz
+
+Dies ist **experimentelle CAM-Entwicklung**. Weder der lokale Windows-Test noch ein GitHub-Build ist zum produktiven CNC-Betrieb freigegeben; es gibt keinen vollständigen Kollisionsnachweis und keinen freigegebenen Postprozessor. Maßgeblich für den Repository-Code sind `LICENSE` und `NOTICE`.
+
+## Weiterführende Dokumentation
+
+- [Windows-Desktopstand (historischer Snapshot vom 29.11.)](windows-stand-2026-11-29.md)
+- [Drag-&-Drop-Windows-Test vom 29.11.](windows-dragdrop-test-2026-11-29.md)
+- [Entwicklungsprotokoll 28.11.](entwicklungsstand-2026-11-28.md)
+- [Architektur](ARCHITECTURE.md)
+- [Mitarbeit](../CONTRIBUTING.md) und [Aufgaben](../TASKS.md)
