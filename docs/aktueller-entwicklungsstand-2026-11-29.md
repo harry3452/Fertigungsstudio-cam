@@ -7,13 +7,13 @@
 | Bereich | Zweck | Stand |
 | --- | --- | --- |
 | `prototype/` | Browser-/Rust-Prototyp, Module, vorhandene GitHub-Actions-Checks | Eigenständiger, nicht mit der Windows-Installation identischer Entwicklungszweig |
-| `windows/CNC-PathForge-Studio.html` | Am 29.11. auf GitHub gesicherter Windows-HTML-Snapshot | **Nicht als identisch mit der neuesten lokal getesteten Windows-Datei bestätigt** |
+| `windows/CNC-PathForge-Studio.html` | Vollständige Desktop-HTML aus dem zuletzt bestätigten Windows-Simulationsupdate | **Bytegenau synchronisiert**, Git-Blob `2f5f0273919def573261c94baa76e18bbdcaf9f9`, SHA-256 `a85637c18bdf83c333857e1e04b2713fca7265576d9dc811782a76022a650213` |
 | `windows/assets/` | Grafiken, Startbild, Icons | Auf GitHub vorhanden |
 | `windows/dragdrop-operation-tree.js` | Nachtrag zur getesteten Drag-&-Drop-Funktion | Quelltext vorhanden |
 | `windows/apply-dragdrop-update.cjs` | Prüfsummenabhängige Rekonstruktion aus passendem Windows-Ausgangsstand | Kein allgemeiner Windows-Build |
 | `docs/` | Entwicklung, Bedienung, bekannte Grenzen, Einzeltests | Dieses Dokument ist der aktuelle Einstieg |
 
-**Wichtig:** Der GitHub-Actions-Workflow `.github/workflows/rust.yml` bietet das Artefakt `Fertigungsstudio-CAM-Windows-Test` an. Das ist ein **separater Rust-Vorschau-Build**, nicht automatisch die identische Windows-Desktopinstallation des Anwenders. Einen vollständig reproduzierbaren Build oder ein öffentliches Windows-Release mit *allen* zuletzt getesteten Desktopfunktionen kann die vorliegende Synchronisierung noch nicht belegen.
+**Wichtig:** Der GitHub-Actions-Workflow `.github/workflows/rust.yml` bietet das Artefakt `Fertigungsstudio-CAM-Windows-Test` an. Das ist ein **separater Rust-Vorschau-Build**, nicht automatisch die identische Windows-Desktopinstallation des Anwenders. Die vollständige HTML-Oberfläche ist jetzt mit GitHub bytegenau abgeglichen. Einen vollständig reproduzierbaren Installer-/Laufzeit-Build oder ein öffentliches Windows-Release mit *allen* zuletzt getesteten Desktopfunktionen kann dies allein noch nicht belegen.
 
 ## Zuletzt in der Windows-Installation ausprobiert oder bestätigt
 
@@ -60,7 +60,7 @@ Zuvor bestätigte Drag-&-Drop-Aktualisierung: `CNC-PathForge-Studio-DragDrop-Upd
 
 ## Offene technische Arbeiten
 
-1. **Synchronisierung:** Vollständige zuletzt getestete Windows-HTML-Datei samt passender Laufzeit/Assets als eindeutig versionierten Stand auf GitHub bereitstellen; Unterschiede zum Rust-/Browser-Prototyp nachvollziehbar halten.
+1. **Synchronisierung:** Die zuletzt getestete Windows-HTML ist jetzt bytegenau auf GitHub. Passende Laufzeitdateien, Installer und Assets noch als vollständige verteilbare Version abgleichen; Unterschiede zum Rust-/Browser-Prototyp nachvollziehbar halten.
 2. **Reproduzierbarkeit:** Aus dem veröffentlichten Quellcode den gleichen Windows-Desktop-Teststand bauen und separat testen können.
 3. **Bearbeitungsbaum:** Leeren Anfangszustand, mehrfaches Hinzufügen derselben Strategie und getrennten Bohr-Button prüfen; Zusammenstellung der Simulationsbahnen wurde lokal bestätigt, nicht aber Maschinen- oder NC-Ausgabe.
 4. **CAM-Strategien:** Taschenräumung, Innen-/Außenkonturen, Ein-/Ausfahrten, Z-Ebenen, Aufmaße und Bahnübergänge anhand verschiedener CAD-Testkörper verifizieren.
