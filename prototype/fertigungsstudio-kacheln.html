@@ -1181,15 +1181,24 @@ const css=document.createElement('style');css.textContent=`
 #studioMaterialStats{padding:9px 13px;font:12px Segoe UI,sans-serif;border-top:1px solid #47606b;min-height:34px}
 #studioMaterialError{color:#ffb5ad}
 .studio-material-legend{display:flex;gap:10px;align-items:center;font-size:11px;color:#bcd2dc}
-.studio-material-swatches{display:inline-block;width:78px;height:9px;background:linear-gradient(90deg,#829eac,#c6d3d9)}
+.studio-material-swatches{display:inline-block;width:78px;height:9px;background:linear-gradient(90deg,#657f8e,#e4ecf0);border-radius:8px;box-shadow:inset 0 0 0 1px #ffffff25}
+#studioMaterialPanel{background:#101d27}
+.studio-material-options{border-bottom-color:#2b4655;background:linear-gradient(180deg,#192e3c,#142633);padding:10px 15px}
+.studio-material-options select{background:#203745;border:1px solid #4b6471;color:#eaf2f5}
+.studio-material-options select:focus-visible{outline:2px solid #6ccbb5;outline-offset:2px}
+.studio-material-stage{background:radial-gradient(ellipse 90% 80% at 52% 40%,#304858 0%,#1c3141 56%,#0b1925 100%)}
+.studio-material-stage:after{content:'';pointer-events:none;position:absolute;inset:0;box-shadow:inset 0 0 95px #07111a58}
+#studioMaterialStats{border-top-color:#294555;color:#cfdee5;background:#142633;font-variant-numeric:tabular-nums}
+.studio-material-caption{background:#102330c9;border:1px solid #5572806b;box-shadow:0 6px 22px #07101b55;color:#d9e8ee;backdrop-filter:blur(7px)}
 `;document.head.appendChild(css);
 const btn=document.createElement('button');btn.id='studioViewMaterial';btn.type='button';btn.textContent='Materialabtrag';bar.insertBefore(btn,$('studioDepthFilter')?.closest('label')||$('studioPathSummary'));
 const panel=document.createElement('section');panel.id='studioMaterialPanel';panel.hidden=true;panel.setAttribute('aria-label','Simulierter Materialabtrag mit Restmaterialkarte');
 panel.innerHTML=`<div class="studio-material-options">
 <label>Ansicht <select id="studioMaterialCamera"><option value="iso">Isometrisch</option><option value="top">Draufsicht</option></select></label>
-<label>Qualität <select id="studioMaterialResolution"><option value="80">Schnell</option><option value="140" selected>Normal</option><option value="180">Hoch</option></select></label>
-<span class="studio-material-legend"><span class="studio-material-swatches"></span> Metalloptik · echte Restmaterialhöhe</span>
-</div><div class="studio-material-stage"><canvas id="studioMaterialCanvas" aria-label="Berechnetes verbleibendes Material"></canvas><div class="studio-material-caption">2,5D-Materialsimulation · schattierte Darstellung · keine Kollisionsprüfung</div></div><div id="studioMaterialStats" role="status">Materialabtrag noch nicht berechnet.</div>`;
+<label>Qualität <select id="studioMaterialResolution"><option value="80">Schnell</option><option value="140">Normal</option><option value="180" selected>Hoch</option></select></label>
+<label>Material <select id="studioMaterialFinish"><option value="aluminium">Aluminium</option><option value="graphit">Graphit</option><option value="technisch">Technisch</option></select></label>
+<span class="studio-material-legend"><span class="studio-material-swatches"></span> Glatte Flächen · reale Rasterhöhe</span>
+</div><div class="studio-material-stage"><canvas id="studioMaterialCanvas" aria-label="Berechnetes verbleibendes Material"></canvas><div class="studio-material-caption">2,5D-Restmaterial · optische Darstellung, keine Kollisionsprüfung</div></div><div id="studioMaterialStats" role="status">Materialabtrag noch nicht berechnet.</div>`;
 scene.insertBefore(panel,$('studioSim'));
 const canvas=$('studioMaterialCanvas'),ctx=canvas.getContext('2d');
 // Separate WebGL canvas: the original 2D renderer remains available as fallback.
@@ -1260,22 +1269,44 @@ function createPolishedRenderer(surface){
  precision highp float;
  in vec3 vNormal;
  in vec3 vPosition;
- in float vCut;
- out vec4 fragColor;
- void main(){
-  vec3 n=normalize(vNormal);
-  vec3 light=normalize(vec3(-0.48,-0.58,0.94));
-  float diffuse=max(0.0,dot(n,light));
-  float brightness=0.65+0.35*diffuse;
-  vec3 untouched=vec3(0.76,0.81,0.84);
-  vec3 machined=vec3(0.56,0.69,0.75);
-  vec3 metal=mix(untouched,machined,min(vCut*3.0,0.72));
-  if(n.z<0.5) metal=mix(metal,vec3(0.39,0.51,0.59),0.40);
-  // Restrained directional highlights; no artificial grid or triangle outlines.
-  float gloss=pow(max(0.0,dot(reflect(-light,n),normalize(vec3(0.35,0.48,1.0)))),24.0);
-  float ambient=0.96+0.035*sin(vPosition.x*0.085+vPosition.y*0.055);
-  fragColor=vec4(metal*brightness*ambient+vec3(0.075)*gloss,1.0);
- }`;
+  in float vCut;
+  uniform float uFinish;
+  uniform vec2 uViewport;
+  out vec4 fragColor;
+  void main(){
+   vec3 n=normalize(vNormal);
+   float flatness=clamp(n.z,0.0,1.0);
+   float machined=step(0.00005,vCut);
+   // Studio-style key, fill and rim lighting. The actual rest-material
+   // geometry is unchanged; only the optical material response differs.
+   vec3 key=normalize(vec3(-0.46,-0.58,0.91));
+   vec3 fill=normalize(vec3(0.81,0.29,0.62));
+   vec3 rim=normalize(vec3(0.20,0.80,0.72));
+   float kd=max(dot(n,key),0.0);
+   float fd=max(dot(n,fill),0.0);
+   float rd=max(dot(n,rim),0.0);
+   vec3 stock=vec3(0.76,0.81,0.85);
+   vec3 milled=vec3(0.61,0.70,0.76);
+   if(uFinish>0.5&&uFinish<1.5){stock=vec3(0.43,0.50,0.56);milled=vec3(0.29,0.39,0.46);}
+   if(uFinish>1.5){stock=vec3(0.77,0.82,0.85);milled=vec3(0.54,0.73,0.79);}
+   vec3 base=mix(stock,milled,machined);
+   // Darker pocket walls are easier to distinguish from the floor.
+   base*=mix(0.83,1.0,flatness);
+   float illumination=0.52+0.36*kd+0.14*fd;
+   float edgeLight=0.10*pow(rd,4.0);
+   vec3 viewDirection=normalize(vec3(0.42,0.56,1.35));
+   vec3 halfVector=normalize(key+viewDirection);
+   float gloss=pow(max(dot(n,halfVector),0.0),52.0);
+   float brushed=0.985+0.015*sin(vPosition.x*0.27+vPosition.y*0.065);
+   float specular=(uFinish>1.5)?0.035:0.095;
+   vec3 color=base*illumination*brushed+vec3(specular*gloss+edgeLight);
+   // Filmic shoulder: prevent harsh overbright metal on light surfaces.
+   color=color/(vec3(1.0)+0.14*color);
+   // Very subtle local vignette, no edges, tiles or mesh-wire overlay.
+   vec2 uv=gl_FragCoord.xy/max(uViewport,vec2(1.0));
+   float falloff=1.0-0.045*dot(uv-vec2(0.5),uv-vec2(0.5));
+   fragColor=vec4(pow(clamp(color*falloff,0.0,1.0),vec3(0.92)),1.0);
+  }`;
  function shader(type,code){const s=gl.createShader(type);gl.shaderSource(s,code);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){gl.deleteShader(s);throw Error('Shaderfehler');}return s;}
  let program;
  try{program=gl.createProgram();const vs=shader(gl.VERTEX_SHADER,vertex),fs=shader(gl.FRAGMENT_SHADER,fragment);gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('Shaderverknuepfung');}
@@ -1285,7 +1316,8 @@ function createPolishedRenderer(surface){
  gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);
  gl.bindVertexArray(null);
  const boundsLoc=gl.getUniformLocation(program,'uBounds'),depthLoc=gl.getUniformLocation(program,'uDepth');
- const modeLoc=gl.getUniformLocation(program,'uMode'),topLoc=gl.getUniformLocation(program,'uTop'),bottomLoc=gl.getUniformLocation(program,'uBottom');
+  const modeLoc=gl.getUniformLocation(program,'uMode'),topLoc=gl.getUniformLocation(program,'uTop'),bottomLoc=gl.getUniformLocation(program,'uBottom');
+  const finishLoc=gl.getUniformLocation(program,'uFinish'),viewportLoc=gl.getUniformLocation(program,'uViewport');
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
  // Greedy merging on coplanar heights removes the tiled surface completely.
  function mesh(sim){
@@ -1322,7 +1354,7 @@ function createPolishedRenderer(surface){
  function draw(sim,w,h,ratio,camera){
   surface.width=Math.round(w*ratio);surface.height=Math.round(h*ratio);
   gl.viewport(0,0,surface.width,surface.height);
-  gl.clearColor(0.075,0.13,0.18,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   gl.clearColor(0.085,0.145,0.19,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   const vertices=mesh(sim);
   gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.DYNAMIC_DRAW);
   const corners=[];
@@ -1341,7 +1373,10 @@ function createPolishedRenderer(surface){
   if(d1-d0<0.0001)d1=d0+1;
   gl.useProgram(program);
   gl.uniform4f(boundsLoc,l,r,u,b);gl.uniform2f(depthLoc,d0-1,d1+1);
-  gl.uniform1f(modeLoc,camera==='top'?1:0);gl.uniform1f(topLoc,sim.top);gl.uniform1f(bottomLoc,sim.bottom);
+   gl.uniform1f(modeLoc,camera==='top'?1:0);gl.uniform1f(topLoc,sim.top);gl.uniform1f(bottomLoc,sim.bottom);
+   const finish=$('studioMaterialFinish')?.value||'aluminium';
+   gl.uniform1f(finishLoc,finish==='graphit'?1:finish==='technisch'?2:0);
+   gl.uniform2f(viewportLoc,surface.width,surface.height);
   gl.bindVertexArray(vao);gl.drawArrays(gl.TRIANGLES,0,vertices.length/6);gl.bindVertexArray(null);
   return vertices.length/18;
  }
@@ -1410,7 +1445,8 @@ pathView.onPathLoaded=function(d){load(d);setPath(d);};
 pathView.onPathCleared=function(){clear();unload();};
 btn.hidden=true;btn.onclick=()=>setMode('material');
 for(const id of ['studioView2D','studioView3D'])$(id)?.addEventListener('click',()=>{mode='other';panel.hidden=true;btn.setAttribute('aria-pressed','false');});
-$('studioMaterialCamera').addEventListener('change',e=>{camera=e.target.value;render();});
+ $('studioMaterialCamera').addEventListener('change',e=>{camera=e.target.value;render();});
+ $('studioMaterialFinish').addEventListener('change',render);
 $('studioMaterialResolution').addEventListener('change',()=>{try{resetModel();btn.disabled=false;render();}catch(e){$('studioMaterialStats').textContent=e.message;}});
 $('studioProgress')?.addEventListener('input',()=>{if(mode==='material')render();});
 document.addEventListener('fertigungsstudio:simulation-position-changed',()=>{if(mode==='material')render();});
