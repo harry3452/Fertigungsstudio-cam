@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+**Updated test status:** Initial positive feedback is provisional. The user reports further problems; detailed testing and reproduction information are pending. Not finally accepted.
+
 **Current confirmed update (30 November 2026):** Part-setup Z-edge orientation, expanded model picking and corrected STEP edge extraction work according to the user. Rotation/rendering continue after picking. [Details and tests](docs/windows-step-auswahl-2026-11-30.en.md). Earlier pending/failure notes for these intermediate updates below are historical.
 
 [English documentation index](docs/README.en.md) · [Current Windows status](docs/aktueller-entwicklungsstand-2026-11-29.en.md) · [Tasks](TASKS.en.md)
