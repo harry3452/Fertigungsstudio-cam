@@ -1,5 +1,7 @@
 # CNC PathForge Studio: current development status
 
+**30 November 2026, user-confirmed follow-up:** Part-setup Z orientation and expanded picking with corrected STEP edge extraction. Current HTML SHA256 b1bc4a88256da79a51e43974fb20a03334888ccf769fa3ae1f6a70e09c7890b4. [Details](windows-step-auswahl-2026-11-30.en.md). Older version identifiers below describe previous builds; target-face issue #22 and SpacePilot #21 remain open.
+
 Updated 29 November 2026. Latest confirmed Windows code is commit 465c6b3: distance/feed-based playback with the revised 1-10 x display scale. Current bundled HTML SHA-256: 32726536f3038fb6cb574cd6dafb52cb70094bec88d4069ee69cb0db96813010. Historical hashes in older reports identify their respective snapshots, not the current application.
 
 ## Source layout and builds

@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+**Current confirmed update (30 November 2026):** Part-setup Z-edge orientation, expanded model picking and corrected STEP edge extraction work according to the user. Rotation/rendering continue after picking. [Details and tests](docs/windows-step-auswahl-2026-11-30.en.md). Earlier pending/failure notes for these intermediate updates below are historical.
+
 [English documentation index](docs/README.en.md) · [Current Windows status](docs/aktueller-entwicklungsstand-2026-11-29.en.md) · [Tasks](TASKS.en.md)
 
 **Playback confirmed by the user:** Distance/feed-based motion and speed selection work. [Validation record (English)](docs/windows-simulation-tempo-2026-11-29.en.md). The revised scale is confirmed in 465c6b3: previous 10 × = new displayed 1 ×, with intermediate steps up to 10 ×. Target-face selection and SpacePilot remain open.
@@ -131,3 +133,17 @@ The Windows 2.5D material-removal simulation in `windows/CNC-PathForge-Studio.ht
 
 
 Playback scale confirmed by the user on 29 November 2026: previous 10 x = new 1 x, intermediate steps up to 10 x. Default and minimum 1 x; selection persists.
+
+
+Part-setup Z edge orientation prepared; user validation pending. [Details](docs/windows-teilsetup-z-kante-2026-11-30.en.md).
+
+
+Expanded model picking and clearer edges prepared following user feedback; user validation pending. [Details](docs/windows-modellauswahl-2026-11-30.en.md).
+
+
+Previous expanded-picking update failed the user test. Corrected start/empty-candidate behavior prepared; user validation pending. [Report](docs/windows-modellauswahl-fix-2026-11-30.en.md).
+
+Model-picking FIX still fails for the user: no edges and subsequent navigation failure. Specific model file and mouse button requested for reproduction; unresolved.
+
+
+STEP picking/render-loop failure reproduced and corrected; real screen-click and redraw tests pass on both reported local STEP parts. User confirmation pending. [Details](docs/windows-step-auswahl-2026-11-30.en.md).

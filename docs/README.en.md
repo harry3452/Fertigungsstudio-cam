@@ -31,3 +31,14 @@ Existing English technical references:
 - [First contour, pocket and drilling calculation](milling-operations.md)
 - [Multilingual interface requirements](multilingual.md)
 - [Facing planner performance](performance.md)
+
+- [Part setup: select an edge as Z (user validation pending)](windows-teilsetup-z-kante-2026-11-30.en.md)
+
+
+- [Expanded model picking](windows-modellauswahl-2026-11-30.en.md)
+
+
+- [Model-picking start fix (user test pending)](windows-modellauswahl-fix-2026-11-30.en.md)
+
+
+- [STEP picking and frozen-view correction](windows-step-auswahl-2026-11-30.en.md)

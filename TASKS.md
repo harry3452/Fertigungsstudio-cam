@@ -58,3 +58,5 @@ The user's existing Mach4 post is deferred; it is not bundled or assumed compati
 
 Contributors can work on independent tasks in parallel after agreeing on contracts.
 There are no schedule estimates yet; avoid recruiting against promised dates.
+
+- 30.11.2026: Teilsetup-Z-Ausrichtung und grosse Auswahl mit STEP-Kantenauswertung vom Anwender bestaetigt. [Nachweis](docs/windows-step-auswahl-2026-11-30.md). Das schliesst #22 (Ziel-Flaechen) nicht.

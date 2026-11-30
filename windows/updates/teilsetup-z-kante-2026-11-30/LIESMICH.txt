@@ -1,0 +1,7 @@
+CNC PathForge Studio - Teilsetup Z-Kante
+Programm schliessen, ZIP entpacken, Update-starten.cmd ausfuehren.
+Setup > Rohteil und Material > Z - Kante waehlen: gerade 3D-Kante anklicken.
+Auswahl uebernimmt die Ausrichtung direkt. Z umkehren wechselt die Richtung.
+Rohteil wird mit bestehenden Randabstaenden angepasst. Nullpunkt: X0/Y0/Rohteil oben.
+Konturen neu waehlen und Bahnen neu berechnen. Originalmodell bleibt erhalten.
+Entwicklertests bestanden; Benutzertest offen. Siehe README.en.txt fuer Englisch.

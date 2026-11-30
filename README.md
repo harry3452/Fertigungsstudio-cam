@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+**Aktuell bestaetigt (30.11.2026):** Z-Kante im Teilsetup, grosse Modellauswahl und korrigierte STEP-Kantenauswahl funktionieren laut Anwender. Rechtsziehen und Darstellung bleiben nach Auswahl erhalten. [Details und Tests](docs/windows-step-auswahl-2026-11-30.md). Fruehere Meldungen zu diesen Update-Zwischenstaenden weiter unten sind historisch.
+
 [Dokumentation: Deutsch/Englisch](docs/README.en.md) · [Aufgaben auf Englisch](TASKS.en.md)
 
 **Simulation bestätigt:** Gleichmäßige Bewegung nach Weg und Vorschub sowie Tempoauswahl funktionieren beim Anwender. [Testnachweis](docs/windows-simulation-tempo-2026-11-29.md). Die Folgeskala ist ebenfalls bestätigt (465c6b3): bisherige 10 × = neue 1 ×, mit Zwischenstufen bis 10 ×. Ebenenauswahl und SpacePilot bleiben offen.
@@ -175,3 +177,17 @@ Die vom Anwender unter Windows getestete Verbesserung der 2,5D-Rastersimulation 
 
 
 Temposkala am 29.11.2026 vom Benutzer bestaetigt: bisherige 10 x = neue 1 x; Zwischenstufen bis 10 x. Standard und Minimum 1 x, Auswahl wird gespeichert.
+
+
+Teilsetup Z-Kantenausrichtung vorbereitet, Benutzertest offen. [Details](docs/windows-teilsetup-z-kante-2026-11-30.md).
+
+
+Große Modellauswahl und deutlichere Kanten vorbereitet; nach Anwenderkritik am ersten Z-Update ist die Folgeprüfung offen. [Details](docs/windows-modellauswahl-2026-11-30.md).
+
+
+Auswahl-Folgeupdate laut Anwender noch fehlerhaft. Korrigierter Start ohne sofortiges Wiederaufklappen vorbereitet; Benutzerpruefung offen. [Bericht](docs/windows-modellauswahl-fix-2026-11-30.md).
+
+Modellauswahl-FIX beim Benutzer weiterhin fehlerhaft: keine Kanten, anschliessend keine Navigation. Konkrete Modelldatei und Maustaste zur Reproduktion angefragt; nicht als behoben bestaetigt.
+
+
+STEP-Auswahlfehler und eingefrorene Ansicht an Test inv.stp reproduziert. Korrektur an beiden lokalen STEP-Teilen mit Bildschirmklick und Neuzeichnung geprueft; Benutzertest offen. [Details](docs/windows-step-auswahl-2026-11-30.md).

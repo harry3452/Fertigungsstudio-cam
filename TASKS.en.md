@@ -15,3 +15,5 @@ Existing planning: [#1 milestone scope](https://github.com/harry3452/Fertigungss
 Start with [current development status](docs/aktueller-entwicklungsstand-2026-11-29.en.md). windows/CNC-PathForge-Studio.html is the leading desktop source; prototype/ and its CI artifacts are separate older work. Reports, shareable fixtures, device tests, reviews and translations help as well as patches. Do not publish private customer/device data unnecessary for reproduction.
 
 The original planning table remains in [TASKS.md](TASKS.md), already in English. It describes proposed scope/dependencies, not present feature claims or delivery dates. Agree on contracts before parallel contributor work. The existing private Mach4 post is deferred, not bundled or assumed compatible. [Contributing](CONTRIBUTING.md).
+
+- 30 November 2026: part-setup Z orientation, expanded picking and STEP edge correction confirmed by the user. [Evidence](docs/windows-step-auswahl-2026-11-30.en.md). Target-face issue #22 remains separate and open.

@@ -1,0 +1,7 @@
+CNC PathForge Studio - Modellauswahl FIX
+Programm schliessen, ZIP entpacken, Update-starten.cmd ausfuehren.
+Setup > Rohteil und Material > Z - Kante waehlen.
+Setup bleibt geschlossen und die grosse Modellansicht offen, auch ohne erkannte Kante.
+Nur Auswahl oder Abbrechen oeffnet das Setup wieder.
+Zusaetzlich gerade STEP-Kantenringe beruecksichtigt.
+Entwicklertest bestanden; Pruefung am Anwenderteil offen.

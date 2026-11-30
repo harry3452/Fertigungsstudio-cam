@@ -1,0 +1,7 @@
+CNC PathForge Studio - Grosse Modellauswahl
+Programm schliessen, ZIP entpacken, Update-starten.cmd starten.
+Bei Z-Kanten-, Kontur- oder Flaechenauswahl wird der Modellbereich gross.
+Setup und Bearbeitungsleiste klappen zu; nach Auswahl oder Abbrechen wieder auf.
+Waehlbare Kanten hellblau mit dunklem Rand, angefahrene Kante gelb.
+Kleine Setup-Vorschau zeichnet alle Dreiecke. Z-Kanten-Update enthalten.
+Entwicklertests bestanden; Benutzertest offen.
