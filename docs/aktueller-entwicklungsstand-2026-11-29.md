@@ -1,5 +1,8 @@
 # Fertigungsstudio CAM / CNC PathForge Studio – Entwicklungsstand 29.11.2026
 
+**Aktueller Teststatus:** Nur vorlaeufig positiv; weitere vom Anwender gemeldete Probleme noch nicht beschrieben/reproduziert. Keine abschliessende Funktionsbestaetigung.
+
+
 **Nachtrag 30.11.2026, vom Anwender bestaetigt:** Teilsetup Z-Ausrichtung und grosse Modellauswahl mit korrigierter STEP-Kantenauswertung. Aktuelle HTML SHA256 b1bc4a88256da79a51e43974fb20a03334888ccf769fa3ae1f6a70e09c7890b4. [Details](windows-step-auswahl-2026-11-30.md). Aeltere Versionsangaben unten beschreiben vorherige Staende; STEP-Zielflaechen (#22) und SpacePilot (#21) bleiben offen.
 
 **Aktuell bestätigt: 465c6b3, Simulation mit neuer Temposkala.** Bisher 10 x = neue 1 x. Aktuelle HTML SHA-256: `32726536f3038fb6cb574cd6dafb52cb70094bec88d4069ee69cb0db96813010`. Nachfolgende ältere Versionsangaben sind historische Zwischenstände. [English current status](aktueller-entwicklungsstand-2026-11-29.en.md).

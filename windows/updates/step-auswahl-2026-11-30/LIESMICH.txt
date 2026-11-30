@@ -4,4 +4,4 @@ STEP neu laden. Setup > Rohteil und Material > Z - Kante waehlen.
 Gerade Kante links anklicken; rechts ziehen dreht, Mausrad zoomt.
 Behebt STEP-Datenfehler, der Kantenauswahl und weitere Neuzeichnung unterbrach.
 An Test inv.stp und testteil.step mit echtem Bildschirmklick und Rechtsziehen geprueft.
-Vom Anwender am 30.11.2026 als funktionierend bestaetigt.
+Nur vorlaeufig positiver Test am 30.11.2026; Anwender meldet weitere Probleme. Gruendlicher Praxistest offen.
