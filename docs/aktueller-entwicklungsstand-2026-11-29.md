@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM / CNC PathForge Studio – Entwicklungsstand 29.11.2026
 
+**01.12.2026 bestaetigt:** Setup ohne Miniaturen direkt am Modell, inklusive freier Nullpunktauswahl. [Details](windows-teilsetup-direkt-2026-12-01.md).
+
 **Nachtrag 01.12.2026: Sprachwahl bestaetigt.** Deutsch/English/Wie Windows in Einstellungen funktioniert laut Anwender. 611 Katalogschluessel; seltene Altmeldungen ggf. noch deutsch. [Details](windows-sprache-2026-12-01.md). Aktuelle HTML SHA256 c42a299bef9c888aa455d1e488c40f2b6f691a735375827431eb351e2a9bc2cd. Offene Z-/Auswahl-Praxistests bleiben separat.
 
 **Aktueller Teststatus:** Nur vorlaeufig positiv; weitere vom Anwender gemeldete Probleme noch nicht beschrieben/reproduziert. Keine abschliessende Funktionsbestaetigung.

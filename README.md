@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+Setup jetzt ohne kleine Vorschauen direkt am grossen Modell; vom Benutzer bestätigt. [Details](docs/windows-teilsetup-direkt-2026-12-01.md).
+
 **Windows installieren:** [Vollstaendiges Setup 0.3.0 Preview](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.0-preview.20261201) fuer Windows 10/11 x64, mit aktueller DE/EN-Oberflaeche, CAM und STEP. [Installations- und Testnachweis](docs/windows-installer-2026-12-01.md). Entwicklungsvorschau; bestehende Programmgrenzen bleiben.
 
 Sprachwahl Deutsch/English/Wie Windows in Einstellungen am 01.12.2026 vom Anwender bestaetigt. [Details](docs/windows-sprache-2026-12-01.md).
@@ -185,7 +187,7 @@ Die vom Anwender unter Windows getestete Verbesserung der 2,5D-Rastersimulation 
 Temposkala am 29.11.2026 vom Benutzer bestaetigt: bisherige 10 x = neue 1 x; Zwischenstufen bis 10 x. Standard und Minimum 1 x, Auswahl wird gespeichert.
 
 
-Teilsetup Z-Kantenausrichtung vorbereitet, Benutzertest offen. [Details](docs/windows-teilsetup-z-kante-2026-11-30.md).
+Teilsetup Z-Kantenausrichtung vorbereitet, vom Benutzer bestätigt. [Details](docs/windows-teilsetup-z-kante-2026-11-30.md).
 
 
 Große Modellauswahl und deutlichere Kanten vorbereitet; nach Anwenderkritik am ersten Z-Update ist die Folgeprüfung offen. [Details](docs/windows-modellauswahl-2026-11-30.md).
@@ -196,4 +198,4 @@ Auswahl-Folgeupdate laut Anwender noch fehlerhaft. Korrigierter Start ohne sofor
 Modellauswahl-FIX beim Benutzer weiterhin fehlerhaft: keine Kanten, anschliessend keine Navigation. Konkrete Modelldatei und Maustaste zur Reproduktion angefragt; nicht als behoben bestaetigt.
 
 
-STEP-Auswahlfehler und eingefrorene Ansicht an Test inv.stp reproduziert. Korrektur an beiden lokalen STEP-Teilen mit Bildschirmklick und Neuzeichnung geprueft; Benutzertest offen. [Details](docs/windows-step-auswahl-2026-11-30.md).
+STEP-Auswahlfehler und eingefrorene Ansicht an Test inv.stp reproduziert. Korrektur an beiden lokalen STEP-Teilen mit Bildschirmklick und Neuzeichnung geprueft; vom Benutzer bestätigt. [Details](docs/windows-step-auswahl-2026-11-30.md).

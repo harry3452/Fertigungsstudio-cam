@@ -609,5 +609,8 @@
   "ui.this_function_is_not_implemented_yet": "Diese Funktion ist noch nicht implementiert.",
   "ui.not_implemented_yet": "Noch nicht implementiert.",
   "ui.parameter_is_not_implemented_yet": "{operation} ist noch nicht implementiert.",
-  "ui.parameter_not_implemented_yet": "{operation}: noch nicht implementiert."
+  "ui.parameter_not_implemented_yet": "{operation}: noch nicht implementiert.",
+  "ui.part_setup_heading": "TEILSETUP",
+  "ui.pick_origin_on_model": "Nullpunkt am Modell wählen",
+  "ui.pick_origin_main_hint": "Nullpunkt direkt am großen Modell oder Rohteil wählen."
 }

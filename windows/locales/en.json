@@ -609,5 +609,8 @@
   "ui.this_function_is_not_implemented_yet": "This function is not implemented yet.",
   "ui.not_implemented_yet": "Not implemented yet.",
   "ui.parameter_is_not_implemented_yet": "{operation} is not implemented yet.",
-  "ui.parameter_not_implemented_yet": "{operation}: not implemented yet."
+  "ui.parameter_not_implemented_yet": "{operation}: not implemented yet.",
+  "ui.part_setup_heading": "PART SETUP",
+  "ui.pick_origin_on_model": "Pick work origin on model",
+  "ui.pick_origin_main_hint": "Pick the work origin directly on the main model or stock."
 }

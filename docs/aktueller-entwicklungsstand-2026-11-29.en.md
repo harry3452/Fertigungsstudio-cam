@@ -1,5 +1,7 @@
 # CNC PathForge Studio: current development status
 
+**Confirmed 1 December 2026:** direct model setup without miniatures, including free work-origin picking. [Details](windows-teilsetup-direkt-2026-12-01.en.md).
+
 **1 December 2026: language settings confirmed.** German/English/Follow Windows works according to the user. 611 catalog keys; rare legacy messages may remain German. [Details](windows-sprache-2026-12-01.en.md). Current HTML SHA256 c42a299bef9c888aa455d1e488c40f2b6f691a735375827431eb351e2a9bc2cd. Earlier provisional Z/picking tests remain separate.
 
 **Current test status:** Initial feedback is provisional; additional user-reported problems await detailed reproduction. Not finally accepted.

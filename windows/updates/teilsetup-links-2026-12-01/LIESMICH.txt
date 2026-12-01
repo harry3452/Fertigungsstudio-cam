@@ -1,0 +1,10 @@
+CNC PathForge Studio - Teilsetup links und XYZ-Vorschau
+Programm schliessen, ZIP vollstaendig entpacken und Update-starten.cmd starten.
+Setup, Rohteil/Material und Nullpunkt oeffnen jetzt links wie die Strategien.
+Z-Kante waehlen: Setup bleibt offen, rechts am Modell anklicken.
+Kleine Rohteilvorschau zeigt X+ rot, Y+ gruen und Z+ blau mit Pfeilspitzen.
+Z umkehren dreht das Bauteil gegen die angezeigte positive Z-Richtung.
+Abbrechen/Esc beendet die Auswahl; Eingaben bleiben erhalten.
+Bitte Kante, Z umkehren, Rohteilvorschau und Navigation testen.
+Ausgangsstand: bestaetigtes DE/EN-Update oder Installer 0.3.0.
+Automatisiert geprueft, Anwenderbestaetigung steht aus. Kein vollstaendiger Installer.

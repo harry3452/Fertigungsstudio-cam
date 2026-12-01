@@ -1,0 +1,12 @@
+CNC PathForge Studio - Setup direkt am Modell
+Ersetzt die vorige Fassung mit kleinen Setup-Vorschauen.
+Programm schliessen, ZIP ganz entpacken, Update-starten.cmd starten.
+Setup bleibt links. Alle separaten Setup-Vorschauen entfallen.
+Rohteilmasse und Bauteillage links eingeben: Darstellung am grossen Modell.
+Z-Kante waehlen und Umkehren direkt am grossen Modell.
+Nullpunkt: Nullpunkt am Modell waehlen, dann markierten Rohteilpunkt oder Modelloberflaeche anklicken.
+X/Y/Z und Achsausrichtung werden dort angezeigt. Erst Uebernehmen speichert Rohteil- und Nullpunkteingaben.
+Z-Ausrichtung wird wie bisher sofort ins Projekt uebernommen.
+Esc bricht die aktive Auswahl ab; Setup bleibt offen.
+Ausgang: aktueller DE/EN-Stand oder voriges Teilsetup-links-Update.
+Automatisiert geprueft. Bitte auf der installierten Anwendung testen. Kein vollstaendiger Installer.

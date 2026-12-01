@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+Setup now uses the main model without miniature previews; user confirmed. [Details](docs/windows-teilsetup-direkt-2026-12-01.en.md).
+
 **Install on Windows:** [Complete 0.3.0 Preview setup](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.0-preview.20261201) for Windows 10/11 x64, with current German/English UI, CAM and STEP. [Installation/test record](docs/windows-installer-2026-12-01.en.md). Development preview; existing limitations remain.
 
 German/English/Follow Windows selection in Settings confirmed working by the user on 1 December 2026. [Details](docs/windows-sprache-2026-12-01.en.md).
@@ -141,13 +143,13 @@ The Windows 2.5D material-removal simulation in `windows/CNC-PathForge-Studio.ht
 Playback scale confirmed by the user on 29 November 2026: previous 10 x = new 1 x, intermediate steps up to 10 x. Default and minimum 1 x; selection persists.
 
 
-Part-setup Z edge orientation prepared; user validation pending. [Details](docs/windows-teilsetup-z-kante-2026-11-30.en.md).
+Part-setup Z edge orientation prepared; user confirmed. [Details](docs/windows-teilsetup-z-kante-2026-11-30.en.md).
 
 
-Expanded model picking and clearer edges prepared following user feedback; user validation pending. [Details](docs/windows-modellauswahl-2026-11-30.en.md).
+Expanded model picking and clearer edges prepared following user feedback; user confirmed. [Details](docs/windows-modellauswahl-2026-11-30.en.md).
 
 
-Previous expanded-picking update failed the user test. Corrected start/empty-candidate behavior prepared; user validation pending. [Report](docs/windows-modellauswahl-fix-2026-11-30.en.md).
+Previous expanded-picking update failed the user test. Corrected start/empty-candidate behavior prepared; user confirmed. [Report](docs/windows-modellauswahl-fix-2026-11-30.en.md).
 
 Model-picking FIX still fails for the user: no edges and subsequent navigation failure. Specific model file and mouse button requested for reproduction; unresolved.
 
