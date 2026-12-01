@@ -1,0 +1,23 @@
+﻿# Windows-Installer bauen
+
+Deutsch · [English](README.en.md)
+
+Das Setup enthaelt die aktuelle Windows-HTML, einen aus Quellcode gebauten WinForms/WebView2-Starter, den vorhandenen CAM-Dienst und die vollstaendige Python/OCP-STEP-Komponente. Es ist kein Paket des aelteren Rust-/Browser-Prototyps.
+
+## Bau und Herkunft
+
+Werkzeuge und exakte Downloads stehen in build-inputs.json. Benoetigt werden Windows x64, .NET Framework ab 4.6.2 mit C#-Compiler, Windows PowerShell, Git, Inno Setup 7.1.1, WebView2-SDK 1.0.4370.26 sowie der signierte Microsoft-Offline-Runtime-Installer. Die Ordnerstruktur und der genaue Aufruf stehen in der englischen Bauanleitung.
+
+Build-Installer.ps1 erhaelt RuntimeDir, ToolDir und einen neuen BuildRoot. Alle 877 Laufzeitdateien werden gegen runtime-lock.json geprueft. Ergebnis: gebuendelte Anwendung, BUILD-INFO.json, PAYLOAD-MANIFEST.json und Setup-EXE. RuntimeDir kann aus dem isoliert entpackten Release gewonnen werden. Keine grossen Binaerdateien oder Benutzerprofile ins Quellcode-Repository kopieren.
+
+Der Desktop-Starter und die Paketierung sind nachvollziehbar gebaut. Der komplette Neuaufbau der historischen CAM-/STEP-Executables aus ihrer gesamten Quell-/Abhaengigkeitskette bleibt Aufgabe #24; keine Behauptung eines bitidentischen Neuaufbaus.
+
+## Getrennter Test
+
+Setup mit /ISOLATEDTEST=1, /DIR zu einem geprueften leeren Testordner und den Silent-/NoIcons-Schaltern aus README.en.md starten. Der Testmodus verwendet eine andere AppId, ueberspringt Startmenue/Desktop/Programmregistrierung und installiert keine fehlende systemweite WebView2-Komponente. Er erzeugt trotzdem einen lokalen Uninstaller.
+
+Der Test windows/installer/test-desktop.cjs verwendet zufaelligen Port, unsichtbares Fenster und eigenes Browserprofil. Er prueft aktuelle Oberflaeche, Englisch, Projektwerte, CAM-Planberechnung, echten STEP-Import, Ablehnung fremder Origins und das Beenden eigener Dienste. Danach nur diese Testinstallation deinstallieren; hinzugefuegte Benutzerdateien und das getrennte Profil muessen erhalten bleiben. Die vorhandene Benutzerinstallation bleibt unangetastet.
+
+Die normale Installation uebernimmt die bisherige Desktop-Installer-Kennung und den Standardpfad. Bibliotheks-/Sprachprofil unter LocalAppData/Fertigungsstudio CAM/DesktopProfile wird bei Deinstallation behalten. Die Anwendung und das Setup sind unsigniert; Microsoft-Komponenten behalten ihre Signaturen. Die fehlende-Runtime-Installation wird mitgeliefert, aber nicht durch Entfernen der gemeinsamen Laufzeit auf dem Benutzer-PC getestet.
+
+Als Vorschau veroeffentlichen; bestehende CAM-Grenzen und offene Tests bleiben erhalten.

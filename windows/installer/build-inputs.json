@@ -1,0 +1,32 @@
+{
+  "innoVersion": "7.1.1",
+  "webView2Sdk": "1.0.4370.26",
+  "sources": {
+    "inno": "https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe",
+    "sdk": "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.4370.26/microsoft.web.webview2.1.0.4370.26.nupkg",
+    "runtime": "https://go.microsoft.com/fwlink/?linkid=2124701",
+    "occt": "https://codeload.github.com/Open-Cascade-SAS/OCCT/tar.gz/refs/tags/V7_9_3"
+  },
+  "files": [
+    {
+      "name": "innosetup-7.1.1-x64.exe",
+      "bytes": 14336568,
+      "sha256": "8a5a6711c3766a6e5fb74f280ba0e3551e719ce94538d901fdbd1f8f9920b3f0"
+    },
+    {
+      "name": "webview2.nupkg",
+      "bytes": 9829410,
+      "sha256": "1c0dacac84b70109b3fd42f90c53a0ba942abc3a87590d7a4e0ccd86e4a06cf4"
+    },
+    {
+      "name": "MicrosoftEdgeWebView2RuntimeInstallerX64.exe",
+      "bytes": 294302984,
+      "sha256": "45769d66809a9652050f8a91ab5329881b65cc4123fe7c733841deefbef91bf6"
+    },
+    {
+      "name": "third-party-sources/OCCT-7.9.3-source.tar.gz",
+      "bytes": 48586815,
+      "sha256": "5ecf094ec6b12d5413dfb851d8c3590c354058aee556e32e408bdfbf8c357d57"
+    }
+  ]
+}

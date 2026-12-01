@@ -1,0 +1,4391 @@
+{
+  "format": "pathforge-runtime-lock-v1",
+  "provenance": "Runtime snapshot previously copied from the tested local installation; no user data.",
+  "files": [
+    {
+      "path": "preview_server.exe",
+      "size": 630784,
+      "sha256": "c14ee876646fc46d017e255adca65a5ccf3cddd8157504009758cd58ddbf98e7"
+    },
+    {
+      "path": "tools/step/fst-step-import.exe",
+      "size": 4733936,
+      "sha256": "8bc8c903ab243f62fb764d82ae6ed4932ec08d3fc850b2a635f941c1b88e8430"
+    },
+    {
+      "path": "tools/step/THIRD_PARTY/OCCT-EXCEPTION.txt",
+      "size": 663,
+      "sha256": "04580a884ea6cea294402649ff7b5cbb167d47462d1340a4ed33e550db10a81b"
+    },
+    {
+      "path": "tools/step/THIRD_PARTY/OCCT-LGPL-2.1.txt",
+      "size": 26434,
+      "sha256": "e237fa56668030e928551ddd60f05df5fe957f75eab874bbd017e085ed722e7c"
+    },
+    {
+      "path": "tools/step/THIRD_PARTY/OCP-LICENSE.txt",
+      "size": 11346,
+      "sha256": "a13caea71627202ad33cc4cafafdd18e667e16716488f8d9c568127121fb89fd"
+    },
+    {
+      "path": "tools/step/THIRD_PARTY/PYTHON-DEPENDENCIES.txt",
+      "size": 382,
+      "sha256": "8c677de17ad7a8776902892e5cdb64cfd936ad83df2d75a596005c7a80ed2c1c"
+    },
+    {
+      "path": "tools/step/THIRD_PARTY/PYTHON-LICENSE.txt",
+      "size": 36874,
+      "sha256": "e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-console-l1-1-0.dll",
+      "size": 22072,
+      "sha256": "88ace577a9c51061cb7d1a36babbbefa48212fadc838ffde98fdfff60de18386"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-datetime-l1-1-0.dll",
+      "size": 22056,
+      "sha256": "1bd81dfd19204b44662510d9054852fb77c9f25c1088d647881c9b976cc16818"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-debug-l1-1-0.dll",
+      "size": 21944,
+      "sha256": "591358eb4d1531e9563ee0813e4301c552ce364c912ce684d16576eabf195dc3"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-errorhandling-l1-1-0.dll",
+      "size": 22096,
+      "sha256": "d56ce7b1cd76108ad6c137326ec694a14c99d48c3d7b0ace8c3ff4d9bcee3ce8"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-fibers-l1-1-0.dll",
+      "size": 22072,
+      "sha256": "91d249d7bc0e38ef6bcb17158b1fdc6dd8888dc086615c9b8b750b87e52a5fb3"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-fibers-l1-1-1.dll",
+      "size": 22072,
+      "sha256": "fc9d86cec621383eab636ebc87ddd3f5c19a3cb2a33d97be112c051d0b275429"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-file-l1-1-0.dll",
+      "size": 26152,
+      "sha256": "1ca895aba4e7435563a6b43e85eba67a0f8c74aa6a6a94d0fc48fa35535e2585"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-file-l1-2-0.dll",
+      "size": 22056,
+      "sha256": "4cadbc0c39da7c6722206fdcebd670abe5b8d261e7b041dd94f9397a89d1990d"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-file-l2-1-0.dll",
+      "size": 21960,
+      "sha256": "93c624b366ba16c643fc8933070a26f03b073ad0cf7f80173266d67536c61989"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-handle-l1-1-0.dll",
+      "size": 21944,
+      "sha256": "39095f59c41d76ec81bb2723d646fde4c148e7cc3402f4980d2ade95cb9c84f9"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-heap-l1-1-0.dll",
+      "size": 22072,
+      "sha256": "8f105771b236dbcb859de271f0a6822ce1cb79c36988dd42c9e3f6f55c5f7eb9"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-interlocked-l1-1-0.dll",
+      "size": 22072,
+      "sha256": "53b25e753ca785bf8b695d89dde5818a318890211dc992a89146f16658f0b606"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-kernel32-legacy-l1-1-1.dll",
+      "size": 22080,
+      "sha256": "a9b13a1cd1b8c19b0c6b4afcd5bb0dd29c0e2288231ac9e6db8510094ce68ba6"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-libraryloader-l1-1-0.dll",
+      "size": 22056,
+      "sha256": "7f39ba298b41e4963047341288cab36b6a241835ee11ba4ad70f44dacd40906c"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-localization-l1-2-0.dll",
+      "size": 22080,
+      "sha256": "6ee44dd0d8510dc024c9f7c79b1b9fa88c987b26b6beb6653ddd11751c34e5dc"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-memory-l1-1-0.dll",
+      "size": 22056,
+      "sha256": "0512a35316ec9180437f86696a84c5c06a7e4e82e050055a656e5bf9fca206f9"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-namedpipe-l1-1-0.dll",
+      "size": 22096,
+      "sha256": "c05f1fffe3b5a2738ea54ce9485cca026fb9635f982626fba1e1dcc531897273"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-processenvironment-l1-1-0.dll",
+      "size": 21968,
+      "sha256": "c4eca98c3c67b6395d5b005b00ac1eb0318b86b23aa71035a44c2b1602befba9"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-processthreads-l1-1-0.dll",
+      "size": 22096,
+      "sha256": "5ccb89e93d67bc3288d4e84649c5346e66e15e3d7cd65d989daf3f4cb584be9a"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-processthreads-l1-1-1.dll",
+      "size": 22072,
+      "sha256": "4ad565a8ba3ef0ea8ab87221ad11f83ee0bc844ce236607958406663b407333e"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-profile-l1-1-0.dll",
+      "size": 22080,
+      "sha256": "7809160932f44e59b021699f5bc68799eb7293ee1fa926d6fcca3c3445302e61"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-rtlsupport-l1-1-0.dll",
+      "size": 21960,
+      "sha256": "9dc1e91e71c7c054854bd1487cb4e6946d82c9f463430f1c4e8d1471005172b1"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-string-l1-1-0.dll",
+      "size": 22056,
+      "sha256": "60fc31d2a0c634412f529dba76af3b9bf991352877c6dae528186d3935704cfd"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-synch-l1-1-0.dll",
+      "size": 22056,
+      "sha256": "3a72b4f29f39a265d32ad12f0ce15dbf60129c840e10d84d427829ede45e78ad"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-synch-l1-2-0.dll",
+      "size": 22080,
+      "sha256": "efc1e4460984a73cf47a3def033af1c8f3b1dbc1a56cd27781d3aacf3e3330cb"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-sysinfo-l1-1-0.dll",
+      "size": 22072,
+      "sha256": "b203d862ddef1dd62bf623fc866c7f7a9c317c1c2ae30d1f52cb41f955b5698e"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-sysinfo-l1-2-0.dll",
+      "size": 22080,
+      "sha256": "2703635d835396afd0f138d7c73751afe7e33a24f4225d08c1690b0a371932c0"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-timezone-l1-1-0.dll",
+      "size": 22056,
+      "sha256": "33f4fddc181066fce06b2227bded813f95e94ed1f3d785e982c6b6b56c510c57"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-core-util-l1-1-0.dll",
+      "size": 21944,
+      "sha256": "6eda016742a6171205a387a14b3c0b331841567740376f56768f8c151724207d"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-crt-conio-l1-1-0.dll",
+      "size": 22056,
+      "sha256": "b762061b688aae679afe788904d2c9970f74a7dac98f3b42463d08f25e483d3f"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-crt-convert-l1-1-0.dll",
+      "size": 26056,
+      "sha256": "ebb2ae5535a64f65daeab8235585114fc9dd2cf1a49f5852d446250b998b6ae4"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-crt-environment-l1-1-0.dll",
+      "size": 22080,
+      "sha256": "17d63275d00bdd8670422b95bd264c532998e0a1b041079e54fce4b6b7a55819"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-crt-filesystem-l1-1-0.dll",
+      "size": 22056,
+      "sha256": "9a9e2a65a281644e368d0f272b95ba5f6b445d1c35910d06056c5ebeb77402db"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-crt-heap-l1-1-0.dll",
+      "size": 22096,
+      "sha256": "bab9ac3ec83e380ae51e4295ef3bf2c738627812d3a49d1e713661abbc8dc57a"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-crt-locale-l1-1-0.dll",
+      "size": 22080,
+      "sha256": "bd14c67ea28e21d6257ad780a37122c9b5773f69e693f5db6bffaee4d839526e"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-crt-math-l1-1-0.dll",
+      "size": 30248,
+      "sha256": "606d66d82db562ea7979179d06486a0f94d079941d26b80a1e2c49d29959df6f"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-crt-private-l1-1-0.dll",
+      "size": 75328,
+      "sha256": "1bc82bed6143d2bf1b6b08a7809f4a5e29317d6fddd338a7da3c0223522e4bbf"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-crt-process-l1-1-0.dll",
+      "size": 22096,
+      "sha256": "f6156b1020380ec4f0e48577ebedaaef5fb1ab1f337d8b4e72e6a33a7567a9cc"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-crt-runtime-l1-1-0.dll",
+      "size": 26152,
+      "sha256": "c5902934d026d7e15fbe9917d474f3322846a41a25e66f4b2b1f758801879f4b"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-crt-stdio-l1-1-0.dll",
+      "size": 26168,
+      "sha256": "a9c5a153d8c0286f9b41a2b1c65854ad9e6471b8755b7de87bae4470e60bcab6"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-crt-string-l1-1-0.dll",
+      "size": 26176,
+      "sha256": "25b8f83a7767211b11132775a0e27a45aa4ec8ab4e6572599f9c172ae3606b40"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-crt-time-l1-1-0.dll",
+      "size": 22096,
+      "sha256": "7c7f6393f06de11750adb09cc5698ae55cd9fb27b2e51e207286feb1b5b2b156"
+    },
+    {
+      "path": "tools/step/_internal/api-ms-win-crt-utility-l1-1-0.dll",
+      "size": 21952,
+      "sha256": "d8ba5f17b9ffcbf3aeaf3fa1da226832d2fa90f81acce0cd669464e76ce434ac"
+    },
+    {
+      "path": "tools/step/_internal/base_library.zip",
+      "size": 1443565,
+      "sha256": "0217462924033ebc67a3c363a9d4d22e50a3128061377f6afb7ecbb6578b4569"
+    },
+    {
+      "path": "tools/step/_internal/libcrypto-3.dll",
+      "size": 5191960,
+      "sha256": "05fe080eab7fc535c51e10c1bd76a2f3e6217f9c91a25034774588881c3f99de"
+    },
+    {
+      "path": "tools/step/_internal/libffi-8.dll",
+      "size": 39696,
+      "sha256": "eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a"
+    },
+    {
+      "path": "tools/step/_internal/libssl-3.dll",
+      "size": 787224,
+      "sha256": "2e9fbcd8f7fdc13a5179533239811456554f2b3aa2fb10e1b17be0df81c79006"
+    },
+    {
+      "path": "tools/step/_internal/pyexpat.pyd",
+      "size": 199448,
+      "sha256": "c7c7564f7f874fb660a46384980a2cf28bc3e245ca83628a197ccf861eab5560"
+    },
+    {
+      "path": "tools/step/_internal/python311.dll",
+      "size": 5800216,
+      "sha256": "0817a2a657a24c0d5fbb60df56960f42fc66b3039d522ec952dab83e2d869364"
+    },
+    {
+      "path": "tools/step/_internal/select.pyd",
+      "size": 30488,
+      "sha256": "bae0974390945520eb99ab32486c6a964691f8f4a028ac408d98fa8fb0db7d90"
+    },
+    {
+      "path": "tools/step/_internal/ucrtbase.dll",
+      "size": 1361448,
+      "sha256": "2e5fb14b7bf8540278f3614a12f0226e56a7cc9e64b81cbd976c6fcf2f71cbfb"
+    },
+    {
+      "path": "tools/step/_internal/unicodedata.pyd",
+      "size": 1140504,
+      "sha256": "37c68617fa02a2cadced17ef724e2d450ef12a8a37215da789a4679fde1c5c02"
+    },
+    {
+      "path": "tools/step/_internal/VCRUNTIME140.dll",
+      "size": 119192,
+      "sha256": "4d292623516f65c80482081e62d5dadb759dc16e851de5db24c3cbb57b87db83"
+    },
+    {
+      "path": "tools/step/_internal/VCRUNTIME140_1.dll",
+      "size": 49528,
+      "sha256": "a113f192195f245f17389e6ecbed8005990bcb2476ddad33f7c4c6c86327afe5"
+    },
+    {
+      "path": "tools/step/_internal/_asyncio.pyd",
+      "size": 65304,
+      "sha256": "746bc8fa88282afe19dc60e426cc0a75bea3bd137cca06a0b57a30bd31459403"
+    },
+    {
+      "path": "tools/step/_internal/_bz2.pyd",
+      "size": 84760,
+      "sha256": "00b8ca9a338d2b47285c9e56d6d893db2a999b47216756f18439997fb80a56e3"
+    },
+    {
+      "path": "tools/step/_internal/_ctypes.pyd",
+      "size": 124696,
+      "sha256": "c148292328f0aab7863af82f54f613961e7cb95b7215f7a81cafaf45bd4c42b7"
+    },
+    {
+      "path": "tools/step/_internal/_decimal.pyd",
+      "size": 255768,
+      "sha256": "980a63f2b39cf16910f44384398e25f24482346a482addb00de42555b17d4278"
+    },
+    {
+      "path": "tools/step/_internal/_hashlib.pyd",
+      "size": 65304,
+      "sha256": "87dd0c858620287454fd6d31d52b6a48eddbb2a08e09e8b2d9fdb0b92200d766"
+    },
+    {
+      "path": "tools/step/_internal/_lzma.pyd",
+      "size": 159512,
+      "sha256": "f5e01b516c2c23035f7703e23569dec26c5616c05a929b2580ae474a5c6722c5"
+    },
+    {
+      "path": "tools/step/_internal/_multiprocessing.pyd",
+      "size": 34584,
+      "sha256": "975c1947798e3c39898c86675ca1eb68249f77361f41f172f9800275227213b9"
+    },
+    {
+      "path": "tools/step/_internal/_overlapped.pyd",
+      "size": 51480,
+      "sha256": "ca106e4dfdeafeabf9e98956d3d8d0cb73e109f1a96f1a7e35bc47dbd7c7e164"
+    },
+    {
+      "path": "tools/step/_internal/_queue.pyd",
+      "size": 32024,
+      "sha256": "3f8e7e6aa13b417acc78b63434fb1144e6319a010a9fc376c54d6e69b638fe4c"
+    },
+    {
+      "path": "tools/step/_internal/_socket.pyd",
+      "size": 79640,
+      "sha256": "a19e3c7c03ef1b5625790b1c9c42594909311ab6df540fbf43c6aa93300ab166"
+    },
+    {
+      "path": "tools/step/_internal/_ssl.pyd",
+      "size": 178456,
+      "sha256": "ba5388d6a6557d431e086734a3323621dc447f63ba299b0a815e5837cf869678"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp-7.9.3.1.1.dist-info/DELVEWHEEL",
+      "size": 5169,
+      "sha256": "08298167e3998e2236ac8fda0f9c8f373c086d6cb02468cd175c900711de56c9"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp-7.9.3.1.1.dist-info/INSTALLER",
+      "size": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp-7.9.3.1.1.dist-info/METADATA",
+      "size": 855,
+      "sha256": "bd3beda81cf82c2c6eb8453e77c519645f3c9ad6ec51c2c6b54ba8dd8ae7dae6"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp-7.9.3.1.1.dist-info/RECORD",
+      "size": 53224,
+      "sha256": "516f02d12c09a6696d1355e2b973098fd191340458d8689775ffbe9776e27714"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp-7.9.3.1.1.dist-info/REQUESTED",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp-7.9.3.1.1.dist-info/top_level.txt",
+      "size": 22,
+      "sha256": "76bd331aec0be03feef16a8905dfe1e5371ab47ceec3fe6ce27c677275e16c31"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp-7.9.3.1.1.dist-info/WHEEL",
+      "size": 101,
+      "sha256": "5c75cc289537ca8561d596a70574c9e5b0c66faee8118b45d52e9b77c6b88b32"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp-7.9.3.1.1.dist-info/WHEEL.bak",
+      "size": 100,
+      "sha256": "df39df31701a1de2211d4cdd15d688de926d00358b072d95191265d7825970be"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/deflate-0c8d7e40b4512d86969e2003a7d8bede.dll",
+      "size": 177664,
+      "sha256": "0c8d7e40b4512d86969e2003a7d8bede601cfb9bc0a2d2472056a08a769769d5"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/FreeImage-cdc93a325d5d072e5fb5e9d45cff8d2e.dll",
+      "size": 1125376,
+      "sha256": "670ad2bf7cf19d05a739bc7fc508d27205dade420375a475c0f9437096a37850"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/freetype-111bbfd18798ec20698ad64fb25a600c.dll",
+      "size": 670720,
+      "sha256": "f22aff08a7088afca5fbac8f60ff9b4f0f8ece2d09e8e7ed5f6807597f23387b"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/Iex-fae5e0881fcdc423b6db34b2e97d9dd0.dll",
+      "size": 292864,
+      "sha256": "454ff06ae67c59ebc072ca2d323cb86dc662a350027e31f880e7de0d462b630f"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/IlmThread-765b26b0caa5ec89c300feae4fd8d0e0.dll",
+      "size": 45568,
+      "sha256": "7fc67d74ea0686d8d3a48a4379766738b02e508771b288188aa789d0368a7a82"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/Imath-93e5719ce25c27e234d7d3cfef1a30c5.dll",
+      "size": 338432,
+      "sha256": "5a6f13d69d70f8342d86affed788f8ff882afc14ff4acb0ad25da6da78ae84c1"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/jpeg8-77bef8b5257987800e01806f64a189e3.dll",
+      "size": 686592,
+      "sha256": "77bef8b5257987800e01806f64a189e312ba057e138356e69dc4367555bd0d93"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/lcms2-7ba64f6e0c66e90b06b6fdda7ed89f37.dll",
+      "size": 581632,
+      "sha256": "7ba64f6e0c66e90b06b6fdda7ed89f37da5988d876860d407965a87fde6b8292"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/Lerc-8e574cd1bc0b7f8e260d4530daa7446d.dll",
+      "size": 540672,
+      "sha256": "27385d40523237cf998f5c5030c2c1673e5dbb94872b44f21959175d98aee51e"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/liblzma-64eb6567bead1a5b7386bd7acd1cdd9d.dll",
+      "size": 188416,
+      "sha256": "64eb6567bead1a5b7386bd7acd1cdd9db8f9a03133eef7ae8208ae555738d680"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/libpng16-c3f4406bf6331f0eb2bdd3c3323d921a.dll",
+      "size": 198656,
+      "sha256": "10429b82f82ac04dbc0633ed61616e5c5057812e30e2a9fcb12b598b4d2fb7d5"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/libsharpyuv-c910eeed9d8f2bbf76ba6edf2e292ff7.dll",
+      "size": 25600,
+      "sha256": "c910eeed9d8f2bbf76ba6edf2e292ff7534a2674e2fb284a40514fe4e5f0a653"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/libwebp-d04c2bb4fae02ef22f9f33389e8fa295.dll",
+      "size": 383488,
+      "sha256": "6ccb85825bff74d705ee5ac491a30a6555afb69d5e2ca8aec63e73c00929a3be"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/libwebpmux-91ab52d47d455f8c682d0bb688b4702f.dll",
+      "size": 43008,
+      "sha256": "13204ad8022e8022eaab8fba417de3208f5485ba474187ce5844ab3c076d00e5"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/msvcp140-639342ea9a67c0009122238ce070a825.dll",
+      "size": 642720,
+      "sha256": "639342ea9a67c0009122238ce070a8257e2e04d367d627509fec29f8442afb42"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/OpenEXR-bf6fe40a5b675f43bf836498a2ac2d38.dll",
+      "size": 850432,
+      "sha256": "503835435d1a94b1a72aaf9c9fc37be097e3f46a8354d913110d07227cee88a7"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/OpenEXRCore-43a3d1e6dcf808d3b52c6aa1d1b3149b.dll",
+      "size": 311296,
+      "sha256": "ff9bec06b9b37952cbc4fbcf176a04ac4a36fe5d2df9131b84099b64313d2392"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/openjp2-274e6a200cd564b014389546f6472d38.dll",
+      "size": 360448,
+      "sha256": "274e6a200cd564b014389546f6472d387717dece95b7d03db5f99195bd1d6e03"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/openjph-c9b5711ab6c6a22bd06855ce333ce0ce.dll",
+      "size": 344064,
+      "sha256": "c9b5711ab6c6a22bd06855ce333ce0ce6a2f11b7c578786f79c1a84c93d43bfa"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/raw-45784079ff4d194ec274ed36f7b6b205.dll",
+      "size": 1132544,
+      "sha256": "23efe5297b755d4fedf0ddb1ce36b51fd2e6ada5409e4ac5696d91757b2dbe4a"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/tiff-36f0745325765f7bfe29a721cde40b8e.dll",
+      "size": 497152,
+      "sha256": "e143c6d3d2f6240d7259f0f8a7c28d027333e8ce731b99db377e08ab1e9228d1"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKBin-f1590d58eba920ae320e85b13c7c5b54.dll",
+      "size": 114688,
+      "sha256": "6ca281348c03e407833d1a02686aa356d05281d2ebd0e1e37fac106db4707881"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKBinL-b61ccab4d079b08eae8bf558abcea56a.dll",
+      "size": 259072,
+      "sha256": "873542c8e4898ae44a78d5cda96a193bbe67d8076a78eef725a389876b2494c8"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKBinTObj-769c1a4479f3614dc37fa9e75181b17b.dll",
+      "size": 56832,
+      "sha256": "3fbd58c4f6f5588dd3487ba0e5c87e0fb0241f93965f9dacb6713125d670a479"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKBinXCAF-4ba6e6e285d204bf6b40ad3a80d830fd.dll",
+      "size": 117760,
+      "sha256": "6cdbf593cce30004512a31920fa7c849ab3cd162d09ab4f113e010e332985b38"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKBO-921d483b9903a2e818c9f67140017b09.dll",
+      "size": 1971712,
+      "sha256": "d6a6fd4559cee6aabdfb0383bb31f9c74ddf662551757fda6494ddba9afada41"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKBool-da422ba5aadc6ebc0d56cbcaa4714757.dll",
+      "size": 3739136,
+      "sha256": "2647c173bed5a9c80d1f4323c77210bf72806b8cf2e8b5e85fb09441a3f10b06"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKBRep-fef28740e5111896147fd592c03229cd.dll",
+      "size": 925696,
+      "sha256": "4ebd061e1cbfbf3d0dc87aa92e44af6871d9ef66af8cac6e916e45a2d90b60c6"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKCAF-79eafd19310b0014e0440c006cff3b56.dll",
+      "size": 527872,
+      "sha256": "334600901127dfa130e642bc5df242cc7deff5beed6b9d5fc85a89037f47ebe9"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKCDF-e3c8c622282c0a0745467ed212f301ec.dll",
+      "size": 283136,
+      "sha256": "e8acf7edda319672bec5c187a525af0fe39a86b7c33cbdea3bd775b964ecc58f"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKDE-0510fb653f7b738330cf4dbba1145255.dll",
+      "size": 142848,
+      "sha256": "e8c604857ba9740041ef894f6b7075441df23cace4c996883ce8a7a964159420"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKDEGLTF-006db3669cede31a9b0648bebeff7a68.dll",
+      "size": 460800,
+      "sha256": "4a5834b6e2b5f1607850d15648e50c43e60fa1936a1af6a8341ffeb8ba07c9ee"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKDEIGES-a0ef5091443e06e4ed7792cc748a550e.dll",
+      "size": 3267584,
+      "sha256": "159f4821499f4b0e7e9f98b594c81d7de617d675e4e890b2689332e4e08b4501"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKDESTEP-9b6823b9594a9d9903a6d8a7fc9a085e.dll",
+      "size": 5988352,
+      "sha256": "a18b7d8550a762195a305d9779771bf155e217e1726f28fb330d03efa1427b85"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKDESTL-d0dab27cb516413e575af251a2942806.dll",
+      "size": 120320,
+      "sha256": "74f410d52959e4fafd612eeefb2c2107a9bc0f255ed59735f46eff884b464099"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKDEVRML-4851d70a6b00d3fa78ceced816182e58.dll",
+      "size": 512512,
+      "sha256": "737c3fe05bd4869c27df96cbd975fefc5ebd37c96dd864f00b6abc07c605bbe2"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKernel-4607a0dea1c1007a3378b767ed63248d.dll",
+      "size": 1742848,
+      "sha256": "b5a02f1d6a3ea703388bf6e44ae25321e6c6b5955b4e12988b822c379b09a9a1"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKExpress-1c93154fcd8c36c878bb42bf6b97fa64.dll",
+      "size": 501248,
+      "sha256": "ae4361be82a9434094d892fe35a0601722d2cd0abee5e530298033ec3d4c9cf8"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKFeat-96ab812c81594f9943a0cc8f1ba71391.dll",
+      "size": 1084416,
+      "sha256": "a771bde861732d7755eaa9b61b0b7be0fc85a71602c6837881743c04e5cc0d19"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKFillet-4da3f1ff653cdc9df59d733763735c95.dll",
+      "size": 2292224,
+      "sha256": "c0d0e5e3d010a7c96aeeeeece881d1f0cdc4be6ded705195e11d385dcdab5509"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKG2d-dca1fb80fb706a08bebd4726451c0a26.dll",
+      "size": 287744,
+      "sha256": "09ce1198f0e8836826b7c613692450bf695e9bcdbff3bb387b6a6f9156481ed3"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKG3d-76cc4d20a26247898065f98fa1f0d081.dll",
+      "size": 914432,
+      "sha256": "3191f64396e84f4f9690eeab02625c0cbda22662dc5e7858ffb0328486b9108a"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKGeomAlgo-14473d37429ddb1a72cee779071dd3d0.dll",
+      "size": 4301312,
+      "sha256": "d85f533d8ff8d3fb03a1b6beec1d99b9a83b64d0ce8161baba6ebbfa2180a578"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKGeomBase-78f2dd137fa863b9cd538172b35401cf.dll",
+      "size": 4072448,
+      "sha256": "850bccb7870258da61de537b33041c5e474715a4891d5ae3d2b25c7b8ba50849"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKHLR-1ddf988b82bcf8b711d36ad0f5b81f09.dll",
+      "size": 992256,
+      "sha256": "a459262b8bd9b1eb2d3f15162192c2b06a3cd3605208f0e64e4d781853836226"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKIVtk-1e9e792587ea5980c74d322c369c19c4.dll",
+      "size": 207872,
+      "sha256": "cab3ef284eb789baf4f59cdc4d81012662deaa0b4dabba848f6475e262742afc"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKLCAF-87af1a097ccc7a6ccfec7e343962bb36.dll",
+      "size": 694272,
+      "sha256": "0b410d9055999eb10e02f866fac9c99b991ca64868471e1eb212123d90e4071b"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKMath-adf443581afb3dce90312bc3051a4bef.dll",
+      "size": 1366528,
+      "sha256": "f962261a7d1ae6573b5687acf80166bae72b29eb6260246bac35ee1559bc5547"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKMesh-2cb6f8e30d336f0116f6f3c2d6e361b6.dll",
+      "size": 617984,
+      "sha256": "7864b4c29ed096b14dee5847825cbe91ab1819d1aa988c3b4f54f2defd271a8f"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKMeshVS-de1e7f1f21e8d1ca8dd5e98cbbfb2baf.dll",
+      "size": 306176,
+      "sha256": "430118b08fb324d7a6bd2540309a36e385fe62c529189741b1cb2888620c4a86"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKOffset-9a793a4dc572809cfb759a14bfc4e12a.dll",
+      "size": 1904128,
+      "sha256": "d94ad6c3e18147ff98abf9169ac8fec4a07459bf600e550d3f9ddc271e3bbfaf"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKOpenGl-ffcad1e8996cbff0e08022585d2fab8a.dll",
+      "size": 1337344,
+      "sha256": "005733ef2a531bb1e4ddc82b3bcbe1b1d4c7f468df373cb828c30526113c2948"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKPrim-22349bfc20fd31f59852aea8d8d271f3.dll",
+      "size": 312320,
+      "sha256": "1c647a2fb46beb150e03d0d3e946dd5d1a2377682716f321f6c89beae12254ef"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKRWMesh-737a724bc0f414d1fa1be9460c588930.dll",
+      "size": 154112,
+      "sha256": "f72468bf8921582da697f0d09d1b76099ec27999d6e8cf1e356cb49613ee2517"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKService-0944ab441f793a006107f47ff165ee6c.dll",
+      "size": 1015808,
+      "sha256": "341d16e2c8e70d074ffc3a90b4ea1fdf5cde33ebb377567beabf7030a46e0f3f"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKShHealing-7f158a3f50e4844439fc8ec718506ecd.dll",
+      "size": 2599936,
+      "sha256": "baa24dfc4a1a860a8e2510754e78f2922cd7bafedfaa7e1b8cd9f4221c269995"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKStd-eb8ed6b148df0d0f3690c10db59f167a.dll",
+      "size": 616960,
+      "sha256": "40b8787ad30fa15de455cb9327776565ef9924ba29105f3b13dbd7099d8de6ef"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKStdL-c6e81d702224e8128ec4115b6380e11d.dll",
+      "size": 235520,
+      "sha256": "a4d14038a73da5d13a3987ec4ce7add31a2ee891fce49783f19d319535275909"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKTObj-186245561f32d4e456124523b967b84b.dll",
+      "size": 217600,
+      "sha256": "1a06aa8e3679e4f6a6bddfbf8ceeaac7eaf4c729ce9e21b54f689b778debd1b5"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKTopAlgo-ec9450e6d070db33d64aaedd15efe0cd.dll",
+      "size": 2401280,
+      "sha256": "6cb9f7e3203b29bc1563bed76e9a536df5e24211c51ff495f5ec713b98a45bc7"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKV3d-61927ed4ad58efcf1aeaea41fb973281.dll",
+      "size": 2502656,
+      "sha256": "695b25f3e1efaa2a57aa8d20bd886bedb0648206a099060f71f4e0e8683e6d29"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKVCAF-bc2fd23b119bfb4f036924b0d03a2328.dll",
+      "size": 193536,
+      "sha256": "97d8978bc811835cf8527967d510edbbd5807d41af9c3f0f437d381fb46833a5"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKXCAF-2584c837f29ec39ce7dd6fdff9ff3ada.dll",
+      "size": 845824,
+      "sha256": "48fb6afbf473b87ee20ca87fef19afa11df11ecc3169bdb49d7ae437c814b75c"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKXml-10e58e527faea5ce1c1001b58c83fab4.dll",
+      "size": 171008,
+      "sha256": "e0a06bbdc2f32f05a158178db0771fe6fb0441425959592a35293b13518380d7"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKXmlL-1325b5741bed0dfdf805fd34dd40bc7e.dll",
+      "size": 344576,
+      "sha256": "a12ecab102b1e262ae59fa1354fdbc7c5fcad847505005fdd19a62363eec9ac9"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKXmlTObj-7f8290607d773273b7c58bbc3ea0c558.dll",
+      "size": 55808,
+      "sha256": "2eb6b0989f74ab9b60bc594e9a69287510eba6c48fc243e8d0878a64f33df3dc"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKXmlXCAF-1da683cbc491974f19ce901b7b0a0432.dll",
+      "size": 148480,
+      "sha256": "b793adf9c4a8cf09a85c63a2c2b152a817ee70409a5f45f94967cd4127a18add"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/TKXSBase-53e1cda9d5fce835d5a58005a6d49c86.dll",
+      "size": 1753600,
+      "sha256": "8b1d5f7f10a496c3dbe2d00936b0ba2995e58070f17896bb0ae0befbc39d449c"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/vcomp140-f96f3a14d88d8846f31f3ab38a490304.dll",
+      "size": 213072,
+      "sha256": "f96f3a14d88d8846f31f3ab38a490304ce7d6e4f70fae4304c63e59c7aea2d30"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/zlib-85c711c83f96bed93184bede15be6b5a.dll",
+      "size": 90624,
+      "sha256": "85c711c83f96bed93184bede15be6b5a3e5444df09dfffef00564107189dc722"
+    },
+    {
+      "path": "tools/step/_internal/cadquery_ocp.libs/zstd-ca228f0f33b8296d6650b4694bb38ba9.dll",
+      "size": 658432,
+      "sha256": "ca228f0f33b8296d6650b4694bb38ba9ea8796c523b6b5e0682fcc05a5edab0a"
+    },
+    {
+      "path": "tools/step/_internal/numpy/fft/_pocketfft_umath.cp311-win_amd64.pyd",
+      "size": 276480,
+      "sha256": "e22ee51c9761e8cb2e153efc321d09cb656c5573488e55167f69d6e070d22466"
+    },
+    {
+      "path": "tools/step/_internal/numpy/linalg/_umath_linalg.cp311-win_amd64.pyd",
+      "size": 112128,
+      "sha256": "8742391ee3d6dfb4a6e41418626bb45048b102e05229d424279ddefb877d9cd6"
+    },
+    {
+      "path": "tools/step/_internal/numpy/random/bit_generator.cp311-win_amd64.pyd",
+      "size": 165888,
+      "sha256": "eafa63966c1b3e34397bec8fef991dee5a7944b09058b38afd9f2de40acfd141"
+    },
+    {
+      "path": "tools/step/_internal/numpy/random/mtrand.cp311-win_amd64.pyd",
+      "size": 512512,
+      "sha256": "6f8a3d3ce835c6cd4fea9e4425b757b268ad69b0cef201a225f6cbd1b453182a"
+    },
+    {
+      "path": "tools/step/_internal/numpy/random/_bounded_integers.cp311-win_amd64.pyd",
+      "size": 220160,
+      "sha256": "418dc5293b11f83a70c63ef77c3c9ca0dc4b9f20c7fadb4625805480305ddcef"
+    },
+    {
+      "path": "tools/step/_internal/numpy/random/_common.cp311-win_amd64.pyd",
+      "size": 169984,
+      "sha256": "f2cdbaa3d3d0dd8f5b74b7b4630470d609be4e4d31f8e37f8681e6c3c5aca895"
+    },
+    {
+      "path": "tools/step/_internal/numpy/random/_generator.cp311-win_amd64.pyd",
+      "size": 608768,
+      "sha256": "91f53ff9a803213ea5fa38b73be057b448be1728b4a353586d10f08d4f2c021c"
+    },
+    {
+      "path": "tools/step/_internal/numpy/random/_mt19937.cp311-win_amd64.pyd",
+      "size": 84992,
+      "sha256": "e66de88dbf0b9a2ae67576cf2f4e7c220e10729d445403787bc8b58f4e8a6750"
+    },
+    {
+      "path": "tools/step/_internal/numpy/random/_pcg64.cp311-win_amd64.pyd",
+      "size": 96768,
+      "sha256": "16e4f9401783c502d82bce06263d98c985c841f3115d301741b22413bbbff851"
+    },
+    {
+      "path": "tools/step/_internal/numpy/random/_philox.cp311-win_amd64.pyd",
+      "size": 79872,
+      "sha256": "56c44540e500dfb820e5a75004b5cf9945a648a87d0e40d64672325dd22fa3c1"
+    },
+    {
+      "path": "tools/step/_internal/numpy/random/_sfc64.cp311-win_amd64.pyd",
+      "size": 59392,
+      "sha256": "23f03f25c5528ca51c11846bcbb5aaaee7c1c518897249865c47dca913c43863"
+    },
+    {
+      "path": "tools/step/_internal/numpy/_core/_multiarray_tests.cp311-win_amd64.pyd",
+      "size": 64512,
+      "sha256": "adf0e01de577f4ccc2a11099c817cb41c8a78b6174175356dd62e745075cfac8"
+    },
+    {
+      "path": "tools/step/_internal/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+      "size": 3703296,
+      "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/DELVEWHEEL",
+      "size": 462,
+      "sha256": "0399822db132f754a7e3ba5eac8e564e4049b30df55d53bfeba6d38b812de58d"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/entry_points.txt",
+      "size": 220,
+      "sha256": "ec26fade0c8bdac211a6c1dd003a65eb16885b925395423e93fcaa115af4052c"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/INSTALLER",
+      "size": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/METADATA",
+      "size": 6608,
+      "sha256": "b082c52ccbe3b880bae177c35171b52ed6c947f3ad71e3762f2723f60a411de0"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/RECORD",
+      "size": 129259,
+      "sha256": "ff034edc80035ea7551f5c1ca1fd1ad659d5f3a67b9dc533d515b18030a33926"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/WHEEL",
+      "size": 85,
+      "sha256": "25d2d35a173bde827e96a4c16068225689edaffbe1cf0cdba403a29ffd9bc532"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/licenses/LICENSE.txt",
+      "size": 45831,
+      "sha256": "a804dff0ead9fadc5293456410bcbfc32bf024be9c4513459663fb7b442d2341"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+      "size": 1523,
+      "sha256": "8db000e158c162e7249787852d8c69764706502ccee725c06641b31c1e95c8af"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+      "size": 2314,
+      "sha256": "19060ef465e1797d682ee0fc3081bd25ab1395e995e43d25c9d13c95d9a3cd6b"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/licenses/numpy/ma/LICENSE",
+      "size": 1616,
+      "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/LICENSE.md",
+      "size": 3582,
+      "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+      "size": 2805,
+      "sha256": "cf5619f25b112d5ce7c896efffc8e610bcb345dfadcc19f2c1460aa48fff2c9e"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+      "size": 2986,
+      "sha256": "92c10699884321f1c2947fe2a70ab23b0fbf1507f756d89dd08f38c61fc3d4fa"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+      "size": 1176,
+      "sha256": "41190663b77bee5302386495a07b7eabfbfa571aa0ae2f11da6764162062fc4f"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+      "size": 1540,
+      "sha256": "322ac46d870c8aeead6c53adcccc839296fb3c8e456eae155081297daf7f8013"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+      "size": 1253,
+      "sha256": "28cad82ce1379dc529df30da78ec012d7d0d1d576b03ddcb93388aee53659f59"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+      "size": 340,
+      "sha256": "454ec7350e478e037061850b67395753b425b1cb0a34bbc26290b020bf89d763"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+      "size": 1039,
+      "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+      "size": 704,
+      "sha256": "aea41976c720f91bd19725c16916a1ace40eb1ea42620d340e587a5de4bbcea0"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+      "size": 21155,
+      "sha256": "d208152e2777ffd0126eacc1bd21c0320d69e4e6b622d21a2a12a47e8ef73763"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+      "size": 1441,
+      "sha256": "b0fd592d4ead563148e3977e7b589169d46a5ef2ff133c755a81af880a3fc919"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+      "size": 1542,
+      "sha256": "a732977853530066790c42817087f4829b518dd98d340c916acbfd227e39d3cb"
+    },
+    {
+      "path": "tools/step/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+      "size": 1573,
+      "sha256": "585483905b13d4b42f800c55ba99e89d6e2e33ccd5f503e201c07531d148ff41"
+    },
+    {
+      "path": "tools/step/_internal/numpy.libs/libscipy_openblas64_-63c857e738469261263c764a36be9436.dll",
+      "size": 20415488,
+      "sha256": "63c857e738469261263c764a36be9436ebdeaa272e340a828f42047a97131080"
+    },
+    {
+      "path": "tools/step/_internal/numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+      "size": 575056,
+      "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde"
+    },
+    {
+      "path": "tools/step/_internal/OCP/OCP.cp311-win_amd64.pyd",
+      "size": 87628800,
+      "sha256": "fd926da2b116241c50e6665eb2ebc191900a72c9a40dc6e07658916f28d44f09"
+    },
+    {
+      "path": "tools/step/_internal/OCP/__init__.py",
+      "size": 983,
+      "sha256": "a6e58c0a863a4ed8fb619344b704d2cae2fb58a91fa7e00a6612272076eae930"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Adaptor2d/__init__.py",
+      "size": 31,
+      "sha256": "630c05f651b5e1f55819a7a4484b75dac9e1221dc045e247334cee7ad902e350"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Adaptor3d/__init__.py",
+      "size": 31,
+      "sha256": "9d6cb40867e8f75cc987b4f3992b8153755b30fface04160b51e2c6152a29d62"
+    },
+    {
+      "path": "tools/step/_internal/OCP/AdvApp2Var/__init__.py",
+      "size": 32,
+      "sha256": "d38f464a5610cc8cfe533c53200507ece32d206aff860197785bf8ac92c9f53a"
+    },
+    {
+      "path": "tools/step/_internal/OCP/AdvApprox/__init__.py",
+      "size": 31,
+      "sha256": "29514140234d2d29c987491a89b0b6816489eb169aacb98a7906ce080724edf5"
+    },
+    {
+      "path": "tools/step/_internal/OCP/AIS/__init__.py",
+      "size": 25,
+      "sha256": "765e9255bb6cd4db0146b43093b4761c8e0df4335c19527a3a202e5079bb7024"
+    },
+    {
+      "path": "tools/step/_internal/OCP/APIHeaderSection/__init__.py",
+      "size": 38,
+      "sha256": "c8acad78191a37f331e1d21a8d098ca9b5f4e278a00e00b0308adde6d8461dea"
+    },
+    {
+      "path": "tools/step/_internal/OCP/AppBlend/__init__.py",
+      "size": 30,
+      "sha256": "6b8e47b0db32df58d7036fdc992ab49f8a9f28b72bad1ffeb91bb7203502fa04"
+    },
+    {
+      "path": "tools/step/_internal/OCP/AppCont/__init__.py",
+      "size": 29,
+      "sha256": "1409bb931851c3b790887b4e14af49adda886704b037dacccf4f5cca96272386"
+    },
+    {
+      "path": "tools/step/_internal/OCP/AppDef/__init__.py",
+      "size": 28,
+      "sha256": "cf0a90689b2133271c5887b9beea9e563ce43c82d3f45658d919dfc4bdace6a6"
+    },
+    {
+      "path": "tools/step/_internal/OCP/AppParCurves/__init__.py",
+      "size": 34,
+      "sha256": "a271503b16a541421243fc8596e8d06c3bdb62a001034a6f0b97f218318439bd"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Approx/__init__.py",
+      "size": 28,
+      "sha256": "27a7a5542cd712c5566d8edba599f02d4505047ce727977ce300e1e4e01f8f25"
+    },
+    {
+      "path": "tools/step/_internal/OCP/AppStd/__init__.py",
+      "size": 28,
+      "sha256": "834da0f652217c3a5e1d2baba2bb0eb92bbc1cc5b672ebc023a2130f2d045574"
+    },
+    {
+      "path": "tools/step/_internal/OCP/AppStdL/__init__.py",
+      "size": 29,
+      "sha256": "28fe8b8c8061e1d31bfb031dab92b314c3cc9c2905c5572509552f62ea7d090a"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Aspect/__init__.py",
+      "size": 28,
+      "sha256": "4246bd8664ebd413af9356254d6ea2b00f39763ff4a32333d7887b1e9dcc0457"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BinDrivers/__init__.py",
+      "size": 32,
+      "sha256": "2b9ed3e8a0a8cb513937db585eab72633b7509142d22bfdbcb7e782fcbfdc02d"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BinLDrivers/__init__.py",
+      "size": 33,
+      "sha256": "9e674c7fb067efa2bbb9a1c992b2aa391d5a7ec14828dd4c6f76043406275070"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BinMDataStd/__init__.py",
+      "size": 33,
+      "sha256": "9c3f7be5e35dfdb32e689089db1250f6e0a6eecb35f244e84d54cb145a43f762"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BinMDataXtd/__init__.py",
+      "size": 33,
+      "sha256": "3f665faf3e2e1c5d607c750c3eac1e3ece913c1043d90627d3c547a105659686"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BinMDF/__init__.py",
+      "size": 28,
+      "sha256": "91e267a8af5610b3b6040e8636f9a06ac17c2a4693f9500833b21eae6ea14a8c"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BinMDocStd/__init__.py",
+      "size": 32,
+      "sha256": "8c5676ad53c9daf1b04ed5285a68c13f8fef9d220f6f51f887fa58d2bbfb10de"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BinMFunction/__init__.py",
+      "size": 34,
+      "sha256": "fffb345240bfdf44a2122782b84020ebcc29bf93fe88e610952fa7bd8e28013f"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BinMNaming/__init__.py",
+      "size": 32,
+      "sha256": "a5112ccac46b0c8df64f71f04a39cfd967f1e277c8b87414d6f12d34cdceb600"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BinObjMgt/__init__.py",
+      "size": 31,
+      "sha256": "9d3d5dce8f18cda0e58a02e49d9fc6a330e1ccf9761e175a42b3e13e64d83aee"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BinTObjDrivers/__init__.py",
+      "size": 36,
+      "sha256": "502123ffc032a41c4c7d10fc5895742ac6851ef4f0323d58d2afa6387e148d63"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BinTools/__init__.py",
+      "size": 30,
+      "sha256": "77db503d9d4b777ebd67e62d4016ef8be077c1efb29bbd7f24c53f02ac70bb7a"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BinXCAFDrivers/__init__.py",
+      "size": 36,
+      "sha256": "8f6c8697efed59e45eda875636c66b89bfe14b8fb0dc7cd6892dfa6a732d9e58"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Bisector/__init__.py",
+      "size": 30,
+      "sha256": "77a7cbde1c6b3ba4d4265dc0aca385e6cdb4ae824cfa7303ce19965e1851b485"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BiTgte/__init__.py",
+      "size": 28,
+      "sha256": "5ddf9c5cd3d290bb7b525fda9ea8a402a7929df0d44b2d356dda6ff4aa1aebf3"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Blend/__init__.py",
+      "size": 27,
+      "sha256": "06a1bdf11ba319aa7dddc22191ca222f28c709c7208d561db7fea0c1c5bf4f7d"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BlendFunc/__init__.py",
+      "size": 31,
+      "sha256": "f6047c5d9fb9278b01530002e2fbe29690dccce42bb30d6d3cdcdfae76e4ea08"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Bnd/__init__.py",
+      "size": 25,
+      "sha256": "cbb73b72df4386ae750fcfad6c7d5c61fbd06b3e27357554ad396fadb4b85d51"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BndLib/__init__.py",
+      "size": 28,
+      "sha256": "3e4aa4faefd1331c6800082e4efa6809ae1067d857ea816d589b7cd6507467d4"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BOPAlgo/__init__.py",
+      "size": 29,
+      "sha256": "cfb2c2540ef6659d5485ae9709f25d9af99926c108c1aa44a5960ce363e5134d"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BOPDS/__init__.py",
+      "size": 27,
+      "sha256": "c9e38975eb3187bf83410c5898632f798d7bc3983823ab34ada0cf2b13050b7e"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BOPTools/__init__.py",
+      "size": 30,
+      "sha256": "29e4a5a4af5c3b7f13f924b308a1b21d613678ea518ed108628a3271960c12ef"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRep/__init__.py",
+      "size": 26,
+      "sha256": "dd9886ce50bf02ec745d34712cd3de1cb8dc3217c72561e8e69c4ee5ae15d2f1"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepAdaptor/__init__.py",
+      "size": 33,
+      "sha256": "0207fbc6acfbd9a0fee1b2fb11aba9863fdd31d9b8f228e0017f7cec2adc455a"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepAlgo/__init__.py",
+      "size": 30,
+      "sha256": "94846c04e4ecfe3ccd7eff9dcbbe7889eb9695f7a6c95d4ac83948f449f1f9c2"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepAlgoAPI/__init__.py",
+      "size": 33,
+      "sha256": "b55e7031e63902ff9e5e2b067c5899cf3541f4e10bdd2a2aee433c070cab6e19"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepApprox/__init__.py",
+      "size": 32,
+      "sha256": "1cb82a811508202e571605cc49269dea9bf70fbf0d67c7fb86839c941db8b434"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepBlend/__init__.py",
+      "size": 31,
+      "sha256": "768991eda783a024f6515ed9f59b37087ad5bb5a6af12d3a2cc975e3a38e4a2a"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepBndLib/__init__.py",
+      "size": 32,
+      "sha256": "6b1830406e7e1c4a1a962e701b6cf141bba935e403162638743bdbf8d26079d4"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepBuilderAPI/__init__.py",
+      "size": 36,
+      "sha256": "061c6a111200b5f95fc6f665bd9248e12a7029c5d5268203ab9692766adfa594"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepCheck/__init__.py",
+      "size": 31,
+      "sha256": "9ca78837ac1166f2fc2f6183e5a1b14ac27acebefb892a42fd7c863e7b828575"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepClass/__init__.py",
+      "size": 31,
+      "sha256": "61b3a54fe6bb6d92588b66a47a09770bd45ed0f269539544593e99c224f3176c"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepClass3d/__init__.py",
+      "size": 33,
+      "sha256": "4773d35261b73a466520ce71407b9c5d81b909a0d419832735811c44d91a37fa"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepExtrema/__init__.py",
+      "size": 33,
+      "sha256": "fa5c92a6bcc779eb9941ab6aacfa335bbbe8c668e068bf29ea7e5a9a8ea063b3"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepFeat/__init__.py",
+      "size": 30,
+      "sha256": "537d5d9315c2fe5079725b218085925118becb08f0c48fe96574163d3338a6ff"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepFill/__init__.py",
+      "size": 30,
+      "sha256": "61a8e03d37b08b4229fa27d9b9b71e95c3a5b02effb5ecc69eee7c9ab39fad02"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepFilletAPI/__init__.py",
+      "size": 35,
+      "sha256": "a2611d2e34fab30c493a03c7edcee8dde504c055c4e1bd0e0d5a3437fa000e9c"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepGProp/__init__.py",
+      "size": 31,
+      "sha256": "e69aafea674dfeb39ae0f568f110e0f4e0c99244fc46f3c13400fc8adecb9c6b"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepIntCurveSurface/__init__.py",
+      "size": 41,
+      "sha256": "75d27594a326d6bff0f3bea566a008d0ad88b91cd4db2db4545c93a8b341875c"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepLib/__init__.py",
+      "size": 29,
+      "sha256": "2c85b17c5eb32c85c9dcbe956334b0300ac323efcca6fcf090aa911838e1682c"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepLProp/__init__.py",
+      "size": 31,
+      "sha256": "ff2e2f99071c2f1124c4c0a2f94bea738eed8a8c567f1e72e9b56c187edd33ac"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepMAT2d/__init__.py",
+      "size": 31,
+      "sha256": "da07de1666267f267875c7a19afa81f152f88769e040492d4aa30634519b378e"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepMesh/__init__.py",
+      "size": 30,
+      "sha256": "38ec46fbc5fcc18ca58b7ff6b17066ee5c96bc2cc21daeb988540af4e4e58b10"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepOffset/__init__.py",
+      "size": 32,
+      "sha256": "6ca80b1fdb7f008781cbb00c0a46d481520f8b2a1ff98e566b053fdc931e39f7"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepOffsetAPI/__init__.py",
+      "size": 35,
+      "sha256": "44ae22db58356b0750f1f1739f92b48045424e4519b6d96caa4fddecdbdd32cf"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepPrim/__init__.py",
+      "size": 30,
+      "sha256": "07843f58edffad41a95e288dbdb063268261fc9f98286973002ad8d05df08a3e"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepPrimAPI/__init__.py",
+      "size": 33,
+      "sha256": "69f701995fa6bc495566eb9d53983f7154df7d7a7b8147b0b24b07fc194a130e"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepProj/__init__.py",
+      "size": 30,
+      "sha256": "606b3136346139b5cbe6d59714eb0c685c8cfaf5e92e4160d9d6d4384302996c"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepSweep/__init__.py",
+      "size": 31,
+      "sha256": "2e6198acb8b28f2439a650a2dbf02165f5d7b35207edead7f89ceae16b146636"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepToIGES/__init__.py",
+      "size": 32,
+      "sha256": "e0417da365565185be2c2281f8112c6a883296157f97eeba61ce83afc330bf53"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepToIGESBRep/__init__.py",
+      "size": 36,
+      "sha256": "5c0e47dce1347e5f0dabc94b92cbee4841155a864a801df292ccfb0f1f48b1dc"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepTools/__init__.py",
+      "size": 31,
+      "sha256": "5a1eedd7c1a54c364b10618ca7f798ace57b88982bd97271425ed1f6d4c3ee6c"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BRepTopAdaptor/__init__.py",
+      "size": 36,
+      "sha256": "9bed20109c6b3c7dfac912a2ccfdbfd019da95b317ac7033070161de35ac7ee5"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BSplCLib/__init__.py",
+      "size": 30,
+      "sha256": "3d84dbd4be9d9d55297c3c7559bf2a0cefc235956af2d4e51ced2a8ee4a9d36a"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BSplSLib/__init__.py",
+      "size": 30,
+      "sha256": "9e963e4b046e7a5d834c178860851f0d0188c755fcbd7bf91b60bfdfff4f3eac"
+    },
+    {
+      "path": "tools/step/_internal/OCP/BVH/__init__.py",
+      "size": 25,
+      "sha256": "6ef530ea3303488f90088b0cd44208b6eccf217420603a0910337638e35a6e8f"
+    },
+    {
+      "path": "tools/step/_internal/OCP/CDF/__init__.py",
+      "size": 25,
+      "sha256": "61aa2ea5f29e666bd4f3e6ce1505e334b33c89f34a1f3e1095a98a2fad37231a"
+    },
+    {
+      "path": "tools/step/_internal/OCP/CDM/__init__.py",
+      "size": 25,
+      "sha256": "6281ba466225dfabfef2c47436899bdbca4268d5743725d3f3a460e8ac533024"
+    },
+    {
+      "path": "tools/step/_internal/OCP/ChFi2d/__init__.py",
+      "size": 28,
+      "sha256": "5681c40ff49f652e131c1e742384378926df89e023c1ac0a96665d0fbc1cb176"
+    },
+    {
+      "path": "tools/step/_internal/OCP/ChFi3d/__init__.py",
+      "size": 28,
+      "sha256": "867dfbe9c54a047d56cff79dedd0fad41243aab045920d1882a2647b6775dd7e"
+    },
+    {
+      "path": "tools/step/_internal/OCP/ChFiDS/__init__.py",
+      "size": 28,
+      "sha256": "4ae680595934d12ffbb725536ef506587ecf1967ffd38c3b99f27664410a1d60"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Contap/__init__.py",
+      "size": 28,
+      "sha256": "9b583ee05278b82d9541e3f59fd3c70fa995c0631f6fdffc39351478699b07b5"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Convert/__init__.py",
+      "size": 29,
+      "sha256": "046a5a5b7dd36fbe6aef748724cccd89cbfba01d72c36985a145ea777b20eff8"
+    },
+    {
+      "path": "tools/step/_internal/OCP/CPnts/__init__.py",
+      "size": 27,
+      "sha256": "e36506ad039072d430005b0867ddb556947315c12ef64d726a0afb2a8433add1"
+    },
+    {
+      "path": "tools/step/_internal/OCP/CSLib/__init__.py",
+      "size": 27,
+      "sha256": "89cb015c79db4d79bda9d5bdf75a9aead19a5d9cc5fa31e279b8a106dd58f09a"
+    },
+    {
+      "path": "tools/step/_internal/OCP/DE/__init__.py",
+      "size": 24,
+      "sha256": "6ee6296104b3803eac82f8d0dd5d9defaf0d24aac241d09ffd3eacec18260f65"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Draft/__init__.py",
+      "size": 27,
+      "sha256": "b633fe758d9dbe419b655b3174e764559e0ebe59fa1f6c54b8df9dba454f1327"
+    },
+    {
+      "path": "tools/step/_internal/OCP/DsgPrs/__init__.py",
+      "size": 28,
+      "sha256": "a6f7ed3f48ea157405bb3aa1d1ccebc6bf596c99db174ead10d3950e98a0bca0"
+    },
+    {
+      "path": "tools/step/_internal/OCP/ElCLib/__init__.py",
+      "size": 28,
+      "sha256": "3c3b7cecbe0d7c61e4e004da4857c58cbfb3e393e71794e739c3416d2619652e"
+    },
+    {
+      "path": "tools/step/_internal/OCP/ElSLib/__init__.py",
+      "size": 28,
+      "sha256": "39361c7cea32ee88cbe6a96443aaf9ce98de98f80f3529a47fa204b5d2972aee"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Expr/__init__.py",
+      "size": 26,
+      "sha256": "7d5433d3fc092f6f3e97d4fd0878e3a34c550b10bd073c1b516d596ef0c88171"
+    },
+    {
+      "path": "tools/step/_internal/OCP/ExprIntrp/__init__.py",
+      "size": 31,
+      "sha256": "5e5ea30f2658fda5ecff7e7a10f158235e47c528c3c6281d4cb2d251ec96e95d"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Extrema/__init__.py",
+      "size": 29,
+      "sha256": "e9cc85fa2383e2e0f7a2d29d58c30889fba1bdb2007947544f0c8b9043a3fe2f"
+    },
+    {
+      "path": "tools/step/_internal/OCP/FairCurve/__init__.py",
+      "size": 31,
+      "sha256": "996466ea49ee1f555e4ff67a4b31f0babbabec60189833cfa4169666ceba0d4a"
+    },
+    {
+      "path": "tools/step/_internal/OCP/FEmTool/__init__.py",
+      "size": 29,
+      "sha256": "89a465d18da5f7fdd1c14e1ef87e63eed75578b05685389985f8f6fe56a1ad0f"
+    },
+    {
+      "path": "tools/step/_internal/OCP/FilletSurf/__init__.py",
+      "size": 32,
+      "sha256": "d20b656c00c79dd6aa2dc14a1907fd2981cfafd6bfedfab296f1eb6bb3f51793"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Font/__init__.py",
+      "size": 26,
+      "sha256": "ec1f37cb75a57c9597a7b1ed8cf17671a5e54e5e1a62860ca6266fab03baea4e"
+    },
+    {
+      "path": "tools/step/_internal/OCP/FSD/__init__.py",
+      "size": 25,
+      "sha256": "ff1e9114c967f56d53d0a765007599964daa23dbd237956bd54e0ca5b6f1994b"
+    },
+    {
+      "path": "tools/step/_internal/OCP/GC/__init__.py",
+      "size": 24,
+      "sha256": "35366d27ce702166ecf0b699b6ffd044cf5cd81e401e46cc0fb88b61ab1f9d81"
+    },
+    {
+      "path": "tools/step/_internal/OCP/GccAna/__init__.py",
+      "size": 28,
+      "sha256": "7f67be29ffdde9bcfc8065b80d60ed449ed704f05ed62ebd4dd2e67a55cfc05d"
+    },
+    {
+      "path": "tools/step/_internal/OCP/GccEnt/__init__.py",
+      "size": 28,
+      "sha256": "cab57137379976f97173580693ea0f027ba044acd33ba6d6c3eb421986351073"
+    },
+    {
+      "path": "tools/step/_internal/OCP/GccInt/__init__.py",
+      "size": 28,
+      "sha256": "f9634a07a0ba938c06924be64828a5908101ec319bca6110a53eb6a3aa758c34"
+    },
+    {
+      "path": "tools/step/_internal/OCP/gce/__init__.py",
+      "size": 25,
+      "sha256": "68997aa113df2a52ba89c0682f104f71a72a6640ca7e88fc9d77688ed125841f"
+    },
+    {
+      "path": "tools/step/_internal/OCP/GCE2d/__init__.py",
+      "size": 27,
+      "sha256": "754de7438af8a300f466ed0638f0b094d90a3de7f955956d5f44e030d5244001"
+    },
+    {
+      "path": "tools/step/_internal/OCP/GCPnts/__init__.py",
+      "size": 28,
+      "sha256": "b16b397af077c635cd0e65883952be84c0f464d1d239afbbefb23af62aa2648d"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Geom/__init__.py",
+      "size": 26,
+      "sha256": "2bea47c4726e49b72052e03ea9c34082050f3ec7d52582a4e166858586f7beba"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Geom2d/__init__.py",
+      "size": 28,
+      "sha256": "4837e84ec098e82599a06fc2e04bd201520fbfb5d481e16f4bdeffc51b1f580f"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Geom2dAdaptor/__init__.py",
+      "size": 35,
+      "sha256": "6afd3fd039485b48b294ab96e2f4f3f7c1b977c5713c2073c7a64b26acce412a"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Geom2dAPI/__init__.py",
+      "size": 31,
+      "sha256": "95017b36cd400bdf752257ae33b1b8921f68898dc29e822845368f0089300b92"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Geom2dConvert/__init__.py",
+      "size": 35,
+      "sha256": "25f9f17edce59eaf816ddc93489a054b78064f57979eda6eb176a20e7138eb2e"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Geom2dEvaluator/__init__.py",
+      "size": 37,
+      "sha256": "cb435b9bb5a914fbfb1f43c018a69a037cd27d3f56413f0056a657c73ff91cab"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Geom2dGcc/__init__.py",
+      "size": 31,
+      "sha256": "1aefa05936ecc63f192f5a7b5c518d3dfebd9e5746ca2e20b2900cc6fc47ec53"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Geom2dHatch/__init__.py",
+      "size": 33,
+      "sha256": "f14cfbbbbb11a3ef6a61d80e02bdea086c5e0f98f2ab624fa1f6208a88886650"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Geom2dInt/__init__.py",
+      "size": 31,
+      "sha256": "57209710e2f0166307c35c130baf3df3ac7e897e66ff889e1f2299f92d8f39b9"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Geom2dLProp/__init__.py",
+      "size": 33,
+      "sha256": "32ebb58b27ef5020782779d2478c60aa17f1c091fab24b54864b03865e9bf10d"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Geom2dToIGES/__init__.py",
+      "size": 34,
+      "sha256": "00079b05d1731a8c4c6940c6afb58c503beb5bb836c9d68823f20f611106ae9d"
+    },
+    {
+      "path": "tools/step/_internal/OCP/GeomAbs/__init__.py",
+      "size": 29,
+      "sha256": "e244c0c87943fbb483e8547c256138c61c2a50f7f70c0152f2887c1d24e2b9c9"
+    },
+    {
+      "path": "tools/step/_internal/OCP/GeomAdaptor/__init__.py",
+      "size": 33,
+      "sha256": "840cf62938df5dca9169ae2435f0444b389dc9778b93f2c6ee692ae21c47ad71"
+    },
+    {
+      "path": "tools/step/_internal/OCP/GeomAPI/__init__.py",
+      "size": 29,
+      "sha256": "6c7c8d7cf047670010ae217c8a854dc8f7512ce6195761350c5e31fab7acf7cd"
+    },
+    {
+      "path": "tools/step/_internal/OCP/GeomConvert/__init__.py",
+      "size": 33,
+      "sha256": "1e01dbf1b1e14279129287f598bb7c22c3a0b96747fab11f3073dbdd090a1bb8"
+    },
+    {
+      "path": "tools/step/_internal/OCP/GeomEvaluator/__init__.py",
+      "size": 35,
+      "sha256": "10cdea96113e830564f5cc65159c74d0c1e9ee40063fc8614826f8a6910baccb"
+    },
+    {
+      "path": "tools/step/_internal/OCP/GeomFill/__init__.py",
+      "size": 30,
+      "sha256": "a2c68b443bd9b7546d518f2e7e5122d76d8219e20ecfb894dbd91c472e66e0fb"
+    },
+    {
+      "path": "tools/step/_internal/OCP/GeomInt/__init__.py",
+      "size": 29,
+      "sha256": "4182b9571ff3f4b347727799768964e056dd00e564af10d7387641921975ce7f"
+    },
+    {
+      "path": "tools/step/_internal/OCP/GeomLib/__init__.py",
+      "size": 29,
+      "sha256": "8324e0ac6126c19ab26496f834ae935ce843f39c8a7553c12ae041d18c0cb257"
+    },
+    {
+      "path": "tools/step/_internal/OCP/GeomLProp/__init__.py",
+      "size": 31,
+      "sha256": "f3d126595405dcc8ede87b2a257faa0a87425436ac68912cebd5b64300c43de1"
+    },
+    {
+      "path": "tools/step/_internal/OCP/GeomPlate/__init__.py",
+      "size": 31,
+      "sha256": "fe8a9726ad0f2c0ae54f6c4cc40df1669d29a6f3d3b38f1389c8f4bde5cd57e1"
+    },
+    {
+      "path": "tools/step/_internal/OCP/GeomProjLib/__init__.py",
+      "size": 33,
+      "sha256": "0778715f7d7925331a55151e76d864ea0951565683bea8f96fa0142c78e37845"
+    },
+    {
+      "path": "tools/step/_internal/OCP/GeomToIGES/__init__.py",
+      "size": 32,
+      "sha256": "04bf0c6ff33f267be8a37b8a72d8b0e8aa2b2900485a523801afff7444020ec2"
+    },
+    {
+      "path": "tools/step/_internal/OCP/GeomTools/__init__.py",
+      "size": 31,
+      "sha256": "78766fb8da74379f17720b0582cbc4271f76eebff1927f6e9fef575acdcf2206"
+    },
+    {
+      "path": "tools/step/_internal/OCP/GeomToStep/__init__.py",
+      "size": 32,
+      "sha256": "6cdc998ff736d6ef1b5335fe9bf460e2a9a920d3e9de62f5733d7cec2c7c0f21"
+    },
+    {
+      "path": "tools/step/_internal/OCP/gp/__init__.py",
+      "size": 24,
+      "sha256": "e57429ca14b9c6cc1a04de68dadefc6705e41c2d98b25d583ef6a6fad919718b"
+    },
+    {
+      "path": "tools/step/_internal/OCP/GProp/__init__.py",
+      "size": 27,
+      "sha256": "4c0062ee1418e06c10b4dd5c52404cf3764d121154f972acdb5f959b06d9af4c"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Graphic3d/__init__.py",
+      "size": 31,
+      "sha256": "085f0ad6467a1fd463c32a99c3626ad1d50415972339870d806361c51dccc01d"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Hatch/__init__.py",
+      "size": 27,
+      "sha256": "dc69843a3aef3517f0dd9b3e7bc7cea87684133c3dd8b66d32ccb32c36ef4450"
+    },
+    {
+      "path": "tools/step/_internal/OCP/HatchGen/__init__.py",
+      "size": 30,
+      "sha256": "c082e6a7015f31b8808a33e5418c819c9b0fe4f63fb014abe14c3a68838e234b"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Hermit/__init__.py",
+      "size": 28,
+      "sha256": "e22635f2683b2ad433b5cac642f5688075ba904f28228f8bba0f40e8deed2e85"
+    },
+    {
+      "path": "tools/step/_internal/OCP/HLRAlgo/__init__.py",
+      "size": 29,
+      "sha256": "9fb671a910b1a8ada3f1ef9bd58aa0580d8b1cc89f74da5585a86600dbfb6e07"
+    },
+    {
+      "path": "tools/step/_internal/OCP/HLRAppli/__init__.py",
+      "size": 30,
+      "sha256": "ff9ce68a86b0ab1a755ca4e1f60aacdb9c12fb64d5dd6f54bdc7f8b08dd1b811"
+    },
+    {
+      "path": "tools/step/_internal/OCP/HLRBRep/__init__.py",
+      "size": 29,
+      "sha256": "37555ab159ab7d8164c45d7c711d1026963ef6414b430be735e31b39f67cebcb"
+    },
+    {
+      "path": "tools/step/_internal/OCP/HLRTopoBRep/__init__.py",
+      "size": 33,
+      "sha256": "6ca0fc0792ffbae23151d23241220f14f56ea240c3f747860fd67e3b99b7c027"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IFGraph/__init__.py",
+      "size": 29,
+      "sha256": "adbe76a30b55c5d958237d41e0aa2b2541c75a098d7b55a91395789c076b8cd6"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IFSelect/__init__.py",
+      "size": 30,
+      "sha256": "bfc495adb904ebe8a0e3597e7daf6a8a06a70271b9ee3d5999482b918b2bd796"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IGESAppli/__init__.py",
+      "size": 31,
+      "sha256": "018ef1b68f700a04b5b52e8eb4b94a3e0e5e0051421794436c1cae830eaa2e50"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IGESBasic/__init__.py",
+      "size": 31,
+      "sha256": "c70b2a6e441e5457d70ba258528d8dc08db4fda32838eff90025d5a6535fe281"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IGESCAFControl/__init__.py",
+      "size": 36,
+      "sha256": "38d42ba74b1758e3c6e34e0c1925c2c1bbc35c1e5304efb56a4b3b9cf4231526"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IGESControl/__init__.py",
+      "size": 33,
+      "sha256": "b175df66b3b81bd7a3e2a60d1c22c24222ffddb82a8cb985497c52573366f3a3"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IGESConvGeom/__init__.py",
+      "size": 34,
+      "sha256": "da5a97df0678b316d9cb890dc85f94235a57638346c7890228aa84f3bfa3d99d"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IGESData/__init__.py",
+      "size": 30,
+      "sha256": "29e310015c34b4a8f89fae8b0237b3bd77befeedc21c32abb2529da2e69a8e3f"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IGESDefs/__init__.py",
+      "size": 30,
+      "sha256": "19d76da65b2d9737abfede3a072106494a5289801e67a7acb0097507ef19c399"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IGESDimen/__init__.py",
+      "size": 31,
+      "sha256": "5754db8875dce707fa59bc8c7512dab30c852d7feb09da07d90d41c062d109a8"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IGESDraw/__init__.py",
+      "size": 30,
+      "sha256": "34aadcf4050e341d1e78698543acfca00e402a5f5629da1d7dc86dcd0b93adf6"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IGESFile/__init__.py",
+      "size": 30,
+      "sha256": "6d4993d0b7bff7455b170d63a283ce95b7b3a5816ce539471dd409fcd13222e7"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IGESGeom/__init__.py",
+      "size": 30,
+      "sha256": "176489f23fb6fde4a42304abb187ffb73a7ccb0c8c7cc334b4b55e0317778bbd"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IGESGraph/__init__.py",
+      "size": 31,
+      "sha256": "3020d4ceee53a14d215ce9761268b084a903604c3101dba9c085a9ef4ad6415d"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IGESSelect/__init__.py",
+      "size": 32,
+      "sha256": "21972a1e18d328dae8544168622cf2809514ccd3fdd7f672487b7ef39ebad07b"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IGESSolid/__init__.py",
+      "size": 31,
+      "sha256": "ea6bff5e1e848d1e418dcfa413182953e10482974cacfdf6477d949c4eca1060"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IGESToBRep/__init__.py",
+      "size": 32,
+      "sha256": "9b543c6df55ac9a0f981f27d5bc199d14890f1bc61caf9c4c7ea0fa3abafc1fb"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Image/__init__.py",
+      "size": 27,
+      "sha256": "b12b6ae5858f1d6b975448346378bbd79b5e5624c6c0b45b09031fbca9b0249c"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IMeshData/__init__.py",
+      "size": 31,
+      "sha256": "1fa2449d380d97039e226a2a8adee4fe83f1144f4e9b67a4d33c1422bde81a1d"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IMeshTools/__init__.py",
+      "size": 32,
+      "sha256": "c4360aa2e0da713761391b1aa82b216364394ff18c926bf6feb7de2915a02b14"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IntAna/__init__.py",
+      "size": 28,
+      "sha256": "ce9b8b2b7065ba802928a89acb6010a3743b7f58a8c7bd1da661b0200533edfc"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IntAna2d/__init__.py",
+      "size": 30,
+      "sha256": "39c211bae0f5d8b0ef02958838e8232704ca9d5fb07e5024c2dc5a536bf579d1"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IntCurve/__init__.py",
+      "size": 30,
+      "sha256": "53a88b71c402cc78ea2bd29fbfc19cac38b57c0f678c4061253af0e76971cbb1"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IntCurvesFace/__init__.py",
+      "size": 35,
+      "sha256": "e0a54ad0067c21ad78b29ce7c867c805e0b0f120e9abfb0a751f3c100c8d7024"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IntCurveSurface/__init__.py",
+      "size": 37,
+      "sha256": "13aaf07458fe9126066f6bd836048fffe3b4000dbc98991d600b2cef893c5144"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Interface/__init__.py",
+      "size": 31,
+      "sha256": "1e84187abd20a4cacb79a88bf6cdff2c957a8b2fbd3e8ce991da002ef8b424dc"
+    },
+    {
+      "path": "tools/step/_internal/OCP/InterfaceGraphic/__init__.py",
+      "size": 38,
+      "sha256": "514d274f288fc16fcc572757c148a40f1f2ae99a88bb04be75b2606e8495c0d9"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Intf/__init__.py",
+      "size": 26,
+      "sha256": "f9fb3b621a08dfc9b9eeb531c652631274666bbf467ca845eff6c268383bf00e"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IntImp/__init__.py",
+      "size": 28,
+      "sha256": "daef06c2870210b309ebfc1ce9a14ed40156554b3818d0b7faa896f2362df4ad"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IntImpParGen/__init__.py",
+      "size": 34,
+      "sha256": "6ac809bcf327ed3cca67e94ef4b871d26773412163bb7ca182c53cb30117f849"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IntPatch/__init__.py",
+      "size": 30,
+      "sha256": "63a16be5ba45e6f9404c34b5fab3a855a7820083abebff3672417d78b34a2736"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IntPolyh/__init__.py",
+      "size": 30,
+      "sha256": "1940946ca4a97ce48c1c9ce69df3f7136a23f99bc332ad09b4af0fb908f4c00a"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IntRes2d/__init__.py",
+      "size": 30,
+      "sha256": "a4f5d54c19d4e4d122a8900ad9283b6b07cc67ff9825a3d00743623a49c552f7"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Intrv/__init__.py",
+      "size": 27,
+      "sha256": "14cd7988285109adcc22dc5801937c9f1bf53afcb2cd1aecaff425524246c4b5"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IntStart/__init__.py",
+      "size": 30,
+      "sha256": "4c54003c79ae3df875e1421c7aa23ec09650c1e186e0d98c05d80a0d45efc6c3"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IntSurf/__init__.py",
+      "size": 29,
+      "sha256": "4e242c747784dd79632c0298d3e1241e1f2e05612e0424cb0835b0ceb8ab6a20"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IntTools/__init__.py",
+      "size": 30,
+      "sha256": "2097e2c923457635377e43cc64e4ce01e1469cd48996653399bd634a3a1654ad"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IVtk/__init__.py",
+      "size": 87,
+      "sha256": "aa5e1cbfca505f8c686a1ab35c010d041afeec30f03e0abc6d18d48bca0e452e"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IVtkOCC/__init__.py",
+      "size": 90,
+      "sha256": "564e37a40b4ad9380683c8312a2450e7e47f9cb221760bd87f0a78ac7a7c4fd5"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IVtkTools/__init__.py",
+      "size": 92,
+      "sha256": "7e57602bfaf03370ea1f7ed148433093b2475afb2fa98e2499e9bcc0de51e53b"
+    },
+    {
+      "path": "tools/step/_internal/OCP/IVtkVTK/__init__.py",
+      "size": 90,
+      "sha256": "a78da4931bbc92e33836d965d713e2254098c1238fc05976ba609627241fa172"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Law/__init__.py",
+      "size": 25,
+      "sha256": "6916cf99093a69fed40b900197af8a37c1421f7cea24c48caa56167f59d3d4b8"
+    },
+    {
+      "path": "tools/step/_internal/OCP/LDOM/__init__.py",
+      "size": 26,
+      "sha256": "a6da00c0fc6f0c820a3dc0e78389a431a3e6cabd8e13ff66d1bed2b15379ab0f"
+    },
+    {
+      "path": "tools/step/_internal/OCP/LocalAnalysis/__init__.py",
+      "size": 35,
+      "sha256": "aa70c2c1fde3eed1484f5761f084ad4fcd15990d7a0862371f920a3da6194d0f"
+    },
+    {
+      "path": "tools/step/_internal/OCP/LocOpe/__init__.py",
+      "size": 28,
+      "sha256": "5fefac1cc7d5d1238e00190bf94162dd6a635c86975085c9fa2050816a73e8f1"
+    },
+    {
+      "path": "tools/step/_internal/OCP/LProp/__init__.py",
+      "size": 27,
+      "sha256": "6ee741b5fa9a9dbb05ecd55479fdf2b47a548c1eac6f5a6683cd3b05501b7ad6"
+    },
+    {
+      "path": "tools/step/_internal/OCP/LProp3d/__init__.py",
+      "size": 29,
+      "sha256": "5ea46d31996f148f1fb664996936e896b0dcfdcb6f2c7148bde2649600891fff"
+    },
+    {
+      "path": "tools/step/_internal/OCP/MAT/__init__.py",
+      "size": 25,
+      "sha256": "859e596eaebc261384549dd344a376632963d89bc9ed8dd16be52174da42a61e"
+    },
+    {
+      "path": "tools/step/_internal/OCP/MAT2d/__init__.py",
+      "size": 27,
+      "sha256": "fc479a6fb4c9cb366afd20e7982f667efe519c7f4f7c98d1514138477155ef84"
+    },
+    {
+      "path": "tools/step/_internal/OCP/math/__init__.py",
+      "size": 26,
+      "sha256": "60713fbb1220a3e4cd4aa0c8f448efc90f9024ed2895d0822da395d810f0eaa6"
+    },
+    {
+      "path": "tools/step/_internal/OCP/MeshVS/__init__.py",
+      "size": 28,
+      "sha256": "2027c00a02f99298bcb8bbf72cabb8fc000722359406c127eba20f5159b5d06b"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Message/__init__.py",
+      "size": 29,
+      "sha256": "d1fd88d948bce2e1e9c0f32c61a594e66fc7eef7b10ea00da462f9006bb73857"
+    },
+    {
+      "path": "tools/step/_internal/OCP/NCollection/__init__.py",
+      "size": 33,
+      "sha256": "ddd5abf182a4becad5c251038dd3b422a1172158a41a7bc92751ef14871fbc1a"
+    },
+    {
+      "path": "tools/step/_internal/OCP/NCollection/NCollection_MapAlgo/__init__.py",
+      "size": 53,
+      "sha256": "17822e2d9d2f730b211ec9e396495c0a856e71179cf51df75cf00ab0f0c79fbc"
+    },
+    {
+      "path": "tools/step/_internal/OCP/NCollection/NCollection_Primes/__init__.py",
+      "size": 52,
+      "sha256": "d922bccabb625b448622ac27af53b09073e40ff5ff764dc41234d406538c48e0"
+    },
+    {
+      "path": "tools/step/_internal/OCP/NIS/__init__.py",
+      "size": 25,
+      "sha256": "92e5d4772a7a877c4be2f67b2b18749f2df915a2611da923d5b9cf607a01e4e9"
+    },
+    {
+      "path": "tools/step/_internal/OCP/NLPlate/__init__.py",
+      "size": 29,
+      "sha256": "4151017a3387b0fa65d5ca38782e48ec5a68d4e235135c5b883123eef989c612"
+    },
+    {
+      "path": "tools/step/_internal/OCP/OpenGl/__init__.py",
+      "size": 28,
+      "sha256": "8f1c449d4b1e689c268ef98ff3d9ef4050b3bd6557693c5454d831e6296402ef"
+    },
+    {
+      "path": "tools/step/_internal/OCP/OpenGl/OpenGl_Raytrace/__init__.py",
+      "size": 44,
+      "sha256": "5267410cc4945b58d604c3a18b7dcef48f152d8db8144bf9db7444f75fa4bd2e"
+    },
+    {
+      "path": "tools/step/_internal/OCP/OSD/__init__.py",
+      "size": 25,
+      "sha256": "ca49a67f0d4e48c54c65d5e1806e8e2b184a595f4c4d755bdfceef9ac332e1fa"
+    },
+    {
+      "path": "tools/step/_internal/OCP/PCDM/__init__.py",
+      "size": 26,
+      "sha256": "95cf0009f5fbd3eb176ad0e097a3d616309f6d1e153d2a142b7ba9a392ee9d81"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Plate/__init__.py",
+      "size": 27,
+      "sha256": "42a998320de5c9da9b8fb8cd30ee9f15880c1322842e9a3b6922ac4cbe232aa5"
+    },
+    {
+      "path": "tools/step/_internal/OCP/PLib/__init__.py",
+      "size": 26,
+      "sha256": "0b7d8140bd370bc74f70830e90e42d98d309feb67466f35d2022d4f8ad1e8176"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Plugin/__init__.py",
+      "size": 28,
+      "sha256": "1a1d4da38e600965cbabd2010b299c6d93de1c8a321517ecf0813246a35017cd"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Poly/__init__.py",
+      "size": 26,
+      "sha256": "a5cb43420d3b2bdf981eef74cdbd42151f2fda3cefd1c12002ccb3b5fd1ff319"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Precision/__init__.py",
+      "size": 31,
+      "sha256": "be87ea0530bc4861901a2d711daa2c22dbf21ebd770b1dbcf130b5fb89610163"
+    },
+    {
+      "path": "tools/step/_internal/OCP/ProjLib/__init__.py",
+      "size": 29,
+      "sha256": "8d3d342eff2c4743747e70a885b4a08056fd617b0b1b42df3d10805bdad3a5c9"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Prs3d/__init__.py",
+      "size": 27,
+      "sha256": "a3350669242dca775a9a4b99568baf851ae0ff260061036c088fac30f367408f"
+    },
+    {
+      "path": "tools/step/_internal/OCP/PrsMgr/__init__.py",
+      "size": 28,
+      "sha256": "4c3ef6fb7e3bcf8d65b0af7ce6f0c2942893da415bfe6539a274033202dcc55a"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Quantity/__init__.py",
+      "size": 30,
+      "sha256": "4d9db2e8f05c85eff1b9530553d0a47f3a7543a5c7213bb2eff656cf3d0e26cc"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Resource/__init__.py",
+      "size": 30,
+      "sha256": "d9a3fd2bbbb825d6e4a377f4c5defe7dc9377077d8e33b75a4e96ea547ad7c55"
+    },
+    {
+      "path": "tools/step/_internal/OCP/RWGltf/__init__.py",
+      "size": 28,
+      "sha256": "34f1f920083de458e9ff67a8f5a446b8fe6cf48e8c7a650f1bdc6aff71774d81"
+    },
+    {
+      "path": "tools/step/_internal/OCP/RWMesh/__init__.py",
+      "size": 28,
+      "sha256": "ae371c7fbd4091ca89e42fe22f500f94c23db6b31788e6e52631f2045184aa3a"
+    },
+    {
+      "path": "tools/step/_internal/OCP/RWStepAP203/__init__.py",
+      "size": 33,
+      "sha256": "f43da3222770f522f6f200c5ac1ab9584986c19f7b8bbdecf356aef4230298cb"
+    },
+    {
+      "path": "tools/step/_internal/OCP/RWStepAP214/__init__.py",
+      "size": 33,
+      "sha256": "cbc28aba21a890cafcd68d0ea6417188efab1048f4d9d51a3ce3b6a856559628"
+    },
+    {
+      "path": "tools/step/_internal/OCP/RWStepAP242/__init__.py",
+      "size": 33,
+      "sha256": "b70f3183b2688682892f8692447ad0257d8b88a88fe52033ebfe6c33998ade30"
+    },
+    {
+      "path": "tools/step/_internal/OCP/RWStepBasic/__init__.py",
+      "size": 33,
+      "sha256": "dc187d9fbf84aa2496f5a011e5ab8df93b746d848946fdbba3c4ce92d01e1a69"
+    },
+    {
+      "path": "tools/step/_internal/OCP/RWStepDimTol/__init__.py",
+      "size": 34,
+      "sha256": "7585d146bfe6407425738a0537d5b2127c9438e8503381921ab2f528842db3cd"
+    },
+    {
+      "path": "tools/step/_internal/OCP/RWStepElement/__init__.py",
+      "size": 35,
+      "sha256": "226129f899cf3bf5a4bd6d2f58c43be37c07595994b96bcd48476ba12208e289"
+    },
+    {
+      "path": "tools/step/_internal/OCP/RWStepFEA/__init__.py",
+      "size": 31,
+      "sha256": "6b832e52d247c110b42b089ab4dd8489db506a139e4eb8281b1c83a43822a36a"
+    },
+    {
+      "path": "tools/step/_internal/OCP/RWStepGeom/__init__.py",
+      "size": 32,
+      "sha256": "4c2d393eb1fcaa5904ec996bb8d42ab69914a421d9e42fdc689d141d75207a88"
+    },
+    {
+      "path": "tools/step/_internal/OCP/RWStepRepr/__init__.py",
+      "size": 32,
+      "sha256": "20421d65a59ac6146784fd3b9a13da33185bfb572f995f93d4bc6bc926385b70"
+    },
+    {
+      "path": "tools/step/_internal/OCP/RWStepShape/__init__.py",
+      "size": 33,
+      "sha256": "90075abadacba3e804b482c58c2a21d755cd3a7b7999e4a410d693e163b1a474"
+    },
+    {
+      "path": "tools/step/_internal/OCP/RWStepVisual/__init__.py",
+      "size": 34,
+      "sha256": "8e5aae66a5fcc967a12a5df45e5daeb72d5e5483804345669091fcd13c1c9eae"
+    },
+    {
+      "path": "tools/step/_internal/OCP/RWStl/__init__.py",
+      "size": 27,
+      "sha256": "c22b70825b4f6812e4b3659ba04cd494eb5f12814e409548ed52aecbc21ff351"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Select3D/__init__.py",
+      "size": 30,
+      "sha256": "6a836e02cd7d3866acaf76eb870c8ceca40c948b383eecf4db3dafef0d360bbe"
+    },
+    {
+      "path": "tools/step/_internal/OCP/SelectBasics/__init__.py",
+      "size": 34,
+      "sha256": "c3862a970cf9e3d8d08a767da6ca07a37b43a7a6aacf0c42290a124f4ba72cb7"
+    },
+    {
+      "path": "tools/step/_internal/OCP/SelectMgr/__init__.py",
+      "size": 31,
+      "sha256": "363943b41de8f97134464dadc61b7b0f6bdec134d8f4ce6838684a577b9d1a16"
+    },
+    {
+      "path": "tools/step/_internal/OCP/SelectMgr/SelectMgr_MatOp/__init__.py",
+      "size": 47,
+      "sha256": "e5611920b869e522e4f87c21de0aabf6ec4f396e8272a4405d4f13133c1deee4"
+    },
+    {
+      "path": "tools/step/_internal/OCP/ShapeAlgo/__init__.py",
+      "size": 31,
+      "sha256": "d4f31c3d29ceef8911727059135f11573634ab740a647295dd5be2e4e427d80f"
+    },
+    {
+      "path": "tools/step/_internal/OCP/ShapeAnalysis/__init__.py",
+      "size": 35,
+      "sha256": "b70e7e9fa94b2616759f56e7816fef3e784770dfbf0d637398337db33758b3b8"
+    },
+    {
+      "path": "tools/step/_internal/OCP/ShapeBuild/__init__.py",
+      "size": 32,
+      "sha256": "c49d15e9c416e6d608c18cf76b298d25c81075a326c4b3c07d43e1ecda114691"
+    },
+    {
+      "path": "tools/step/_internal/OCP/ShapeConstruct/__init__.py",
+      "size": 36,
+      "sha256": "2e97b8d81282b5bd81aad70d66dde8e2e0296cad2c56946c47e03b662781e427"
+    },
+    {
+      "path": "tools/step/_internal/OCP/ShapeCustom/__init__.py",
+      "size": 33,
+      "sha256": "2e7654e184b9c401959777750c68052a87f5727d3b3171acf60bb5f047a81ab7"
+    },
+    {
+      "path": "tools/step/_internal/OCP/ShapeExtend/__init__.py",
+      "size": 33,
+      "sha256": "778c1290ca6b0a31b24159c76cf8a2af5fcba78c0a6e736f8c92e3b7836692c5"
+    },
+    {
+      "path": "tools/step/_internal/OCP/ShapeFix/__init__.py",
+      "size": 30,
+      "sha256": "4d0e62657544b4c7faa4ea3f97a5334227bf92559d932b400e0336e5e3586bf3"
+    },
+    {
+      "path": "tools/step/_internal/OCP/ShapeProcess/__init__.py",
+      "size": 34,
+      "sha256": "5ecf09e8ed708496632e004a428b44b6dd6a4e39cc2a5feb9e690d05d432ef35"
+    },
+    {
+      "path": "tools/step/_internal/OCP/ShapeProcessAPI/__init__.py",
+      "size": 37,
+      "sha256": "4596ad00b43b23303206d077f65b0f6b422e2ca6d061d0d08b6b40ac01f39387"
+    },
+    {
+      "path": "tools/step/_internal/OCP/ShapeUpgrade/__init__.py",
+      "size": 34,
+      "sha256": "83b60f7045bcc5f75f6f074a06b93cecf5b90f7dac22bb59d24de0abe7b55923"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Standard/__init__.py",
+      "size": 30,
+      "sha256": "ae30ae7408b452f16e79b9ada5a58f520caa6a61c6dae7d4f10436ada0f07e0b"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StdDrivers/__init__.py",
+      "size": 32,
+      "sha256": "052a9ba0433264fe7a75ee41a97de0dc86732991e2f8845a1f689f121c412ad7"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StdFail/__init__.py",
+      "size": 29,
+      "sha256": "0d63ac1e1afc095adf0af3dc00d42aba0804ccb286d96ba09e69b25be2567081"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StdLDrivers/__init__.py",
+      "size": 33,
+      "sha256": "9454f6d5e59590c32e28257b89b79f24933c09fe57809696a8c9e1d29e8dbecd"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StdLPersistent/__init__.py",
+      "size": 36,
+      "sha256": "da37a2d602c13e2ee7c21ded9883a04b72b1821b986e7ea13464540a1c51d3b1"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StdObject/__init__.py",
+      "size": 31,
+      "sha256": "ab6e8a39a5c39989889c05441d23afdca4f069c724076bc06dd1dec6e7c03242"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StdObjMgt/__init__.py",
+      "size": 31,
+      "sha256": "35e21e420885360a5e464afde36af515d8e0c717a267ccbf18af2f6f0f5f5a32"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StdPersistent/__init__.py",
+      "size": 35,
+      "sha256": "b10f2194f4df8c903c09715e8c3ee5284801ceac3613618c48ec92db9ef72296"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StdPrs/__init__.py",
+      "size": 28,
+      "sha256": "b1c71ae044d871265520043df29d478bc72720af6b00b61568f24ef0e5cc97cf"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StdSelect/__init__.py",
+      "size": 31,
+      "sha256": "2d88b594df9aedceda053f09e02a1db156e04fb3dd8d08ce12217579fbc00d7e"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StdStorage/__init__.py",
+      "size": 32,
+      "sha256": "1bb584576fa2108bb1e41e5824cccac493c9815acc2ef1f78318ad40932c18d4"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StepAP203/__init__.py",
+      "size": 31,
+      "sha256": "6b8bfbdf58d1258b2ca89553dafdd3f8d5c2c568ca0faab2de266179acee6a10"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StepAP209/__init__.py",
+      "size": 31,
+      "sha256": "cd627804154671d53bc141da84590e682b89428bb5d05aca1d2e606fb0a4ff51"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StepAP214/__init__.py",
+      "size": 31,
+      "sha256": "53dd11bc7d388e4213767dd5a4c3442e69941ab21a517f95958e475fdd317e31"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StepAP242/__init__.py",
+      "size": 31,
+      "sha256": "dd8fec03064de4ce06e58ff1db4c5d69a9bd10677544513abdb9f60b6e16a2bf"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StepBasic/__init__.py",
+      "size": 31,
+      "sha256": "811c823f42e8ddb6fd5e6a86859698eda90b474e238184a5e1090d2da3988d7d"
+    },
+    {
+      "path": "tools/step/_internal/OCP/STEPCAFControl/__init__.py",
+      "size": 36,
+      "sha256": "630fcf34a02f3cf703dcc98258eb2c157e5216a79382fc1fb70a5b902a685489"
+    },
+    {
+      "path": "tools/step/_internal/OCP/STEPConstruct/__init__.py",
+      "size": 35,
+      "sha256": "e3fef6bb930c2ef1d02d9c34290c35af042b944709fd874ab94254d52ff15295"
+    },
+    {
+      "path": "tools/step/_internal/OCP/STEPControl/__init__.py",
+      "size": 33,
+      "sha256": "c6bc82518faed135b6c4fff845b08500faac6e39f8f2d23c3c0910aa95e08121"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StepData/__init__.py",
+      "size": 30,
+      "sha256": "1fe1878a7072b0c1a2f58d9aa27e7ceb8e3acc76d088fa6a7495a72e8f7f52c9"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StepDimTol/__init__.py",
+      "size": 32,
+      "sha256": "9a616af5acdf6b7739c3e3c736684505e7845bcbdfe06f261a8ad793bde562f3"
+    },
+    {
+      "path": "tools/step/_internal/OCP/STEPEdit/__init__.py",
+      "size": 30,
+      "sha256": "057382d10ed0b306d774a526ccf0ac3e1b806e561113c1488eb04e54f2be129c"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StepElement/__init__.py",
+      "size": 33,
+      "sha256": "8bd33bcadc544e2109cdaaa23e93f5133e149486ddcdfb31905dbc97c543d06f"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StepFEA/__init__.py",
+      "size": 29,
+      "sha256": "382e6b7026ddba736fadd5c4171b466aba984eb829667982bd3b28b54516f2c5"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StepGeom/__init__.py",
+      "size": 30,
+      "sha256": "5586578b9abaa23f72fad5bbb291f0915c96bb069afefd8d6eec9a28c5cbf6ca"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StepRepr/__init__.py",
+      "size": 30,
+      "sha256": "2a4a07ea9ad090303ead5513b3688d9d712fb9ffbbdbfc4020f7585a679bd693"
+    },
+    {
+      "path": "tools/step/_internal/OCP/STEPSelections/__init__.py",
+      "size": 36,
+      "sha256": "b01a085f47da5afb54db255099b078b16abcbd384c62cdb651b0a665c54504ea"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StepShape/__init__.py",
+      "size": 31,
+      "sha256": "07e1f15eac34c8faf779490cf97c8a0ec2689d788deece1bb33e9baf60f560f1"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StepToGeom/__init__.py",
+      "size": 32,
+      "sha256": "87d7d4f95d75139af4ac1aca4085aeb9e5b7b7c1d1e070eefa3ccdbadd5ce4d2"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StepToTopoDS/__init__.py",
+      "size": 34,
+      "sha256": "6ffcff6d519a7373f28fb73ddc38ab7aa72551dc7b59e0bcfbfd3bb8c258c931"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StepVisual/__init__.py",
+      "size": 32,
+      "sha256": "ad4a6bd2121695592aa22b3d04c3160e3be4c6b0b3321036654fdf7b5c6ef657"
+    },
+    {
+      "path": "tools/step/_internal/OCP/StlAPI/__init__.py",
+      "size": 28,
+      "sha256": "1aad46371c7428cf33f47bfbc5cc4cfdb6091798ab825b6bf1d047dbe30acc9c"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Storage/__init__.py",
+      "size": 29,
+      "sha256": "44ade479663755626057a380849a8f6ffc7ab780ca885871b6195753f207c202"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Sweep/__init__.py",
+      "size": 27,
+      "sha256": "84b14232c552c406b488d4fc2dde9ea87ec15de0efafca45e66771a76d7b183d"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TColGeom/__init__.py",
+      "size": 30,
+      "sha256": "4890779f0788e5ad2f543353addd185ec75e06b938da9eaeb2e5f1aa8027a219"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TColGeom2d/__init__.py",
+      "size": 32,
+      "sha256": "c88ef70ee8ab9ed092dedc123cf84462b17dbb5595c8204937f25e4bdea5a946"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TColgp/__init__.py",
+      "size": 28,
+      "sha256": "23077b73d94d87d8d8f83390241a745c585f915559da394f5ecac2157de0f0bf"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TCollection/__init__.py",
+      "size": 33,
+      "sha256": "82e42297f7314d39b90297f9d5e768b6b27922f1b1f90fb3db37415a8695fd38"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TColStd/__init__.py",
+      "size": 29,
+      "sha256": "5a7d3803ff96d2239075d3a5912ce299dacc5e556612064661d3a14bd7c1572a"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TDataStd/__init__.py",
+      "size": 30,
+      "sha256": "3e582ca28f1fe4d6a386ec84653ef644b2644900e07a2729fccca1c0095e5a12"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TDataXtd/__init__.py",
+      "size": 30,
+      "sha256": "cba95a179b4b8a694ef44e80a54d97b1ee2b1df841261d3f528fb829e758c660"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TDF/__init__.py",
+      "size": 25,
+      "sha256": "a4884c7d0ad7791cf314d63150080cfb0729cb430c1266605417106a4aa8ab52"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TDocStd/__init__.py",
+      "size": 29,
+      "sha256": "849ca8a492c8ffbd6145669b374a72d96ceb391e0a7038c68fc3441b6996a8c2"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TFunction/__init__.py",
+      "size": 31,
+      "sha256": "379d31eff181010e571e2d58dac90b36bfc9fb600a642f6527a72105df750dba"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TNaming/__init__.py",
+      "size": 29,
+      "sha256": "4aeaf174c08b72ebd9167c6f73a1ef097c087f4ae601dfc2f19a5504b335d490"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TObj/__init__.py",
+      "size": 26,
+      "sha256": "5f22ced9ac691e73ff67cf5fe11089da2324dbe20fca5909bcce118ea198749d"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TopAbs/__init__.py",
+      "size": 28,
+      "sha256": "c3bdc25db0726e4a9f2e4b68059c45090bff8946fdee639c3785cdc5accffa9b"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TopBas/__init__.py",
+      "size": 28,
+      "sha256": "d7767fef2cb12d5bff10eb3f1040b1e4078504d5f5ff2459d372e9282d45a98d"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TopClass/__init__.py",
+      "size": 30,
+      "sha256": "ee5ea9dfc0b76c8fed9a536cf12cb49788cc9b8f9257899d39aaafd466b78844"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TopCnx/__init__.py",
+      "size": 28,
+      "sha256": "61069e3efd7b308a79f1744b2c1df3b5348fe3b79bd78bda85a4a86bd83bf5af"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TopExp/__init__.py",
+      "size": 28,
+      "sha256": "7feb42d2b7ff0a1ace1a10eb852e658dd52f7d937647317baac4262b95deb317"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TopLoc/__init__.py",
+      "size": 28,
+      "sha256": "a9e7f6ab1fb743973871c149ad6bab24dd145cd3d689dda326c3d7aac1614f3c"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TopoDS/__init__.py",
+      "size": 318,
+      "sha256": "efdaf37a3f177048df89ad745026110b2220b527c78a920d4f16cbd895e4892f"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TopoDS/TopoDS/__init__.py",
+      "size": 213,
+      "sha256": "e0ae435f4ce4f157188e33551d769154b438e9f648e3ec790255457f4479d94f"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TopoDSToStep/__init__.py",
+      "size": 34,
+      "sha256": "b1ef5fa243541259ba27193f6fbc400b91cb4cedc28efc2c5d28191e9ebeb010"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TopOpeBRep/__init__.py",
+      "size": 32,
+      "sha256": "25b8e3395a9fca2b8b8c15b7ad800f78cf1bf5f83fcbda3068b4b72fcf17f2e1"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TopOpeBRepBuild/__init__.py",
+      "size": 37,
+      "sha256": "c0decf7d481fbecc9215e6f533c55a603fec2f0e2672e9c54b0a2bb63ef16fcb"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TopOpeBRepDS/__init__.py",
+      "size": 34,
+      "sha256": "bc3829e1d65fd64ef2a9d6e95c8847ee7da971e33fd2a05256e59e4deab76c97"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TopOpeBRepTool/__init__.py",
+      "size": 36,
+      "sha256": "f395dd287065f99ce973ee5b90860cd84d9cef5d580f9b57b9e80451a5e3b809"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TopTools/__init__.py",
+      "size": 30,
+      "sha256": "691a43ae68c251401d1ca3ca94f284da920f0a6e03a86b1eb4c5ad63cc713d5e"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TopTrans/__init__.py",
+      "size": 30,
+      "sha256": "6f3300abcf1856606ba8518914319baa7b759ec85504a278c2cd863d9c22f8fe"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TPrsStd/__init__.py",
+      "size": 29,
+      "sha256": "62ea245bfa346cfb60930d6aad1a0723af2ff204fa15d7d84a671097a5d21282"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Transfer/__init__.py",
+      "size": 30,
+      "sha256": "8e741e7850b47933e00c41a36e5e6ae18dfd47346b73ed3ef1aff31b3f709ac8"
+    },
+    {
+      "path": "tools/step/_internal/OCP/TShort/__init__.py",
+      "size": 28,
+      "sha256": "88f5dba6829e704ce84fcd6593a2467a1025e396992da4f5b7769d10eeb536f4"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Units/__init__.py",
+      "size": 27,
+      "sha256": "fcb6a35d10b613c73d0ba5085e8f413273e4955eb9a30df72194a696fb851079"
+    },
+    {
+      "path": "tools/step/_internal/OCP/UnitsAPI/__init__.py",
+      "size": 30,
+      "sha256": "66019a089d79c9baab947d8b5f884399e7ccf288e3d79d8c483539f815596be0"
+    },
+    {
+      "path": "tools/step/_internal/OCP/UnitsMethods/__init__.py",
+      "size": 34,
+      "sha256": "442102aae4643e169794679376ecc8208c4e3ea59b15d014715f9e76a1005f82"
+    },
+    {
+      "path": "tools/step/_internal/OCP/UTL/__init__.py",
+      "size": 25,
+      "sha256": "dfcafe2d500a9232ee6cd68db34b99627f03881e434b8658a0d676c4d014d11d"
+    },
+    {
+      "path": "tools/step/_internal/OCP/V3d/__init__.py",
+      "size": 25,
+      "sha256": "6b15f703e1b58673c07e3e1bd854efddbe7a8a953fb6e3e43442acf1999fd1c1"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Voxel/__init__.py",
+      "size": 27,
+      "sha256": "e076aed82f9593b0fdf53dd06f45ba4f7f8cf93aa9d99d86020ba96ccf0e5ae4"
+    },
+    {
+      "path": "tools/step/_internal/OCP/Vrml/__init__.py",
+      "size": 26,
+      "sha256": "a426c57a4e100ef4f5f19781348c67dff42de5933b80d87df84e1c4426fd26ac"
+    },
+    {
+      "path": "tools/step/_internal/OCP/VrmlAPI/__init__.py",
+      "size": 29,
+      "sha256": "d33fbf0e18f5c28f55ae90ce1216e1df55638eef9dd52dee46d6edab5ebd6514"
+    },
+    {
+      "path": "tools/step/_internal/OCP/WNT/__init__.py",
+      "size": 25,
+      "sha256": "ac571c13e82378315a423a4facede07d61fee4013edebc698406ddf2417212e8"
+    },
+    {
+      "path": "tools/step/_internal/OCP/XBRepMesh/__init__.py",
+      "size": 31,
+      "sha256": "95bab6cd59db10f63f2c1dafeee3a6d865b23b7384c167ca77aef4750fcfb6b4"
+    },
+    {
+      "path": "tools/step/_internal/OCP/XCAFApp/__init__.py",
+      "size": 29,
+      "sha256": "a6a2338d676f54e24bdab65557ea3487c7978334e1f4a9377fa00f8598f26b12"
+    },
+    {
+      "path": "tools/step/_internal/OCP/XCAFDimTolObjects/__init__.py",
+      "size": 39,
+      "sha256": "323b40805adef3ed0450681c7509cb68cf5efa932be756f70c0e85e30580e7cf"
+    },
+    {
+      "path": "tools/step/_internal/OCP/XCAFDoc/__init__.py",
+      "size": 29,
+      "sha256": "2e4ff56b923f355bdddaf0d9bdacd9a802da89674e20de62098a2d767acc0454"
+    },
+    {
+      "path": "tools/step/_internal/OCP/XCAFNoteObjects/__init__.py",
+      "size": 37,
+      "sha256": "24357dbace9acff147d8fa27feae06c28a7ac9aedbbe35e26a2ca05697a70dde"
+    },
+    {
+      "path": "tools/step/_internal/OCP/XCAFPrs/__init__.py",
+      "size": 29,
+      "sha256": "5c0db9bc8cc11b19526a541f965a3939b1548c33604ee7c5fbf41d6c4a54151c"
+    },
+    {
+      "path": "tools/step/_internal/OCP/XCAFView/__init__.py",
+      "size": 30,
+      "sha256": "80cf86a7a064bd396824ccccb7ed1f583e39bed8e04c281b1828d2d9c5ef6297"
+    },
+    {
+      "path": "tools/step/_internal/OCP/XmlDrivers/__init__.py",
+      "size": 32,
+      "sha256": "0f8b66c824c0973c5fb7ffd5fdde9458da9b528848285d79a1175a302279301b"
+    },
+    {
+      "path": "tools/step/_internal/OCP/XmlLDrivers/__init__.py",
+      "size": 33,
+      "sha256": "4c400afdba0eebbd18fe1da78b2a9f980b9c30e87dd0b27c10e9384e0dd6e160"
+    },
+    {
+      "path": "tools/step/_internal/OCP/XmlMDataStd/__init__.py",
+      "size": 33,
+      "sha256": "72b376b73fa6adb6b8b265b349ebfd0fd6904cf68e8c3f237be109fa47edf36d"
+    },
+    {
+      "path": "tools/step/_internal/OCP/XmlMDataXtd/__init__.py",
+      "size": 33,
+      "sha256": "4c8d0fa3fb0b2ba7d3c18d9919c63eea6d964b8dab7d125b7dbca83510c6199b"
+    },
+    {
+      "path": "tools/step/_internal/OCP/XmlMDF/__init__.py",
+      "size": 28,
+      "sha256": "1d5650a449e31f4efd4a78448dfe6273ce51df673dad14c9eb4d32a896ffaa1c"
+    },
+    {
+      "path": "tools/step/_internal/OCP/XmlMDocStd/__init__.py",
+      "size": 32,
+      "sha256": "ca232a66af94bf1a6c3ef6a34851b0c596530ff85c60f9e7536eb0b0319f1449"
+    },
+    {
+      "path": "tools/step/_internal/OCP/XmlMFunction/__init__.py",
+      "size": 34,
+      "sha256": "369886c7e95dcec7428556a2060b6370f7be1be9c2419e111c2ed78aa7c1d7f8"
+    },
+    {
+      "path": "tools/step/_internal/OCP/XmlMNaming/__init__.py",
+      "size": 32,
+      "sha256": "29fd13ab8668102d3b5f6c1d2ec7a360fee740b4c49f83e8b0e688149460a1cd"
+    },
+    {
+      "path": "tools/step/_internal/OCP/XmlObjMgt/__init__.py",
+      "size": 31,
+      "sha256": "0a7bb5ee5b5ca3f57946cad7d43a06d3f8f6ca649f8ac93b67aba0bcac28487d"
+    },
+    {
+      "path": "tools/step/_internal/OCP/XmlTObjDrivers/__init__.py",
+      "size": 36,
+      "sha256": "66950c4a5601449887ab0fada9798d101d1d86483b99fe5a8fb32e7a61436b72"
+    },
+    {
+      "path": "tools/step/_internal/OCP/XmlXCAFDrivers/__init__.py",
+      "size": 36,
+      "sha256": "7a75477f5b6453c8db6772713465a11b6454ee2f42ce6ee448596f0b56909e1d"
+    },
+    {
+      "path": "tools/step/_internal/OCP/XSControl/__init__.py",
+      "size": 31,
+      "sha256": "80d74a2bc8ef22008b3205bd54727b6ed7fc4f5eb07c187ea8f6e674e588c2e6"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/msvcp140-ba05f997e25eac0cb10acfddf6513d26.dll",
+      "size": 579960,
+      "sha256": "ba05f997e25eac0cb10acfddf6513d2682bc7a88fffe110dfb322012c0a3744d"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/openxr_loader-47d29b2f0e7df7fb367af5ce36fd428d.dll",
+      "size": 2036224,
+      "sha256": "47d29b2f0e7df7fb367af5ce36fd428df0511f86fab6a279c4971f20237e0d2d"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/viskoresdiympi_nompi.dll",
+      "size": 21504,
+      "sha256": "a430a4dd4ca1b73094c001823285a7c707405b734cfb7be2ebf6717e01fb4e02"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/viskores_cont-9.6.2.dll",
+      "size": 8126976,
+      "sha256": "8d24a69cc76f37815a461a64696eb265ca4371a9d86abd10d51e296e43e9f774"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/viskores_filter_clean_grid-9.6.2.dll",
+      "size": 227328,
+      "sha256": "0ad02d81b4fbf2b5c9661bd12d619621ffc61eedd7828fd7624c97398d31c45b"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/viskores_filter_connected_components-9.6.2.dll",
+      "size": 254976,
+      "sha256": "4517df04860637fee9d6de602c85735043c757a8d180d4c9f762a0f2876269f3"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/viskores_filter_contour-9.6.2.dll",
+      "size": 8188928,
+      "sha256": "c7901da058fa6de0427a0c414a4a2150d194b3a9de2acb988e0a2ea487931041"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/viskores_filter_core-9.6.2.dll",
+      "size": 261120,
+      "sha256": "1ee0151515747697af69da36af3e998f1179102a52718435db505fb5ff58ea91"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/viskores_filter_density_estimate-9.6.2.dll",
+      "size": 783872,
+      "sha256": "259b3d0bd604422a085a6f3d1f441fd3147c72fe8472763f62a5645af55dac23"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/viskores_filter_entity_extraction-9.6.2.dll",
+      "size": 1764352,
+      "sha256": "a8686e64b0b2fd4ff1dba0a77d465027971631dd658a6ecfa14b77518259bab2"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/viskores_filter_field_conversion-9.6.2.dll",
+      "size": 658432,
+      "sha256": "7660b09ce157e2cd7da5bff8b55ec357b14c6899a00092ae2663ec9f20860125"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/viskores_filter_field_transform-9.6.2.dll",
+      "size": 821248,
+      "sha256": "cc03612a7929f65de319590306279cc374052d84e95a10b9eb32970818a4ace0"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/viskores_filter_geometry_refinement-9.6.2.dll",
+      "size": 4354048,
+      "sha256": "fdb8cf5854a53ea872537b7d6df2071f4100e40a2ff47467270d4bfdb604190d"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/viskores_filter_mesh_info-9.6.2.dll",
+      "size": 5183488,
+      "sha256": "a7afdb4b4cffa07932cb09281f4a7f2defbe5144dc4132138be709371e4c9e8c"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/viskores_filter_multi_block-9.6.2.dll",
+      "size": 112128,
+      "sha256": "cbda255f08bf30d2f5c760251e254ab35334d2f492be3f3b347c446e41bd0193"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/viskores_filter_resampling-9.6.2.dll",
+      "size": 1527808,
+      "sha256": "fd7fbd8596cf84ea430b3b82e84f093c2710289fbbbafb476d433522f211dd6c"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/viskores_filter_vector_analysis-9.6.2.dll",
+      "size": 8266240,
+      "sha256": "5bcf4b51e4ff8706953d12ad773a41a4fd5ef92a932a814d90934daefcdc4a21"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/viskores_worklet-9.6.2.dll",
+      "size": 328192,
+      "sha256": "4b68fa81418219072b9a5ec22eae912bc2b625f0b9ad5b34cfad58ffc784693b"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkAcceleratorsVTKmCore-9.6.2.dll",
+      "size": 1188352,
+      "sha256": "5ae590e36ccbfaf976e6c8f07a6f1935a8b0c79f874e1d948fc77a728057a6ee"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkAcceleratorsVTKmDataModel-9.6.2.dll",
+      "size": 1075200,
+      "sha256": "5d89d7b96a875fc864ced006511b7208c93cf84829b29551aa5d19022ef8e0dd"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkAcceleratorsVTKmFilters-9.6.2.dll",
+      "size": 665600,
+      "sha256": "be7a65c1fbdf41303115f551dc8e581c2a1e2e4373d40e18d053a311f7a91ab8"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkcgns-9.6.2.dll",
+      "size": 658432,
+      "sha256": "7283ab6565c8d535efabfb2d43df3d6dba72089c30061d81a3c2766647e85034"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkChartsCore-9.6.2.dll",
+      "size": 5894656,
+      "sha256": "82f955029581177df0f7f45555169a0c88be9ebc2e2ef6a81e756075671a4d03"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkCommonColor-9.6.2.dll",
+      "size": 300032,
+      "sha256": "6bcf1cbfc060740ae78fad5e1416b2259c8c4da9bd8a2f29249db8ef6178d62c"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkCommonComputationalGeometry-9.6.2.dll",
+      "size": 168448,
+      "sha256": "68d3f01161235db4e8f6e02301f0ea1de190962620e6dbaebfa3ede4296e70f1"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkCommonCore-9.6.2.dll",
+      "size": 48741376,
+      "sha256": "d69fa7a74f3123de55697de6764dc6ac6a8e6f2ec0b8ca5b1a86de06911f324d"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkCommonDataModel-9.6.2.dll",
+      "size": 7895552,
+      "sha256": "f9a6f60c6eba6fc4765ca307c2653ffc64fcffcad6d30a59efe969bc5e6954de"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkCommonExecutionModel-9.6.2.dll",
+      "size": 1875456,
+      "sha256": "e1fdd40e278b91a1ab068b89fc4038b78b1a593c070258b77ec605736f891ca7"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkCommonMath-9.6.2.dll",
+      "size": 320000,
+      "sha256": "af751ba6717622c5b76d143d88e6c9902fbc3f2098a90915882f6b86c1727972"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkCommonMisc-9.6.2.dll",
+      "size": 3059712,
+      "sha256": "069b8d5aba9e8085b2ac5df301d259d484ee823b55dd07d6e36e9af5b7576be5"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkCommonPython-9.6.2.dll",
+      "size": 27136,
+      "sha256": "fe5ccacd6b3e190b9f21d6bc20e58fd93a1a716ea6cd5cef02e77ff72283f7dd"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkCommonSystem-9.6.2.dll",
+      "size": 126976,
+      "sha256": "275c5d0a0b3129590d3c87c0c4f4326ff6eef02c2c9eb4d2669217f6c156c4e4"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkCommonTransforms-9.6.2.dll",
+      "size": 623616,
+      "sha256": "35297e3b0143f05c9b8ef8e55ee93346b5b8227967d0de377c49ef9b74d9b115"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkDICOMParser-9.6.2.dll",
+      "size": 101888,
+      "sha256": "42cd777d53fcd5cd8d4772be2a55861c2752d56087c56c8b9173e66b40f58e6a"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkDomainsChemistry-9.6.2.dll",
+      "size": 244736,
+      "sha256": "db39ab9ac22074df62fe99a2c0cd84ddabe2805cd85773df627f12c205aa85ca"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkDomainsChemistryOpenGL2-9.6.2.dll",
+      "size": 43520,
+      "sha256": "0760a0aa4bf6ef44524c56c294b72b42d37859d8794e804aa815bc5031845a64"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkexodusII-9.6.2.dll",
+      "size": 386048,
+      "sha256": "c49c4bac9864264ae20013f890165e8fb6c8ce31199475d32d43c483fe660b85"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkexpat-9.6.2.dll",
+      "size": 153600,
+      "sha256": "42b0f71a37eae488d44b21dd2455c78e531cdf4982e79e652b90d895f5d18b94"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersAMR-9.6.2.dll",
+      "size": 144896,
+      "sha256": "57fc458afc6e9cf70d331da613d677258dc4e3bdef8e9aaae714503f6177dc75"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersCellGrid-9.6.2.dll",
+      "size": 1065472,
+      "sha256": "92d1c4f31bd1ced7fb94b29132fbd520861e2c22df1204dbf007ef160ea62025"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersCore-9.6.2.dll",
+      "size": 22253056,
+      "sha256": "0b79e7dbb19c7cd04a98eca82ee10be5351bb6f4a458fb15d01d263b1125eb0d"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersExtraction-9.6.2.dll",
+      "size": 1465344,
+      "sha256": "1ac8ed463806ad7422f69dd55041c03aae6bef40fa77b4846f0b828e0c847502"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersFlowPaths-9.6.2.dll",
+      "size": 1899008,
+      "sha256": "a56b294c40001ea62d70316a2c97b3750b55bad26548825e0557b17d989c0342"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersGeneral-9.6.2.dll",
+      "size": 10159616,
+      "sha256": "faa1b56b5b8399f02c6d7ffd9cff1c828b4f6627ea2f0300a011ca03138686df"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersGeneric-9.6.2.dll",
+      "size": 152064,
+      "sha256": "0464264864da85f8bc50a32cbcc163ed903c673286c4e6a83f71deee553ee421"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersGeometry-9.6.2.dll",
+      "size": 1315328,
+      "sha256": "0fe0b6d8c1e8d361abd18c79bf5715c01b8c945b126b865ed1c428d691447b17"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersGeometryPreview-9.6.2.dll",
+      "size": 400896,
+      "sha256": "f2494ce44495bd165aa3e91ae66ed3e7a0ce27167e596d96fac209ecc6f0a57f"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersHybrid-9.6.2.dll",
+      "size": 3376128,
+      "sha256": "e1196b7387b755eaeed01fbc248de03dc68b713eb6cb2a9116407f3b93c20417"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersHyperTree-9.6.2.dll",
+      "size": 455680,
+      "sha256": "f1670f3cd2c493edbc3f035cdcad921c60bdd1419aad1fd5f5b66d471aa3634a"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersImaging-9.6.2.dll",
+      "size": 94208,
+      "sha256": "4f2debdd8e8cde196bbb6610732c272982dd1ccd55d3134c7419d186f2a54d81"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersModeling-9.6.2.dll",
+      "size": 1316352,
+      "sha256": "43ff3ea8cc7730a9869e93dbc5723465a01c5d596b68c512489c326aac5f3d2a"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersParallel-9.6.2.dll",
+      "size": 904704,
+      "sha256": "a44237c75d9bd96b1a4de5cff744a59b31901f3da5e35785cbbf1abf8a8099bf"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersParallelDIY2-9.6.2.dll",
+      "size": 874496,
+      "sha256": "75838fa071a519f3f8988fe1dd136d8c242a8dab32a06d649818a9e16c1f8b69"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersParallelImaging-9.6.2.dll",
+      "size": 86528,
+      "sha256": "03e33017dda6e284616d6998b19bb058e0c965d5ce031e86df13f80f9d59fb4f"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersParallelStatistics-9.6.2.dll",
+      "size": 256512,
+      "sha256": "3ecd616ae40bb686b20f26e17dd13a64607185691714e8c1e9a8edf4c3f15edd"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersPoints-9.6.2.dll",
+      "size": 1431552,
+      "sha256": "55933528cbd39a4b0ba57577ce0a9fd64564ca9f6645c6bb33141f3d7dad1572"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersProgrammable-9.6.2.dll",
+      "size": 52736,
+      "sha256": "669ef01905188e90f2c402cf9e541f401dd617a2af756446f945d8ac00e75e18"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersPython-9.6.2.dll",
+      "size": 32768,
+      "sha256": "517eea13c192227198cc4d9e964a19c835790aadcf7266e9bac46eda31605327"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersReduction-9.6.2.dll",
+      "size": 1431552,
+      "sha256": "f058bc3eb773e8c1e6fc0f24643409d6d6176f8ed27a94a64c3610f787d3f04b"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersSelection-9.6.2.dll",
+      "size": 69632,
+      "sha256": "ff26422e101d44e28991e0d8a44c20d33907062c4d54eb67e78658ea13371cf6"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersSMP-9.6.2.dll",
+      "size": 133120,
+      "sha256": "0fb15d68bfeb578806a0b8671dba5ad1aa776794fcbd68280cdb6c22ff28025a"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersSources-9.6.2.dll",
+      "size": 4049408,
+      "sha256": "d6ccb2bd4821a9e381073d919cabc9778309742c50f5c731bd65b18d3ffe46e2"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersStatistics-9.6.2.dll",
+      "size": 892928,
+      "sha256": "f4438099158fd3f71976f4138563aecf5d73b0a6fa8d9c4028b33e0327db40d7"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersTemporal-9.6.2.dll",
+      "size": 386560,
+      "sha256": "5d5eaa061e773a2c46b1e60a1986cec43229efc759d3aeb4a87536ab6a0a4608"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersTensor-9.6.2.dll",
+      "size": 65536,
+      "sha256": "f528fa7f3be2e18fb4fd075558e58f2218cd9259fb6b882d21f59dbdaa5341e9"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersTexture-9.6.2.dll",
+      "size": 97792,
+      "sha256": "fc7cfe842852b11d4a22f517be9e9f87726f043aed21608edcd5a87d6d615b38"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersTopology-9.6.2.dll",
+      "size": 39936,
+      "sha256": "6efa408ed0d2b694e108f6751cf0cd5ac3aafe645db6ee58b44ef4a1101d7559"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkFiltersVerdict-9.6.2.dll",
+      "size": 202240,
+      "sha256": "78ba1d968eb8cdb5d655d455352574b762d54e191975e0af839b82a9bdc5030a"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkfmt-9.6.2.dll",
+      "size": 122368,
+      "sha256": "41a8d92e1613a446e2afd2d15be444bc84e2eb142634335c9e3da08645897a3d"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkfreetype-9.6.2.dll",
+      "size": 592384,
+      "sha256": "ba79e9161f0737ada9a73a9a1ee01b55655b15179458f3070bcb617e03d970b0"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkGeovisCore-9.6.2.dll",
+      "size": 56320,
+      "sha256": "765f4330f6a1ba006330b99dafa37d98924bc748e4299f6a30ef219368ed600a"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkgl2ps-9.6.2.dll",
+      "size": 99840,
+      "sha256": "3721923cdfdbc88956846b74258fdfa011546cbf0764d0a3e1394a9b195d42d4"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkglad-9.6.2.dll",
+      "size": 387072,
+      "sha256": "fcad4fcba9c7a056adf4db1fd0bcd82739a88a61872b3536f7b2b8396cfdd91b"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkh5hut-9.6.2.dll",
+      "size": 142848,
+      "sha256": "1309a9d6d12aeba70521feac0b35368f9c21e6eb9c310b5687bb4c7145182fa5"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkhdf5-9.6.2.dll",
+      "size": 3379200,
+      "sha256": "141c3b784a9e59b5056db3436d19f24b0f7b7227c5351e56f23fb033fde60b98"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkhdf5_hl-9.6.2.dll",
+      "size": 123392,
+      "sha256": "2f6e0dec56bc1e7e00833d542b0d66bc128393cf54a146be9faf46888f19a2e6"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkImagingColor-9.6.2.dll",
+      "size": 316928,
+      "sha256": "907e1d6f4846f6c633fa7db2d09757ae8f64aab442e263667a433914d0c0dd51"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkImagingCore-9.6.2.dll",
+      "size": 3257344,
+      "sha256": "d992d7ed1e3f490919988f9b6771fc6c8363ade35c021edb588c65c7509f119f"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkImagingFourier-9.6.2.dll",
+      "size": 117248,
+      "sha256": "d1fb012861a8f0fc3a2b61b5821d8076c43b36403cbc1d22f170ae30468d203e"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkImagingGeneral-9.6.2.dll",
+      "size": 947200,
+      "sha256": "f298273172f6366413561da32d2df249f4b98899ceb5ce472925351e711ddd75"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkImagingHybrid-9.6.2.dll",
+      "size": 792576,
+      "sha256": "0109333c79f3c18b5645ba7ec764878044da18dd355885855b25689a0b5f7593"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkImagingMath-9.6.2.dll",
+      "size": 207360,
+      "sha256": "ef832dd08d3449ee1cde3274965434ce2ceb7e3f78debe61fc2c60c750ec42e5"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkImagingMorphological-9.6.2.dll",
+      "size": 972288,
+      "sha256": "143d27447cf71d27c7eb1f50b63ba2cf9098dcaf825664beb449a132cba995ad"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkImagingOpenGL2-9.6.2.dll",
+      "size": 38400,
+      "sha256": "d23b38582e2b1dd857a2fea36d6d3ba46e110cbe2f0d7e5fb0e184d2ffa24477"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkImagingSources-9.6.2.dll",
+      "size": 183808,
+      "sha256": "edec852a583a074647bf2cbbacd7aadc12d5878a011010556d320e639b93e97b"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkImagingStatistics-9.6.2.dll",
+      "size": 139776,
+      "sha256": "2bee57a0c5b297b93c2f938b587ef2530dd1c2f2edf99dada8fdf950cf599614"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkImagingStencil-9.6.2.dll",
+      "size": 141312,
+      "sha256": "7d6c71ac96a800870f93e8c63894879c4a00fca2e1e0120ed8baa5242e281dc0"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkInfovisCore-9.6.2.dll",
+      "size": 1345536,
+      "sha256": "fbac91ab9416e1acc3e682c3d655d07e7d6eccad175c23dc0e3be8d5bb9176a5"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkInfovisLayout-9.6.2.dll",
+      "size": 417792,
+      "sha256": "61c1ba017a039a87d62e3bfbdbcbf0a44d5289a1dae85f68ab60bcc23fa61490"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkInteractionImage-9.6.2.dll",
+      "size": 73728,
+      "sha256": "ccd0cafdb206e77cfd8ac24a20d13ddb1d1a0c85cae9d95decfabe0f2659cca0"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkInteractionStyle-9.6.2.dll",
+      "size": 810496,
+      "sha256": "e89a9bc046bfb428517839937ae532edb141f63a19d5b009b2b695ae8f041ecd"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkInteractionWidgets-9.6.2.dll",
+      "size": 10077696,
+      "sha256": "c6b09c5033b84c8d7508e103f067c246f4bad78dfacd6804a5c12632cf0887b6"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOAMR-9.6.2.dll",
+      "size": 402432,
+      "sha256": "59c19f5b826eb18160eab22dbfd6977a7c88fbdaa6466a2bbc4258881263f85a"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOAsynchronous-9.6.2.dll",
+      "size": 66560,
+      "sha256": "79ffdaf59615c6f5e7913c9eac880fe953f056d9a17e65987a563afdad30b64a"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOAvmesh-9.6.2.dll",
+      "size": 74240,
+      "sha256": "f0d9388afa441f736feb2862764aa2382416386a10235e03f9a5b49ae1c4f02c"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOCellGrid-9.6.2.dll",
+      "size": 502272,
+      "sha256": "31bf5f96696e7c5c59c018656ee7cc053e1614870e9845bb9d999a88a727f318"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOCesium3DTiles-9.6.2.dll",
+      "size": 313344,
+      "sha256": "4b8eb811574c3f736bd2998b7b0aadca7f00c2de54b190449aa873b339f8da2b"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOCGNSReader-9.6.2.dll",
+      "size": 502272,
+      "sha256": "289750c3a859447be0d93fb16fad4c0a45cc140ee736caf7b64cf281c6d29b6a"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOChemistry-9.6.2.dll",
+      "size": 249344,
+      "sha256": "1aeec0397146cddeb7116ae64767ca63d3303dd8f809105779ba972c13e2e34b"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOCityGML-9.6.2.dll",
+      "size": 117760,
+      "sha256": "ed3380792a66addaf306f9c2a78bf54deb94da5ce4786383bcab47c82d938486"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOCONVERGECFD-9.6.2.dll",
+      "size": 123904,
+      "sha256": "3083c7663e6af6525caa1269f18daaad728d9115a85405546a57f7df4da79ac4"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOCore-9.6.2.dll",
+      "size": 435200,
+      "sha256": "fa71c17138cde7b028c857dd6f8f19627da830c5df3354285c0e392d66c8ee67"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOEngys-9.6.2.dll",
+      "size": 50688,
+      "sha256": "5415c6c19ff9d14721b58c9d00690de21dc679b9d28b6f045dab78d75dedd35d"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOEnSight-9.6.2.dll",
+      "size": 868352,
+      "sha256": "8605043ad49ff49bbae73b618c2ffd180b3b5b7bf008f71d2d00b34beada0b64"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOERF-9.6.2.dll",
+      "size": 111616,
+      "sha256": "7daf4ffa51500b38174f45e583f2d5e24013f61598a340a806a6e197d4cfcc85"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOExodus-9.6.2.dll",
+      "size": 529920,
+      "sha256": "533623fe001de280c7c1616e87faab78c343e6bc4f2b753e92079555117b4c77"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOExport-9.6.2.dll",
+      "size": 653312,
+      "sha256": "9db615ddfe158e516d248458ee3d7d02535c9e048a30209a4d7fb4c6ec990768"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOExportGL2PS-9.6.2.dll",
+      "size": 58880,
+      "sha256": "83252cc34a101665bdfc0eab036739e089be3113004b98b33c3e2d0ebedaa856"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOExportPDF-9.6.2.dll",
+      "size": 106496,
+      "sha256": "4c4c658b87c72e47fed0b8cfeaa2866f24b15666a7e5b3f3d66c34ee370c34f4"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOFDS-9.6.2.dll",
+      "size": 151552,
+      "sha256": "a499e5d93807dec80b45e77f46139db9a99184056794f059cc4fa595b141a1d1"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOFLUENTCFF-9.6.2.dll",
+      "size": 148992,
+      "sha256": "2cc8a5791e0dabe93548bcb3785cad64953cd72f1ca5732ae8e744d4c6d15856"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOGeoJSON-9.6.2.dll",
+      "size": 132096,
+      "sha256": "bc71479f55d469b83359d2907989a81a3febbdedffba655a06c8422ecb292b5b"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOGeometry-9.6.2.dll",
+      "size": 1991680,
+      "sha256": "5625f2a527de351923649767bbbbfcb5930f250c0ceb6025c1038a53507c064a"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOH5part-9.6.2.dll",
+      "size": 66048,
+      "sha256": "d2bb57f43fa1a548bf2db29b31a0c85f621cbfa71a153a38d8664b75532d928b"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOH5Rage-9.6.2.dll",
+      "size": 101888,
+      "sha256": "0a6eb9045ab43f3ef414c8d59f9fe3a6576ac19c2bcb48575b6aaabecb25d120"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOHDF-9.6.2.dll",
+      "size": 520192,
+      "sha256": "1b54edb14f20b6f87dc71a915557adabf707360570353683bf1da40469b2ad43"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOImage-9.6.2.dll",
+      "size": 1195520,
+      "sha256": "5576c1c697ca602cc211cc67427c712b5949c4000a849f15696dc4c771c9d70b"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOImport-9.6.2.dll",
+      "size": 369664,
+      "sha256": "57a4aef38be92ae6f8c19c71d0054eb0b0d3b35371a6085ec99544aacf08ec70"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOInfovis-9.6.2.dll",
+      "size": 425984,
+      "sha256": "ceca10664c35d5a79a5e557ac5b18327248539c1dc88dfda670feb48c69b04b4"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOIOSS-9.6.2.dll",
+      "size": 853504,
+      "sha256": "9a16ff594cb88b88ad9cf4529e5a1973aa07bb2669398dd394b5c79f3b640b62"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOLANLX3D-9.6.2.dll",
+      "size": 158208,
+      "sha256": "2882d31d1505ac9597a6623ff1ed24f904fee438667f62c77a2daf41e39a4405"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOLegacy-9.6.2.dll",
+      "size": 744448,
+      "sha256": "40b556a99e5a8f83ec5d436a4586ec7e6edb974adee5b4de25a4a73b989c3a05"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOLSDyna-9.6.2.dll",
+      "size": 282624,
+      "sha256": "717e93947d0de1f0a9e38e741b9deb6ac56cd3cf2eaff3b86ea34bc040d38154"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOMINC-9.6.2.dll",
+      "size": 422400,
+      "sha256": "f26ea3bfc12ce665c3c91b0c0b9c9122e7fb14357549f51103fde87abc240c14"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOMotionFX-9.6.2.dll",
+      "size": 182784,
+      "sha256": "123661d8218cf735bd4a4b65dda7ee7b0573d6941ae2be71538118a73afa97cd"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOMovie-9.6.2.dll",
+      "size": 28160,
+      "sha256": "422e3bf3d4b1b0114b6477c0bd8d5f7f0a18755f775534a4a2d26c4afda9aa5a"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIONetCDF-9.6.2.dll",
+      "size": 1047040,
+      "sha256": "f6f351f36de1c8622ca26ebd65b9c1fdd6780b3060d94ed6cc2a666db76bf0cd"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOOggTheora-9.6.2.dll",
+      "size": 46592,
+      "sha256": "0b3f537508caf8743e5017f42de68594f4dd6e58ba5ddd90637d1e4a4fe0076a"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOOMF-9.6.2.dll",
+      "size": 128512,
+      "sha256": "2e2860a60da5b85649b845cad664b884f0feb44baa8da3262c1559727dc4269d"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOParallel-9.6.2.dll",
+      "size": 433664,
+      "sha256": "992720b11c6a2213cd583b2e67783e980fa2ce5cce13051f033882ff3f97876e"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOParallelExodus-9.6.2.dll",
+      "size": 108544,
+      "sha256": "6709dc488844786cbc77b98ae9fad7bc3f525c83be1006ad7b8724f0bdf7a691"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOParallelLSDyna-9.6.2.dll",
+      "size": 39936,
+      "sha256": "71b70299fc6d4fde0dbfa1516448ddee0d6e22eb1a64132c2fc5efadfbf22b13"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOParallelXML-9.6.2.dll",
+      "size": 212480,
+      "sha256": "d32484a15421dbd81824e62903cfcad68a72c185a2e681341eba2c5826e61c9b"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOPIO-9.6.2.dll",
+      "size": 217088,
+      "sha256": "b3cba6cbf58078459ca986f122e41ca9340668a95863df19f265173e0925d8f1"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOPLY-9.6.2.dll",
+      "size": 145408,
+      "sha256": "d356037722cb5e251de0685bb525d9f29f16f38090509af694bf7114b45508ee"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOSegY-9.6.2.dll",
+      "size": 61440,
+      "sha256": "8131d49682b180ceaace81b4359ed4363724d7ef6aca21ecbc7f66fbae18f007"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOSQL-9.6.2.dll",
+      "size": 273920,
+      "sha256": "63457c3d2dac47cabaed4f15b76de4b6de20875117e596ca6a84308d0b0fe60c"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkioss-9.6.2.dll",
+      "size": 2442752,
+      "sha256": "d58c248cf3d0c54f15980d64ea27955819c81f47a210b833bbb596015898ffbc"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOTecplotTable-9.6.2.dll",
+      "size": 62976,
+      "sha256": "5a253aba250170d7e567e8febb022f11eb82e5d7d5aca83fdba37fad609de620"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOTRUCHAS-9.6.2.dll",
+      "size": 66048,
+      "sha256": "5e23e1b7e82b31d74f112e374219f6b41dce328a6d236943cc330fac699367f6"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOVeraOut-9.6.2.dll",
+      "size": 69120,
+      "sha256": "be71f85bc193213f0a3535da789d2a76cfe2f0a8917e3d4bcb3bf489e0a675ef"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOVideo-9.6.2.dll",
+      "size": 51200,
+      "sha256": "607f99e020d55e183963a0a6181653349963c540f922597b8808c60f95af50b0"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOVPIC-9.6.2.dll",
+      "size": 45056,
+      "sha256": "b46cd4873456699b215c8d6f78b512ad45f34c6ae36c5d22aba4aba2a2c6468c"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOXdmf2-9.6.2.dll",
+      "size": 338944,
+      "sha256": "930bfb92241c11070bbaa039883968a3088bd8245838124c7c16c33783809b95"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOXML-9.6.2.dll",
+      "size": 1010688,
+      "sha256": "6b37ed28756b022a2882af3afb1dffbbb39e7f01f4f6c5bee72c4646906b54f0"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkIOXMLParser-9.6.2.dll",
+      "size": 136704,
+      "sha256": "b53556eee20f896b97552d360569e336103d071b1c8992e549c02d1bf5047aae"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkjpeg-9.6.2.dll",
+      "size": 438784,
+      "sha256": "0a37fda46c3058779fa9ec65da073d88485153acab1278fb04a6c6420ac67f15"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkjsoncpp-9.6.2.dll",
+      "size": 217088,
+      "sha256": "681a011ae30d3eb7560036745d789f81d29a04fc1cd03a6077e812f202848fe5"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkkissfft-9.6.2.dll",
+      "size": 22016,
+      "sha256": "3a72db18aa26298f0ee4a89bc1ad26e7978b6ffdba7bcce7fd462ac8fc48c206"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtklibharu-9.6.2.dll",
+      "size": 747520,
+      "sha256": "bedeb061c27771a92d8b45aa251c002bb0d64bcccc631b5a7ba52abfb8a3ce64"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtklibproj-9.6.2.dll",
+      "size": 2808320,
+      "sha256": "8e89088f274dd31bacad93608600bfca89864947359d9bc14872d42aaf937680"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtklibxml2-9.6.2.dll",
+      "size": 1255936,
+      "sha256": "4f008e1845e6917816f7e642fb5ffbcef201c6f7011d27d6bebc12ad680d66b2"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkloguru-9.6.2.dll",
+      "size": 66048,
+      "sha256": "7478da71bb1f11edd26cde7e1183a03be3ab11e57273dfe9ece587b155162e95"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtklz4-9.6.2.dll",
+      "size": 126976,
+      "sha256": "0e08bf578ac6f3545c65d077ca57ed8e8dbcf48f899d3b53e1d11510edeb431e"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtklzma-9.6.2.dll",
+      "size": 156160,
+      "sha256": "12755b94ed57d60994a8df420057309b01de5aade92bde2badd077c1857c71d0"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkmetaio-9.6.2.dll",
+      "size": 529920,
+      "sha256": "8a0b8604b05f3837d97976be29e6b485709a3219a9b7375c16588150b7346252"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtknetcdf-9.6.2.dll",
+      "size": 1259520,
+      "sha256": "9d64bdfed474e59c04da669fad2ed110ddc31ea2db19cdc545f4aec3e78d6411"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkogg-9.6.2.dll",
+      "size": 31232,
+      "sha256": "184a14be61a8907ebfde000a7eebe44614420db0f77856a085755a660a26b377"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkParallelCore-9.6.2.dll",
+      "size": 421888,
+      "sha256": "0c7d513c9b8b5ded572af1311d01c434612f78be44ec6b7b0557698f6f356598"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkParallelDIY-9.6.2.dll",
+      "size": 990720,
+      "sha256": "ea14dbc4ee1929db7cc5d16310b8ebeac79c7423f331e8fa274fedd1713de5ae"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkpng-9.6.2.dll",
+      "size": 198656,
+      "sha256": "705d597854e875ee3ece07c118513ad0f39ef2f814eaa1cd3469f7bfee968571"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkpugixml-9.6.2.dll",
+      "size": 224256,
+      "sha256": "f0a418db54149f969fb61a5dd8dca3c7d7e2da4aaa42e5d96f45cc6a6662ff80"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkPythonContext2D-9.6.2.dll",
+      "size": 30208,
+      "sha256": "fda5df2b07819dafe9c90a659fa1cb928c36a2369d7959c1ad1ce2bb2d1d6b73"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingAnnotation-9.6.2.dll",
+      "size": 6415360,
+      "sha256": "b85046292f9e0d2ded6d14f187b2b862b9636fb1686781547d87bf4df6b3640e"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingCellGrid-9.6.2.dll",
+      "size": 211968,
+      "sha256": "e360d24603f64f6d073585c14ddf7efd046a564013465bc0ace3777ff272ad88"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingContext2D-9.6.2.dll",
+      "size": 1081344,
+      "sha256": "e152559f0ec82404d1cef7a93c7a0d59a42c93ead3690b4b4e37aae065bf7bb4"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingContextOpenGL2-9.6.2.dll",
+      "size": 250368,
+      "sha256": "9a9efc1fd025230167ccd47157321cb7d05b34e5a169e1b2e4804ce384b94517"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingCore-9.6.2.dll",
+      "size": 11108864,
+      "sha256": "7b05bbf11e0fc4c54c102fed2bb99e0933e238458d72d07ccc88d86e58855350"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingExternal-9.6.2.dll",
+      "size": 106496,
+      "sha256": "64658b8ccda7d259106606f1273a6ac4cde2360a6de466b3999ed11fc4b08629"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingFreeType-9.6.2.dll",
+      "size": 655360,
+      "sha256": "7766d406a92e942d84e65f073ea643b4f2de030296ef1f59afd323dcb299b8f3"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingGL2PSOpenGL2-9.6.2.dll",
+      "size": 69632,
+      "sha256": "08d1bab0b9bc9e3c585c3e8e8a57ea22719c6072099db20a93ecfe94b00b0031"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingGridAxes-9.6.2.dll",
+      "size": 521216,
+      "sha256": "4ff104e1c444d2ebf5071245f766cfbfbc1f69265c834682d2421e6cf448aae3"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingHyperTreeGrid-9.6.2.dll",
+      "size": 45568,
+      "sha256": "2171c0b257a876149567863f1803089762f1362a2b6c07614efdc638d58cc6d5"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingImage-9.6.2.dll",
+      "size": 488960,
+      "sha256": "311fe0e0d43cef95f4217b02158ddf54a4f5749e1f0f15534efcc57544c9b16b"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingLabel-9.6.2.dll",
+      "size": 1232896,
+      "sha256": "8fb750b916e7becb85305a2db3190252c59cb8e93472b753baaab6875976682d"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingLICOpenGL2-9.6.2.dll",
+      "size": 738816,
+      "sha256": "4b800a5ba0d54f0c6add9faadd038dfa362c0dece822dd7c4084d9ee995c977e"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingLOD-9.6.2.dll",
+      "size": 50176,
+      "sha256": "85d7354ad05dad2364cd2ca2175970f8fdf6ebd4f88820dbca3c663be8d0cfcc"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingMatplotlib-9.6.2.dll",
+      "size": 104448,
+      "sha256": "badb7991559e0084dbcc1ebaaf4ee3c4e8ede30220cd1890dd632bf521f6c15f"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingOpenGL2-9.6.2.dll",
+      "size": 4813312,
+      "sha256": "3c373cec5234556c30e00d786b8ce21bf1fd2d99c3db3a58b3e308b098ecb232"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingOpenXR-9.6.2.dll",
+      "size": 374784,
+      "sha256": "d156bd107ac3239319f01853a39b16fb5a19d6d3537f64863d92073c94cc297e"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingOpenXRRemoting-9.6.2.dll",
+      "size": 75776,
+      "sha256": "c9194ebbfd573b2d6b86b3f86289b43df72e2d99f88a49c2bc4d4676fbcef55c"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingParallel-9.6.2.dll",
+      "size": 425984,
+      "sha256": "fdce99e12bf098ab5a84e4c0d8252e1651880841c79eaa107c9b89a2a651c955"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingSceneGraph-9.6.2.dll",
+      "size": 72192,
+      "sha256": "a29831107cd2b1927ebd39a4be1ecdbfa03b1ae8a395cdd8135a9699530277e8"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingUI-9.6.2.dll",
+      "size": 193024,
+      "sha256": "7483843d09636012a0f822c272a9cbd913e304e384465d14bb28bc972a2b49b2"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingVolume-9.6.2.dll",
+      "size": 12602368,
+      "sha256": "6bc5842d2fe13e1dd1aaf31fc9d033a051cd4088a1303f796b27c15a96b24e73"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingVolumeAMR-9.6.2.dll",
+      "size": 49664,
+      "sha256": "7e8d778d34efee7b80624740e3ac00dafa7c043a2ca3ee6776a022b50027ce61"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingVolumeOpenGL2-9.6.2.dll",
+      "size": 1046016,
+      "sha256": "f9d9c6788ef4ce9c635f50025bb90d6a0d0b3eb5e14d27f5bcaedb11ace4446b"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingVR-9.6.2.dll",
+      "size": 285184,
+      "sha256": "3b35b117c35b0c8a3c95360980d5c0b78e50ee08834a472f7e8b1d319088a5ce"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingVRModels-9.6.2.dll",
+      "size": 284672,
+      "sha256": "7bbdfa3cea56ae1e8a67bbbd97f7ecb9419ec3ae57e51179f5797f7e309733fc"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkRenderingVtkJS-9.6.2.dll",
+      "size": 124416,
+      "sha256": "bd356727b248fe5207a88970f644172436a9dd8c8107578a08dcb1030b0f36f6"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkscn-9.6.2.dll",
+      "size": 1438720,
+      "sha256": "af8bc984c27937f62de3a982e99f9f0f492104f39ebf0211e5a0167fecbe535b"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkSerializationManager-9.6.2.dll",
+      "size": 335360,
+      "sha256": "f13ad04ced73a42c4f9f064126e55059112282371a0ff069d332f0b34764e1ac"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtksqlite-9.6.2.dll",
+      "size": 1064448,
+      "sha256": "0bf12280af883692d752dccca99deed961408836794770b97f1a40ec6be23591"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtksys-9.6.2.dll",
+      "size": 308736,
+      "sha256": "8a8cca5a0dbd12b9600c096640cda0a9905950fc9142d8af4d06efdc2a16fc9f"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkTestingRendering-9.6.2.dll",
+      "size": 107008,
+      "sha256": "e080993643245900f62848ad4bae759de886cf566423178b8f7cdc08525c0ed4"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkTestingSerialization-9.6.2.dll",
+      "size": 230400,
+      "sha256": "af84fddfe14d2898937ee6f175bcc6d6d4ab0be4a7385e80efa9a20279c0735d"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtktheora-9.6.2.dll",
+      "size": 209408,
+      "sha256": "7d06a2acc0df93230a4c12c78699ccde3011091c9846e4b80c2258d5adc341f6"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtktiff-9.6.2.dll",
+      "size": 416768,
+      "sha256": "0eb9ddedc2de910973f5bb33f39d02582cf54756bb0ce4c9b7425767d3daec8d"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtktoken-9.6.2.dll",
+      "size": 101376,
+      "sha256": "0535a6c58016873f5d2e6dea83cb2b3aa2c4e24e73981561d744e645b76d5d38"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkverdict-9.6.2.dll",
+      "size": 232448,
+      "sha256": "75e1be6e318d070c7bb94a116ae7d379b1522b85a3a5c709d99bd9105852dacf"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkViewsContext2D-9.6.2.dll",
+      "size": 143872,
+      "sha256": "ede24b45ca219f453f803d686c3ed75edbf6fbe34799748a9a85bafa8d6eb8df"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkViewsCore-9.6.2.dll",
+      "size": 634880,
+      "sha256": "3d10054d55972d65d5ee88b6134a7bf28ecd050739e2a8e3a27b5fbe7fb7402a"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkViewsInfovis-9.6.2.dll",
+      "size": 987136,
+      "sha256": "cf4fadd52c2aacf09d72227092c922aa3c376a9b07c064c0664ccc700b36601e"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkvpic-9.6.2.dll",
+      "size": 109056,
+      "sha256": "dfbc7321677c7cfb4c8d8be9d21ab35efc0339bf6d34ed6a364bc26cb69ba23e"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkWebCore-9.6.2.dll",
+      "size": 199168,
+      "sha256": "730080a6430c878c2ffd930d8f0d87ac0fdf3b374681e7d9c4558dbd413400e0"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkWebGLExporter-9.6.2.dll",
+      "size": 196096,
+      "sha256": "81f6128e8b7486051497a38d2d4a825dc6854e9d2999666c2cc0d5394b6ee876"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkWrappingPythonCore3.11-9.6.2.dll",
+      "size": 222208,
+      "sha256": "a45f582215abbee1c54f6899a3026f00ca4e5d6734b36d819284f0a0ec4c493d"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkxdmf2-9.6.2.dll",
+      "size": 382464,
+      "sha256": "f94068115b2cf3a3809c0be04bd183132218cc2bf059ffdd1d0720385eb20beb"
+    },
+    {
+      "path": "tools/step/_internal/vtk.libs/vtkzlib-9.6.2.dll",
+      "size": 89088,
+      "sha256": "47de611e8bb4717ca1a0194403a551394f46c1ccbd524e3218df89f507dc9e69"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkAcceleratorsVTKmCore.cp311-win_amd64.pyd",
+      "size": 11776,
+      "sha256": "cbdaef5c6a8cd8977c63f1cbc8de29596256bc354fca55876a717ced41a9b0af"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkAcceleratorsVTKmDataModel.cp311-win_amd64.pyd",
+      "size": 37376,
+      "sha256": "9ef80f33ecd766cb493462969dc3cbba34a4c6eb5e03208193cdfa21a87e83ea"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkAcceleratorsVTKmFilters.cp311-win_amd64.pyd",
+      "size": 163328,
+      "sha256": "51787f761048a5e1c5a00a4a1f248eee48e9790d7db1780d10a5c0083170a29e"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkChartsCore.cp311-win_amd64.pyd",
+      "size": 806912,
+      "sha256": "30186414d2542761537d6fbeac14f3197ad71a0ef0a0801e3f1f3886b53ffeaf"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkCommonColor.cp311-win_amd64.pyd",
+      "size": 72704,
+      "sha256": "e8573d3b45d979b38c0724d9148311b917800020782feb2658c0aaacf7a24066"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkCommonComputationalGeometry.cp311-win_amd64.pyd",
+      "size": 275456,
+      "sha256": "f8adc89db1d4889e4771e002dac3e5cd23c0d05f8c5d73747fbfe22f4f57a00f"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkCommonCore.cp311-win_amd64.pyd",
+      "size": 5538304,
+      "sha256": "2a30d7864aad353bcff92961bf915303116ec79d358e8d8655a051dd98b84737"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkCommonDataModel.cp311-win_amd64.pyd",
+      "size": 4889088,
+      "sha256": "5d8e89ba7a981d83796f687626ede65acde12d9eb3f206d1dd11392e2dbad866"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkCommonExecutionModel.cp311-win_amd64.pyd",
+      "size": 701952,
+      "sha256": "fa5c081e3db8ad52e0856b52ab67c699e5177526f09448ce7de1c7eb14893889"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkCommonMath.cp311-win_amd64.pyd",
+      "size": 327168,
+      "sha256": "fab30e86be611ec59ed4c7e3f2d58a70a65f3c85f2fd48602233dd8417225507"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkCommonMisc.cp311-win_amd64.pyd",
+      "size": 120832,
+      "sha256": "eff3c0757d6ae2735dee2ced0e708ee2152789931543f866386abd3c7c6d9e5e"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkCommonPython.cp311-win_amd64.pyd",
+      "size": 23552,
+      "sha256": "52a246179f0f8ac6faeb7059ca51f82c6facd03cb71af12960acdb1fce085657"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkCommonSystem.cp311-win_amd64.pyd",
+      "size": 92160,
+      "sha256": "11432c9286fffbc39b9cd5af986f24d6ce728124a5fb901f434226df54e4c766"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkCommonTransforms.cp311-win_amd64.pyd",
+      "size": 227840,
+      "sha256": "b5738e67e61c4f5260a99514ea0e844fedad585e081b77c5853ebf563afa225c"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkDomainsChemistry.cp311-win_amd64.pyd",
+      "size": 142848,
+      "sha256": "b75b6645596e44eea1ed06c70271d93c84edc08138534879f1cb611326df0c8a"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkDomainsChemistryOpenGL2.cp311-win_amd64.pyd",
+      "size": 27648,
+      "sha256": "ebce64d00e0ff9f41b1cfe5e1356ba43a9d070539ca3ddee41fbd8c4f6c04a03"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersAMR.cp311-win_amd64.pyd",
+      "size": 92160,
+      "sha256": "b867c56c62f6d29fafcf72520503c8bd4c48b2f7d7e52c514ee83beec5d7d008"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersCellGrid.cp311-win_amd64.pyd",
+      "size": 330752,
+      "sha256": "ed8125a8fecc6328f24f18d7847b79b6d4172394957b3a8a51220f345964da6a"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersCore.cp311-win_amd64.pyd",
+      "size": 2062336,
+      "sha256": "0165184d9625b47b8b65e5136bf46d47c8e866d7b28967db1dc82a6d4556af0b"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersExtraction.cp311-win_amd64.pyd",
+      "size": 310272,
+      "sha256": "d86ed0c9002b1d84cff6260fc801e3c989e7d5af658b50a154d3abd9d68c1ec3"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersFlowPaths.cp311-win_amd64.pyd",
+      "size": 400896,
+      "sha256": "5dde3fc03d880787ed6777e5052a6c875238678c2faa33df29db914b34e1c805"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersGeneral.cp311-win_amd64.pyd",
+      "size": 1502208,
+      "sha256": "d2cfab4d0cc5f696d15110395dca3f10a2a0edea7a89e97e27d2ffe3524798d4"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersGeneric.cp311-win_amd64.pyd",
+      "size": 191488,
+      "sha256": "cf9f7954ddd4a62195f59decc59931b7ab41b360d23bf7dff74f7c6742bac1c2"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersGeometry.cp311-win_amd64.pyd",
+      "size": 328192,
+      "sha256": "5e51b9f528096c9b0eb8840a6bf8b2351aa76f0ec0779564b8ba221b4effa73d"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersGeometryPreview.cp311-win_amd64.pyd",
+      "size": 56832,
+      "sha256": "b531af83dcc4cb8e75dab39f4daf5e033978e890ca6aa616404f57737c0d1b1b"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersHybrid.cp311-win_amd64.pyd",
+      "size": 368128,
+      "sha256": "7563f69f3b218922511d402d9946ad2e6b9e1f326295ce0a90ef07dfe5ad428d"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersHyperTree.cp311-win_amd64.pyd",
+      "size": 233472,
+      "sha256": "95bd5b3c2b3fb9c3e1ac197efe5d9a14fb04d7419497edc841c672354a4ba4ff"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersImaging.cp311-win_amd64.pyd",
+      "size": 68096,
+      "sha256": "96bf37859e6c08d963a52a06b33e5eb7bf94097d26dfe64fc6056ef7d56d4fd3"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersModeling.cp311-win_amd64.pyd",
+      "size": 519168,
+      "sha256": "63472d4a2b384bbdf6f16b5b0882d12cf34ca948cb8cba1b2be9ad74e1e84c95"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersParallel.cp311-win_amd64.pyd",
+      "size": 448000,
+      "sha256": "a9ac7e2244a917dff9c4611d9b9c75167e2874fdb2f976c562bae4d4119f0812"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersParallelDIY2.cp311-win_amd64.pyd",
+      "size": 168448,
+      "sha256": "f71a69ea04263af43848f50c802182b192eed9b6aeeba76ab08d1feaa8be59e8"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersParallelImaging.cp311-win_amd64.pyd",
+      "size": 45568,
+      "sha256": "bedb07d8160a0585fce83b769122425133a97af2c5950211e8e5f4ae62668669"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersParallelStatistics.cp311-win_amd64.pyd",
+      "size": 97792,
+      "sha256": "8f92038d2f4271371d5d8128f5f6f14539d68c0f2ea4e5602f6f5519847c6ff8"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersPoints.cp311-win_amd64.pyd",
+      "size": 614400,
+      "sha256": "99292b1f8f070857e652f9dbbd4cc71cdde746b2e4c265a8673c2db02b5e81fb"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersProgrammable.cp311-win_amd64.pyd",
+      "size": 50176,
+      "sha256": "7c303e5c02df88b747f667e989e293c079985ac170551716e9ffc9cd55592e1a"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersPython.cp311-win_amd64.pyd",
+      "size": 22016,
+      "sha256": "90cdffb06b5c9e11df1737b5043e4690f570aa85097e5488ae615b3696cc3489"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersReduction.cp311-win_amd64.pyd",
+      "size": 57856,
+      "sha256": "fe404b7ccb5395a6737e18a1c81307ad6f51d6f08c08fdc6489dde58c687ed3f"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersSelection.cp311-win_amd64.pyd",
+      "size": 55808,
+      "sha256": "8dbc77306f666cf3b0e3a2f47756ed13d67b15d450e494c62dc755717c11105c"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersSMP.cp311-win_amd64.pyd",
+      "size": 35840,
+      "sha256": "f47f9abb11fb727187b5d7784d3c8eebb7c5f4b3c9bc23e916b98fb56a74fb73"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersSources.cp311-win_amd64.pyd",
+      "size": 694272,
+      "sha256": "8f59be05084685d108b49743a7e7438a6f61c07b3db9104f85cdc3e19e93f346"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersStatistics.cp311-win_amd64.pyd",
+      "size": 283136,
+      "sha256": "0b7bc211af684a53e8aa71ae0f28bb308cc067b4c24dcee207af1320588b1b17"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersTemporal.cp311-win_amd64.pyd",
+      "size": 60928,
+      "sha256": "2778a99123ab5ee7b40e2468c0cf76f0c64c2e53fc9773f89c36b7c46526fbde"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersTensor.cp311-win_amd64.pyd",
+      "size": 32768,
+      "sha256": "0283eb9c53c25dfda32694f18bfeef9fde9c7c46931aed522170465f986e94aa"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersTexture.cp311-win_amd64.pyd",
+      "size": 105472,
+      "sha256": "25ad60ddaf9496cbdf9736d55416816189b442415600016dc3f9d2272a57a5de"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersTopology.cp311-win_amd64.pyd",
+      "size": 35328,
+      "sha256": "d970a492f078e431ed49316337954fea69b6625a7769a346c6133c0064b2abe0"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkFiltersVerdict.cp311-win_amd64.pyd",
+      "size": 225792,
+      "sha256": "b46fdf6b36e47a7c9edbbee36ef7a5242e45fdeb1363dc7051bd03b2aaf368fa"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkGeovisCore.cp311-win_amd64.pyd",
+      "size": 43520,
+      "sha256": "aa8377d473a9b42e21608f347117e027b787607688b97fa54aae5d6a83e88016"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkImagingColor.cp311-win_amd64.pyd",
+      "size": 80896,
+      "sha256": "ca8e32ffb84a42096d35d9aae7d8633be4b39a28b76e9e2ce24b862e5a2f35ce"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkImagingCore.cp311-win_amd64.pyd",
+      "size": 553984,
+      "sha256": "8fb450eab052521319dd07353b7f86fea5b6bb87a4220163fc68b19d41df980d"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkImagingFourier.cp311-win_amd64.pyd",
+      "size": 69632,
+      "sha256": "bc033eecc6f05d4c37ef907a9f8c60719691afb5953444e9b7765e29130cb215"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkImagingGeneral.cp311-win_amd64.pyd",
+      "size": 193536,
+      "sha256": "7d83dcc9a0b9d21d3bce4f3d08740ef61af81b65b49eabe92345bb87f3a85bbb"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkImagingHybrid.cp311-win_amd64.pyd",
+      "size": 230400,
+      "sha256": "2170c92c4400f9a1ea0a356a93c3cc7776408bb1bd17e0587d9ce34e273eae30"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkImagingMath.cp311-win_amd64.pyd",
+      "size": 84992,
+      "sha256": "dee5b08034e96b98f1fbf277c0754f930f7675440f6207e6ede89473b63183ac"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkImagingMorphological.cp311-win_amd64.pyd",
+      "size": 150016,
+      "sha256": "2a80b220a36a6f797d17d09279b6a0c0bd9ccec0caf9c98e6fb0a543ac13c58e"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkImagingOpenGL2.cp311-win_amd64.pyd",
+      "size": 19968,
+      "sha256": "7c7717e32586a3645d47898f562a710373f3a49df16593110076c262f5be472a"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkImagingSources.cp311-win_amd64.pyd",
+      "size": 118272,
+      "sha256": "b40863e4b54d4a49c3b282b354210be39e1cdc6a52c854119130dab57f872854"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkImagingStatistics.cp311-win_amd64.pyd",
+      "size": 70656,
+      "sha256": "0056b937218e1479cd6a91d8c33749adf0c5a3e6fce3dd6f6e4e499a7b98b0fb"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkImagingStencil.cp311-win_amd64.pyd",
+      "size": 84992,
+      "sha256": "87dbcfa370cc5fc0992def3f349f80316f2edf6d74db2a8cd1bfeca810012d15"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkInfovisCore.cp311-win_amd64.pyd",
+      "size": 423424,
+      "sha256": "e546d5ad761bb945b73a9b5d7d5aea41535bc7914412e72e8d66c679bfc0d9c8"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkInfovisLayout.cp311-win_amd64.pyd",
+      "size": 419328,
+      "sha256": "fbcf4f30a78c49111d5d99b5474fb8a81689b52c56ed9ac617a5220bf637f772"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkInteractionImage.cp311-win_amd64.pyd",
+      "size": 94208,
+      "sha256": "d44dfc36ecdfbe79fcc95ce8fc451f0d45c1e54b08102edd36698ac89535e268"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkInteractionStyle.cp311-win_amd64.pyd",
+      "size": 221184,
+      "sha256": "1d5760f043f908052ac9b454f2dbf34e8c22ab3bbb813735788f0d3e4757be5d"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkInteractionWidgets.cp311-win_amd64.pyd",
+      "size": 2993664,
+      "sha256": "73a663e5cf19dbe6fcc10b6d78517c257b4bb68c605dd6edd60d397396659aba"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOAMR.cp311-win_amd64.pyd",
+      "size": 95232,
+      "sha256": "e00725468f0ed1ed8ff8c23e9c11c3409abecbb2882a8a5d6536a7a08891deb9"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOAsynchronous.cp311-win_amd64.pyd",
+      "size": 23040,
+      "sha256": "18a6b0bf8f3c641a7ba5bacffeb66a995785f286b5fa50095e48831d91cc4fc5"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOAvmesh.cp311-win_amd64.pyd",
+      "size": 24576,
+      "sha256": "5673a277b02973315fa8d17a6a0a990d2a9013ee2005db006f2194b38cbf4122"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOCellGrid.cp311-win_amd64.pyd",
+      "size": 49664,
+      "sha256": "f7121fd124828768ae889fa1fd409890e2a238b3fdf03765a330a2b419e252ef"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOCesium3DTiles.cp311-win_amd64.pyd",
+      "size": 58880,
+      "sha256": "ccde32df172c000d8115c505dcdbd857e9f1f6e04d005bd3788e19bab7d33a03"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOCGNSReader.cp311-win_amd64.pyd",
+      "size": 88064,
+      "sha256": "c0524610026be324f9fe80ed5981d8c2a18a84c2f54796ceafdb905d7d3b6fe7"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOChemistry.cp311-win_amd64.pyd",
+      "size": 64512,
+      "sha256": "924f6be7ddad516df6639c7c09ebc9bba451051b7a281d2cb0f7d8be0a0235d8"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOCityGML.cp311-win_amd64.pyd",
+      "size": 32768,
+      "sha256": "d38c88928a2144cd1fb08751aaa3712480e56dc01a19c007044cb5790ddf2e81"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOCONVERGECFD.cp311-win_amd64.pyd",
+      "size": 23552,
+      "sha256": "6690e53a6a0bfceb9b5a3a8a66a10b708620abcf004ec39241a6cb352a557486"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOCore.cp311-win_amd64.pyd",
+      "size": 283648,
+      "sha256": "4b8c76201c616c2ef6610d72985d38171ebb1e1b1fc37afe579b6a26a96f665b"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOEngys.cp311-win_amd64.pyd",
+      "size": 22528,
+      "sha256": "fb8cad3c1c87d78bc1791f67fa53d7fc0ca90bf54a61400cc727ed3bf843e963"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOEnSight.cp311-win_amd64.pyd",
+      "size": 115200,
+      "sha256": "a46eabbf00fbd1cbfb30aaa3fea4c6b645c6d528822c974f6471a7e15332a52b"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOERF.cp311-win_amd64.pyd",
+      "size": 32768,
+      "sha256": "7e71cd08cce130ac00ccc86a16f068162d7484aa8b241505c1b891a05890085f"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOExodus.cp311-win_amd64.pyd",
+      "size": 294400,
+      "sha256": "901d057e361c6ea78afdfc90f99e83d61afab6da3e12b92c4827aadb279f4de9"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOExport.cp311-win_amd64.pyd",
+      "size": 267264,
+      "sha256": "49296db861db17ec38faa04fa8d1dbc42fa0261bbf9b2cf8aafb311e8ec72efc"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOExportGL2PS.cp311-win_amd64.pyd",
+      "size": 63488,
+      "sha256": "c5726b010134bbe538f21b079f6453e422fb2dcf7f0dae3113b93b3e5affabcb"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOExportPDF.cp311-win_amd64.pyd",
+      "size": 55808,
+      "sha256": "133308592987222e6bea436d0ad71b27dbea231f88266feae2b48747e46a0369"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOFDS.cp311-win_amd64.pyd",
+      "size": 29696,
+      "sha256": "c234d8c2e520581f2592cba33816358e7a629ccd420989b910bf31b0c2976f0c"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOFLUENTCFF.cp311-win_amd64.pyd",
+      "size": 28672,
+      "sha256": "d97063ddaf4251e04f2b0729fff7b9cdd9425241e81be31ec4b6149b26ac15f7"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOGeoJSON.cp311-win_amd64.pyd",
+      "size": 48128,
+      "sha256": "dbf2327ae54f10bd1d0007681e119dca2be1a34b95079b733289065627ce884c"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOGeometry.cp311-win_amd64.pyd",
+      "size": 386048,
+      "sha256": "f63aa78fd12c1826f922b72ffae75eb33d719bec007dbfdbcea1961977e0badc"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOH5part.cp311-win_amd64.pyd",
+      "size": 38400,
+      "sha256": "9c0b3dd5e9c14805cc2f33fefc38d3656f4e69bbc8d51cd4fd1e497d9b26c035"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOH5Rage.cp311-win_amd64.pyd",
+      "size": 24576,
+      "sha256": "9a83296b12045057aa0eb0aa6e4152c25c4033b44f4478abd42c0d6026798acd"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOHDF.cp311-win_amd64.pyd",
+      "size": 57344,
+      "sha256": "9af133ed9b03d9e27153fe4a75626e8134afe077af9c26144ef2789347a0fd84"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOImage.cp311-win_amd64.pyd",
+      "size": 512000,
+      "sha256": "316aeeb3d5ac31caca2fcb5b9467bcfbe9c542143ceeed563ccddd5bfda79f80"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOImport.cp311-win_amd64.pyd",
+      "size": 117760,
+      "sha256": "a39d44d74114b02ec68d8e6d2508a6186530e5b957df758a462843a3d9b52a51"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOInfovis.cp311-win_amd64.pyd",
+      "size": 185856,
+      "sha256": "6e04219cc77b51dcaec06be1723f4b30982672efcb02a0de6a77e5f085955329"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOIOSS.cp311-win_amd64.pyd",
+      "size": 153088,
+      "sha256": "a3e922ef8e1acf2f2efd21acbec8a2f98f88cc4aaf17d8f7da759cf9c2d391f9"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOLANLX3D.cp311-win_amd64.pyd",
+      "size": 20992,
+      "sha256": "a54f2ebbf7815535c2263c72a2abbd220f8ded5c368b8d6518147d28e3e265d8"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOLegacy.cp311-win_amd64.pyd",
+      "size": 301056,
+      "sha256": "006f101ec6b81916fa6a7f19f5bb07cf161a7d317654b0bacfa9598f48793e1c"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOLSDyna.cp311-win_amd64.pyd",
+      "size": 98816,
+      "sha256": "53cd14b2c919447c9f5b836b4f76ce80212eb26328a25a38f2eb7200349eee37"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOMINC.cp311-win_amd64.pyd",
+      "size": 130560,
+      "sha256": "1329a3dbcbcfa2e79247e970b47d2ad82b3a191d32f2e604d5b78f882630b7aa"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOMotionFX.cp311-win_amd64.pyd",
+      "size": 23040,
+      "sha256": "9d00cac57589daeaba028c17bbd3e475a93117f62f1678f9c8dbea48ed384368"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOMovie.cp311-win_amd64.pyd",
+      "size": 23552,
+      "sha256": "7298ddfa6dbd9334f9279ea9bc4d6e25e85d82fe229143be40bcf8477386f9d8"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIONetCDF.cp311-win_amd64.pyd",
+      "size": 203264,
+      "sha256": "cbf6dfc31d9a1f40225d01c10cd7c85ecefee79179e917686a15859655f49109"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOOggTheora.cp311-win_amd64.pyd",
+      "size": 25088,
+      "sha256": "d6ff5029d1e055aab80491c1f5d45b2439a354b02b9c1e4069160ad100adc8c9"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOOMF.cp311-win_amd64.pyd",
+      "size": 26112,
+      "sha256": "61cbb1229b1ea497d7e4ce5f97c9d15e4b993041d802f82d523cbcabe5d9a96a"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOParallel.cp311-win_amd64.pyd",
+      "size": 141312,
+      "sha256": "ff8c24207866ad490b1a63915aa56efd858585e0afd6e7aeb9aec9f88ae861be"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOParallelExodus.cp311-win_amd64.pyd",
+      "size": 37376,
+      "sha256": "ba1e8c2c6c30b6b507390af4de2e3d8ba736bd46158111f1ed999b87e48c7743"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOParallelLSDyna.cp311-win_amd64.pyd",
+      "size": 26112,
+      "sha256": "a2afcd3e09a28876083a6568999b6be0239f7a35fe959fd6633ab9e4f2472751"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOParallelXML.cp311-win_amd64.pyd",
+      "size": 132608,
+      "sha256": "2ebc1edb985c840128d8a4ce60ea2da91f55daccb0bfc7b57ef8215394e86dc3"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOPIO.cp311-win_amd64.pyd",
+      "size": 30720,
+      "sha256": "eb3d3b02bf021178279c6944bd3a26bf55b25c9e3636f62af6f6cf786fb68134"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOPLY.cp311-win_amd64.pyd",
+      "size": 73216,
+      "sha256": "c6201fc14983556dc3f90a91622d879ba4895bee03c07ddbb49ed470a1804b37"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOSegY.cp311-win_amd64.pyd",
+      "size": 32256,
+      "sha256": "15808c57f69590f57d710740190c66237b4c88948926d8cf21ed7d649a26238d"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOSQL.cp311-win_amd64.pyd",
+      "size": 167424,
+      "sha256": "71bb26dff50e0e491a25799cf2bbc8fca8c73c43a3443bc523bba3d91493cbe3"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOTecplotTable.cp311-win_amd64.pyd",
+      "size": 31744,
+      "sha256": "674ea955094e7a28f815d0544c7f215a9ea48f4478efa1c4c62a8fffb400d73e"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOTRUCHAS.cp311-win_amd64.pyd",
+      "size": 27136,
+      "sha256": "58e4ce407dc85879ff8bf0004225c74d09ef0e51fb8047bcec48488735606bba"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOVeraOut.cp311-win_amd64.pyd",
+      "size": 22528,
+      "sha256": "ada2ce589e3b48f3c597b0b154c11d41017dc81851755279403f42ebfa4f018d"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOVideo.cp311-win_amd64.pyd",
+      "size": 47104,
+      "sha256": "6333238bdc34ad0edabb5601a69cacab795fb5d0571d6083f560c9635a4ec1b3"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOVPIC.cp311-win_amd64.pyd",
+      "size": 30208,
+      "sha256": "08f7c4828e04a3c4d6066015aefe90183cc7e69f929ff392924030f0e8d9ac40"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOXdmf2.cp311-win_amd64.pyd",
+      "size": 72192,
+      "sha256": "a3f6b71c8243bf4ecf2b3fdb1956160de056d65ae9f0f3df4a0c592be0f1f0ec"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOXML.cp311-win_amd64.pyd",
+      "size": 363520,
+      "sha256": "c068dbb25f940ddc41de3f85829fdb0184be6496a606b5023a154e170ec87ee1"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkIOXMLParser.cp311-win_amd64.pyd",
+      "size": 51200,
+      "sha256": "ac1a32d53da2c350cc66596f926647adb5f98f0e66b72b59ba6b8ba23dff1ca2"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkParallelCore.cp311-win_amd64.pyd",
+      "size": 367616,
+      "sha256": "3daeffc1a85d29b653ee0ad0182e8684d927c90fe9f495fe3a1c60a43d411aa7"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkPythonContext2D.cp311-win_amd64.pyd",
+      "size": 20992,
+      "sha256": "c570a020b8f92535870549aba79e85d112e761f03d2a30eebad286e80488cae9"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingAnnotation.cp311-win_amd64.pyd",
+      "size": 1095680,
+      "sha256": "b728e92afcaff131583795d125e6a2ef07bc972eb8b40ecbad55e1fd223fc048"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingCellGrid.cp311-win_amd64.pyd",
+      "size": 42496,
+      "sha256": "370e28e424a19a56302b42b5a3dcd060a8db6ac90793b7afc17e815af13dfae0"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingContext2D.cp311-win_amd64.pyd",
+      "size": 367104,
+      "sha256": "d08d15f2e8dd4d9609257def9db48f7d6b350b9fc3f4998cda061ffdb8a08b85"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingContextOpenGL2.cp311-win_amd64.pyd",
+      "size": 90112,
+      "sha256": "d71b4da2eb35de8c36f49e9d0317ee994ae9ea093306ab8b91f49b6502c43e96"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingCore.cp311-win_amd64.pyd",
+      "size": 2774528,
+      "sha256": "353cc32c0dc71106d67c144d52d8e5b8f5b03df53b60ae218dff1916a4c53998"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingExternal.cp311-win_amd64.pyd",
+      "size": 71680,
+      "sha256": "47629b62a3ece9c731c5183d8ae8edc191a3216448082bdd2c8dde4f0f4c844a"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingFreeType.cp311-win_amd64.pyd",
+      "size": 87040,
+      "sha256": "33d6ff8553688628459ecae8a40669d71c7d4918cd8dd47270d1ed662213fbc4"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingGL2PSOpenGL2.cp311-win_amd64.pyd",
+      "size": 30720,
+      "sha256": "abe11df15cfc8271998f62f716cb8168a3f2b2eb00437047e05542172d3abdca"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingGridAxes.cp311-win_amd64.pyd",
+      "size": 123392,
+      "sha256": "823695c9ff56066911d03ca168b3805cbaaa299be7848266a0f88d14650dc4a8"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingHyperTreeGrid.cp311-win_amd64.pyd",
+      "size": 33280,
+      "sha256": "217096205783d8c3a7830eb4727f3a901cc28b57a4f078d9b958dbfe0e567b96"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingImage.cp311-win_amd64.pyd",
+      "size": 86528,
+      "sha256": "98c9bfc6735784305afebbf64405f7d3c206f2cba53037f766d3e131743bde3c"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingLabel.cp311-win_amd64.pyd",
+      "size": 233984,
+      "sha256": "d0e08b568b1e1e99f31574bab5734d6c1423c7a6b3000f54c8622fd640dc0d09"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingLICOpenGL2.cp311-win_amd64.pyd",
+      "size": 178176,
+      "sha256": "f38f0cbb94c2d13cffd232f84f854a609c596556bbabc990c7d0371ca7f6959a"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingLOD.cp311-win_amd64.pyd",
+      "size": 52736,
+      "sha256": "f7a74862b84bd247602c154ea35438d873c3b2ef40868b84137ee80cbe5552db"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingMatplotlib.cp311-win_amd64.pyd",
+      "size": 27136,
+      "sha256": "a286c12201b49654382d0b231779a52ade80cf9b2da89d9b4ab288ab3a2c2c4a"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingOpenGL2.cp311-win_amd64.pyd",
+      "size": 1406976,
+      "sha256": "94f85b371e57f5ea0788d00bd979bcee99c5d0e4453a954b36ed72dee98135fe"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingOpenXR.cp311-win_amd64.pyd",
+      "size": 89600,
+      "sha256": "e9f608a1fdfce9af4fc7fcb30179b716e120a217908b1e68ee360d3a24910bf3"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingOpenXRRemoting.cp311-win_amd64.pyd",
+      "size": 23552,
+      "sha256": "2bd3e4ec3ecc3f22a912d6accf8a369fd55128ccb50d1130d7c3e0aa8b136990"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingParallel.cp311-win_amd64.pyd",
+      "size": 192000,
+      "sha256": "29038f0587c84a45243d50b2a65b8f44259976b3525d1365a5eb6f09102b7819"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingSceneGraph.cp311-win_amd64.pyd",
+      "size": 73728,
+      "sha256": "61961f5153f0e0854249ce5ed55f10bd6e1d84f40c7148716548627bec535677"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingUI.cp311-win_amd64.pyd",
+      "size": 44544,
+      "sha256": "7c76f44f63f6db64737a4adc409a403c86a8cc5bd03b2150d7a4048f6ebbd8ef"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingVolume.cp311-win_amd64.pyd",
+      "size": 499712,
+      "sha256": "94dd819870edae73a9867cc9d5afd08fd577370f5fea7241cfb30ac04c29c3fa"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingVolumeAMR.cp311-win_amd64.pyd",
+      "size": 52736,
+      "sha256": "b72e81fecc5111e1185366d03ab400edb589334cb1d8073e5e287e5d34fbe756"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingVolumeOpenGL2.cp311-win_amd64.pyd",
+      "size": 160256,
+      "sha256": "f1a2f52e9c7ee18c973f01b249ec97826cd641f5e9a3492e0f735a6c93197463"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingVR.cp311-win_amd64.pyd",
+      "size": 199680,
+      "sha256": "f0e567f1f7116c5f5aebc7addbadc5fe958fa5e9298ffe2a12be7c9e13696064"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingVRModels.cp311-win_amd64.pyd",
+      "size": 35328,
+      "sha256": "fa6a4138ba12e37bb3bde0efb1e13317542f9992938b54db4909f95f347e9387"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkRenderingVtkJS.cp311-win_amd64.pyd",
+      "size": 34304,
+      "sha256": "73524d462b0ebb0a35092c934d1ba69de35c18377ba1322b8ef6dcec9af813e7"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkSerializationManager.cp311-win_amd64.pyd",
+      "size": 53248,
+      "sha256": "f247785b7a5d324ffb417370e184dc8114db0c8be608a510e0ea1523932f9af9"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkTestingRendering.cp311-win_amd64.pyd",
+      "size": 55296,
+      "sha256": "e1b612a6c1913d442e1ce2dfc3dfd6bfbca74c79bc9bc4224db5074d59265812"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkTestingSerialization.cp311-win_amd64.pyd",
+      "size": 52224,
+      "sha256": "c877e9e1cccbbdb34c1fec396e63f7d4223f12a4a90696b036b5f1a96b4e971c"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkViewsContext2D.cp311-win_amd64.pyd",
+      "size": 35840,
+      "sha256": "1b931cbf0b39e6eeb48c7919ef9c996686c5e19c657a416b972950356dbc50dc"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkViewsCore.cp311-win_amd64.pyd",
+      "size": 131072,
+      "sha256": "2cf1a63812cc12b0342216979b66020b5893a652b4d0f71a4b25c5e2303fa1d4"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkViewsInfovis.cp311-win_amd64.pyd",
+      "size": 573440,
+      "sha256": "ec338b2136e1f6509442bc5e86e999870ee07bf115fad131cb34de36de3b9135"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkWebCore.cp311-win_amd64.pyd",
+      "size": 77824,
+      "sha256": "a274d52fd7a4af881ba490f6bebc0b063be37060d951f58020e87b82aa3f3ad9"
+    },
+    {
+      "path": "tools/step/_internal/vtkmodules/vtkWebGLExporter.cp311-win_amd64.pyd",
+      "size": 84992,
+      "sha256": "1244fe1b8c22a5cadde27e097a097c061abb08d2432989f639c5334c2b83ea04"
+    }
+  ]
+}
