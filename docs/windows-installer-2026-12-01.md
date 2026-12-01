@@ -1,5 +1,7 @@
 # Vollstaendiger Windows-Installer - 01.12.2026
 
+**Neuer bestaetigter Stand: 0.3.1.** Setup direkt am Modell und freie Nullpunktauswahl vom Anwender bestaetigt. Vollstaendiger Installer erneut separat installiert, alle 936 Payload-Dateien geprueft, nativer Start/Englisch/CAM/STEP/Origin-Schutz/Beenden/Deinstallation erfolgreich. [Release](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.1-preview.20261201), [Pruefsummen](../windows/installer/releases/0.3.1-preview.20261201.json). Nachfolgende 0.3.0-Angaben sind historisch.
+
 [English](windows-installer-2026-12-01.en.md)
 
 Der aktuelle Desktop-Stand wird als vollstaendige Windows-10/11-x64-Entwicklungsvorschau paketiert. Das Setup enthaelt die bestaetigte DE/EN-Oberflaeche (HTML SHA256 c42a299bef9c888aa455d1e488c40f2b6f691a735375827431eb351e2a9bc2cd), einen aus den veroeffentlichten Quellen gebauten WebView2-Desktop-Starter, den vorhandenen CAM-Dienst und die komplette eingefrorene STEP/Python/OCP-Laufzeit. Ein signierter Microsoft-WebView2-Offlineinstaller ist enthalten und wird nur bei fehlender Runtime gestartet. Kein separates Rust-/Python-Setup fuer Anwender.
