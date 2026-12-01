@@ -33,3 +33,9 @@ Add semantic UI identifiers so tests do not depend on English wording.
 
 No translation library is selected yet. This file is the requirement, not a
 claim that language switching already works in the HTML prototype.
+
+## Windows implementation, 1 December 2026
+
+A first catalog-based DE/EN/settings implementation now exists in windows/modules/ui-i18n.js with 611 keys; see [implementation and test scope](windows-sprache-2026-12-01.en.md). This supersedes the earlier statement that no switch exists for the current desktop UI, not for the separate prototype. Uncatalogued legacy diagnostics still retain source text. The requirements above remain the target contract.
+
+User confirmation: the settings language switch works according to the user on 1 December 2026. Broader localization completeness and rare legacy diagnostics remain separate follow-up work.

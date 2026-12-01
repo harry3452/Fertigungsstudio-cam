@@ -60,3 +60,5 @@ Contributors can work on independent tasks in parallel after agreeing on contrac
 There are no schedule estimates yet; avoid recruiting against promised dates.
 
 - 30.11.2026: Teilsetup-Z-Ausrichtung und grosse Auswahl mit STEP-Kantenauswertung vom Anwender bestaetigt. [Nachweis](docs/windows-step-auswahl-2026-11-30.md). Das schliesst #22 (Ziel-Flaechen) nicht.
+
+01.12.2026: DE/EN-Sprachwahl in Einstellungen vom Anwender bestaetigt; [Bericht](docs/windows-sprache-2026-12-01.md). #3 bleibt fuer weitere Meldungskataloge, Pluralformen und Abschluss der Lokalisierung offen.

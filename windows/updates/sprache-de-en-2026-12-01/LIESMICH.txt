@@ -1,0 +1,7 @@
+CNC PathForge Studio - Deutsch / English
+Programm schliessen, ZIP entpacken und Update-starten.cmd ausfuehren.
+Danach Einstellungen > Sprache > Deutsch / English / Wie Windows, dann Speichern.
+Sprache wird sofort umgeschaltet und fuer den naechsten Start gespeichert.
+Abbrechen aendert nichts. Projektdaten, Benutzer-Namen, Werkzeuge und Bahnen bleiben unveraendert.
+Erste Katalogfassung mit 611 Eintraegen; seltene noch nicht katalogisierte Alt-Meldungen koennen deutsch bleiben.
+Entwicklertests erfolgreich; vom Anwender am 01.12.2026 als funktionierend bestaetigt.

@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+Sprachwahl Deutsch/English/Wie Windows in Einstellungen am 01.12.2026 vom Anwender bestaetigt. [Details](docs/windows-sprache-2026-12-01.md).
+
 **Teststatus nachgetragen:** Nur vorlaeufig positiv; Anwender meldet weitere Probleme. Gruendlicher Praxistest und konkrete Fehlerbeschreibung stehen aus. Keine abschliessende Freigabe.
 
 **Aktuell bestaetigt (30.11.2026):** Z-Kante im Teilsetup, grosse Modellauswahl und korrigierte STEP-Kantenauswahl funktionieren laut Anwender. Rechtsziehen und Darstellung bleiben nach Auswahl erhalten. [Details und Tests](docs/windows-step-auswahl-2026-11-30.md). Fruehere Meldungen zu diesen Update-Zwischenstaenden weiter unten sind historisch.

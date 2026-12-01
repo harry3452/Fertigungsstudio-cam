@@ -17,3 +17,5 @@ Start with [current development status](docs/aktueller-entwicklungsstand-2026-11
 The original planning table remains in [TASKS.md](TASKS.md), already in English. It describes proposed scope/dependencies, not present feature claims or delivery dates. Agree on contracts before parallel contributor work. The existing private Mach4 post is deferred, not bundled or assumed compatible. [Contributing](CONTRIBUTING.md).
 
 - 30 November 2026: part-setup Z orientation, expanded picking and STEP edge correction confirmed by the user. [Evidence](docs/windows-step-auswahl-2026-11-30.en.md). Target-face issue #22 remains separate and open.
+
+1 December 2026: DE/EN settings language selection confirmed by the user; [report](docs/windows-sprache-2026-12-01.en.md). #3 remains open for remaining legacy messages, plural rules and localization completion.

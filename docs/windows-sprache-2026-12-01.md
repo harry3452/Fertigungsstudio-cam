@@ -1,0 +1,15 @@
+# Deutsch und Englisch in den Einstellungen - 01.12.2026
+
+[English](windows-sprache-2026-12-01.en.md)
+
+Status: neue Oberflaechen-Sprachwahl implementiert und automatisch geprueft. Anwender bestaetigt am 01.12.2026: funktioniert. Die bisherige Zweisprachigkeit der Dokumentation wird damit um eine erste schaltbare Programmoberflaeche ergaenzt.
+
+Einstellungen > Sprache bietet Deutsch, English und Wie Windows. Speichern schaltet sofort um und speichert language im vorhandenen Benutzer-Schluessel cpf-program-settings-v1. Standard bleibt Deutsch. Systemmodus verwendet Deutsch bei deutscher Browser-/Systemsprache, sonst Englisch. Abbrechen verwirft die Auswahl; Standardwerte werden erst nach Speichern wirksam. Die Sprache gehoert nicht in das Bearbeitungsprojekt.
+
+Kataloge: windows/locales/de.json und en.json, 611 gemeinsame stabile Schluessel mit gleichen Platzhaltern. windows/modules/ui-i18n.js ist samt beiden Katalogen in die Windows-HTML eingebettet; keine Netzverbindung/externen Bibliotheken erforderlich. Neue Texte koennen ueber t(key,params) erzeugt werden. Der bestehende grosse Windows-Stand nutzt zusaetzlich eine Anzeige-Bruecke, die bekannte deutsche DOM-Texte in Katalogschluessel aufloest, dynamische Meldungen mit Platzhaltern uebersetzt und neue Dialoge ueber gezielte Mutation-Beobachtung verarbeitet. Eigene Modell-/Projekt-/Werkzeug-/Material-/Bibliotheksnamen bleiben erhalten.
+
+Uebersetzt sind Menueleiste, Einstellungen, Werkzeug-/Halterverwaltung, Setup, die vier Strategiedialoge mit Reitern, grafische Kontur-Feldhilfen, Auswahlhinweise und zahlreiche dynamische Anzeigen. Werte/IDs der Optionen bleiben kanonisch, auch wenn ihre Anzeige englisch ist. Numerische Eingaben werden nicht neu interpretiert; keine neue Dezimalkomma-Regel. Anzeige des Wiedergabetempos folgt der Sprache. Seltene noch nicht katalogisierte Alt-/Backendmeldungen bleiben in Originalsprache, statt Diagnostik zu verlieren; dies ist keine Zusage einer lueckenlosen Uebersetzung aller Ausnahmefaelle. Benutzerdefinierte Namen werden absichtlich nicht uebersetzt.
+
+Tests windows/tests/ui-language.test.cjs: Schluessel-/Platzhaltergleichheit, Parametertexte, Leerraum, englische Katalog-Rueckfallebene und unveraenderte unbekannte Werte. ui-language.browser.cjs: Speichern/Abbrechen, Neustart, Zurueckschalten, alle vier Strategieformulare mit identischen Eingaben und Projekt-JSON, Werkzeugtypen mit englischer Anzeige/kanonischem Wert, eigene Namen, unveraenderte geladene Bahnkoordinaten/Vorschuebe und englische Schrittanzeige. STEP-Auswahl und Rechtsziehen mit Test inv.stp in Englisch erfolgreich; kein Modell nach Git kopiert. Keine unbehandelten JS-Fehler, 38 Skripte syntaktisch geprueft. Keine NC-Ausgabe fuer Sprachvergleich vorhanden.
+
+Update windows/updates/sprache-de-en-2026-12-01 akzeptiert ausschliesslich den bisherigen STEP-Auswahl-HTML-Stand b1bc4a88256da79a51e43974fb20a03334888ccf769fa3ae1f6a70e09c7890b4. Neu c42a299bef9c888aa455d1e488c40f2b6f691a735375827431eb351e2a9bc2cd. Paket in Update-Downloads. Z-/Modellauswahl-Probleme aus dem weiterhin vorlaeufigen Praxistest sind damit nicht pauschal erledigt.

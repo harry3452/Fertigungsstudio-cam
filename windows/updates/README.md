@@ -1,5 +1,7 @@
 # Windows update archives / Windows-Updatearchiv
 
+**Latest confirmed package / Aktuelles bestaetigtes Paket (01.12.2026):** [Deutsch / English](sprache-de-en-2026-12-01/CNC-PathForge-Sprache-DE-EN-Update.zip). Includes previous code with language settings; prior Z/picking limitations remain separate. / Vorige Z-/Auswahl-Praxistests bleiben offen. [DE](../../docs/windows-sprache-2026-12-01.md) · [EN](../../docs/windows-sprache-2026-12-01.en.md).
+
 **Aktueller Teststatus:** Nur vorlaeufig positiv; weitere vom Anwender gemeldete Probleme noch nicht beschrieben/reproduziert. Keine abschliessende Funktionsbestaetigung.
 
 **Current test status:** Initial feedback is provisional; additional user-reported problems await detailed reproduction. Not finally accepted.

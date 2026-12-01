@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+German/English/Follow Windows selection in Settings confirmed working by the user on 1 December 2026. [Details](docs/windows-sprache-2026-12-01.en.md).
+
 **Updated test status:** Initial positive feedback is provisional. The user reports further problems; detailed testing and reproduction information are pending. Not finally accepted.
 
 **Current confirmed update (30 November 2026):** Part-setup Z-edge orientation, expanded model picking and corrected STEP edge extraction work according to the user. Rotation/rendering continue after picking. [Details and tests](docs/windows-step-auswahl-2026-11-30.en.md). Earlier pending/failure notes for these intermediate updates below are historical.
