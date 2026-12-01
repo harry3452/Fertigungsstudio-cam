@@ -12,7 +12,7 @@ Contributors welcome: coordinate in the issue before starting. Each current issu
 | --- | --- | --- |
 | [#21 SpacePilot verbindet, steuert aber nicht / connects without navigation](https://github.com/harry3452/Fertigungsstudio-cam/issues/21) | Bestätigter Fehler; vom Inhaber zurückgestellt, Beiträge willkommen | Windows COM/TDxInput, Fokus, Kamera-Neuzeichnung, echtes Gerät |
 | [#22 STEP-Zielflächen und gespeicherte Ebenen / unreliable target-face selection](https://github.com/harry3452/Fertigungsstudio-cam/issues/22) | Am Anwenderteil noch unzuverlässig; einfache Entwickler-Fixture besteht | Open CASCADE, Face-Picking, reproduzierbare STEP-Testfälle |
-| [#24 Aktuellen Windows-Stand reproduzierbar bauen / reproducible desktop build](https://github.com/harry3452/Fertigungsstudio-cam/issues/24) | Vollständiger reproduzierbarer Build/Installer noch nicht nachgewiesen | Windows-Paketierung, Rust, Python/Open-CASCADE, CI |
+| [#24 Aktuellen Windows-Stand reproduzierbar bauen / reproducible desktop build](https://github.com/harry3452/Fertigungsstudio-cam/issues/24) | Vollstaendiges Setup und Host-Bau vorhanden; gesamter CAM-/STEP-Quell-Neuaufbau weiter offen | Windows-Paketierung, Rust, Python/Open-CASCADE, CI |
 
 ## Erledigt / Completed
 

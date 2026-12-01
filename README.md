@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+**Windows installieren:** [Vollstaendiges Setup 0.3.0 Preview](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.0-preview.20261201) fuer Windows 10/11 x64, mit aktueller DE/EN-Oberflaeche, CAM und STEP. [Installations- und Testnachweis](docs/windows-installer-2026-12-01.md). Entwicklungsvorschau; bestehende Programmgrenzen bleiben.
+
 Sprachwahl Deutsch/English/Wie Windows in Einstellungen am 01.12.2026 vom Anwender bestaetigt. [Details](docs/windows-sprache-2026-12-01.md).
 
 **Teststatus nachgetragen:** Nur vorlaeufig positiv; Anwender meldet weitere Probleme. Gruendlicher Praxistest und konkrete Fehlerbeschreibung stehen aus. Keine abschliessende Freigabe.

@@ -1,5 +1,7 @@
 # English documentation
 
+- [Complete Windows installer](windows-installer-2026-12-01.en.md)
+
 - [Application language settings](windows-sprache-2026-12-01.en.md)
 
 Start with [current Windows development status](aktueller-entwicklungsstand-2026-11-29.en.md), [tasks](../TASKS.en.md) and [contributing](../CONTRIBUTING.md). English companion guides retain behavior, evidence and limits; detailed historical version labels and archive names remain linked in their dated originals. Older prototype guides describe their own scope, not the current desktop.

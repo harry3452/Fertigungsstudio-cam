@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+**Install on Windows:** [Complete 0.3.0 Preview setup](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.0-preview.20261201) for Windows 10/11 x64, with current German/English UI, CAM and STEP. [Installation/test record](docs/windows-installer-2026-12-01.en.md). Development preview; existing limitations remain.
+
 German/English/Follow Windows selection in Settings confirmed working by the user on 1 December 2026. [Details](docs/windows-sprache-2026-12-01.en.md).
 
 **Updated test status:** Initial positive feedback is provisional. The user reports further problems; detailed testing and reproduction information are pending. Not finally accepted.

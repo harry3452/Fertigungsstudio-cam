@@ -122,3 +122,6 @@ Dies ist **experimentelle CAM-Entwicklung**. Weder der lokale Windows-Test noch 
 
 
 Simulation-Temposkala: bisherige 10 x wird neue 1 x, Standard/Minimum 1 x; bis 10 x mit Zwischenstufen. Interne API speed bleibt der Vorschubmultiplikator, displaySpeed ist die Anzeige. Neue Speicherung v2. Am 29.11.2026 vom Benutzer bestaetigt. Numerische Timingtests, Browserpruefungen und Updater-Test an Dateikopie erfolgreich.
+
+
+01.12.2026: Vollstaendiger Windows-Installer inklusive aktueller Oberflaeche/CAM/STEP und Offline-WebView2 gebaut und isoliert geprueft. [Details](windows-installer-2026-12-01.md). #24 bleibt fuer vollstaendigen historischen Quell-Neuaufbau offen.

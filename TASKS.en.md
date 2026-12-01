@@ -6,7 +6,7 @@ Updated 29 November 2026. Coordinate in the corresponding issue before starting.
 | --- | --- | --- |
 | [#21 SpacePilot connects without navigation](https://github.com/harry3452/Fertigungsstudio-cam/issues/21) | Confirmed failure, deferred by owner; contributions welcome | Windows COM/TDxInput, real device, focus and camera redraw |
 | [#22 Unreliable STEP target-face/plane selection](https://github.com/harry3452/Fertigungsstudio-cam/issues/22) | Simple fixture passes, actual user part unreliable | Open CASCADE, face picking, shareable regression geometry |
-| [#24 Reproducible current Windows build](https://github.com/harry3452/Fertigungsstudio-cam/issues/24) | Complete clean-checkout runtime/installer not demonstrated | Windows packaging, Rust, Python/Open CASCADE, CI |
+| [#24 Reproducible current Windows build](https://github.com/harry3452/Fertigungsstudio-cam/issues/24) | Full setup and source-built host available; complete legacy CAM/STEP source rebuild remains open | Windows packaging, Rust, Python/Open CASCADE, CI |
 
 Completed: [#23 uniform distance/feed playback](https://github.com/harry3452/Fertigungsstudio-cam/issues/23), confirmed by developer and user tests. The requested speed-label follow-up is also confirmed in 465c6b3: previous 10 x = new 1 x.
 

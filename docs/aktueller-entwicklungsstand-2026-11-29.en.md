@@ -60,3 +60,6 @@ These belong to the dated report, not necessarily the current source. Base/resul
 
 - `f2981f2ba3caeda95597d4d0a9ed6c54a5a882caaf1398f5d44c3a4a19ddaed5`
 - `a85637c18bdf83c333857e1e04b2713fca7265576d9dc811782a76022a650213`
+
+
+1 December 2026: complete installer with current UI/CAM/STEP and offline WebView2 built and tested in isolation. [Details](windows-installer-2026-12-01.en.md). #24 remains for the full legacy source build chain.
