@@ -62,3 +62,9 @@ There are no schedule estimates yet; avoid recruiting against promised dates.
 - 30.11.2026: Teilsetup-Z-Ausrichtung und grosse Auswahl mit STEP-Kantenauswertung vom Anwender bestaetigt. [Nachweis](docs/windows-step-auswahl-2026-11-30.md). Das schliesst #22 (Ziel-Flaechen) nicht.
 
 01.12.2026: DE/EN-Sprachwahl in Einstellungen vom Anwender bestaetigt; [Bericht](docs/windows-sprache-2026-12-01.md). #3 bleibt fuer weitere Meldungskataloge, Pluralformen und Abschluss der Lokalisierung offen.
+
+## Agreed next step / Vereinbarter naechster Schritt – 02.12.2026
+
+DE: Aufmass in jeder passenden Schruppstrategie (seitlich/Boden getrennt), Schlichten als eigene Bearbeitung. Aus markierter Schruppbearbeitung Schlichtbearbeitung erstellen, Kontur/Flaechen/Zielhoehen uebernehmen; Werkzeug, Vorschub und Schlichtzustellung separat. Planfraesen nur Flaechenaufmass, nicht pauschal beim Bohren. Benutzer hat Umsetzung auf morgen verschoben; noch nicht implementiert.
+
+EN: Stock to leave in applicable roughing strategies (radial/axial separately), finishing as a separate operation created from selected roughing. Reuse geometry/faces/target heights; independent tool, feed and finishing stepover. Facing needs surface allowance only; do not apply indiscriminately to drilling. User deferred implementation until tomorrow; not implemented.

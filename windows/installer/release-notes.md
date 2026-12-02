@@ -1,23 +1,21 @@
-﻿# CNC PathForge Studio 0.3.1 Windows preview
+# CNC PathForge Studio 0.3.2 – complete Windows ZIP
 
 ## English
 
-User-confirmed direct setup: all miniature setup previews removed, stock drafts, Z edge selection and freely picked work origin use the main model viewport while the left settings remain open.
+Download **CNC-PathForge-Studio-0.3.2-Windows-x64-Full.zip** below. Extract the complete ZIP, close an already running CNC PathForge Studio, and run the contained Setup EXE or Start-Setup.cmd. Start the installed application from the Windows Start menu. Do not open the HTML from GitHub source archives in Chrome: the installed desktop supplies CAM and STEP components. No previous application or separate patches are required. Set English under Settings > Language.
 
-A complete Windows 10/11 x64 installer for the current CNC PathForge Studio desktop preview is now available. Download the Setup EXE below, run it and launch CNC PathForge Studio from the Start menu. An optional desktop shortcut is available. The included offline WebView2 installer runs only if the Runtime is missing. No separate Rust/Python development environment is required.
+Includes all development changes through 2 December 2026: main-model setup/picking with the left settings retained, stock/origin/material setup improvements, compact side field help, automatic/custom facing depth, plunge/feed grouped with Tool, model contours below stock top, prominent operation error cards, and complete toolpath drawing beyond 5000 moves.
 
-Includes the latest German/English settings UI, source-built desktop host, CAM service and STEP/OCP component. Language: Settings > Language; existing projects, custom tool/material names and numeric values are retained. Local user data and customer models are not bundled.
+The user positively reviewed the UI revisions. Automated checks cover depth bounds, real CAM contour depth/retract/WCS behavior, STEP face selection, >12000 drawn moves, error-card behavior, and field placement. Release install/start/STEP/uninstall checks are recorded alongside the release checksums. Existing geometry/picking limits and incomplete features remain documented. This unsigned development preview is not machine-approved NC software. Historical CAM/STEP executables remain pinned inputs; full source rebuilding remains tracked in #24. Corresponding OCCT sources are attached. No personal projects, user libraries or browser profiles included.
 
-Verified in an isolated installation on the development Windows machine: install, native desktop launch, current UI/language, facing calculation, real STEP conversion, shutdown and uninstall. User-added files and the test browser profile remained intact; the existing installation was unchanged. This is not a clean-VM certification and does not close existing geometry/picking or machine-verification tasks. The missing-WebView2 path is packaged but not exercised by removing the machine's shared Runtime.
-
-The application/Setup is unsigned. This is a development prerelease, not approved machine-control software. Some legacy diagnostics remain German. A complete source rebuild of the pinned legacy CAM/STEP executables remains tracked separately (#24); source-built host and packaging inputs are documented. SHA256SUMS and the corresponding OCCT source archive are attached.
+Stock allowances and separate finishing operations are agreed for later development; **not implemented in this ZIP**.
 
 ## Deutsch
 
-Vom Anwender bestaetigtes direktes Setup: keine kleinen Setup-Vorschauen; Rohteilentwurf, Z-Kante und frei gewaehlter Nullpunkt direkt am grossen Modell bei offener linker Einstellleiste.
+**CNC-PathForge-Studio-0.3.2-Windows-x64-Full.zip** herunterladen, vollstaendig entpacken und bei geschlossenem Programm die enthaltene Setup-EXE oder Start-Setup.cmd starten. Danach die installierte Anwendung im Windows-Startmenue oeffnen. Keine Vorversion oder Einzelupdates erforderlich. HTML aus dem GitHub-Quellcode-ZIP nicht direkt im Browser starten: CAM/STEP werden vom installierten Desktop bereitgestellt.
 
-Vollstaendiges Windows-Setup fuer den aktuellen Desktop-Stand, inklusive Deutsch/Englisch, CAM-Dienst und STEP-Komponente. Setup-EXE herunterladen und starten; danach Programm im Startmenue oeffnen. Ein Desktopsymbol ist optional. Fehlende WebView2-Laufzeit wird aus dem vollstaendigen Microsoft-Installer mitgeliefert. Rust/Python muessen nicht separat eingerichtet werden.
+Enthaelt alle bisherigen Aenderungen bis 02.12.2026: direktes Setup/Auswahl am Modell bei offener linker Leiste, Rohteil/Nullpunkt/Materialverwaltung, kompakte seitliche Feldhilfen, automatische/manuelle Planfraestiefe, Vorschubfelder unter Werkzeug, Konturen unter der Rohteiloberseite, seitliche Fehlerkarten und vollstaendige Bahnanzeige ueber 5000 Bewegungen.
 
-Getrennte Installation, Start, Sprache, Planberechnung, echter STEP-Import, Beenden und Deinstallation auf dem Entwicklungsrechner geprueft. Test-Benutzerdateien/Profil blieben erhalten, bestehende Installation unveraendert. Kein Test auf einer sauberen Windows-VM; fehlende WebView2-Installation nicht durch Entfernen der gemeinsamen Laufzeit erzwungen.
+Sichtbare Verbesserungen positiv vom Benutzer bewertet; automatische Tiefen-/CAM-/STEP-/Anzeige-/Fehlerkartenpruefungen separat dokumentiert. Installations-/Start-/STEP-/Deinstallationsnachweis bei den Release-Pruefsummen. Bekannte Geometrie-/Auswahlgrenzen bleiben offen. Unsignierte Entwicklungsvorschau, keine Maschinenfreigabe. Historische CAM-/STEP-Binaerdateien gepinnt; voller Quell-Neuaufbau bleibt #24. OCCT-Quellen liegen bei. Keine persoenlichen Projekte, Bibliotheken oder Browserprofile enthalten.
 
-Unsignierte Entwicklungsvorschau, keine Maschinenfreigabe. Vorige Z-/Auswahl-Praxistests bleiben offen. Historische CAM-/STEP-Binaerdateien sind gepinnte Eingaben; vollstaendiger Quell-Neuaufbau bleibt #24. Pruefsummen und OCCT-Quellen liegen bei.
+Aufmass und separate Schlichtbearbeitung sind fuer die spaetere Entwicklung vereinbart und **noch nicht enthalten**.
