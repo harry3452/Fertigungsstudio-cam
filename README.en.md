@@ -1,5 +1,11 @@
 # Fertigungsstudio CAM
 
+**2 December 2026:** user positively reviewed the outside-contour update: complete path display, sidebar error cards and Tool-grouped feeds. [Evidence](docs/windows-aussenkontur-anzeige-2026-12-02.en.md). Full ZIP for Anoop remains deferred until the end-of-session checkpoint.
+
+Outside contour: full path display without 5000-move truncation, sidebar error cards and Tool-grouped feeds prepared; user validation pending. [Details](docs/windows-aussenkontur-anzeige-2026-12-02.en.md).
+
+Facing with automatic/custom depth, plunge feed under Tool and sidebar help prepared; user validation pending. [Details](docs/windows-planfraesen-2026-12-02.en.md).
+
 **2 December 2026:** user confirmed compact field help beside the settings sidebar; includes today's setup tab and material-sidebar changes. [Details](docs/windows-seitliche-hinweise-2026-12-02.en.md). Full package for Anoop deferred until the agreed end-of-session checkpoint; existing installer 0.3.1 remains until then.
 
 Setup now uses the main model without miniature previews; user confirmed. [Details](docs/windows-teilsetup-direkt-2026-12-01.en.md).
