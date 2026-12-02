@@ -13,6 +13,8 @@ As of 2 December 2026. Coordinate larger changes in the relevant issue first.
 - Reuse geometry and target heights; independent tool, feed and stepover.
 - Facing: surface allowance only. Do not apply indiscriminately to drilling.
 
+**Unify selection controls** – recorded for the next work session: remove the large selection/help banner over the model viewport. Keep selection status, brief guidance and Cancel exclusively in the open left settings sidebar, including Z-edge and contour/face picking. Both model and sidebar remain visible. Not implemented yet.
+
 ## Open work
 
 | Topic | Status |

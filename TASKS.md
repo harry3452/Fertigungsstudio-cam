@@ -13,6 +13,8 @@ Stand: 02.12.2026. Vor größeren Änderungen bitte im passenden Issue abstimmen
 - Geometrie und Zielhöhen übernehmen; Werkzeug, Vorschub und Zustellung separat einstellen.
 - Planfräsen: nur Flächenaufmaß. Bohren: nicht pauschal übernehmen.
 
+**Auswahlbedienung vereinheitlichen** – für den nächsten Arbeitstag vorgemerkt: Den großen Auswahl-/Hinweisbalken über der Modellansicht entfernen. Auswahlstatus, kurze Anleitung und Abbrechen ausschließlich in der offenen linken Einstellleiste anzeigen, auch bei Z-Kante sowie Kontur-/Flächenauswahl. Modellansicht und Leiste bleiben sichtbar. Noch nicht umgesetzt.
+
 ## Offene Aufgaben
 
 | Thema | Stand |
