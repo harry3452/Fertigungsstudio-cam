@@ -1,0 +1,79 @@
+# Entwicklungsberichte und Archiv
+
+[Deutsch](README.md) · [English](README.en.md)
+
+[Aktueller Stand](../STATUS.md) ist die maßgebliche Kurzfassung. Datierte Berichte beschreiben den damaligen Code, Tests und offene Punkte; neuere Statusangaben ersetzen ältere Aussagen.
+
+<details>
+<summary>2026-12-02</summary>
+
+- [Aussenkontur: vollstaendige Anzeige und Fehlerkarten](../windows-aussenkontur-anzeige-2026-12-02.md)
+- [Kontur-Z und direkte Modellauswahl](../windows-kontur-z-direkt-2026-12-02.md)
+- [Planfraesen: Tiefe, Werkzeug und seitliche Hilfen](../windows-planfraesen-2026-12-02.md)
+- [Kompakte seitliche Feldhinweise](../windows-seitliche-hinweise-2026-12-02.md)
+- [Materialverwaltung im linken Setup](../windows-setup-material-2026-12-02.md)
+- [Setup-Reiter und Ebenenauswahl](../windows-setup-reiter-2026-12-02.md)
+
+</details>
+
+<details>
+<summary>2026-12-01</summary>
+
+- [Vollstaendiger Windows-Installer - 01.12.2026](../windows-installer-2026-12-01.md)
+- [Deutsch und Englisch in den Einstellungen - 01.12.2026](../windows-sprache-2026-12-01.md)
+- [Setup direkt am grossen Modell](../windows-teilsetup-direkt-2026-12-01.md)
+- [Teilsetup links und Koordinatenvorschau](../windows-teilsetup-links-2026-12-01.md)
+
+</details>
+
+<details>
+<summary>2026-11-30</summary>
+
+- [Große Modellauswahl und erkennbare Kanten - 30.11.2026](../windows-modellauswahl-2026-11-30.md)
+- [Modellauswahl: Fenster bleibt zu - Korrektur 30.11.2026](../windows-modellauswahl-fix-2026-11-30.md)
+- [STEP-Kantenauswahl und eingefrorene Ansicht - 30.11.2026](../windows-step-auswahl-2026-11-30.md)
+- [Teilsetup: Z-Richtung durch Modellkante - 30.11.2026](../windows-teilsetup-z-kante-2026-11-30.md)
+
+</details>
+
+<details>
+<summary>2026-11-29</summary>
+
+- [Fertigungsstudio CAM / CNC PathForge Studio – Entwicklungsstand 29.11.2026](../aktueller-entwicklungsstand-2026-11-29.md)
+- [Außenkontur: Höhenbedienelemente zusammenfassen - 29.11.2026](../windows-aussenkontur-hoehen-2026-11-29.md)
+- [Korrektur der Bahnsichtbarkeit - 29.11.2026](../windows-bahnsichtbarkeit-2026-11-29.md)
+- [Bahnvorschau und Bearbeitungsbaum - 29.11.2026](../windows-bahnvorschau-baum-2026-11-29.md)
+- [Windows-Test: glattere CAD-Darstellung (29.11.2026)](../windows-cad-darstellung-2026-11-29.md)
+- [Windows-Teststand: Bearbeitungsbaum per Drag & Drop (29.11.2026)](../windows-dragdrop-test-2026-11-29.md)
+- [Programmeinstellungen - 29.11.2026](../windows-einstellungen-2026-11-29.md)
+- [Halterverwaltung und STEP-Import ? 29.11.2026](../windows-halterverwaltung-2026-11-29.md)
+- [Kompakte Konturreiter und Feldhilfen - 29.11.2026](../windows-kontur-feldhilfen-2026-11-29.md)
+- [Kontur-Zielflächen und gespeicherte Ebenen - 29.11.2026](../windows-kontur-zielflaechen-2026-11-29.md)
+- [Windows-Test: Setup- und Einzelsimulation (29.11.2026)](../windows-setup-und-einzel-simulation-2026-11-29.md)
+- [Weg-/vorschubbasierte Simulationswiedergabe - 29.11.2026](../windows-simulation-tempo-2026-11-29.md)
+- [Erste SpacePilot-Anbindung - 29.11.2026](../windows-spacepilot-2026-11-29.md)
+- [CNC PathForge Studio – Windows-Entwicklungsstand vom 29.11.2026](../windows-stand-2026-11-29.md)
+- [Windows-Werkzeugbibliotheken ? 29.11.2026](../windows-werkzeugbibliotheken-2026-11-29.md)
+- [Werkzeugdaten in Strategien - 29.11.2026](../windows-werkzeugdaten-strategien-2026-11-29.md)
+
+</details>
+
+<details>
+<summary>2026-11-28</summary>
+
+- [Fertigungsstudio CAM – Entwicklungsstand 28.11.2026](../entwicklungsstand-2026-11-28.md)
+
+</details>
+
+## Frühere Startseiten
+
+- [Deutsche README vor der Bereinigung](README-before-cleanup-2026-12-02.de.md)
+- [Englische README vor der Bereinigung](README-before-cleanup-2026-12-02.en.md)
+
+## Prototyp-Referenzen
+
+- [Rust-Architektur](../ARCHITECTURE.md)
+- [Erster CAM-Kern](../core-first-step.md)
+- [Frühere Fräsoperationen](../milling-operations.md)
+
+- [Historische Aufgabenliste](TASKS-before-cleanup-2026-12-02.de.md)

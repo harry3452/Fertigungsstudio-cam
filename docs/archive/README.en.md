@@ -1,0 +1,79 @@
+# Development records and archive
+
+[Deutsch](README.md) · [English](README.en.md)
+
+[Current status](../STATUS.en.md) is the authoritative short overview. Dated reports describe the code, tests and open issues at that time; a newer status supersedes older claims.
+
+<details>
+<summary>2026-12-02</summary>
+
+- [Outside contour: complete display and error cards](../windows-aussenkontur-anzeige-2026-12-02.en.md)
+- [Contour Z and in-place model selection](../windows-kontur-z-direkt-2026-12-02.en.md)
+- [Facing: depth, tool and sidebar help](../windows-planfraesen-2026-12-02.en.md)
+- [Compact sidebar field help](../windows-seitliche-hinweise-2026-12-02.en.md)
+- [Material management in left setup](../windows-setup-material-2026-12-02.en.md)
+- [Setup tabs and plane selection](../windows-setup-reiter-2026-12-02.en.md)
+
+</details>
+
+<details>
+<summary>2026-12-01</summary>
+
+- [Complete Windows installer - 1 December 2026](../windows-installer-2026-12-01.en.md)
+- [German and English in application settings - 1 December 2026](../windows-sprache-2026-12-01.en.md)
+- [Setup directly on the main model](../windows-teilsetup-direkt-2026-12-01.en.md)
+- [Left setup panel and coordinate preview](../windows-teilsetup-links-2026-12-01.en.md)
+
+</details>
+
+<details>
+<summary>2026-11-30</summary>
+
+- [Expanded model picking and clearer edges - 30 November 2026](../windows-modellauswahl-2026-11-30.en.md)
+- [Model picking: keep setup closed - fix 30 November 2026](../windows-modellauswahl-fix-2026-11-30.en.md)
+- [STEP edge picking and frozen viewport - 30 November 2026](../windows-step-auswahl-2026-11-30.en.md)
+- [Part setup: select a model edge as Z - 30 November 2026](../windows-teilsetup-z-kante-2026-11-30.en.md)
+
+</details>
+
+<details>
+<summary>2026-11-29</summary>
+
+- [CNC PathForge Studio: current development status](../aktueller-entwicklungsstand-2026-11-29.en.md)
+- [Grouped contour height controls](../windows-aussenkontur-hoehen-2026-11-29.en.md)
+- [Toolpath visibility correction](../windows-bahnsichtbarkeit-2026-11-29.en.md)
+- [Toolpath preview and operation tree](../windows-bahnvorschau-baum-2026-11-29.en.md)
+- [Smoother CAD display](../windows-cad-darstellung-2026-11-29.en.md)
+- [Operation tree drag-and-drop](../windows-dragdrop-test-2026-11-29.en.md)
+- [Application preferences](../windows-einstellungen-2026-11-29.en.md)
+- [Holder management and STEP import](../windows-halterverwaltung-2026-11-29.en.md)
+- [Compact contour tabs and graphical field help](../windows-kontur-feldhilfen-2026-11-29.en.md)
+- [Target faces and saved planes](../windows-kontur-zielflaechen-2026-11-29.en.md)
+- [Setup and individual playback](../windows-setup-und-einzel-simulation-2026-11-29.en.md)
+- [Distance/feed-based playback and revised speed scale](../windows-simulation-tempo-2026-11-29.en.md)
+- [Experimental SpacePilot connection](../windows-spacepilot-2026-11-29.en.md)
+- [Historical Windows snapshot](../windows-stand-2026-11-29.en.md)
+- [Explorer-style tool libraries](../windows-werkzeugbibliotheken-2026-11-29.en.md)
+- [Tool cutting data in strategies](../windows-werkzeugdaten-strategien-2026-11-29.en.md)
+
+</details>
+
+<details>
+<summary>2026-11-28</summary>
+
+- [Historical development snapshot: 28 November 2026](../entwicklungsstand-2026-11-28.en.md)
+
+</details>
+
+## Earlier landing pages
+
+- [German README before cleanup](README-before-cleanup-2026-12-02.de.md)
+- [English README before cleanup](README-before-cleanup-2026-12-02.en.md)
+
+## Prototype references
+
+- [Rust architecture](../ARCHITECTURE.en.md)
+- [First CAM core](../core-first-step.md)
+- [Earlier milling operations](../milling-operations.md)
+
+- [Historical task list](TASKS-before-cleanup-2026-12-02.en.md)
