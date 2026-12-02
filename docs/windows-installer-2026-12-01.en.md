@@ -1,5 +1,7 @@
 # Complete Windows installer - 1 December 2026
 
+**End of session, 2 December 2026: complete ZIP 0.3.2.** Includes all current UI changes. The setup extracted from ZIP was separately installed and checked: 936 payload files, start/English/CAM/STEP/origin protection/shutdown/uninstall passed; user-added file retained. [Download](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.2-preview.20261202), [verification and hashes](../windows/installer/releases/0.3.2-preview.20261202.json). Extract the entire ZIP and run setup; do not open HTML directly in a browser. Earlier version references below are historical.
+
 **New confirmed version: 0.3.1.** User confirmed direct model setup and free work-origin picking. Complete installer separately installed again; all 936 payload files verified, native start/English/CAM/STEP/origin protection/shutdown/uninstall passed. [Release](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.1-preview.20261201), [checksums](../windows/installer/releases/0.3.1-preview.20261201.json). Following 0.3.0 references are historical.
 
 [Deutsch](windows-installer-2026-12-01.md)

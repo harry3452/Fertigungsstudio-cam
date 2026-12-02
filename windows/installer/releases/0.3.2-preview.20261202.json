@@ -1,0 +1,47 @@
+{
+  "version": "0.3.2-preview.20261202",
+  "date": "2026-12-02",
+  "installerSourceCommit": "bb73fc15962587b603aae12054656e6cb499d790",
+  "uiSha256": "e3b59ccd8378f3b78cd4b3cacf7bf4bf61f363c074552b5792dfdfa3d4ade1b7",
+  "releaseUrl": "https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.2-preview.20261202",
+  "files": [
+    {
+      "name": "CNC-PathForge-Studio-0.3.2-build-metadata.zip",
+      "bytes": 126098,
+      "sha256": "354bf19a5233506b7ad43a7553ba1bf6c7ff5a392eb72cc2ab2069d76b244be6"
+    },
+    {
+      "name": "CNC-PathForge-Studio-0.3.2-Windows-x64-Full.zip",
+      "bytes": 417854019,
+      "sha256": "561bce73253b85641047251fa8f15d7f9921c2814be701b725820ac53cf38a77"
+    },
+    {
+      "name": "OCCT-7.9.3-source.tar.gz",
+      "bytes": 48586815,
+      "sha256": "5ecf094ec6b12d5413dfb851d8c3590c354058aee556e32e408bdfbf8c357d57"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 320,
+      "sha256": "e0593c9e78c6925dab066f24b66f77f05b8b80cbf6e7db8157b33c39cdfe6cf5"
+    }
+  ],
+  "verification": {
+    "archiveExtracted": true,
+    "extractedSetupMatchesBuild": true,
+    "installedPayloadFiles": 936,
+    "isolatedInstall": true,
+    "nativeDesktop": true,
+    "english": true,
+    "camFacing": true,
+    "stepImport": true,
+    "foreignOriginRejected": true,
+    "servicesStop": true,
+    "uninstallPreservesUserFiles": true,
+    "existingInstallationUnchanged": true,
+    "cleanWindowsVm": false,
+    "missingWebViewRuntimeInstallForced": false
+  },
+  "signature": "Unsigned application/setup; original Microsoft prerequisite signature verified",
+  "deferred": "Stock allowances and separate finishing operations agreed for later, not implemented"
+}

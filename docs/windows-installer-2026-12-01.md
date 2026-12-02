@@ -1,5 +1,7 @@
 # Vollstaendiger Windows-Installer - 01.12.2026
 
+**Tagesabschluss 02.12.2026: vollstaendige ZIP 0.3.2.** Alle aktuellen UI-Aenderungen enthalten. Aus ZIP entpackte Setup-EXE erneut separat installiert und geprueft: 936 Payload-Dateien, Start/Englisch/CAM/STEP/Origin-Schutz/Shutdown/Deinstallation erfolgreich, eigene Benutzerdatei erhalten. [Download](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.2-preview.20261202), [Pruefprotokoll und Hashes](../windows/installer/releases/0.3.2-preview.20261202.json). ZIP komplett entpacken, Setup starten; HTML nicht direkt im Browser oeffnen. Aeltere Versionsangaben unten historisch.
+
 **Neuer bestaetigter Stand: 0.3.1.** Setup direkt am Modell und freie Nullpunktauswahl vom Anwender bestaetigt. Vollstaendiger Installer erneut separat installiert, alle 936 Payload-Dateien geprueft, nativer Start/Englisch/CAM/STEP/Origin-Schutz/Beenden/Deinstallation erfolgreich. [Release](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.1-preview.20261201), [Pruefsummen](../windows/installer/releases/0.3.1-preview.20261201.json). Nachfolgende 0.3.0-Angaben sind historisch.
 
 [English](windows-installer-2026-12-01.en.md)

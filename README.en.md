@@ -1,16 +1,16 @@
 # Fertigungsstudio CAM
 
-**2 December 2026:** user positively reviewed the outside-contour update: complete path display, sidebar error cards and Tool-grouped feeds. [Evidence](docs/windows-aussenkontur-anzeige-2026-12-02.en.md). Full ZIP for Anoop remains deferred until the end-of-session checkpoint.
+**2 December 2026:** user positively reviewed the outside-contour update: complete path display, sidebar error cards and Tool-grouped feeds. [Evidence](docs/windows-aussenkontur-anzeige-2026-12-02.en.md). Full ZIP for Anoop prepared at the end-of-session checkpoint.
 
 Outside contour: full path display without 5000-move truncation, sidebar error cards and Tool-grouped feeds prepared; user validation pending. [Details](docs/windows-aussenkontur-anzeige-2026-12-02.en.md).
 
 Facing with automatic/custom depth, plunge feed under Tool and sidebar help prepared; user validation pending. [Details](docs/windows-planfraesen-2026-12-02.en.md).
 
-**2 December 2026:** user confirmed compact field help beside the settings sidebar; includes today's setup tab and material-sidebar changes. [Details](docs/windows-seitliche-hinweise-2026-12-02.en.md). Full package for Anoop deferred until the agreed end-of-session checkpoint; existing installer 0.3.1 remains until then.
+**2 December 2026:** user confirmed compact field help beside the settings sidebar; includes today's setup tab and material-sidebar changes. [Details](docs/windows-seitliche-hinweise-2026-12-02.en.md). Complete end-of-session package for Anoop: extract the ZIP and run the included setup.
 
 Setup now uses the main model without miniature previews; user confirmed. [Details](docs/windows-teilsetup-direkt-2026-12-01.en.md).
 
-**Install on Windows:** [Complete 0.3.1 Preview setup](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.1-preview.20261201) for Windows 10/11 x64, with current German/English UI, CAM and STEP. [Installation/test record](docs/windows-installer-2026-12-01.en.md). Development preview; existing limitations remain.
+**Install on Windows:** [Complete Windows ZIP 0.3.2](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.2-preview.20261202) for Windows 10/11 x64, with current German/English UI, CAM and STEP. [Installation/test record](docs/windows-installer-2026-12-01.en.md). Development preview; existing limitations remain.
 
 German/English/Follow Windows selection in Settings confirmed working by the user on 1 December 2026. [Details](docs/windows-sprache-2026-12-01.en.md).
 
