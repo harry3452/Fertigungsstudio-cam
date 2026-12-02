@@ -1,12 +1,12 @@
 # Fertigungsstudio CAM
 
-**02.12.2026:** Aussenkontur-Update positiv vom Benutzer bewertet: vollstaendige Bahnanzeige, seitliche Fehlerkarten und Werkzeug-Zuordnung der Vorschuebe. [Nachweise](docs/windows-aussenkontur-anzeige-2026-12-02.md). Komplett-ZIP fuer Anoop zum Tagesabschluss bereitgestellt.
+**02.12.2026:** Aussenkontur-Update positiv vom Benutzer bewertet: vollstaendige Bahnanzeige, seitliche Fehlerkarten und Werkzeug-Zuordnung der Vorschuebe. [Nachweise](docs/windows-aussenkontur-anzeige-2026-12-02.md). Komplett-ZIP zur Weitergabe zum Tagesabschluss bereitgestellt.
 
 Aussenkontur: vollstaendige Bahnanzeige ohne 5000er-Abbruch, seitliche Fehlerkarten und Vorschubfelder unter Werkzeug vorbereitet; Benutzertest offen. [Details](docs/windows-aussenkontur-anzeige-2026-12-02.md).
 
 Planfraesen mit automatischem, manuell ueberschreibbarem Tiefenvorschlag, Eintauchvorschub beim Werkzeug und seitlichen Hilfen vorbereitet; Benutzertest offen. [Details](docs/windows-planfraesen-2026-12-02.md).
 
-**02.12.2026:** Kompakte seitliche Feldhinweise vom Benutzer bestaetigt; Setup-Reiter und Materialverwaltung links mit enthalten. [Details](docs/windows-seitliche-hinweise-2026-12-02.md). Vollstaendiges Tagesabschluss-Paket fuer Anoop: ZIP entpacken und enthaltenes Setup starten.
+**02.12.2026:** Kompakte seitliche Feldhinweise vom Benutzer bestaetigt; Setup-Reiter und Materialverwaltung links mit enthalten. [Details](docs/windows-seitliche-hinweise-2026-12-02.md). Vollstaendiges Tagesabschluss-Paket zur Weitergabe: ZIP entpacken und enthaltenes Setup starten.
 
 Setup jetzt ohne kleine Vorschauen direkt am grossen Modell; vom Benutzer bestätigt. [Details](docs/windows-teilsetup-direkt-2026-12-01.md).
 
