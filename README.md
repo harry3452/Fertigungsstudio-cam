@@ -1,5 +1,7 @@
 # Fertigungsstudio CAM
 
+**02.12.2026:** Kompakte seitliche Feldhinweise vom Benutzer bestaetigt; Setup-Reiter und Materialverwaltung links mit enthalten. [Details](docs/windows-seitliche-hinweise-2026-12-02.md). Vollstaendiges Paket fuer Anoop erst am vereinbarten Tagesabschluss; bisheriger Installer 0.3.1 bleibt bis dahin bestehen.
+
 Setup jetzt ohne kleine Vorschauen direkt am grossen Modell; vom Benutzer bestätigt. [Details](docs/windows-teilsetup-direkt-2026-12-01.md).
 
 **Windows installieren:** [Vollstaendiges Setup 0.3.1 Preview](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.1-preview.20261201) fuer Windows 10/11 x64, mit aktueller DE/EN-Oberflaeche, CAM und STEP. [Installations- und Testnachweis](docs/windows-installer-2026-12-01.md). Entwicklungsvorschau; bestehende Programmgrenzen bleiben.

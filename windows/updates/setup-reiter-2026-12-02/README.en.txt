@@ -1,0 +1,1 @@
+Setup: plane selector directly below the tabs in Work origin. Removed Post setup tab; main Post tile remains. Direct picking on the main model retained. Close app, extract ZIP completely and run Update-starten.cmd. Base: confirmed direct setup / installer 0.3.1. DE/EN browser checks passed; user validation pending. Not a full installer.

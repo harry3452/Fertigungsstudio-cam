@@ -1,0 +1,1 @@
+Setup: Ebenenauswahl direkt unter der Reiterleiste bei Nullpunkt. Reiter Post entfernt, Post-Kachel bleibt. Direkte Auswahl am grossen Modell erhalten. Programm schliessen, ZIP ganz entpacken und Update-starten.cmd ausfuehren. Ausgang: bestaetigtes direktes Setup / Installer 0.3.1. Browserpruefung DE/EN bestanden; Benutzertest offen. Kein vollstaendiger Installer.

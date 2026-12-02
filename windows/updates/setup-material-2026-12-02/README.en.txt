@@ -1,0 +1,1 @@
+Material list, edit and add material now open in the left setup sidebar. Includes plane selector at top of Work origin, removal of Post setup tab, retained Post ribbon tile. Close app, extract ZIP completely and run Update-starten.cmd. Base: installer 0.3.1/direct setup or today's setup-tabs update. DE/EN browser checks pass; user validation pending. Not a complete installer.
