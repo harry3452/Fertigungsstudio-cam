@@ -671,5 +671,9 @@
   "facing.depth.auto_note": "Abtragstiefe aus Rohteiloberseite minus Bauteiloberseite.",
   "facing.depth.manual_note": "Eigener Wert. Automatischer Vorschlag bleibt über die Auswahl verfügbar.",
   "ui.error_notice_title": "Fehler",
-  "ui.close_notice": "Hinweis schließen"
+  "ui.close_notice": "Hinweis schließen",
+  "ui.material_cutter": "Fräser",
+  "ui.contour_smoothed_surface": "Konturgeglättete Oberfläche",
+  "ui.material_sim_caption": "2,5D-Restmaterial · vereinfachte Werkzeug-/Halterform · keine Kollisionsprüfung",
+  "ui.material_navigation_hint": "Rechts ziehen: drehen · Mausrad: zoomen · Mittlere Taste oder Umschalt + rechts: verschieben"
 }

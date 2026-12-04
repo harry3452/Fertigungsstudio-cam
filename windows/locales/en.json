@@ -671,5 +671,9 @@
   "facing.depth.auto_note": "Removal depth is stock top minus part top.",
   "facing.depth.manual_note": "Custom value. The automatic suggestion remains available in the selector.",
   "ui.error_notice_title": "Error",
-  "ui.close_notice": "Close notice"
+  "ui.close_notice": "Close notice",
+  "ui.material_cutter": "Cutter",
+  "ui.contour_smoothed_surface": "Contour-smoothed surface",
+  "ui.material_sim_caption": "2.5D remaining stock · simplified tool/holder shape · no collision checking",
+  "ui.material_navigation_hint": "Right drag: orbit · Wheel: zoom · Middle button or Shift + right drag: pan"
 }

@@ -77,3 +77,7 @@
 - [Earlier milling operations](../milling-operations.md)
 
 - [Historical task list](TASKS-before-cleanup-2026-12-02.en.md)
+
+- [2026-12-04: Confirmed simulation](../windows-simulation-navigation-2026-12-04.en.md)
+
+- [2026-12-04: Confirmed simulation](../windows-simulation-oberflaeche-2026-12-03.en.md)

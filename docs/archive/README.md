@@ -77,3 +77,7 @@
 - [Frühere Fräsoperationen](../milling-operations.md)
 
 - [Historische Aufgabenliste](TASKS-before-cleanup-2026-12-02.de.md)
+
+- [2026-12-04: Bestaetigte Simulation](../windows-simulation-navigation-2026-12-04.md)
+
+- [2026-12-04: Bestaetigte Simulation](../windows-simulation-oberflaeche-2026-12-03.md)

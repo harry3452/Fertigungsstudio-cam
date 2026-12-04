@@ -13,8 +13,8 @@ using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 [assembly: System.Reflection.AssemblyTitle("CNC PathForge Studio")]
 [assembly: System.Reflection.AssemblyProduct("CNC PathForge Studio")]
-[assembly: System.Reflection.AssemblyVersion("0.3.2.0")]
-[assembly: System.Reflection.AssemblyFileVersion("2026.12.2.1")]
+[assembly: System.Reflection.AssemblyVersion("0.3.3.0")]
+[assembly: System.Reflection.AssemblyFileVersion("2026.12.4.1")]
 namespace PathForge {
 internal sealed class Desktop : Form {
     private readonly WebView2 web = new WebView2();
