@@ -37,4 +37,4 @@ Stock to leave in applicable roughing strategies, separately radial and axial. C
 
 The user positively reviewed visible improvements. Automated checks cover Z references, real CAM contour calculation, STEP picking, long paths and error cards. ZIP/install/start/STEP/uninstall were checked separately; no clean Windows VM test.
 
-[Release checksums and evidence](../windows/installer/releases/0.3.2-preview.20261202.json) · [Detailed development records](archive/README.en.md)
+[Release checksums and evidence](../windows/installer/releases/0.3.3-preview.20261204.json) · [Detailed development records](archive/README.en.md)

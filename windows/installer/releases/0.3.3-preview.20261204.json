@@ -1,0 +1,51 @@
+{
+  "version": "0.3.3-preview.20261204",
+  "date": "2026-12-04",
+  "installerSourceCommit": "5e38f8daea0c53540a7b4181ff6be3042a3ca9d0",
+  "uiSha256": "fe7d437284c0957ccc1058662dfccce27c106372bb776365ab00c347f29185a6",
+  "releaseUrl": "https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.3-preview.20261204",
+  "scope": "User-confirmed simulation only; pocket/island and DXF additions remain on dev/windows-pocket-dxf-20261204 pending user validation.",
+  "files": [
+    {
+      "name": "CNC-PathForge-Studio-0.3.3-build-metadata.zip",
+      "bytes": 126213,
+      "sha256": "30c5aed259bcac6c9282a24d0b1cd21c4cb75757187d5371ecd66a11e09f15a4"
+    },
+    {
+      "name": "CNC-PathForge-Studio-0.3.3-Windows-x64-Full.zip",
+      "bytes": 417436322,
+      "sha256": "ff1871ff6b04242dedb714a208325b1739702d4e7f1a5282f52598e98e33701d"
+    },
+    {
+      "name": "OCCT-7.9.3-source.tar.gz",
+      "bytes": 48586815,
+      "sha256": "5ecf094ec6b12d5413dfb851d8c3590c354058aee556e32e408bdfbf8c357d57"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 320,
+      "sha256": "9921af4474e7ef0fde08cb015e47618cc448e5c93b6ad386bd06b095c27ccbf0"
+    }
+  ],
+  "verification": {
+    "simulationConfirmedByUser": true,
+    "simulationOnlyWebGL": true,
+    "simulationOnlyCanvas": true,
+    "archiveExtracted": true,
+    "extractedSetupMatchesBuild": true,
+    "installedPayloadFiles": 937,
+    "isolatedInstall": true,
+    "nativeDesktop": true,
+    "english": true,
+    "camFacing": true,
+    "stepImport": true,
+    "foreignOriginRejected": true,
+    "servicesStop": true,
+    "uninstallPreservesUserFiles": true,
+    "existingInstallationUnchanged": true,
+    "cleanWindowsVm": false,
+    "missingWebViewRuntimeInstallForced": false
+  },
+  "signature": "Unsigned application/setup; original Microsoft prerequisite signature verified",
+  "deferred": "Pocket/island and DXF user tests; stock allowances and separate finishing not implemented"
+}

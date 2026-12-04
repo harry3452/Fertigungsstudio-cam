@@ -37,4 +37,4 @@ Aufmaß in passenden Schruppstrategien, seitlich und am Boden getrennt. Daraus e
 
 Die sichtbaren Verbesserungen wurden positiv vom Anwender bewertet. Automatisierte Tests prüfen unter anderem Z-Bezüge, echte CAM-Konturberechnung, STEP-Auswahl, lange Bahnen und Fehlerkarten. ZIP/Installation/Start/STEP/Deinstallation wurden getrennt geprüft; kein Test auf einer sauberen Windows-VM.
 
-[Release-Prüfsummen und Nachweis](../windows/installer/releases/0.3.2-preview.20261202.json) · [Detaillierte Entwicklungsberichte](archive/README.md)
+[Release-Prüfsummen und Nachweis](../windows/installer/releases/0.3.3-preview.20261204.json) · [Detaillierte Entwicklungsberichte](archive/README.md)
