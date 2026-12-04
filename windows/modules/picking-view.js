@@ -1,8 +1,8 @@
 /* Shared in-place model selection. Keep the left settings and camera layout visible. */
-(function(root){'use strict';const dialog=document.getElementById('studioDialog');
+(function(root){'use strict';const dialog=document.getElementById('studioDialog');const style=document.createElement('style');style.textContent='#studioDialog>#studioModelPickHint{position:sticky;inset:auto;top:0;display:grid;grid-template-columns:1fr auto;gap:7px;box-sizing:border-box;width:100%;max-width:100%;margin:0 0 10px;padding:10px;border:1px solid var(--studio-accent);border-radius:7px;background:var(--studio-panel);color:var(--studio-ink);box-shadow:none;font-size:12px;z-index:5}#studioDialog>#studioModelPickHint span{grid-column:1/-1;grid-row:2;line-height:1.4}#studioDialog>#studioModelPickHint button{grid-column:2;grid-row:1;padding:4px 7px}#studioDialog>#studioModelPickHint[hidden]{display:none!important}';document.head.appendChild(style);
 function refresh(){window.dispatchEvent(new Event('resize'));requestAnimationFrame(()=>{if(typeof resize==='function')resize();});}
 function isActive(){return document.body.classList.contains('cpf-setup-picking');}
-function enter(kind){if(isActive())return;if(dialog?.matches(':modal')){dialog.close();dialog.show();}document.body.classList.add('cpf-setup-picking');document.body.dataset.cpfPickKind=kind;document.activeElement?.blur?.();refresh();}
+function enter(kind){const hint=document.getElementById('studioModelPickHint');if(hint&&dialog&&hint.parentElement!==dialog)dialog.insertBefore(hint,dialog.firstChild);if(isActive())return;if(dialog?.matches(':modal')){dialog.close();dialog.show();}document.body.classList.add('cpf-setup-picking');document.body.dataset.cpfPickKind=kind;document.activeElement?.blur?.();refresh();}
 function exit(){document.body.classList.remove('cpf-setup-picking','cpf-model-picking');delete document.body.dataset.cpfPickKind;refresh();}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isActive()){e.preventDefault();root.FertigungsstudioSTLPicker?.end();}},true);
 root.FertigungsstudioPickingView={enter,exit,isActive};

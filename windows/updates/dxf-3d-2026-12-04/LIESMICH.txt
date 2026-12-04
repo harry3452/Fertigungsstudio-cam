@@ -1,0 +1,17 @@
+﻿CNC PathForge Studio - DXF zu 3D, Testupdate
+==========================================
+Dieses Paket enthaelt die fertige portable CAD-Komponente. Python muss nicht installiert werden. Auch die vorherigen Taschen-, Simulations- und Navigationseinstellungen sind enthalten.
+
+1. CNC PathForge Studio schliessen.
+2. ZIP vollstaendig entpacken (nicht innerhalb der ZIP starten).
+3. Update-starten.cmd ausfuehren. Dateien werden geprueft und Vorgaenger gesichert.
+4. PathForge starten: Datei > Aus DXF erstellen.
+5. Beispiel/Testplatte.dxf oeffnen, Layer 0, Dicke 12 mm.
+6. Modell pruefen und anzeigen. Erwartet: 80 x 50 x 12 mm, zwei Durchbrueche Durchmesser 10 mm.
+7. Abmessungen und Durchbrueche geprueft markieren; Als Bauteil uebernehmen.
+
+Die Vorschau laesst das vorhandene Projekt unveraendert. Abbrechen verwirft den Entwurf. Uebernehmen ersetzt das geladene Bauteil; vorhandene Projekte vorher speichern. Das Ergebnis wird als STEP im normalen Projekt gespeichert, noch ohne editierbare DXF-Extrusionshistorie.
+
+Nur Teile mit konstanter Dicke und Durchbruechen. Keine Taschen/Sackloecher, Fotos, PDF- oder Massauswertung. Keine KI oder externen Dienste. Native CAD-Bibliotheken machen dieses Paket groesser als ein reines Oberflaechenupdate. Keine allgemeine Maschinenfreigabe.
+
+Automatisierte Windows-Geometrie-, Schnittstellen- und Browserpruefungen bestanden; Benutzertest steht noch aus. Sicherungen liegen im Installationsordner unter Update-Sicherungen/DXF-3D-*. Bei einem Fehler nichts manuell ueberschreiben; Meldung mitteilen.

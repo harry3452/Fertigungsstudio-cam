@@ -1,0 +1,20 @@
+{
+  "file": "CNC-PathForge-DXF-3D-Update.zip",
+  "bytes": 330067684,
+  "sha256": "c431daa8dde6f119194b3870187100dc2344a642aa57c9aeeca9e8f1331dab69",
+  "htmlSHA256": "db673133f54fa9885b0fb028c488d36ac7684a0ba72b7b6a9910de01b74d1d51",
+  "payloadFiles": 9784,
+  "archiveEntries": 9792,
+  "userInstallationModified": false,
+  "installedUserValidation": "pending",
+  "checks": [
+    "Windows geometry 8",
+    "protocol 3",
+    "real bridge/CAD/STEP browser",
+    "original STEP import and English UI",
+    "isolated full native updater",
+    "forced rollback at locked bridge",
+    "packaged portable runtime extrusion",
+    "ZIP structure and critical hashes"
+  ]
+}

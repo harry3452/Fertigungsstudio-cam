@@ -78,6 +78,10 @@
 
 - [Historische Aufgabenliste](TASKS-before-cleanup-2026-12-02.de.md)
 
-- [2026-12-04: Bestaetigte Simulation](../windows-simulation-navigation-2026-12-04.md)
+- [2026-12-03: Taschen-/Inselupdate (Benutzertest offen)](../windows-taschen-inseln-2026-12-03.md)
 
-- [2026-12-04: Bestaetigte Simulation](../windows-simulation-oberflaeche-2026-12-03.md)
+- [2026-12-03: Materialoberflaeche und Werkzeug (Benutzertest offen)](../windows-simulation-oberflaeche-2026-12-03.md)
+
+- [2026-12-04: Simulation bewegen](../windows-simulation-navigation-2026-12-04.md)
+
+- [2026-12-04: DXF-zu-Volumen-Integration](../windows-dxf-3d-2026-12-04.md)

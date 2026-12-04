@@ -78,6 +78,10 @@
 
 - [Historical task list](TASKS-before-cleanup-2026-12-02.en.md)
 
-- [2026-12-04: Confirmed simulation](../windows-simulation-navigation-2026-12-04.en.md)
+- [2026-12-03: Pocket/island update (user validation pending)](../windows-taschen-inseln-2026-12-03.en.md)
 
-- [2026-12-04: Confirmed simulation](../windows-simulation-oberflaeche-2026-12-03.en.md)
+- [2026-12-03: Material surface and tool assembly (user validation pending)](../windows-simulation-oberflaeche-2026-12-03.en.md)
+
+- [2026-12-04: Simulation navigation](../windows-simulation-navigation-2026-12-04.en.md)
+
+- [2026-12-04: DXF-to-solid integration](../windows-dxf-3d-2026-12-04.en.md)

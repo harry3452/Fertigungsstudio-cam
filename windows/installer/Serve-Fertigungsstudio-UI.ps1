@@ -13,6 +13,7 @@ $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $htmlFile = Join-Path $root 'Quellcode\fertigungsstudio-oberflaeche.html'
 $listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, $Port)
 $stepRoute = '/api/step-convert'
+$drawingRoute = '/api/drawing-convert'
 $allowed = @('/api/facing','/api/contour','/api/poly-contour','/api/pocket','/api/drilling','/api/cancel')
 function Write-Reply($stream, [int]$code, [string]$reason, [string]$contentType, [byte[]]$payload) {
     $head = "HTTP/1.1 $code $reason`r`nContent-Type: $contentType`r`nContent-Length: $($payload.Length)`r`nCache-Control: no-store`r`nX-Content-Type-Options: nosniff`r`nConnection: close`r`n`r`n"
@@ -42,7 +43,7 @@ function Read-Http($stream) {
     $method=$Matches[1]; $route=$Matches[2]
     $match = [regex]::Match($header,'(?im)^Content-Length:\s*(\d+)\s*$')
     $length = if ($match.Success) { [int]$match.Groups[1].Value } else { 0 }
-    if ($length -lt 0 -or $length -gt $(if ($route -eq $stepRoute) { 8000000 } elseif ($route -eq '/api/poly-contour') { 65536 } else { 1024 })) { throw ('RequestBodyTooLarge:{0}:{1}' -f $route,$length) }
+    if ($length -lt 0 -or $length -gt $(if ($route -eq $drawingRoute) { 11000000 } elseif ($route -eq $stepRoute) { 8000000 } elseif ($route -eq '/api/poly-contour') { 65536 } else { 1024 })) { throw ('RequestBodyTooLarge:{0}:{1}' -f $route,$length) }
     while ($bytes.Length -lt $headerEnd+$length) {
         $n=$stream.Read($buf,0,$buf.Length)
         if($n -le 0){throw 'Incomplete body'}
@@ -78,6 +79,38 @@ try {
                 $pageText=$pageText.Replace('</html>',$activation+'</html>')
                 $page=$utf8.GetBytes($pageText)
                 Write-Reply $stream 200 'OK' 'text/html; charset=utf-8' $page
+            } elseif($r.Method -eq 'POST' -and $r.Route -eq $drawingRoute) {
+                $runner=Join-Path $root 'tools\drawing\python.exe'
+                $helper=Join-Path $root 'tools\drawing\drawing_cli.py'
+                if(!(Test-Path -LiteralPath $runner -PathType Leaf) -or !(Test-Path -LiteralPath $helper -PathType Leaf)) {
+                    Write-Reply $stream 503 'Service Unavailable' 'text/plain; charset=utf-8' ($utf8.GetBytes('DXF-3D-Komponente fehlt. Das vollstaendige Zeichnungs-Testupdate installieren. / DXF 3D component missing. Install the complete drawing test update.'))
+                    continue
+                }
+                $dir=Join-Path ([IO.Path]::GetTempPath()) ('cpf-drawing-'+[guid]::NewGuid().ToString('N'))
+                [void][IO.Directory]::CreateDirectory($dir)
+                try {
+                    $inputPath=Join-Path $dir 'request.json';$outputPath=Join-Path $dir 'response.json'
+                    [IO.File]::WriteAllBytes($inputPath,$r.Body)
+                    $info=New-Object Diagnostics.ProcessStartInfo
+                    $info.FileName=$runner;$info.Arguments='"'+$helper+'" "'+$inputPath+'" "'+$outputPath+'"'
+                    $info.WorkingDirectory=Split-Path -Parent $runner
+                    $info.UseShellExecute=$false;$info.CreateNoWindow=$true
+                    $info.RedirectStandardOutput=$true;$info.RedirectStandardError=$true
+                    $info.StandardErrorEncoding=$utf8
+                    $proc=[Diagnostics.Process]::Start($info)
+                    try {
+                        $stdout=$proc.StandardOutput.ReadToEndAsync();$stderr=$proc.StandardError.ReadToEndAsync()
+                        if(!$proc.WaitForExit(45000)){try{$proc.Kill()}catch{};throw 'Zeichnung: Zeitlimit 45 Sekunden / Drawing timeout 45 seconds.'}
+                        if($proc.ExitCode -ne 0){$message=$stderr.Result;if($message.Length -gt 500){$message=$message.Substring(0,500)};throw $message}
+                        if(!(Test-Path -LiteralPath $outputPath -PathType Leaf)){throw 'CAD response missing.'}
+                        $length=(Get-Item -LiteralPath $outputPath).Length
+                        if($length -le 0 -or $length -gt 11000000){throw 'CAD response exceeds limits.'}
+                        $payload=[IO.File]::ReadAllBytes($outputPath)
+                        Write-Reply $stream 200 'OK' 'application/json; charset=utf-8' $payload
+                    } finally {$proc.Dispose()}
+                } catch {
+                    Write-Reply $stream 422 'Unprocessable Entity' 'text/plain; charset=utf-8' ($utf8.GetBytes([string]$_.Exception.Message))
+                } finally {try{[IO.Directory]::Delete($dir,$true)}catch{}}
             } elseif($r.Method -eq 'POST' -and $r.Route -eq $stepRoute) {
                 # Only the EXE bundled into the built Windows installer is accepted.
                 # Never execute Windows Store Python aliases or implicitly download dependencies.

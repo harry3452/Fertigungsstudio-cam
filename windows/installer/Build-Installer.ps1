@@ -2,6 +2,7 @@
  [Parameter(Mandatory=$true)][string]$RuntimeDir,
  [Parameter(Mandatory=$true)][string]$ToolDir,
  [Parameter(Mandatory=$true)][string]$BuildRoot,
+ [string]$DrawingRuntimeDir,
  [string]$SourceRevision,
  [switch]$StageOnly
 )
@@ -31,6 +32,11 @@ Copy-Item -LiteralPath (Join-Path $runtime 'preview_server.exe') -Destination $p
 New-Item -ItemType Directory -Force -Path (Join-Path $payload 'tools') | Out-Null
 Copy-Item -LiteralPath (Join-Path $runtime 'tools\step') -Destination (Join-Path $payload 'tools\step') -Recurse
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Serve-Fertigungsstudio-UI.ps1') -Destination $payload
+if($DrawingRuntimeDir){
+ $drawing=(Resolve-Path -LiteralPath $DrawingRuntimeDir).Path
+ foreach($name in @('python.exe','drawing_cli.py','drawing_geometry.py')){if(!(Test-Path -LiteralPath (Join-Path $drawing $name) -PathType Leaf)){throw "Missing drawing runtime: $name"}}
+ Copy-Item -LiteralPath $drawing -Destination (Join-Path $payload 'tools\drawing') -Recurse
+}
 $sourceDir=Join-Path $payload 'Quellcode'
 New-Item -ItemType Directory -Force -Path $sourceDir | Out-Null
 Copy-Item -LiteralPath (Join-Path $repo 'windows\CNC-PathForge-Studio.html') -Destination (Join-Path $sourceDir 'fertigungsstudio-oberflaeche.html')
