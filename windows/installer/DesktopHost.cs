@@ -18,13 +18,20 @@ using Microsoft.Web.WebView2.WinForms;
 namespace PathForge {
 internal sealed class Desktop : Form {
     private readonly WebView2 web = new WebView2();
-    private readonly string root = AppDomain.CurrentDomain.BaseDirectory;
+    private readonly string root = FindRoot();
+    private static string FindRoot() {
+        string here=AppDomain.CurrentDomain.BaseDirectory;
+        if(Directory.Exists(Path.Combine(here,"Quellcode")))return here;
+        string parent=Path.GetFullPath(Path.Combine(here,".."));
+        return Directory.Exists(Path.Combine(parent,"Quellcode"))?parent:here;
+    }
     private readonly string data, smoke, ready;
     private readonly int requestedPort;
     private Process backend, bridge;
-    private bool closing, readyHandled;
+    private bool closing, readyHandled, closeApproved, closePending;
+    private string closeToken;
     private int port;
-    private readonly JavaScriptSerializer json = new JavaScriptSerializer();
+    private readonly JavaScriptSerializer json = new JavaScriptSerializer { MaxJsonLength=160000000 };
     private static string Arg(string[] args, string name, string fallback) {
         for (int i=0;i<args.Length-1;i++) if(args[i]==name) return args[i+1];
         return fallback;
@@ -48,6 +55,7 @@ internal sealed class Desktop : Form {
         web.Dock=DockStyle.Fill; web.DefaultBackgroundColor=BackColor; Controls.Add(web);
         if(smoke!=null) { ShowInTaskbar=false; Opacity=0; WindowState=FormWindowState.Minimized; }
         Shown+=async delegate { await StartApp(); };
+        FormClosing+=OnClosing;
         FormClosed+=delegate { StopServices(); };
     }
     private Process StartOwned(string file,string arguments) {
@@ -83,7 +91,9 @@ internal sealed class Desktop : Form {
             var environment=await CoreWebView2Environment.CreateAsync(null,data,null);
             await web.EnsureCoreWebView2Async(environment);
             web.CoreWebView2.Settings.IsStatusBarEnabled=false;
+            await web.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync("globalThis.CPFDesktopProtocol=1;");
             web.CoreWebView2.WindowCloseRequested+=delegate { Close(); };
+            web.CoreWebView2.WebMessageReceived+=OnMessage;
             web.CoreWebView2.NewWindowRequested+=delegate(object sender, CoreWebView2NewWindowRequestedEventArgs e) {
                 e.Handled=true; Uri target; if(Uri.TryCreate(e.Uri,UriKind.Absolute,out target) && (target.Scheme=="https"||target.Scheme=="http"))
                     Process.Start(new ProcessStartInfo(target.AbsoluteUri){UseShellExecute=true});
@@ -96,6 +106,48 @@ internal sealed class Desktop : Form {
             web.CoreWebView2.NavigationCompleted+=async delegate { if(smoke!=null && !readyHandled) { readyHandled=true; await SmokeCheck(); } };
             web.Source=new Uri("http://127.0.0.1:"+port+"/");
         } catch(Exception ex) { Fail(ex); }
+    }
+    private async void OnClosing(object sender,FormClosingEventArgs e) {
+        if(closeApproved || web.CoreWebView2==null)return;
+        e.Cancel=true;
+        if(closePending)return;
+        closePending=true;closeToken=Guid.NewGuid().ToString("N");
+        try {
+            string available=await web.ExecuteScriptAsync("Boolean(globalThis.FertigungsstudioLifecycle)");
+            if(available!="true") { closePending=false; MessageBox.Show(this,"Close protection is not ready. Please wait. / Der Speicherschutz ist noch nicht bereit. Bitte warten.",Text);return; }
+            await web.ExecuteScriptAsync("FertigungsstudioLifecycle.requestClose().then(allow=>chrome.webview.postMessage({type:'cpf-close-result',token:"+json.Serialize(closeToken)+",allow:allow===true})).catch(()=>chrome.webview.postMessage({type:'cpf-close-result',token:"+json.Serialize(closeToken)+",allow:false}))");
+        } catch { closePending=false; }
+    }
+    private void OnMessage(object sender,CoreWebView2WebMessageReceivedEventArgs e) {
+        Uri source;if(!Uri.TryCreate(e.Source,UriKind.Absolute,out source)||source.Scheme!="http"||source.Host!="127.0.0.1"||source.Port!=port)return;
+        try {
+            var m=json.Deserialize<System.Collections.Generic.Dictionary<string,object>>(e.WebMessageAsJson);
+            string type=Convert.ToString(m["type"]);
+            if(type=="cpf-close-result") {
+                if(!closePending||Convert.ToString(m["token"])!=closeToken)return;
+                closePending=false;if(m.ContainsKey("allow")&&m["allow"] is bool&&(bool)m["allow"]) {closeApproved=true;BeginInvoke(new Action(Close));}return;
+            }
+            if(type!="cpf-save-project")return;
+            BeginInvoke(new Action(delegate { SaveProjectMessage(m); }));
+        } catch(Exception ex) { Debug.WriteLine(ex); }
+    }
+    private void SaveProjectMessage(System.Collections.Generic.Dictionary<string,object> m) {
+            object requestId=m["requestId"];bool ok=false;string error=null;
+            try {
+                string content=Convert.ToString(m["content"]);
+                if(content.Length>100000000)throw new IOException("Project too large / Projekt zu gross");
+                using(var dialog=new SaveFileDialog()) {
+                    dialog.AutoUpgradeEnabled=false;dialog.RestoreDirectory=true;dialog.InitialDirectory=Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+                    dialog.Title="Save project / Projekt speichern";dialog.Filter="CNC PathForge project (*.fscam)|*.fscam";dialog.DefaultExt="fscam";dialog.AddExtension=true;dialog.OverwritePrompt=true;
+                    dialog.FileName=Path.GetFileName(Convert.ToString(m["name"]));
+                    if(dialog.ShowDialog(this)==DialogResult.OK) {
+                        string target=dialog.FileName,temp=target+"."+Guid.NewGuid().ToString("N")+".tmp";
+                        try { File.WriteAllText(temp,content,new UTF8Encoding(false));if(File.Exists(target))File.Replace(temp,target,null);else File.Move(temp,target);ok=true; }
+                        finally {if(File.Exists(temp))File.Delete(temp);}
+                    }
+                }
+            } catch(Exception ex) {error=ex.Message;}
+            web.CoreWebView2.PostWebMessageAsJson(json.Serialize(new {type="cpf-save-result",requestId=requestId,ok=ok,error=error}));
     }
     private async Task SmokeCheck() {
         try {
@@ -112,7 +164,7 @@ internal sealed class Desktop : Form {
         Environment.ExitCode=1;
         if(smoke!=null) { try { File.WriteAllText(smoke,json.Serialize(new {ok=false,error=ex.ToString()}),new UTF8Encoding(false)); } catch{} }
         else MessageBox.Show(this,ex.Message+"\n\nReinstall with the complete setup if needed. / Bei Bedarf vollstaendiges Setup erneut ausfuehren.",Text,MessageBoxButtons.OK,MessageBoxIcon.Error);
-        Close();
+        closeApproved=true;Close();
     }
     private void StopServices() {
         if(closing)return; closing=true;

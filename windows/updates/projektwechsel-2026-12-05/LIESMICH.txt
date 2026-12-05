@@ -1,0 +1,10 @@
+CNC PathForge Studio - Projektwechsel und Speicherschutz
+
+Projekt speichern und Programm schliessen. ZIP vollstaendig entpacken und Update-starten.cmd ausfuehren.
+Enthaelt auch die Korrektur fuer Eingabemarkierungen.
+
+Neue Modelle ersetzen das bisherige Projekt samt Bearbeitungen. Ungespeichert: Speichern / Verwerfen / Abbrechen vor Neu, Oeffnen, Modellimport und Beenden einschliesslich Fensterkreuz. Fehlerhafter Import und Abbrechen erhalten das bisherige Projekt. Noch offene Eingaben bitte zuerst mit Parameter speichern/Uebernehmen sichern.
+
+Dieses Update erneuert auch den Windows-Starter; beide vorhandenen Installationslayouts werden erkannt. HTML und Starter werden vor Austausch geprueft und gesichert. Bibliotheken und DesktopProfile bleiben erhalten. Keine automatische Installation, kein Vollinstaller.
+
+Automatisiert geprueft: Projektwechsel, Speicherabbruch/-fehler, DE/EN, echtes Fensterkreuz mit Abbrechen/Verwerfen. Die automatische Bedienung des nativen Dateidialogs gelang hier nicht verlaesslich. Bitte Speichern und Abbrechen im Windows-Dateidialog selbst testen. Benutzertest OFFEN.

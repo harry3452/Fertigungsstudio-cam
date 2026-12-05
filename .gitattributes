@@ -1,3 +1,4 @@
 # Checksum-bound tested HTML payloads must retain their exact bytes, including historical whitespace.
 windows/CNC-PathForge-Studio.html -text -whitespace
 windows/updates/**/CNC-PathForge-Studio.html -text -whitespace
+windows/updates/projektwechsel-2026-12-05/Desktop-LICENSE.txt -whitespace

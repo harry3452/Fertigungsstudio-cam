@@ -1,0 +1,18 @@
+﻿BUILD ONLY / NUR ENTWICKLUNG
+
+Desktop/*.exe and Desktop/*.dll are generated locally and excluded from Git.
+They ARE included in the prepared local update ZIP, together with SDK licenses.
+Build from repository root with Windows .NET Framework 4.6.2+ and the pinned
+Microsoft.Web.WebView2 NuGet 1.0.4370.26 SDK extracted to a directory:
+
+powershell -NoProfile -ExecutionPolicy Bypass -File windows/updates/projektwechsel-2026-12-05/Build-Desktop.ps1 -WebView2SdkDir C:\path\to\extracted-sdk
+
+The script verifies the SDK DLL hashes, compiles windows/installer/DesktopHost.cs,
+and updates the generated host hash in manifest.json. Compiler output hashes may
+differ between builds. Review manifest changes; do not overwrite an installed app.
+Then package this update directory, including generated Desktop files.
+
+Die EXE/DLL-Dateien werden lokal erzeugt und nicht in Git versioniert, sind aber
+in der lokalen Update-ZIP enthalten. Das Skript prueft die SDK-DLL-Pruefsummen,
+kompiliert den Starter und aktualisiert dessen Hash im Manifest. Manifest nach
+Neuaufbau pruefen. Keine Benutzerinstallation als Buildziel verwenden.

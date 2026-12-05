@@ -43,3 +43,5 @@ Abnahme: generierte Testteile mit mehreren Inseln, Innenecken und Engstellen; We
 | [Übersetzungen #3](https://github.com/harry3452/Fertigungsstudio-cam/issues/3) | DE/EN vorhanden; restliche Meldungen und Sprachdetails offen |
 
 [Mitmachen](CONTRIBUTING.md) · [Aktueller Stand](docs/STATUS.md) · [Historische Planung](docs/archive/TASKS-before-cleanup-2026-12-02.de.md)
+
+- [ ] Projektwechsel/Speicherschutz testen: Neu, Modell-/Projektwechsel, Fensterkreuz, Speichern/Abbrechen im Windows-Dateidialog. Automatische Ablauf-/Schließtests bestanden; nativer Dateidialog manuell offen. [Nachweis](docs/windows-projektwechsel-2026-12-05.md).

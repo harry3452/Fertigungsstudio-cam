@@ -50,3 +50,5 @@ The user positively reviewed visible improvements. Automated checks cover Z refe
 [Release checksums and evidence](../windows/installer/releases/0.3.3-preview.20261204.json) · [Detailed development records](archive/README.en.md)
 
 Adaptive: user reports move-limit failure; duplicate trochoids on return routes corrected and verified with a reproduced regression. Long adaptive previews use bounded 490000/500000-move limits; user confirms displayed paths after increasing stepdown. Small stepdowns can still exceed the budget; clearer preflight/error reporting remains open. No general toolpath or simulation approval.
+
+Project replacement and unsaved-change protection including native window close prepared; user validation and native Save dialog check pending. [Scope/tests](windows-projektwechsel-2026-12-05.en.md).

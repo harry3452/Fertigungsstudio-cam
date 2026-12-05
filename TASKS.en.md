@@ -43,3 +43,5 @@ Acceptance: generated fixtures with multiple islands, internal corners and narro
 | [Translations #3](https://github.com/harry3452/Fertigungsstudio-cam/issues/3) | DE/EN available; remaining diagnostics and language details open |
 
 [Contribute](CONTRIBUTING.md) · [Current status](docs/STATUS.en.md) · [Historical plan](docs/archive/TASKS-before-cleanup-2026-12-02.en.md)
+
+- [ ] Validate project replacement/unsaved-change protection: New, model/project replacement, native window close, Save/Cancel in Windows Save dialog. Automated flow/close checks passed; native Save dialog manual check pending. [Evidence](docs/windows-projektwechsel-2026-12-05.en.md).
