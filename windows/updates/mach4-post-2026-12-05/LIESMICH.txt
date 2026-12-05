@@ -1,0 +1,9 @@
+CNC PathForge Studio - Mach4 3-Achs-Testpost
+
+Programm schliessen, ZIP ganz entpacken und Update-starten.cmd ausfuehren. Original-HTML wird geprueft und gesichert. Nur HTML, kein neuer Starter. Akzeptiert Windows0.3.4 bzw. die bekannten Updates ab Projektwechsel vom05.12.2026. Vorherige Verbesserungen sind enthalten.
+
+Erste Version: eine aktuelle berechnete Plan- oder Konturbearbeitung im Baum markieren, Post-Kachel oeffnen. Drehzahl, Kuehlung und Laengenbezug einstellen: Werkzeugspitze am gewaehlten Nullpunkt mit G49 oder gepruefter Mach4-Tabelleneintrag G43H. Dann NC-Vorschau erzeugen und NC-Datei exportieren. Zuerst Codevorschau kontrollieren.
+
+Ein bereits eingesetztes Werkzeug, Kontrollhalt M0; keine T/M6-Werkzeugwechsel, keine automatische Referenz-/Parkfahrt. G0/G1,Millimeter,G90,G54-G59,G61,Quellvorschuebe. Z zuerst,dann XY;Rundung3-6Nachkommastellen;ASCII/CRLF. Spindelrichtung kommt aus der Strategie; Aenderung dort verlangt Neuberechnung.
+
+Postwerte werden je Bearbeitung/Werkzeug/Material im Projekt gespeichert; aendern die berechnete Geometrie nicht. Neue NC-Vorschau nach Aenderungen erforderlich. Kein Export veralteter oder als reine Vorschau markierter Bahnen. Gesamtsetup,Werkzeugwechsel,Taschen/Schlichten,Wirbelfraesen,Bohrzyklen,Kreisboegen,Mehr-Achsen folgen separat. Keine Maschinen-/Kollisionsfreigabe; kein Anschluss an eine Steuerung. Automatisierte Tests bestanden; Anwendertest und Pruefung an der eigenen Mach4-Konfiguration offen.

@@ -53,3 +53,5 @@ Abnahme: generierte Testteile mit mehreren Inseln, Innenecken und Engstellen; We
 **Werkzeugbahnen im Projekt** — gemeldetes Fehlen korrigiert; v6-Speicherung/Wiederöffnen und Schutz vor veralteten/beschädigten Bahnen automatisiert geprüft, Benutzertest offen. [Nachweis](docs/windows-projekt-bahnen-2026-12-05.md).
 
 **Aktuelles Projekt schließen** — Datei-Befehl mit Speicherschutz, vollständiger Arbeitsflächenbereinigung und erhaltenen Bibliotheken automatisiert geprüft; Benutzertest offen. [Details](docs/windows-projekt-schliessen-2026-12-05.md).
+
+**Mach4-NC-Ausgabe** — erster Plan-/Kontur-Einzelwerkzeugpost umgesetzt und automatisiert geprüft,Benutzertest offen. Als Nächstes: Maschinen-Referenzprogramm,gesamtes Setup/Werkzeugwechsel,Längenbezug,weitere Strategien und Bögen/Zyklen. [Umfang](docs/windows-mach4-post-2026-12-05.md).

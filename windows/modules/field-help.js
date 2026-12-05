@@ -2,6 +2,12 @@
 (()=>{'use strict';
  const body=document.getElementById('studioDialogBody'),dialog=document.getElementById('studioDialog');if(!body||!dialog)return;
  const entries={
+ 'nc-rpm':['Spindeldrehzahl','Die Drehzahl wird als S-Wert ausgegeben. Maschinen- und Werkzeuggrenzen beachten.',null],
+ 'nc-length-mode':['Werkzeuglängenbezug','Ohne Längentabelle: Werkzeugspitze am gewählten Werkstücknullpunkt mit G49 einmessen. Mit Tabelle: passende H-Nummer in Mach4 verwenden.','ncLength'],
+ 'nc-offset':['H-Nummer','Nummer des geprüften Werkzeuglängeneintrags in Mach4. Sie muss nicht der Werkzeugnummer entsprechen.','ncLength'],
+ 'nc-coolant':['Kühlungsausgabe','M9 schaltet Kühlung aus, M8 Flut und M7 Nebel ein. Die tatsächliche Maschinenbelegung muss dazu passen.',null],
+ 'nc-spinup':['Spindel-Anlaufzeit','Zusätzliche Wartezeit nach dem Spindelstart. Null erzeugt keine zusätzliche Wartezeit.',null],
+ 'nc-precision':['Nachkommastellen','Rundung der NC-Koordinaten und Vorschübe. Drei bis sechs Nachkommastellen, Dezimalpunkt unabhängig von der Sprache.',null],
  'contour-source':['Konturquelle','Wähle eine Kontur am importierten Modell oder definiere ein Rechteck über Maße.','contour'],
  'contour-side':['Konturseite','Außenkontur führt das Werkzeug um das Teil. Innenkontur bearbeitet innerhalb einer Begrenzung.','contour','contour-warning'],
  'contour-pick-model':['Kontur wählen','Wähle die geschlossene Begrenzung im Modell. Ihre Ebene legt die Start-Z-Höhe fest.','contour'],
@@ -40,6 +46,7 @@
  });
  const extra={vc:['Vc (m/min)','Schnittgeschwindigkeit am Werkzeugumfang. Eine Änderung berechnet Drehzahl und Schnittvorschub neu.','tool'],fz:['fz (mm/Zahn)','Vorschub pro Schneide. Zusammen mit Drehzahl und Schneidenzahl ergibt sich der Schnittvorschub.','tool'],rpm:['Drehzahl (1/min)','Umdrehungen pro Minute für diese Bearbeitung. Der Wert bleibt unabhängig von der Werkzeugbibliothek änderbar.','direction'],coolant:['Kühlung','Kühlungsangabe für diese Bearbeitung. Sie wird gespeichert; die derzeitige Vorschau schaltet keine reale Maschine.','tool']};
  const drawings={
+ ncLength:'<path d="M40 22H270M40 108H270" class="muted"/><path d="M110 22h28v60l-14 26-14-26z" class="tool"/><path d="M220 22v86m-6-78 6-8 6 8m-12 70 6 8 6-8" class="accent"/><text x="235" y="71">H</text><text x="44" y="123">Z0</text>',
  adaptive:'<rect x="22" y="20" width="265" height="95" class="part"/><rect x="135" y="38" width="50" height="54" rx="8" class="part"/><path d="M35 90Q70 115 100 85T125 30T200 45T265 80" class="accent"/><circle cx="65" cy="90" r="22" class="accent"/><circle cx="100" cy="74" r="22" class="accent"/><circle cx="100" cy="74" r="11" class="tool"/><text x="45" y="15">ae</text>',
  depth:'<path d="M35 30H220M35 100H220" class="muted"/><path d="M45 100V48H190V100" class="part"/><path d="M240 30V100M233 37l7-7 7 7M233 93l7 7 7-7" class="accent"/><text x="166" y="23">Start-Z</text><text x="167" y="119">Ziel-Z</text><text x="247" y="70">Tiefe</text>',
  clearance:'<path d="M25 85H240V110H25Z" class="part"/><path d="M20 32H270" class="muted"/><path d="M100 9h22v45h-22z" class="tool"/><path d="M253 32V85M247 39l6-7 6 7M247 78l6 7 6-7" class="accent"/><text x="20" y="25">Verfahrhöhe</text><text x="27" y="105">Rohteil</text>',

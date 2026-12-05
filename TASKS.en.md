@@ -53,3 +53,5 @@ Acceptance: generated fixtures with multiple islands, internal corners and narro
 **Project toolpath persistence** — reported missing paths fixed; v6 storage/reopen and stale/corrupt guards tested automatically, user validation pending. [Evidence](docs/windows-projekt-bahnen-2026-12-05.en.md).
 
 **Close current project** — File command with save guard, complete workspace cleanup and retained libraries checked automatically; user validation pending. [Details](docs/windows-projekt-schliessen-2026-12-05.en.md).
+
+**Mach4 NC output** — first facing/contour single-tool post implemented and checked automatically,user validation pending. Next: actual machine reference program,complete setup/tool changes,length offsets,remaining strategy audits and arcs/cycles. [Scope](docs/windows-mach4-post-2026-12-05.en.md).

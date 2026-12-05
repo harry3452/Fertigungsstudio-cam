@@ -107,3 +107,5 @@
 - [Close the current project · 2026-12-05](../windows-projekt-schliessen-2026-12-05.en.md) — prepared, user validation pending.
 
 - [Complete Windows preview 0.3.4 · 2026-12-05](../windows-release-0.3.4-2026-12-05.en.md) — current development work, isolated installer checks, pending user tests retained.
+
+- [Mach4 NC test post ·2026-12-05](../windows-mach4-post-2026-12-05.en.md) — implemented,installed-user/machine validation pending.
