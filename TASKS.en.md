@@ -59,3 +59,5 @@ Acceptance: generated fixtures with multiple islands, internal corners and narro
 Same-tool Mach4 setup output prepared; includes every operation in tree order with common-clearance transfers. User testing pending. Previous single-operation code reviewed positively by user; machine execution unverified. [Scope and evidence](docs/windows-mach4-setup-2026-12-05.en.md).
 
 Additional Mach4 strategies prepared: pockets, surface roughing, linked finishing, trochoidal milling and drilling. Reported unsupported-source message addressed; user testing pending. [Details](docs/windows-mach4-strategies-2026-12-05.en.md).
+
+Finishing update prepared: configurable full-depth radial wall passes,optional extra spring pass and clearance-plane connections. Existing finishing paths must be recalculated; user test pending. [Details](docs/windows-finishing-passes-2026-12-05.en.md).

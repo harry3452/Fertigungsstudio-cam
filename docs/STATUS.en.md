@@ -66,3 +66,5 @@ File → Close project now clears the current workspace while keeping the applic
 At the user’s explicit request, version 0.3.4 promotes the complete current development work into main and the full Windows download, including the portable DXF component. Separately listed pending user tests remain pending. [Release scope](../windows/installer/release-notes.md).
 
 Additional Mach4 strategies prepared: pockets, surface roughing, linked finishing, trochoidal milling and drilling. Reported unsupported-source message addressed; user testing pending. [Details](windows-mach4-strategies-2026-12-05.en.md).
+
+Finishing update prepared: configurable full-depth radial wall passes,optional extra spring pass and clearance-plane connections. Existing finishing paths must be recalculated; user test pending. [Details](windows-finishing-passes-2026-12-05.en.md).

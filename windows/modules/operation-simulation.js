@@ -38,6 +38,8 @@
  function requirePath(op,copy=true){if(op.finishing){if(!root.FertigungsstudioFinishingUI?.validateSource)throw Error('Schlichtmodul fehlt.');root.FertigungsstudioFinishingUI.validateSource(op.finishing,op);}
   const p=paths.get(op.id);
   if(!p)throw Error('Für „'+op.name+'“ fehlt eine berechnete Werkzeugbahn. Bearbeitung zuerst berechnen.');
+  if(op.finishing&&(op.finishing.finishWalls||op.finishing.sourceKind==='contour')&&p.finishing?.wallPolicy!=='full-depth-radial-v1')throw Error('Schlichtbahn verwendet alte Wandzustellungen. Schlichtbearbeitung neu berechnen.');
+  if(op.finishing&&p.geometry_source==='finish-open-stock'&&p.finishing?.connectionPolicy!=='clearance-v1')throw Error('Schlichtbahn verwendet alte Verbindungsfahrten. Schlichtbearbeitung neu berechnen.');
   if(signatures.get(op.id)!==fingerprint(op))throw Error('Einstellungen für „'+op.name+'“ wurden geändert. Werkzeugbahn neu berechnen.');
   return root.CamPathData.validate(copy?JSON.parse(JSON.stringify(p)):p);
  }

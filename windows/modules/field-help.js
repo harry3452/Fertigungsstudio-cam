@@ -2,6 +2,8 @@
 (()=>{'use strict';
  const body=document.getElementById('studioDialogBody'),dialog=document.getElementById('studioDialog');if(!body||!dialog)return;
  const entries={
+ 'finish-wallPasses':['Anzahl Schlichtgänge (Wände)','Das seitliche Aufmaß wird gleichmäßig auf diese Anzahl verteilt. Jeder Wandschlichtgang läuft über die volle Bearbeitungstiefe.',null],
+ 'finish-spring-pass':['Federschnitt','Nach dem letzten Wandschlichtgang wird die fertige Kontur einmal ohne zusätzliche Zustellung wiederholt. Dieser Gang kommt zur Anzahl der Schlichtgänge hinzu.',null],
  'nc-spindle':['Spindelrichtung','Nur wenn die Strategie keine Richtung gespeichert hat: M3 für Rechtslauf oder M4 für Linkslauf wählen. Gespeicherte Strategierichtungen bleiben maßgeblich.',null],
  'nc-rpm':['Spindeldrehzahl','Die Drehzahl wird als S-Wert ausgegeben. Maschinen- und Werkzeuggrenzen beachten.',null],
  'nc-length-mode':['Werkzeuglängenbezug','Ohne Längentabelle: Werkzeugspitze am gewählten Werkstücknullpunkt mit G49 einmessen. Mit Tabelle: passende H-Nummer in Mach4 verwenden.','ncLength'],

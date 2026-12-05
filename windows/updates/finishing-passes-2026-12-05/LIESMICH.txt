@@ -1,0 +1,11 @@
+CNC PathForge Studio - Schlichtgaenge und Federschnitt
+
+Programm schliessen, ZIP ganz entpacken und Update-starten.cmd ausfuehren. Original-HTML wird geprueft und gesichert. Alle bisherigen Mach4-Erweiterungen enthalten. Neun bekannte Ausgangsstaende bis zum Strategien-Testupdate akzeptiert. Kein neuer Starter, keine Bibliotheksdaten.
+
+WICHTIG: Vorhandene Schlichtbearbeitungen nach dem Update neu berechnen. Alte Wandzustellungen/Verbindungen bleiben fuer Simulation und NC gesperrt. Schruppquellen muessen weiterhin aktuell sein.
+
+Schlichten -> Bahnen: Anzahl Schlichtgaenge (Waende), 1-100. Seitliches Aufmass wird gleichmaessig bis zum Restaufmass aufgeteilt. Jeder Wandgang ueber volle Tiefe. Optional Federschnitt: eine zusaetzliche Wiederholung der fertigen Kontur ohne weitere Zustellung. Boden-Zustellung und seitliche Boden-Zustellung bleiben separat.
+
+Beim Schlichten um Aufbauten werden Verbindungen angehoben: Z auf Sicherheitshoehe, XY zum naechsten Konturstart, senkrecht mit Eintauchvorschub zum Schnitt. Am Ende angehoben zurueck; keine langen Z-10-Verbindungen zum Aussenpunkt. Simulation und NC verwenden dieselben berechneten Bahnen.
+
+Neue Werte im Projekt gespeichert, DE/EN-Hilfen vorhanden. Setup weiterhin ein gemeinsames Werkzeug. Keine Kollisions-/Maschinenfreigabe. Benutzer- und Steuerungspruefung offen.
