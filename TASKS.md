@@ -17,9 +17,9 @@ Stand: 05.12.2026. Vor größeren Änderungen bitte im passenden Issue abstimmen
 
 ## Fehlende Strategie: adaptives Schruppen
 
-Normale Grundstrategie vom Benutzer bestaetigt. Gewuenschter abschliessender Konturgang um Aufbauten implementiert und automatisch geprueft; dessen Benutzertest offen. Seitliches/Bodenaufmass wird erhalten, separate Schlichtbearbeitung bleibt eigene offene Aufgabe.
+Normale Grundstrategie UND abschliessender Konturgang um Aufbauten vom Benutzer am 05.12.2026 erfolgreich bestaetigt. Seitliches/Bodenaufmass wird erhalten, separate Schlichtbearbeitung bleibt eigene offene Aufgabe.
 
-Praezisierung 05.12.: Benutzer wuenscht normales Flaechenschruppen, Wirbelfraesen separat. Parallele Standardstrategie mit automatischer Aufbau-Erkennung ist vorbereitet, bisheriger Wirbelplaner als eigene Auswahl erhalten; Benutzertest offen. Normale Bahnen garantieren keinen konstanten Eingriff. [Aktueller Bericht](docs/windows-flaechenschruppen-2026-12-05.md).
+Praezisierung 05.12.: Normales Flaechenschruppen mit automatischer Aufbau-Erkennung und Konturgang bestaetigt; Wirbelfraesen separat vorbereitet. Normale Bahnen garantieren keinen konstanten Eingriff. [Aktueller Bericht](docs/windows-flaechenschruppen-2026-12-05.md).
 
 Benutzertest 05.12.: Bahnen nach hoeherer Tiefenzustellung sichtbar, Auswahl spart Aufbau/Taschen aus. Offen: kleine Zustellungen erreichen Segmentbudget; Mengenabschaetzung und konkrete Fehlermeldung/Empfehlung verbessern. Keine pauschale Bahnfreigabe.
 

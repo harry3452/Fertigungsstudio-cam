@@ -23,11 +23,11 @@
 
 Der Anwender hat die Simulation bestaetigt: geglaettetes Restmaterial, getrennt schaltbarer Fraeser/Halter sowie Drehen, Zoomen und Verschieben bei erhaltener Wiedergabeansicht. Der eigene Simulationsstand wurde nochmals mit WebGL/Canvas geprueft und nach main/0.3.3 uebernommen. Neue Taschen-/Insel- und DXF-Funktionen bleiben auf dem Entwicklungszweig im Benutzertest offen.
 
+## Am 05.12.2026 bestaetigt
+
+Der Benutzer bestaetigt normales Flaechenschruppen und den abschliessenden Konturgang um Aufbauten: „gefaellt mir und funktioniert“. Automatische Auswahl und parallele Raeumbahnen mit geschlossenem Konturgang je Tiefenlage sind damit im beschriebenen Test bestaetigt. Wirbelfraesen bleibt separat vorbereitet. [Umfang, Grenzen und Nachweise](windows-flaechenschruppen-2026-12-05.md). Keine allgemeine NC-/Maschinenfreigabe.
+
 ## Zum Test vorbereitet
-
-Benutzer bestaetigt normale Raeumbahnen. Neu vorbereitet: abschliessende geschlossene Konturumfahrt um Aufbauten je Tiefenlage (Bahnen → Kontur nachfahren, standardmaessig an), Aufmass bleibt erhalten. Benutzertest des Konturgangs offen.
-
-Neu: **Normales Flaechenschruppen** mit geraden parallelen Bahnen um automatisch erkannte Aufbauten. **Wirbelfraesen (vorbereitet)** separat erhalten. Dies ersetzt die zuvor missverstaendlich als Adaptiv angebotene Standardwahl. [Umfang/Pruefungen](windows-flaechenschruppen-2026-12-05.md); Benutzertest offen.
 
 Taschen-/Inselbedienung und inselgerechte Bahnberechnung als kleines Testupdate vorbereitet, noch nicht in Release 0.3.2. [Umfang und Nachweise](windows-taschen-inseln-2026-12-03.md). Benutzertest offen.
 

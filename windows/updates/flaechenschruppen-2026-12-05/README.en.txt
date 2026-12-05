@@ -8,6 +8,6 @@ Beispiel-Aufbauten.stl: base face Z3, two raised features. Conventional ae is ro
 
 Open rectangular stock with all four sides accessible. Conservative model projection protects features at all depths. Holes within features and areas underneath overhangs are not cleared; residual material can remain near contours/narrow regions. No separate finishing strategy or machine approval.
 
-Automated checks passed; user validation PENDING. Small interface update without new native dependencies, not full installer.
+Automated checks passed; user confirmed conventional roughing and boundary circuits on 5 December 2026. Small interface update without new native dependencies, not full installer.
 
-NEW: Passes > Follow boundary contour (enabled by default). After the parallel cuts at every depth layer, a closed circuit follows each raised feature. Cutter radius and radial allowance are retained. Unreachable circuits report an error; the option can deliberately be disabled. Recalculate existing operations. Basic strategy confirmed; new boundary pass awaits user validation.
+NEW: Passes > Follow boundary contour (enabled by default). After the parallel cuts at every depth layer, a closed circuit follows each raised feature. Cutter radius and radial allowance are retained. Unreachable circuits report an error; the option can deliberately be disabled. Recalculate existing operations. Basic strategy and new boundary pass confirmed by the user.

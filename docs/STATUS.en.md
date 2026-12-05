@@ -23,11 +23,11 @@
 
 The user confirmed the simulation: contour-smoothed stock, separate cutter/holder visibility, orbit, zoom and pan with retained playback view. The isolated simulation-only source passed WebGL/Canvas checks and is promoted to main/0.3.3. New pocket/island and DXF additions remain pending user validation on the development branch.
 
+## Confirmed on 5 December 2026
+
+The user confirms conventional surface roughing and the final boundary circuits around raised features: likes the result and reports it works. Automatic selection and parallel roughing with closed boundary circuits at each depth layer are confirmed for the described test. Trochoidal milling remains separately prepared. [Scope, limits and checks](windows-flaechenschruppen-2026-12-05.en.md). No general NC/machine approval.
+
 ## Prepared for testing
-
-User confirms basic conventional roughing. New prepared extension: closed boundary circuits around raised features after each depth layer (Passes → Follow boundary contour, enabled by default), preserving allowance. Boundary-pass user validation pending.
-
-New: **Conventional surface roughing** with straight parallel passes around automatically detected features. **Trochoidal milling (prepared)** is retained separately. This replaces the previously misleading adaptive default choice. [Scope/checks](windows-flaechenschruppen-2026-12-05.en.md); user validation pending.
 
 Pocket/island sidebar refinement and island-aware path generation are available as a small test update, not yet in release 0.3.2. [Scope and checks](windows-taschen-inseln-2026-12-03.en.md). User validation pending.
 

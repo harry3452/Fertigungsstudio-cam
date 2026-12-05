@@ -17,9 +17,9 @@ As of 5 December 2026. Coordinate larger changes in the relevant issue first.
 
 ## Missing strategy: adaptive roughing
 
-Basic conventional strategy confirmed by the user. Requested final boundary circuits around features implemented and automatically checked; user validation pending. Radial/floor allowances are retained; separate finishing remains an independent open task.
+Basic conventional strategy AND final boundary circuits around features confirmed successful by the user on 5 December 2026. Radial/floor allowances are retained; separate finishing remains an independent open task.
 
-Clarification Dec 5: user wants conventional surface roughing, with trochoidal milling separate. Parallel default strategy with automatic feature recognition is prepared; previous trochoidal planner retained as separate choice, user validation pending. Conventional passes do not guarantee constant engagement. [Current report](docs/windows-flaechenschruppen-2026-12-05.en.md).
+Clarification Dec 5: conventional surface roughing with automatic feature recognition and boundary circuits is confirmed; trochoidal milling is separately prepared. Conventional passes do not guarantee constant engagement. [Current report](docs/windows-flaechenschruppen-2026-12-05.en.md).
 
 User test Dec 5: paths visible with increased depth stepdown; selection excludes raised feature/pockets. Open: small stepdowns hit the move budget; improve preflight size estimate and specific error/recommendation. No general toolpath approval.
 

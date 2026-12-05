@@ -8,6 +8,6 @@ Beispiel-Aufbauten.stl: Grundflaeche Z3, zwei Aufbauten. Normales Fraesen: ae = 
 
 Offene rechteckige Rohteilflaeche mit allseitig freiem Zugang. Konservative Modellprojektion schuetzt Aufbauten ueber alle Tiefenlagen. Innenbohrungen in Aufbauten und Bereiche unter Ueberhaengen werden nicht ausgeraeumt; Restmaterial an Konturen/Engstellen moeglich. Noch keine separate Schlichtstrategie oder Maschinenfreigabe.
 
-Automatische Tests bestanden; Benutzertest OFFEN. Kleine Oberflaechenaktualisierung ohne neue native Abhaengigkeit, kein Vollinstaller.
+Automatische Tests bestanden; Benutzer bestaetigt normale Strategie und Konturgang am 05.12.2026. Kleine Oberflaechenaktualisierung ohne neue native Abhaengigkeit, kein Vollinstaller.
 
-NEU: Bahnen > Kontur nachfahren (standardmaessig an). Nach den parallelen Raeumbahnen jeder Tiefenlage wird jeder Aufbau geschlossen umfahren. Werkzeugradius und seitliches Aufmass bleiben erhalten. Bei nicht erreichbarer Umfahrt erscheint ein Hinweis; bewusstes Abschalten ist moeglich. Alte Bearbeitung neu berechnen. Grundstrategie bestaetigt, neuer Konturgang noch im Benutzertest offen.
+NEU: Bahnen > Kontur nachfahren (standardmaessig an). Nach den parallelen Raeumbahnen jeder Tiefenlage wird jeder Aufbau geschlossen umfahren. Werkzeugradius und seitliches Aufmass bleiben erhalten. Bei nicht erreichbarer Umfahrt erscheint ein Hinweis; bewusstes Abschalten ist moeglich. Alte Bearbeitung neu berechnen. Grundstrategie und neuer Konturgang vom Benutzer bestaetigt.
