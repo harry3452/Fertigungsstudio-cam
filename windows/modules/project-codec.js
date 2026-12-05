@@ -6,7 +6,7 @@ function pathContext(value){return [value.mesh?value.mesh.format+':'+value.mesh.
 function savedPaths(value,context){if(!obj(value)||value.format!=='cpf-saved-toolpaths-v1'||!['gzip-base64','json-base64'].includes(value.encoding)||typeof value.engine!=='string'||value.engine.length>100||!Number.isInteger(value.rawByteLength)||value.rawByteLength<2||value.rawByteLength>MAX_PATH_RAW_BYTES||!/^[0-9a-f]{8}$/.test(value.crc32)||JSON.stringify(value.context)!==JSON.stringify(context))fail('Ungültige gespeicherte Werkzeugbahnen.');const bytes=decode(value.base64,value.byteLength);if(checksum(bytes)!==value.crc32)fail('Werkzeugbahn-Prüfsumme stimmt nicht.');return {format:value.format,engine:value.engine,encoding:value.encoding,rawByteLength:value.rawByteLength,bytes};}
 const MAX_MODEL_BYTES=24000000;
 const MAX_FILE_BYTES=50000000;
-const MAX_OPS=200,MAX_TOOLS=300,MAX_MATERIALS=300;
+const MAX_OPS=200,MAX_TOOLS=3000,MAX_MATERIALS=300;
 const finite=v=>typeof v==='number'&&Number.isFinite(v);
 const obj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const fail=s=>{throw Error(s);};

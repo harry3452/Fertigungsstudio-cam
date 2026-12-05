@@ -1,0 +1,13 @@
+CNC PathForge Studio - Standardwerkzeuge / Testupdate 05.12.2026
+
+Programm beenden. ZIP komplett entpacken, Update-starten.cmd ausfuehren, Programm neu starten.
+Prueft 12 bekannte Ausgangsstaende und sichert die alte Programmdatei. Keine Installation wird automatisch gestartet.
+
+294 Vorlagen: 117 Bohrer (HSS/HSSE-Co/VHM, je 1-20 mm in 0,5-mm-Schritten), 135 Fraeser, 42 Drehwerkzeuge. Schematische Grafiken in Liste und Editor. Vorhandene Bibliotheken und Werkzeuge bleiben erhalten; Zuordnung nach Bibliotheksnamen. Beim ersten Start werden nur fehlende Vorlagen ergaenzt.
+Vorherige Bibliotheksdaten werden einmal intern gesichert. Diese Sicherung ersetzt keinen eigenen Bibliotheksexport. Alte Projekte: Werkzeugliste > Standardwerkzeuge ergaenzen. Geloeschte Vorlagen werden erst durch diesen Button wiederhergestellt.
+
+Werkzeug bearbeiten: Vc, Drehzahl n, fz/f und Vorschub F aenderbar; automatisch F=n*z*fz (Fraesen), F=n*f (Bohren/Drehen). Drehzahlgrenze optional. Beim Drehen Werkstueckdurchmesser pruefen. Werkzeugwerte bleiben in Strategien ueberschreibbar.
+
+Geometrien und Schnittdaten sind allgemeine editierbare Startvorlagen, keine Herstellerfreigabe. Unbekannte Materialien erhalten keine geschaetzten Profile. Wendeplatten-/Halterkombinationen anhand des eigenen Werkzeugs pruefen. Drehwerkzeuge im Katalog bedeuten noch keine fertige Dreh-CAM-Funktion. Grafiken sind schematisch; die Werkzeugbahn-/Kollisionsberechnung wurde nicht um diese Formen erweitert. JSON/CSV enthalten nur oeffentliche Vorlagen, keine privaten Daten.
+
+Alle vorherigen Testupdate-Aenderungen enthalten. Neue Bibliotheken/Rechner automatisiert geprueft, Benutzertest offen. main/Installer 0.3.4 unveraendert.

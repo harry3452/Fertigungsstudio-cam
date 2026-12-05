@@ -65,3 +65,5 @@ Finishing update prepared: configurable full-depth radial wall passes,optional e
 Finishing pass function confirmed by user; XY-zero/outside-anchor detour correction prepared. Recalculate finishing,user test pending. [Details](docs/windows-finishing-direct-2026-12-05.en.md).
 
 Direct finishing links confirmed by user. NC final XY0 return prepared: Z clearance first,once after the last operation. User test pending. [Details](docs/windows-mach4-final-xy0-2026-12-05.en.md).
+
+294 editable standard tools (117 drills, 135 milling cutters, 42 turning tools), schematic drawings and a bidirectional cutting-data calculator prepared. Existing libraries preserved. Check starting values; user testing pending. [Details](docs/windows-standard-tools-2026-12-05.en.md).

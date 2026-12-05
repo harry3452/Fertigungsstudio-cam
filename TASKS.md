@@ -65,3 +65,5 @@ Schlichtupdate vorbereitet: einstellbare radiale Wandgänge über volle Tiefe,op
 Schlichtgangfunktion vom Benutzer bestätigt; Korrektur der XY0-/Außenanker-Umwege vorbereitet. Schlichten neu berechnen,Benutzertest offen. [Nachweise](docs/windows-finishing-direct-2026-12-05.md).
 
 Direkte Schlichtverbindungen vom Benutzer bestätigt. NC-Endfahrt XY0 vorbereitet: zuerst Z-Sicherheitshöhe,einmal nach letzter Bearbeitung. Benutzertest offen. [Nachweise](docs/windows-mach4-final-xy0-2026-12-05.md).
+
+294 editierbare Standardwerkzeuge (117 Bohrer, 135 Fräser, 42 Drehwerkzeuge), schematische Grafiken und bidirektionaler Schnittwertrechner vorbereitet. Bestehende Bibliotheken bleiben erhalten. Startwerte prüfen; Benutzertest offen. [Details](docs/windows-standard-tools-2026-12-05.md).

@@ -1169,5 +1169,22 @@
   "finishing.passes.error.invalid": "NC nicht erzeugt: Anzahl der Schlichtgänge muss zwischen 1 und 100 liegen.",
   "finishing.passes.old": "Schlichtbahn verwendet alte Wandzustellungen. Schlichtbearbeitung neu berechnen.",
   "finishing.passes.error.old": "NC nicht erzeugt: Schlichtbahn verwendet alte Wandzustellungen. Schlichtbearbeitung neu berechnen.",
-  "finishing.passes.springTitle": "Federschnitt"
+  "finishing.passes.springTitle": "Federschnitt",
+  "catalog.add": "Standardwerkzeuge ergänzen",
+  "catalog.rpm": "Drehzahl n (1/min)",
+  "catalog.feed": "Vorschub F (mm/min)",
+  "catalog.max": "Drehzahlgrenze (1/min)",
+  "catalog.work": "Werkstückdurchmesser für Berechnung (mm)",
+  "catalog.optional": "Optional",
+  "catalog.graphic": "Grafik",
+  "catalog.point": "Spitzenwinkel (°)",
+  "catalog.shank": "Schaftvierkant (mm)",
+  "catalog.start": "Standardvorlage · Maße und Schnittwerte sind editierbare Startwerte.",
+  "catalog.positive": "Positive Schnittwerte eingeben. Fehlende Werte werden nicht geschätzt.",
+  "catalog.nofree": "Keine freie Werkzeugnummer für Standardwerkzeuge verfügbar.",
+  "catalog.limit": "Zu viele Werkzeuge für dieses Projekt.",
+  "catalog.count": "{count} Standardwerkzeuge ergänzt. Vorhandene Werkzeuge bleiben erhalten.",
+  "catalog.startup": "{count} Standardwerkzeuge in vorhandene Bibliotheken ergänzt. Startwerte bleiben änderbar.",
+  "catalog.failed": "Standardwerkzeuge nicht ergänzt: {reason}",
+  "catalog.aria": "{type} · schematisch"
 }

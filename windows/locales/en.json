@@ -1169,5 +1169,22 @@
   "finishing.passes.error.invalid": "NC not generated: Finishing pass count must be an integer between 1 and 100.",
   "finishing.passes.old": "The finishing path uses old wall stepdowns. Recalculate finishing.",
   "finishing.passes.error.old": "NC not generated: The finishing path uses old wall stepdowns. Recalculate finishing.",
-  "finishing.passes.springTitle": "Spring pass"
+  "finishing.passes.springTitle": "Spring pass",
+  "catalog.add": "Add standard tools",
+  "catalog.rpm": "Spindle speed n (rpm)",
+  "catalog.feed": "Table feed F (mm/min)",
+  "catalog.max": "RPM limit (rpm)",
+  "catalog.work": "Workpiece diameter for calculation (mm)",
+  "catalog.optional": "Optional",
+  "catalog.graphic": "Illustration",
+  "catalog.point": "Point angle (°)",
+  "catalog.shank": "Square shank (mm)",
+  "catalog.start": "Standard template · dimensions and cutting data are editable starting values.",
+  "catalog.positive": "Enter positive cutting data. Missing values are not estimated.",
+  "catalog.nofree": "No free tool number is available for standard tools.",
+  "catalog.limit": "Too many tools for this project.",
+  "catalog.count": "Added {count} standard tools. Existing tools are preserved.",
+  "catalog.startup": "Added {count} standard tools to existing libraries. Starting values remain editable.",
+  "catalog.failed": "Standard tools were not added: {reason}",
+  "catalog.aria": "{type} · schematic"
 }
