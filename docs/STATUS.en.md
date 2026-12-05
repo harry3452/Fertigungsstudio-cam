@@ -66,3 +66,5 @@ File → Close project now clears the current workspace while keeping the applic
 At the user’s explicit request, version 0.3.4 promotes the complete current development work into main and the full Windows download, including the portable DXF component. Separately listed pending user tests remain pending. [Release scope](../windows/installer/release-notes.md).
 
 New development prototype: Mach4 3-axis single-operation NC preview/export for current facing/contour paths,explicit tool-length reference and source/stale guards. [Scope/tests](windows-mach4-post-2026-12-05.en.md). User/machine validation pending; not in the0.3.4 installer.
+
+Same-tool Mach4 setup output prepared; includes every operation in tree order with common-clearance transfers. User testing pending. Previous single-operation code reviewed positively by user; machine execution unverified. [Scope and evidence](windows-mach4-setup-2026-12-05.en.md).

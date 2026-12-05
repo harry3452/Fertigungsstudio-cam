@@ -21,3 +21,5 @@ Validierte Einzelbahnen aus dem Cache statt angezeigter Setup-Gesamtbahn. Quelle
 Nächste Schritte: gesamtes Setup mit abgestimmtem Werkzeugwechsel/Längenbezug,Prüfung an Maschinen-Referenzprogramm,Taschen/Schlichten und weitere Planer prüfen,danach Kreisbögen/Zyklen. Keine pauschale Entfernung der Vorschau-Sperren.
 
 Nativer Downloadtest: windows/tests/mach4-post.native.cjs,Windows-Host mit --port0,--smoke-report und frischem --data-dir,CDP über WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS. CPF_NATIVE_POST_DIR verweist auf dessen eigenen Hostordner und host.pid; optional CPF_NATIVE_POST_PORT(Standard9397). Niemals die Benutzerinstallation als Testziel verwenden.
+
+Fortsetzung: [Setup-Ausgabe mit demselben Werkzeug](windows-mach4-setup-2026-12-05.md) auf dem Entwicklungszweig vorbereitet. Der Benutzer beurteilt den Einzelcode positiv; tatsächliche Steuerungsausführung bleibt ungeprüft.

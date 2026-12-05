@@ -1116,5 +1116,20 @@
   "nc.mach4.resolution": "The selected precision cannot represent the cutting depth. Use more decimal places.",
   "nc.mach4.resolutionFailure": "NC not generated: The selected precision cannot represent the cutting depth. Use more decimal places.",
   "nc.mach4.rpmTitle": "Spindle speed",
-  "nc.mach4.delayTitle": "Spindle spin-up delay"
+  "nc.mach4.delayTitle": "Spindle spin-up delay",
+  "nc.setup.scope": "Output scope",
+  "nc.setup.single": "Selected operation",
+  "nc.setup.setup": "Entire setup · one tool",
+  "nc.setup.label": "Mach4 · 3 axes",
+  "nc.setup.info": "All operations in tree order, including hidden ones. One shared spindle speed, coolant mode and tool length reference.",
+  "nc.setup.empty": "The setup contains no exportable operations or too many operations.",
+  "nc.setup.failure.empty": "NC not generated: The setup contains no exportable operations or too many operations.",
+  "nc.setup.frame": "All setup operations must use the same stock and work coordinate system.",
+  "nc.setup.failure.frame": "NC not generated: All setup operations must use the same stock and work coordinate system.",
+  "nc.setup.tool": "All operations must use the same tool for setup output.",
+  "nc.setup.failure.tool": "NC not generated: All operations must use the same tool for setup output.",
+  "nc.setup.duplicate": "Duplicate operation in the setup.",
+  "nc.setup.failure.duplicate": "NC not generated: Duplicate operation in the setup.",
+  "nc.setup.limit": "The setup contains too many toolpath moves for this test post.",
+  "nc.setup.failure.limit": "NC not generated: The setup contains too many toolpath moves for this test post."
 }

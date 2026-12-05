@@ -1116,5 +1116,20 @@
   "nc.mach4.resolution": "Die gewählte Genauigkeit bildet die Schnitttiefe nicht ab. Mehr Nachkommastellen wählen.",
   "nc.mach4.resolutionFailure": "NC nicht erzeugt: Die gewählte Genauigkeit bildet die Schnitttiefe nicht ab. Mehr Nachkommastellen wählen.",
   "nc.mach4.rpmTitle": "Spindeldrehzahl",
-  "nc.mach4.delayTitle": "Spindel-Anlaufzeit"
+  "nc.mach4.delayTitle": "Spindel-Anlaufzeit",
+  "nc.setup.scope": "Ausgabeumfang",
+  "nc.setup.single": "Ausgewählte Bearbeitung",
+  "nc.setup.setup": "Gesamtes Setup · ein Werkzeug",
+  "nc.setup.label": "Mach4 · 3 Achsen",
+  "nc.setup.info": "Alle Bearbeitungen in Baumreihenfolge, auch ausgeblendete. Eine gemeinsame Drehzahl, Kühlung und Werkzeuglänge.",
+  "nc.setup.empty": "Das Setup enthält keine ausgebbaren Bearbeitungen oder zu viele Bearbeitungen.",
+  "nc.setup.failure.empty": "NC nicht erzeugt: Das Setup enthält keine ausgebbaren Bearbeitungen oder zu viele Bearbeitungen.",
+  "nc.setup.frame": "Alle Setup-Bearbeitungen müssen dasselbe Rohteil und Nullpunktsystem verwenden.",
+  "nc.setup.failure.frame": "NC nicht erzeugt: Alle Setup-Bearbeitungen müssen dasselbe Rohteil und Nullpunktsystem verwenden.",
+  "nc.setup.tool": "Für die Setup-Ausgabe müssen alle Bearbeitungen dasselbe Werkzeug verwenden.",
+  "nc.setup.failure.tool": "NC nicht erzeugt: Für die Setup-Ausgabe müssen alle Bearbeitungen dasselbe Werkzeug verwenden.",
+  "nc.setup.duplicate": "Doppelte Bearbeitung im Setup.",
+  "nc.setup.failure.duplicate": "NC nicht erzeugt: Doppelte Bearbeitung im Setup.",
+  "nc.setup.limit": "Das Setup enthält zu viele Bahnbewegungen für diesen Testpost.",
+  "nc.setup.failure.limit": "NC nicht erzeugt: Das Setup enthält zu viele Bahnbewegungen für diesen Testpost."
 }

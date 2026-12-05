@@ -109,3 +109,5 @@
 - [Vollständige Windows-Vorschau 0.3.4 · 05.12.2026](../windows-release-0.3.4-2026-12-05.md) — aktueller Entwicklungsstand, isolierte Installerprüfungen, offene Benutzertests bleiben offen.
 
 - [Mach4-NC-Testpost ·05.12.2026](../windows-mach4-post-2026-12-05.md) — umgesetzt,Anwender-/Maschinenprüfung offen.
+
+Mach4-Setup-Ausgabe mit demselben Werkzeug vorbereitet; alle Bearbeitungen in Baumreihenfolge und gemeinsame Übergangshöhe. Benutzertest offen. Vorherigen Einzelcode vom Benutzer positiv beurteilt; Maschinenausführung ungeprüft. [Umfang und Nachweise](../windows-mach4-setup-2026-12-05.md).

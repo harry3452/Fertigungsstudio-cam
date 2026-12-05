@@ -55,3 +55,5 @@ Abnahme: generierte Testteile mit mehreren Inseln, Innenecken und Engstellen; We
 **Aktuelles Projekt schließen** — Datei-Befehl mit Speicherschutz, vollständiger Arbeitsflächenbereinigung und erhaltenen Bibliotheken automatisiert geprüft; Benutzertest offen. [Details](docs/windows-projekt-schliessen-2026-12-05.md).
 
 **Mach4-NC-Ausgabe** — erster Plan-/Kontur-Einzelwerkzeugpost umgesetzt und automatisiert geprüft,Benutzertest offen. Als Nächstes: Maschinen-Referenzprogramm,gesamtes Setup/Werkzeugwechsel,Längenbezug,weitere Strategien und Bögen/Zyklen. [Umfang](docs/windows-mach4-post-2026-12-05.md).
+
+Mach4-Setup-Ausgabe mit demselben Werkzeug vorbereitet; alle Bearbeitungen in Baumreihenfolge und gemeinsame Übergangshöhe. Benutzertest offen. Vorherigen Einzelcode vom Benutzer positiv beurteilt; Maschinenausführung ungeprüft. [Umfang und Nachweise](docs/windows-mach4-setup-2026-12-05.md).

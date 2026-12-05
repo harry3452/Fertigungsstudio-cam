@@ -1,0 +1,9 @@
+CNC PathForge Studio - Mach4 Setup-Testupdate
+
+Programm schliessen, ZIP ganz entpacken, Update-starten.cmd ausfuehren. Original-HTML wird geprueft und gesichert. Nur HTML, kein neuer Starter. Akzeptiert 0.3.4 und bekannte Updates einschliesslich des ersten Mach4-Testposts.
+
+Post -> Ausgabeumfang -> Gesamtes Setup - ein Werkzeug. Aktuelle Plan-/Konturbahnen fuer ALLE Bearbeitungen berechnen. Auch ausgeblendete Bearbeitungen werden in Baumreihenfolge ausgegeben. Ein anderes Werkzeug, eine fehlende/veraltete/reine Vorschaubahn oder nicht unterstuetzte Strategie stoppt die gesamte Ausgabe. Es wird nichts stillschweigend ausgelassen.
+
+Eine gemeinsame Drehzahl, Kuehlung und Laengenbezug einstellen. Vorschuebe und Spindelrichtung kommen aus jeder Strategie. Uebergaenge: Z auf hoechste Sicherheitshoehe im Setup, dann XY, dann zur jeweiligen Sicherheitshoehe. Ein Kontrollhalt M0, keine T/M6-Werkzeugwechsel. Parameter fuer Einzelbearbeitung und Setup bleiben getrennt im Projekt gespeichert.
+
+Bisherige Verbesserungen enthalten. Einzelbearbeitung bleibt waehlbar. Kein automatischer Bezugspunkt-/Parklauf, keine Kollisionspruefung oder Maschinenfreigabe. Anwender- und Mach4-Konfigurationspruefung offen.

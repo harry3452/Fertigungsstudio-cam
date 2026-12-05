@@ -20,7 +20,7 @@ Set up stock and work origin directly on the model, manage tools, try facing/con
 
 **Development preview:** Known limitations remain; not approved for real CNC machining. Version 0.3.4 includes the current development work; user-confirmed features and pending tests are listed separately in the status. [Status and limitations](docs/STATUS.en.md).
 
-The dev/mach4-post-20261205 branch provides an initial [Mach4 test post for facing and contours](docs/windows-mach4-post-2026-12-05.en.md). Not included in the 0.3.4 installer above; user and machine validation remain pending.
+The dev/mach4-post-20261205 branch provides an initial [Mach4 test post for single operations and same-tool setups](docs/windows-mach4-setup-2026-12-05.en.md). Not included in the 0.3.4 installer above; user and machine validation remain pending.
 
 ## Get involved
 

@@ -66,3 +66,5 @@ Datei → Projekt schließen leert das aktuelle Projekt bei erhaltener Anwendung
 Version 0.3.4 übernimmt auf ausdrücklichen Benutzerwunsch den gesamten aktuellen Entwicklungsstand in main und den vollständigen Windows-Download, einschließlich portabler DXF-Komponente. Die oben getrennt aufgeführten offenen Benutzertests bleiben offen. [Releaseumfang](../windows/installer/release-notes.md).
 
 Neuer Entwicklungsprototyp: Mach4-3-Achs-NC-Vorschau/Export für einzelne aktuelle Plan-/Konturbahnen mit ausdrücklichem Längenbezug und Quell-/Veraltungsschutz. [Umfang/Prüfungen](windows-mach4-post-2026-12-05.md). Benutzer-/Maschinenprüfung offen,nicht im Installer0.3.4.
+
+Mach4-Setup-Ausgabe mit demselben Werkzeug vorbereitet; alle Bearbeitungen in Baumreihenfolge und gemeinsame Übergangshöhe. Benutzertest offen. Vorherigen Einzelcode vom Benutzer positiv beurteilt; Maschinenausführung ungeprüft. [Umfang und Nachweise](windows-mach4-setup-2026-12-05.md).

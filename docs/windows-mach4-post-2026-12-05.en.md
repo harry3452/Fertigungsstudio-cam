@@ -21,3 +21,5 @@ Validated individual cache paths are used rather than the displayed aggregate. S
 Next: complete setup with configured tool-change/length-offset behavior,actual machine reference program review,pocket/finishing and other planner audits,then arcs/cycles. No blanket removal of preview-only flags.
 
 Native download test: windows/tests/mach4-post.native.cjs,Windows host launched with --port0,--smoke-report and a fresh --data-dir,CDP via WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS. CPF_NATIVE_POST_DIR must point to its own host directory and host.pid; optional CPF_NATIVE_POST_PORT(default9397). Never target the user installation.
+
+Follow-up: [same-tool setup output](windows-mach4-setup-2026-12-05.en.md) is prepared on the development branch. The user reviewed the single-operation code positively; actual controller execution remains unverified.

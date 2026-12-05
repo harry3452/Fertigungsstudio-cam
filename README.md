@@ -20,7 +20,7 @@ Rohteil und Nullpunkt direkt am Modell einstellen, Werkzeuge verwalten, Planen/K
 
 **Entwicklungsvorschau:** Bekannte Grenzen bestehen; keine Freigabe für reale CNC-Bearbeitung. Version 0.3.4 enthält den aktuellen Entwicklungsstand; bestätigte Funktionen und offene Benutzertests stehen getrennt im Status. [Stand und Grenzen](docs/STATUS.md).
 
-Auf dev/mach4-post-20261205 ist ein erster [Mach4-Testpost für Planen und Konturen](docs/windows-mach4-post-2026-12-05.md) vorbereitet. Noch nicht im obigen Installer 0.3.4; Anwender- und Maschinenprüfung offen.
+Auf dev/mach4-post-20261205 ist ein erster [Mach4-Testpost für Einzelbearbeitungen und Setups mit einem Werkzeug](docs/windows-mach4-setup-2026-12-05.md) vorbereitet. Noch nicht im obigen Installer 0.3.4; Anwender- und Maschinenprüfung offen.
 
 ## Mitmachen
 
