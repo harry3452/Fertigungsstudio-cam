@@ -21,3 +21,5 @@ Der Test windows/installer/test-desktop.cjs verwendet zufaelligen Port, unsichtb
 Die normale Installation uebernimmt die bisherige Desktop-Installer-Kennung und den Standardpfad. Bibliotheks-/Sprachprofil unter LocalAppData/Fertigungsstudio CAM/DesktopProfile wird bei Deinstallation behalten. Die Anwendung und das Setup sind unsigniert; Microsoft-Komponenten behalten ihre Signaturen. Die fehlende-Runtime-Installation wird mitgeliefert, aber nicht durch Entfernen der gemeinsamen Laufzeit auf dem Benutzer-PC getestet.
 
 Als Vorschau veroeffentlichen; bestehende CAM-Grenzen und offene Tests bleiben erhalten.
+
+Für den vollständigen Funktionsstand 0.3.4 zusätzlich -DrawingRuntimeDir mit der gebauten portablen DXF-Komponente angeben. Der Builder gleicht beide Python-Helfer mit den aktuellen Projektquellen ab und legt Anforderungen sowie Drittanbieterhinweise im Paket ab. BUILD-INFO.json vermerkt die enthaltene DXF-Komponente.

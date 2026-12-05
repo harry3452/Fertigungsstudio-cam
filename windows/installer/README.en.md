@@ -29,3 +29,5 @@ Run node windows/installer/test-desktop.cjs INSTALL_DIR FRESH_TEST_STATE_DIR. An
 Uninstall only that isolated installation, then verify user-added files and the separate profile remain. The actual existing program must remain unchanged. The missing-WebView2 install path is included and signature-checked but was not tested by removing the machine's shared Runtime.
 
 The produced application/installer is unsigned. Microsoft prerequisites retain their own signatures. Release as a prerelease with documented existing CAM limitations; do not describe it as a stable machining release.
+
+For the complete 0.3.4 feature set also pass -DrawingRuntimeDir pointing to the built portable DXF runtime. The builder checks both Python helpers against the current project sources and retains requirements and third-party notices. BUILD-INFO.json records the bundled drawing component.

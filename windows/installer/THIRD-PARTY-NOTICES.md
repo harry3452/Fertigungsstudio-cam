@@ -13,3 +13,5 @@ The Python dependency snapshot is retained in STEP/PYTHON-DEPENDENCIES.txt. Not 
 
 The legacy CAM and frozen STEP executables are pinned binary inputs. This release adds reproducible packaging and a source-built desktop host; it does not claim that those legacy executables were rebuilt from their full source chain. Runtime provenance remains tracked in issue #24.
 No customer models, user browser profiles, local libraries or credentials are included.
+
+The optional DXF-to-solid runtime in tools/drawing uses embedded Python 3.13.11, CadQuery 2.8.0, ezdxf 1.4.4 and pinned dependencies listed in tools/drawing/requirements-lock.txt. Python LICENSE.txt and package dist-info licenses/notices are retained inside that runtime. It includes a second OCP/OCCT and VTK dependency set; the same OCCT 7.9.3 source archive accompanies this release. See windows/drawing/ for project helper source and build instructions.

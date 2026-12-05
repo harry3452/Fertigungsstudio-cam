@@ -10,4 +10,4 @@
 | Build the Windows installer | [Build guide](../windows/installer/README.en.md) |
 | Find technical details or an older test | [Development records and archive](archive/README.en.md) |
 
-Current release: **0.3.2**, as of **2 December 2026**. The Windows desktop is the current test build; prototype/ is a separate older prototype.
+Current Windows development preview: **0.3.4**, as of **5 December 2026**. The Windows desktop is the current test build; prototype/ is a separate older prototype.

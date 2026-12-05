@@ -152,12 +152,12 @@ internal sealed class Desktop : Form {
     private async Task SmokeCheck() {
         try {
             for(int i=0;i<100;i++) { string available=await web.ExecuteScriptAsync("Boolean(globalThis.FertigungsstudioI18n && globalThis.FertigungsstudioStudio && globalThis.FertigungsstudioSTLPicker)"); if(available=="true") break; if(i==99) throw new IOException("Desktop UI modules missing"); await Task.Delay(100); }
-            string state=await web.ExecuteScriptAsync("(()=>{const before=JSON.stringify(FertigungsstudioStudio.project());FertigungsstudioI18n.setLanguage('en');return JSON.stringify({title:document.title,language:document.documentElement.lang,projectUnchanged:before===JSON.stringify(FertigungsstudioStudio.project()),picker:typeof FertigungsstudioSTLPicker.beginAxis==='function',url:location.href});})()");
+            string state=await web.ExecuteScriptAsync("(()=>{const before=JSON.stringify(FertigungsstudioStudio.project());FertigungsstudioI18n.setLanguage('en');return JSON.stringify({title:document.title,language:document.documentElement.lang,projectUnchanged:before===JSON.stringify(FertigungsstudioStudio.project()),picker:typeof FertigungsstudioSTLPicker.beginAxis==='function',projectFormat:globalThis.FertigungsstudioProjectCodec?.VERSION,toolpaths:!!globalThis.FertigungsstudioProjectToolpaths,setupSimulation:!!globalThis.FertigungsstudioOperationSimulation,drawing:!!globalThis.FertigungsstudioDrawing,url:location.href});})()");
             var report=json.DeserializeObject(json.Deserialize<string>(state));
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(smoke)));
             File.WriteAllText(smoke,json.Serialize(new {ok=true,ui=report,uiPort=port,backendPid=backend.Id,bridgePid=bridge.Id,dataDirectory=data}),new UTF8Encoding(false));
             // Leave a bounded window for HTTP integration checks performed by the test harness.
-            await Task.Delay(12000); Close();
+            await Task.Delay(30000); Close();
         } catch(Exception ex) { Fail(ex); }
     }
     private void Fail(Exception ex) {

@@ -2,7 +2,7 @@
 
 [Deutsch](STATUS.md) · [English](STATUS.en.md)
 
-**Stand: 04.12.2026 · veroeffentlichte Simulationsvorschau 0.3.3**
+**Stand: 05.12.2026 · Windows-Entwicklungsvorschau 0.3.4**
 
 ## Enthalten
 
@@ -62,3 +62,5 @@ Gesamte Setup-Simulation am 05.12.2026 vom Benutzer als funktionierend bestätig
 Berechnete Werkzeugbahnen werden jetzt in v6-Projekten mitgespeichert und nach Modell-/Parameterprüfung wiederhergestellt. Alte Projekte einmal berechnen und erneut speichern. [Fix und Tests](windows-projekt-bahnen-2026-12-05.md); automatisiert bestanden, Benutzertest offen.
 
 Datei → Projekt schließen leert das aktuelle Projekt bei erhaltener Anwendung/Bibliotheken mit Speichern/Verwerfen/Abbrechen-Schutz. [Details/Tests](windows-projekt-schliessen-2026-12-05.md); Benutzertest offen.
+
+Version 0.3.4 übernimmt auf ausdrücklichen Benutzerwunsch den gesamten aktuellen Entwicklungsstand in main und den vollständigen Windows-Download, einschließlich portabler DXF-Komponente. Die oben getrennt aufgeführten offenen Benutzertests bleiben offen. [Releaseumfang](../windows/installer/release-notes.md).

@@ -6,7 +6,7 @@ A CAM project for Windows with German and English interface languages.
 
 ## Download and start
 
-**[Download the complete Windows ZIP 0.3.3](https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.3-preview.20261204/CNC-PathForge-Studio-0.3.3-Windows-x64-Full.zip)** · Windows 10/11, 64 bit · about 418 MB
+**[Download the complete Windows ZIP 0.3.4](https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.4-preview.20261205/CNC-PathForge-Studio-0.3.4-Windows-x64-Full.zip)** · Windows 10/11, 64 bit · includes CAM, STEP and DXF components
 
 1. Extract the entire ZIP.
 2. Close an already running application and run **Start-Setup.cmd**.
@@ -18,7 +18,7 @@ CAM and STEP components are included. No separate patches required. Do not open 
 
 Set up stock and work origin directly on the model, manage tools, try facing/contours/pockets/drilling, and inspect calculated paths.
 
-**Development preview:** Known limitations remain; not approved for real CNC machining. Allowances and finishing extensions are implemented on the development branch; complete setup simulation is confirmed in user testing. The download above remains version 0.3.3. [Status and limitations](docs/STATUS.en.md).
+**Development preview:** Known limitations remain; not approved for real CNC machining. Version 0.3.4 includes the current development work; user-confirmed features and pending tests are listed separately in the status. [Status and limitations](docs/STATUS.en.md).
 
 ## Get involved
 

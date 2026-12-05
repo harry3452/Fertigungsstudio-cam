@@ -10,4 +10,4 @@
 | Den Windows-Installer bauen | [Build-Anleitung](../windows/installer/README.md) |
 | Details oder einen älteren Test nachlesen | [Entwicklungsberichte und Archiv](archive/README.md) |
 
-Aktuell veröffentlicht: **0.3.2**, Stand **02.12.2026**. Der Windows-Desktop ist der aktuelle Teststand; prototype/ ist ein separater älterer Prototyp.
+Aktuelle Windows-Entwicklungsvorschau: **0.3.4**, Stand **05.12.2026**. Der Windows-Desktop ist der aktuelle Teststand; prototype/ ist ein separater älterer Prototyp.

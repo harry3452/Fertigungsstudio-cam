@@ -2,7 +2,7 @@
 
 [Deutsch](STATUS.md) · [English](STATUS.en.md)
 
-**As of 4 December 2026 · published simulation preview 0.3.3**
+**As of 5 December 2026 · Windows development preview 0.3.4**
 
 ## Included
 
@@ -62,3 +62,5 @@ Complete setup simulation confirmed working by the user on 2026-12-05. Previousl
 Calculated toolpaths are now included in v6 projects and restored after model/settings checks. Old projects require one calculation and save. [Fix and tests](windows-projekt-bahnen-2026-12-05.en.md); automated checks passed, user validation pending.
 
 File → Close project now clears the current workspace while keeping the application/libraries open, with Save/Discard/Cancel protection. [Details/tests](windows-projekt-schliessen-2026-12-05.en.md); user validation pending.
+
+At the user’s explicit request, version 0.3.4 promotes the complete current development work into main and the full Windows download, including the portable DXF component. Separately listed pending user tests remain pending. [Release scope](../windows/installer/release-notes.md).

@@ -35,7 +35,9 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Serve-Fertigungsstudio-UI.ps1')
 if($DrawingRuntimeDir){
  $drawing=(Resolve-Path -LiteralPath $DrawingRuntimeDir).Path
  foreach($name in @('python.exe','drawing_cli.py','drawing_geometry.py')){if(!(Test-Path -LiteralPath (Join-Path $drawing $name) -PathType Leaf)){throw "Missing drawing runtime: $name"}}
+ foreach($name in @('drawing_cli.py','drawing_geometry.py')) { if((Get-FileHash -LiteralPath (Join-Path $drawing $name)).Hash -ne (Get-FileHash -LiteralPath (Join-Path $repo ('windows\drawing\'+$name))).Hash) { throw "Drawing helper differs from current source: $name" } }
  Copy-Item -LiteralPath $drawing -Destination (Join-Path $payload 'tools\drawing') -Recurse
+ Copy-Item -LiteralPath (Join-Path $repo 'windows\drawing\requirements-lock.txt') -Destination (Join-Path $payload 'tools\drawing\requirements-lock.txt')
 }
 $sourceDir=Join-Path $payload 'Quellcode'
 New-Item -ItemType Directory -Force -Path $sourceDir | Out-Null
@@ -63,7 +65,9 @@ $csc=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 & $csc /nologo /target:winexe /platform:x64 /optimize+ "/win32manifest:$(Join-Path $PSScriptRoot 'DesktopHost.manifest')" "/win32icon:$(Join-Path $repo 'windows\assets\CNC-PathForge-Studio.ico')" "/out:$(Join-Path $payload 'CNCPathForgeStudio.exe')" /reference:System.dll /reference:System.Core.dll /reference:System.Drawing.dll /reference:System.Windows.Forms.dll /reference:System.Web.Extensions.dll "/reference:$(Join-Path $sdk 'Microsoft.Web.WebView2.Core.dll')" "/reference:$(Join-Path $sdk 'Microsoft.Web.WebView2.WinForms.dll')" (Join-Path $PSScriptRoot 'DesktopHost.cs')
 if($LASTEXITCODE -ne 0) { throw 'Desktop host compilation failed' }
 $revision=if($SourceRevision){if($SourceRevision -notmatch '^[a-f0-9]{40}$'){throw 'Invalid source revision'};$SourceRevision}else{(& git -C $repo rev-parse HEAD).Trim()}
-$info=[ordered]@{Version='0.3.3-preview.20261204';SourceRevision=$revision;HtmlSHA256=(Get-FileHash (Join-Path $sourceDir 'fertigungsstudio-oberflaeche.html')).Hash.ToLowerInvariant();WebView2Sdk='1.0.4370.26';RuntimeProvenance='Pinned legacy runtime snapshot; packaging is reproducible with these inputs, full CAM/STEP source rebuild remains tracked separately.';BackendSHA256=$expectedBackend.ToLowerInvariant();StepHelperSHA256=$expectedStep.ToLowerInvariant();UserDataIncluded=$false}
+$info=[ordered]@{Version='0.3.4-preview.20261205';SourceRevision=$revision;HtmlSHA256=(Get-FileHash (Join-Path $sourceDir 'fertigungsstudio-oberflaeche.html')).Hash.ToLowerInvariant();WebView2Sdk='1.0.4370.26';RuntimeProvenance='Pinned legacy runtime snapshot; packaging is reproducible with these inputs, full CAM/STEP source rebuild remains tracked separately.';BackendSHA256=$expectedBackend.ToLowerInvariant();StepHelperSHA256=$expectedStep.ToLowerInvariant();UserDataIncluded=$false}
+$info.DrawingRuntimeBundled=[bool]$DrawingRuntimeDir
+if($DrawingRuntimeDir) { $info.DrawingRequirementsSHA256=(Get-FileHash -LiteralPath (Join-Path $repo 'windows\drawing\requirements-lock.txt')).Hash.ToLowerInvariant() }
 $info | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $payload 'BUILD-INFO.json') -Encoding UTF8
 $manifest = Get-ChildItem -LiteralPath $payload -Recurse -File | Sort-Object FullName | ForEach-Object { [ordered]@{Path=$_.FullName.Substring($payload.Length+1).Replace('\','/');Size=$_.Length;SHA256=(Get-FileHash -LiteralPath $_.FullName).Hash.ToLowerInvariant()} }
 $manifest | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $payload 'PAYLOAD-MANIFEST.json') -Encoding UTF8
