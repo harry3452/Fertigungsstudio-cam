@@ -67,3 +67,5 @@ Schlichtgangfunktion vom Benutzer bestätigt; Korrektur der XY0-/Außenanker-Umw
 Direkte Schlichtverbindungen vom Benutzer bestätigt. NC-Endfahrt XY0 vorbereitet: zuerst Z-Sicherheitshöhe,einmal nach letzter Bearbeitung. Benutzertest offen. [Nachweise](docs/windows-mach4-final-xy0-2026-12-05.md).
 
 294 editierbare Standardwerkzeuge (117 Bohrer, 135 Fräser, 42 Drehwerkzeuge), schematische Grafiken und bidirektionaler Schnittwertrechner vorbereitet. Bestehende Bibliotheken bleiben erhalten. Startwerte prüfen; Benutzertest offen. [Details](docs/windows-standard-tools-2026-12-05.md).
+
+Werkzeuglisten vom Benutzer als vorhanden gemeldet. Unterkategorien mit Stückzahlen, Typfilter und passenden neuen Werkzeugen vorbereitet; DE/EN, eigene Daten unverändert. Kategorien-Benutzertest offen. [Details](docs/windows-tool-categories-2026-12-05.md).

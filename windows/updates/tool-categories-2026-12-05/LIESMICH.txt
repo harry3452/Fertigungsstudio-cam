@@ -1,0 +1,9 @@
+CNC PathForge Studio - Werkzeugkategorien, Testupdate 05.12.2026
+
+Programm beenden. ZIP komplett entpacken, Update-starten.cmd ausfuehren, neu starten. Ausgangsdatei wird vor Austausch gesichert; 13 bekannte Staende werden akzeptiert. Kein automatischer Installationslauf.
+
+Werkzeugliste: Bibliothek links anklicken. Darunter erscheinen Unterkategorien mit Anzahl. Rechts nur passende Werkzeuge. Klick auf Bibliotheksnamen zeigt wieder alle. Beispiele: Schaft-/Schrupp-/Kugel-/Torus-/Planfraeser, Aussen-/Innendrehmeissel, Stechen/Gewinde/Bohrstangen, HSS/HSSE-Co/VHM-Bohrer. Unbekannte Typen unter Sonstige Werkzeuge. Kategorien entstehen automatisch aus Werkzeugart und Katalogfamilie; vorhandene Werkzeuge/Bibliotheken/Schnittwerte werden nicht verschoben oder umgeschrieben.
+
+Bearbeiten/Loeschen arbeiten weiter auf dem ausgewaehlten Werkzeug. Neues Werkzeug uebernimmt die Kategorie. Zurueck aus dem Editor behaelt den Filter; bei geaenderter Werkzeugart erfolgt die Zuordnung automatisch. DE/EN. Alle vorherigen Katalog-/Rechner-/Mach4-Testaenderungen enthalten. Zeichnungen bleiben schematisch; Schnittdaten sind zu pruefende Startwerte.
+
+Benutzer bestaetigt angezeigte Werkzeuglisten. Kategorien und Rechner automatisiert geprueft, Praxistest Kategorien offen. main/vollstaendiger Installer0.3.4 unveraendert.

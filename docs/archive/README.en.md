@@ -121,3 +121,5 @@ Finishing pass function confirmed by user; XY-zero/outside-anchor detour correct
 Direct finishing links confirmed by user. NC final XY0 return prepared: Z clearance first,once after the last operation. User test pending. [Details](../windows-mach4-final-xy0-2026-12-05.en.md).
 
 294 editable standard tools (117 drills, 135 milling cutters, 42 turning tools), schematic drawings and a bidirectional cutting-data calculator prepared. Existing libraries preserved. Check starting values; user testing pending. [Details](../windows-standard-tools-2026-12-05.en.md).
+
+User reports tool lists present. Counted subcategories, type filters and matching new-tool defaults prepared; DE/EN, existing data unchanged. Category user testing pending. [Details](../windows-tool-categories-2026-12-05.en.md).
