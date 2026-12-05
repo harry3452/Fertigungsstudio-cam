@@ -6,7 +6,7 @@ Stand: 05.12.2026. Vor größeren Änderungen bitte im passenden Issue abstimmen
 
 ## Als Nächstes
 
-**Separate Schlichtbearbeitung** – erste Version fuer Flaechen-/Wirbelschruppen vorbereitet, Benutzertest offen. Eigener verknuepfter Baumeintrag, kopierte Geometrie/Zielhoehe/Quellaufmasse und unabhaengige Werkzeug-/Schnittwerte. Boden und Waende getrennt; Quellenaenderung, Loeschung und falsche Reihenfolge werden abgefangen. [Umfang und Nachweise](docs/windows-schlichten-2026-12-05.md).
+**Separate Schlichtbearbeitung** – erste Version fuer Flaechen-/Wirbelschruppen am 05.12.2026 vom Benutzer als funktionierend bestaetigt. Eigener verknuepfter Baumeintrag, kopierte Geometrie/Zielhoehe/Quellaufmasse und unabhaengige Werkzeug-/Schnittwerte. Boden und Waende getrennt; Quellenaenderung, Loeschung und falsche Reihenfolge werden abgefangen. [Umfang und Nachweise](docs/windows-schlichten-2026-12-05.md).
 
 Offen: Adapter fuer Planen/Konturen/Taschen, exaktes Restmaterialmodell und allgemeine 3D-Freigaben.
 
@@ -14,7 +14,7 @@ Offen: Adapter fuer Planen/Konturen/Taschen, exaktes Restmaterialmodell und allg
 
 ## Fehlende Strategie: adaptives Schruppen
 
-Normale Grundstrategie UND abschliessender Konturgang um Aufbauten vom Benutzer am 05.12.2026 erfolgreich bestaetigt. Seitliches/Bodenaufmass wird erhalten, separate Schlichtbearbeitung fuer diese Quellen ist zum Test vorbereitet.
+Normale Grundstrategie UND abschliessender Konturgang um Aufbauten vom Benutzer am 05.12.2026 erfolgreich bestaetigt. Seitliches/Bodenaufmass wird erhalten, separate Schlichtbearbeitung fuer diese Quellen am 05.12.2026 im beschriebenen Benutzertest bestaetigt.
 
 Praezisierung 05.12.: Normales Flaechenschruppen mit automatischer Aufbau-Erkennung und Konturgang bestaetigt; Wirbelfraesen separat vorbereitet. Normale Bahnen garantieren keinen konstanten Eingriff. [Aktueller Bericht](docs/windows-flaechenschruppen-2026-12-05.md).
 

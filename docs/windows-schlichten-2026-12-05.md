@@ -2,7 +2,7 @@
 
 [English](windows-schlichten-2026-12-05.en.md)
 
-Stand 05.12.2026: als Testupdate vorbereitet, Benutzertest offen.
+Stand 05.12.2026: vom Benutzer auf seiner Installation als funktionierend bestaetigt. Die Bestaetigung umfasst den beschriebenen Schlicht-Anwendungsfall; automatische Nachweise und bekannte Grenzen bleiben separat.
 
 1. Flaechenschruppen oder Wirbelfraesen mit gewuenschtem seitlichem/Bodenaufmass berechnen.
 2. Quelle markieren, Fraesen → Schlichten aus Schruppen. Eigener Eintrag im Baum, fuenf Reiter links.
@@ -14,6 +14,6 @@ Quelle geaendert: zuerst diese neu berechnen, dann Quelle neu uebernehmen. Eigen
 
 Erste unterstuetzte Quellen sind Flaechenschruppen und Wirbelfraesen. Plan-, Kontur- und Taschenadapter bleiben offen. Konservative Modellprojektion und vorhandene Werkzeugabstandsgrenzen gelten weiter. Kein exaktes Restmaterialmodell: Quelle muss tatsaechlich ausgefuehrt sein; vor allem bei kleineren Werkzeugen verbliebene Engstellen pruefen. Keine allgemeine 3D-, Halter-/Spannmittelkollisions- oder NC-/Maschinenfreigabe. Maximal 95000 Schlichtbewegungen; keine Kuerzung. Berechnung in abbrechbarem Worker.
 
-Automatische Nachweise: Boden/Waende gemeinsam und getrennt, Restaufmasse, kleinere Werkzeuge, Wiederholgang ohne Aufmass, Rundungsgrenzen der Tiefenlagen, ungueltige Werte und Konturverletzungen. Echter Browser mit beiden Quelltypen prueft unabhaengiges Werkzeug/Vorschub, Quellkopie ohne Veraenderung, Projekt-Roundtrip, Abbruch, Quellwechsel/-loeschung, Reihenfolge und DE/EN-Feldhilfen; Setup-Simulation behaelt eigene Werkzeuge und Vorschuebe. Lokales Originalmodell: D8 schruppt mit seitlich 0.3/Boden 0.2 mm (20740 Bewegungen); separates D6-Schlichten erzeugt 2339 Bewegungen, Boden-Z25, Restaufmasse null. Private Modelle bleiben lokal. Dies ersetzt nicht den Benutzertest.
+Automatische Nachweise: Boden/Waende gemeinsam und getrennt, Restaufmasse, kleinere Werkzeuge, Wiederholgang ohne Aufmass, Rundungsgrenzen der Tiefenlagen, ungueltige Werte und Konturverletzungen. Echter Browser mit beiden Quelltypen prueft unabhaengiges Werkzeug/Vorschub, Quellkopie ohne Veraenderung, Projekt-Roundtrip, Abbruch, Quellwechsel/-loeschung, Reihenfolge und DE/EN-Feldhilfen; Setup-Simulation behaelt eigene Werkzeuge und Vorschuebe. Lokales Originalmodell: D8 schruppt mit seitlich 0.3/Boden 0.2 mm (20740 Bewegungen); separates D6-Schlichten erzeugt 2339 Bewegungen, Boden-Z25, Restaufmasse null. Private Modelle bleiben lokal. Benutzerbestaetigung am 05.12.2026 separat erfasst.
 
 Paket: Update-Downloads/CNC-PathForge-Schlichten-Update.zip. Entpacken, Update-starten.cmd ausfuehren. Keine neue native Abhaengigkeit, kein Vollinstaller, keine automatische Installation und keine main-/Release-Aenderung.

@@ -27,9 +27,9 @@ Der Anwender hat die Simulation bestaetigt: geglaettetes Restmaterial, getrennt 
 
 Der Benutzer bestaetigt normales Flaechenschruppen und den abschliessenden Konturgang um Aufbauten: „gefaellt mir und funktioniert“. Automatische Auswahl und parallele Raeumbahnen mit geschlossenem Konturgang je Tiefenlage sind damit im beschriebenen Test bestaetigt. Wirbelfraesen bleibt separat vorbereitet. [Umfang, Grenzen und Nachweise](windows-flaechenschruppen-2026-12-05.md). Keine allgemeine NC-/Maschinenfreigabe.
 
-## Zum Test vorbereitet
+Separate Schlichtbearbeitung am 05.12.2026 ebenfalls vom Benutzer bestaetigt („funktioniert“). Verknuepfte Quelle, eigene Werkzeug-/Schnittwerte sowie Boden-/Wandschlichten sind im beschriebenen Praxistest bestaetigt. [Bedienung, Grenzen und Nachweise](windows-schlichten-2026-12-05.md). Keine pauschale Bestaetigung weiterer Modelle, Quelltypen oder NC-/Maschinensicherheit.
 
-Separate Schlichtbearbeitung aus Flaechen-/Wirbelschruppen: verknuepfte Quelle, eigene Werkzeug-/Schnittwerte, Boden/Waende getrennt, Quellaufmasse und Aenderungssperre. [Bedienung/Grenzen/Pruefungen](windows-schlichten-2026-12-05.md). Benutzertest offen.
+## Zum Test vorbereitet
 
 Taschen-/Inselbedienung und inselgerechte Bahnberechnung als kleines Testupdate vorbereitet, noch nicht in Release 0.3.2. [Umfang und Nachweise](windows-taschen-inseln-2026-12-03.md). Benutzertest offen.
 
@@ -41,7 +41,7 @@ Adaptiv: Benutzer meldet Segmentabbruch; doppelte Trochoiden auf Rueckwegen korr
 
 ## Weiter offen
 
-Schlichtadapter fuer Planen, Konturen und Taschen sowie genaues Restmaterial-/CAD-Modell. Die erste separate Schlichtbearbeitung fuer Flaechen-/Wirbelschruppen ist jetzt zum Test vorbereitet; [Aufgaben](../TASKS.md).
+Schlichtadapter fuer Planen, Konturen und Taschen sowie genaues Restmaterial-/CAD-Modell. Die erste separate Schlichtbearbeitung fuer Flaechen-/Wirbelschruppen ist im beschriebenen Benutzertest bestaetigt; [Aufgaben](../TASKS.md).
 
 ## Prüfstand
 

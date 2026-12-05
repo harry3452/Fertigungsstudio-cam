@@ -12,4 +12,4 @@ Beispiel-Aufbauten.stl: Grundflaeche Z3, zwei Aufbauten. Zum Test in der Schrupp
 
 Erste Quellen: Flaechenschruppen/Wirbelfraesen. Planen/Konturen/Taschenadapter noch offen. Konservative Modellprojektion, noch kein exaktes Restmaterialmodell; Quelle muss tatsaechlich ausgefuehrt sein und Restbereiche sind zu pruefen. Keine allgemeine NC-/Kollisions-/Maschinenfreigabe.
 
-Automatische Kern-, Browser- und lokale Modelltests bestanden; Benutzertest OFFEN. Kleine Oberflaechenaktualisierung ohne neue native Abhaengigkeit, kein Vollinstaller.
+Automatische Kern-, Browser- und lokale Modelltests bestanden; Benutzer bestaetigt die Schlichtbearbeitung am 05.12.2026 als funktionierend. Kleine Oberflaechenaktualisierung ohne neue native Abhaengigkeit, kein Vollinstaller.

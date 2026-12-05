@@ -27,9 +27,9 @@ The user confirmed the simulation: contour-smoothed stock, separate cutter/holde
 
 The user confirms conventional surface roughing and the final boundary circuits around raised features: likes the result and reports it works. Automatic selection and parallel roughing with closed boundary circuits at each depth layer are confirmed for the described test. Trochoidal milling remains separately prepared. [Scope, limits and checks](windows-flaechenschruppen-2026-12-05.en.md). No general NC/machine approval.
 
-## Prepared for testing
+Separate finishing also confirmed by the user on 5 December 2026 (reported working). Linked source, independent tool/cutting values and floor/wall finishing are confirmed for the described practical test. [Usage, limits and checks](windows-schlichten-2026-12-05.en.md). No blanket approval of other models, source types or NC/machine safety.
 
-Separate finishing from surface/trochoidal roughing: linked source, independent tool/cutting values, separate floor/walls, inherited allowances and source-change invalidation. [Usage/limits/checks](windows-schlichten-2026-12-05.en.md). User validation pending.
+## Prepared for testing
 
 Pocket/island sidebar refinement and island-aware path generation are available as a small test update, not yet in release 0.3.2. [Scope and checks](windows-taschen-inseln-2026-12-03.en.md). User validation pending.
 
@@ -39,7 +39,7 @@ A first 2.5D adaptive/trochoidal open-stock prototype is prepared with raised fe
 
 ## Still open
 
-Finishing adapters for facing, contours and pockets, plus exact residual-stock/CAD modelling. The first separate finishing operation for surface/trochoidal roughing is now prepared for testing; [tasks](../TASKS.en.md).
+Finishing adapters for facing, contours and pockets, plus exact residual-stock/CAD modelling. The first separate finishing operation for surface/trochoidal roughing is confirmed in the described user test; [tasks](../TASKS.en.md).
 
 ## Verification
 

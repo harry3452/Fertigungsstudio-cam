@@ -6,7 +6,7 @@ As of 5 December 2026. Coordinate larger changes in the relevant issue first.
 
 ## Next
 
-**Separate finishing** – first version for surface/trochoidal roughing prepared, user validation pending. Independent linked tree entry, copied geometry/target/source allowances, independent tool/cutting values. Separate floor/walls; changed/deleted sources and invalid ordering are rejected. [Scope and checks](docs/windows-schlichten-2026-12-05.en.md).
+**Separate finishing** – first version for surface/trochoidal roughing confirmed working by the user on 5 December 2026. Independent linked tree entry, copied geometry/target/source allowances, independent tool/cutting values. Separate floor/walls; changed/deleted sources and invalid ordering are rejected. [Scope and checks](docs/windows-schlichten-2026-12-05.en.md).
 
 Open: facing/contour/pocket adapters, exact residual-stock model and general 3D approval.
 
@@ -14,7 +14,7 @@ Open: facing/contour/pocket adapters, exact residual-stock model and general 3D 
 
 ## Missing strategy: adaptive roughing
 
-Basic conventional strategy AND final boundary circuits around features confirmed successful by the user on 5 December 2026. Radial/floor allowances are retained; separate finishing for these sources is prepared for testing.
+Basic conventional strategy AND final boundary circuits around features confirmed successful by the user on 5 December 2026. Radial/floor allowances are retained; separate finishing for these sources confirmed in the described user test on 5 December 2026.
 
 Clarification Dec 5: conventional surface roughing with automatic feature recognition and boundary circuits is confirmed; trochoidal milling is separately prepared. Conventional passes do not guarantee constant engagement. [Current report](docs/windows-flaechenschruppen-2026-12-05.en.md).
 
