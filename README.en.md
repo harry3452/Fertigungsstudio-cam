@@ -18,7 +18,7 @@ CAM and STEP components are included. No separate patches required. Do not open 
 
 Set up stock and work origin directly on the model, manage tools, try facing/contours/pockets/drilling, and inspect calculated paths.
 
-**Development preview:** Known limitations remain; not approved for real CNC machining. Stock allowances and separate finishing operations are planned next. [Status and limitations](docs/STATUS.en.md).
+**Development preview:** Known limitations remain; not approved for real CNC machining. Allowances and finishing extensions are implemented on the development branch; complete setup simulation is confirmed in user testing. The download above remains version 0.3.3. [Status and limitations](docs/STATUS.en.md).
 
 ## Get involved
 

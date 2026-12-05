@@ -18,7 +18,7 @@ CAM und STEP-Komponente sind enthalten. Keine Einzelupdates nötig. Die HTML-Dat
 
 Rohteil und Nullpunkt direkt am Modell einstellen, Werkzeuge verwalten, Planen/Konturen/Taschen/Bohren erproben und berechnete Bahnen anzeigen.
 
-**Entwicklungsvorschau:** Bekannte Grenzen bestehen; keine Freigabe für reale CNC-Bearbeitung. Aufmaß und separate Schlichtbearbeitung sind als Nächstes geplant. [Stand und Grenzen](docs/STATUS.md).
+**Entwicklungsvorschau:** Bekannte Grenzen bestehen; keine Freigabe für reale CNC-Bearbeitung. Im Entwicklungszweig sind Aufmaße und Schlicht-Erweiterungen umgesetzt; die gesamte Setup-Simulation ist im Benutzertest bestätigt. Der Download oben bleibt Version 0.3.3. [Stand und Grenzen](docs/STATUS.md).
 
 ## Mitmachen
 
