@@ -17,7 +17,7 @@ function verify(input){const {operation:op,path:d,tool,project:p}=input,c=config
   const meta=d.finishing,s=c.sourceSnapshot;
   if(!s||!meta||meta.sourceId!==c.sourceId||!close(meta.sourceTargetZ,s.targetZ)||!close(meta.sourceRadialAllowance,s.sideAllowance||0)||!close(meta.sourceFloorAllowance,s.floorAllowance||0))error();sections(d,meta);if(c.finishWalls||c.sourceKind==='contour'){if(meta.wallPolicy!=='full-depth-radial-v1')throw Error('Schlichtbahn verwendet alte Wandzustellungen. Schlichtbearbeitung neu berechnen.');if(meta.wallPasses!==(c.wallPasses??1)||meta.springPass!==(c.springPass===true))error();}
   if(c.sourceKind==='adaptive'){
-   if(d.operation!=='pocket'||d.geometry_source!=='finish-open-stock'||!Array.isArray(c.detectedGeometry?.islands))error();if(meta.connectionPolicy!=='clearance-v1')throw Error('Schlichtbahn verwendet alte Verbindungsfahrten. Schlichtbearbeitung neu berechnen.');
+   if(d.operation!=='pocket'||d.geometry_source!=='finish-open-stock'||!Array.isArray(c.detectedGeometry?.islands))error();if(meta.connectionPolicy!=='clearance-direct-v2')throw Error('Schlichtbahn verwendet alte Verbindungsfahrten. Schlichtbearbeitung neu berechnen.');
    dependency('FertigungsstudioFinishing').verify(d,{...c,source:s,diameter:Number(tool.diameter),islands:c.detectedGeometry.islands});
   }else{
    if(!['facing','contour','pocket'].includes(c.sourceKind)||d.geometry_source!=='finish-standard-source'||meta.sourceKind!==c.sourceKind)error();

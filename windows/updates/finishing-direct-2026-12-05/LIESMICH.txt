@@ -1,0 +1,9 @@
+CNC PathForge Studio - Direkte Schlichtverbindungen
+
+Programm schliessen, ZIP ganz entpacken und Update-starten.cmd starten. Original-HTML wird geprueft und gesichert. Zehn bekannte Ausgangsstaende bis zum Schlichtgaenge-Testupdate akzeptiert. Alle vorherigen Erweiterungen enthalten.
+
+Schlichtbearbeitung danach NEU BERECHNEN. Alte Verbindungsbahnen werden nicht wiederverwendet.
+
+Keine Umwege mehr ueber XY0 bzw. den geerbten aeusseren Startpunkt zwischen Schlichtgaengen: Rueckzug auf Sicherheitshoehe, direkt zum naechsten Konturstart und senkrecht eintauchen. Auch Bodenverbindungen und Federschnitt verwenden direkte Uebergaenge. Echte Konturschnittpunkte bleiben erhalten; Simulation und NC identisch.
+
+Gangzahl, volle Wandtiefe und Federschnitt bleiben. Kein neuer Starter, keine Installation automatisch ausgefuehrt. Keine Kollisions-/Maschinenfreigabe; Anwendertest offen.

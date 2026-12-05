@@ -22,7 +22,7 @@ Rohteil und Nullpunkt direkt am Modell einstellen, Werkzeuge verwalten, Planen/K
 
 Auf dev/mach4-post-20261205 ist ein erster [Mach4-Testpost für Fräsen, Bohren und Setups mit einem Werkzeug](docs/windows-mach4-strategies-2026-12-05.md) vorbereitet. Noch nicht im obigen Installer 0.3.4; Anwender- und Maschinenprüfung offen.
 
-Schlichten mit radialen Gängen über volle Tiefe und optionalem Federschnitt vorbereitet; vorhandene Schlichtbahnen neu berechnen. [Teststand](docs/windows-finishing-passes-2026-12-05.md).
+Schlichten mit radialen Gängen über volle Tiefe und optionalem Federschnitt vorbereitet; vorhandene Schlichtbahnen neu berechnen. [Teststand](docs/windows-finishing-direct-2026-12-05.md).
 
 ## Mitmachen
 

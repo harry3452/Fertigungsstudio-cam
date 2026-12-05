@@ -1,0 +1,19 @@
+{
+  "baseHashes": [
+    "18dbf3d65a11b995cdca160b06ac6259316f16c2b484e5a20d43e14f3ef5304d",
+    "b5d37b2f766b2fd9248ac09580b7e2d4a5119b1f033ece1972a63f3af0e86546",
+    "e070a3a16d903c78d3037f70dba15b8b4c10dbb682016bc0934d5a83585e5205",
+    "b99af8c6d4ff8648acda3171565d5664373617c0b00593a6df688dcbe705bcbb",
+    "1c0c4752fb2ab1e0c3a2ceab2c899c57e74accd32b86699c680732b3458b84c0",
+    "980f82802eda5f75903377ecd67180c00b2090ad6fba252f9196b4fb0618a586",
+    "65aeb2e599ced8b40cc11df2e458f37bc40e1a892c293f2e92fbddc5747df989",
+    "abf4a0f40a79e14637d2eb1f44ad54bef74ca606372446718886cb2a13827cb6",
+    "8ba4735ca5054d47127bb2a0c6d93458b7f09f86daa1fe32b8c366c52a3cb3dc",
+    "d230c6d2a247d9de2fe01408deb73ad178612320d80c8ab3d6506d3b169602ac"
+  ],
+  "resultHash": "8b18c1159ff1f06b3785e1c5e393edf13758f2bc7928a2fa42a66dfafc4cf9bb",
+  "inlineScriptsChecked": 62,
+  "projectFormat": "fertigungsstudio-project-v6",
+  "postProfile": "mach4-mill-3-axis-v1",
+  "scope": "direct-clearance-finishing-connections"
+}
