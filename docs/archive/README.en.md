@@ -95,3 +95,5 @@
 - [2026-12-05: Field selection without dialog dismissal](../windows-eingabemarkierung-2026-12-05.en.md)
 
 - [Project replacement and unsaved-change protection · 2026-12-05](../windows-projektwechsel-2026-12-05.en.md) – prepared, user validation pending.
+
+- [Allowances and correct finishing source · 2026-12-05](../windows-aufmass-schlichtquellen-2026-12-05.en.md) – implemented, user validation pending.

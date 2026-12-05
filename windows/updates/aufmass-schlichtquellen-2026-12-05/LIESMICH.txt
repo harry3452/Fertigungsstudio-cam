@@ -1,0 +1,11 @@
+CNC PathForge Studio - Aufmass und richtige Schlichtquelle
+
+Voraussetzung: bestaetigtes Projektwechsel-Update vom 05.12.2026.
+Projekt speichern, Programm schliessen, ZIP vollstaendig entpacken und Update-starten.cmd ausfuehren. Original-HTML wird geprueft und gesichert.
+
+Planfraesen: Bodenaufmass unter Hoehen. Aussen-/Innenkontur und Taschen: Bodenaufmass unter Hoehen, seitliches Aufmass unter Bahnen. Beide beeinflussen die berechneten Bahnen; Werkzeug bleibt mit echtem Durchmesser sichtbar.
+Schruppquelle berechnen, im Baum markieren, Fraesen > Schlichten aus Schruppen. Planen, Konturen, Taschen und Flaechen-/Wirbelschruppen werden als Quelle unterstuetzt. Die markierte Quelle wird uebernommen und der Quelltyp angezeigt; keine heimliche Ersatzquelle. Eigenes Werkzeug, Vorschuebe, Zustellungen und Restaufmasse. Bei Quellaenderung: Quelle neu berechnen und Quelle neu uebernehmen.
+
+Planen schlichtet die Flaeche, Konturen folgen der jeweiligen Grenze, Taschen koennen Boden und Waende einschliesslich ausgewaehlter Inseln schlichten. Eintritt bei Taschen/Innenkonturen setzt bereits freigeraeumten Bereich oder Vorbohrung voraus. Keine exakte Restmaterial-/3D-Kollisions- oder NC-Freigabe. Bestehende Grenzen komplexer/nichtkonvexer Taschen gelten weiter.
+
+Automatisierte Kern-/Browserpruefungen bestanden. Benutzertest fuer dieses Update offen. Keine automatische Installation, keine Aenderung der Bibliotheken oder des Starters.

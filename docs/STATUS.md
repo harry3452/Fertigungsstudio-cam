@@ -43,7 +43,7 @@ Adaptiv: Benutzer meldet Segmentabbruch; doppelte Trochoiden auf Rueckwegen korr
 
 ## Weiter offen
 
-Schlichtadapter fuer Planen, Konturen und Taschen sowie genaues Restmaterial-/CAD-Modell. Die erste separate Schlichtbearbeitung fuer Flaechen-/Wirbelschruppen ist im beschriebenen Benutzertest bestaetigt; [Aufgaben](../TASKS.md).
+Aufmaß-/Schlicht-Erweiterung für Planen, Konturen und Taschen vorbereitet; Benutzertest offen. Genaues Restmaterial-/CAD-Modell bleibt offen. Die erste separate Schlichtbearbeitung fuer Flaechen-/Wirbelschruppen ist im beschriebenen Benutzertest bestaetigt; [Aufgaben](../TASKS.md).
 
 ## Prüfstand
 
@@ -51,4 +51,6 @@ Die sichtbaren Verbesserungen wurden positiv vom Anwender bewertet. Automatisier
 
 [Release-Prüfsummen und Nachweis](../windows/installer/releases/0.3.3-preview.20261204.json) · [Detaillierte Entwicklungsberichte](archive/README.md)
 
-Projektwechsel/Speicherschutz einschließlich Fensterkreuz als Update vorbereitet; Benutzertest und nativer Dateidialogtest offen. [Umfang/Prüfung](windows-projektwechsel-2026-12-05.md).
+Projektwechsel/Speicherschutz einschließlich Fensterkreuz vom Benutzer am 05.12.2026 als funktionierend bestätigt. [Umfang/Prüfung](windows-projektwechsel-2026-12-05.md).
+
+Aufmaße und richtige markierte Schlichtquelle für Planen, Außen-/Innenkonturen und Taschen einschließlich Inseln ergänzt; [Umfang/Prüfungen](windows-aufmass-schlichtquellen-2026-12-05.md). Benutzertest dieses Folgeupdates offen.

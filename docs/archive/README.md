@@ -95,3 +95,5 @@
 - [2026-12-05: Eingabemarkierung ohne Dialogverlust](../windows-eingabemarkierung-2026-12-05.md)
 
 - [Projektwechsel und Speicherschutz · 05.12.2026](../windows-projektwechsel-2026-12-05.md) – vorbereitet, Benutzertest offen.
+
+- [Aufmaße und richtige Schlichtquelle · 05.12.2026](../windows-aufmass-schlichtquellen-2026-12-05.md) – umgesetzt, Benutzertest offen.

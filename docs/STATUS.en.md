@@ -41,7 +41,7 @@ A first 2.5D adaptive/trochoidal open-stock prototype is prepared with raised fe
 
 ## Still open
 
-Finishing adapters for facing, contours and pockets, plus exact residual-stock/CAD modelling. The first separate finishing operation for surface/trochoidal roughing is confirmed in the described user test; [tasks](../TASKS.en.md).
+Allowance/finishing extensions for facing, contours and pockets are prepared; user validation pending. Exact residual-stock/CAD modelling remains open. The first separate finishing operation for surface/trochoidal roughing is confirmed in the described user test; [tasks](../TASKS.en.md).
 
 ## Verification
 
@@ -51,4 +51,6 @@ The user positively reviewed visible improvements. Automated checks cover Z refe
 
 Adaptive: user reports move-limit failure; duplicate trochoids on return routes corrected and verified with a reproduced regression. Long adaptive previews use bounded 490000/500000-move limits; user confirms displayed paths after increasing stepdown. Small stepdowns can still exceed the budget; clearer preflight/error reporting remains open. No general toolpath or simulation approval.
 
-Project replacement and unsaved-change protection including native window close prepared; user validation and native Save dialog check pending. [Scope/tests](windows-projektwechsel-2026-12-05.en.md).
+Project replacement and unsaved-change protection including native window close reported working by the user on 2026-12-05. [Scope/tests](windows-projektwechsel-2026-12-05.en.md).
+
+Allowances and correct selected finishing source added for facing, outside/inside contours and pockets including islands; [scope/checks](windows-aufmass-schlichtquellen-2026-12-05.en.md). User validation of this follow-up update pending.

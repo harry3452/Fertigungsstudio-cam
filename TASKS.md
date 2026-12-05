@@ -44,4 +44,6 @@ Abnahme: generierte Testteile mit mehreren Inseln, Innenecken und Engstellen; We
 
 [Mitmachen](CONTRIBUTING.md) · [Aktueller Stand](docs/STATUS.md) · [Historische Planung](docs/archive/TASKS-before-cleanup-2026-12-02.de.md)
 
-- [ ] Projektwechsel/Speicherschutz testen: Neu, Modell-/Projektwechsel, Fensterkreuz, Speichern/Abbrechen im Windows-Dateidialog. Automatische Ablauf-/Schließtests bestanden; nativer Dateidialog manuell offen. [Nachweis](docs/windows-projektwechsel-2026-12-05.md).
+- [x] Projektwechsel/Speicherschutz am 05.12.2026 allgemein vom Benutzer als funktionierend bestätigt; automatisierte und manuelle Nachweise bleiben im [Detailbericht](docs/windows-projektwechsel-2026-12-05.md) getrennt.
+
+- [ ] Aufmaße und neue Schlichtquellen an eigenen Plan-/Kontur-/Taschenprojekten testen. Implementierung und automatische Kern-/Browserprüfungen fertig; [Umfang](docs/windows-aufmass-schlichtquellen-2026-12-05.md).

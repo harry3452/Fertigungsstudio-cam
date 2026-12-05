@@ -44,4 +44,6 @@ Acceptance: generated fixtures with multiple islands, internal corners and narro
 
 [Contribute](CONTRIBUTING.md) · [Current status](docs/STATUS.en.md) · [Historical plan](docs/archive/TASKS-before-cleanup-2026-12-02.en.md)
 
-- [ ] Validate project replacement/unsaved-change protection: New, model/project replacement, native window close, Save/Cancel in Windows Save dialog. Automated flow/close checks passed; native Save dialog manual check pending. [Evidence](docs/windows-projektwechsel-2026-12-05.en.md).
+- [x] Project replacement/unsaved-change protection reported working by the user on 2026-12-05; automated and manual evidence remain separated in the [detail report](docs/windows-projektwechsel-2026-12-05.en.md).
+
+- [ ] Validate allowances and new finishing sources on personal facing/contour/pocket projects. Implementation and automated core/browser checks complete; [scope](docs/windows-aufmass-schlichtquellen-2026-12-05.en.md).
