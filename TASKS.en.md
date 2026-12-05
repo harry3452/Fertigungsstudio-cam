@@ -17,6 +17,8 @@ As of 5 December 2026. Coordinate larger changes in the relevant issue first.
 
 ## Missing strategy: adaptive roughing
 
+User test Dec 5: paths visible with increased depth stepdown; selection excludes raised feature/pockets. Open: small stepdowns hit the move budget; improve preflight size estimate and specific error/recommendation. No general toolpath approval.
+
 Automatic raised-feature recognition (Dec 5): target height/face is sufficient; conservative full-model projection replaces manual island picking. Automated geometry/browser checks passed; user validation pending. Limits: [report](docs/windows-adaptiv-2026-12-05.en.md).
 
 First experimental open-stock prototype prepared on 5 December 2026; user validation pending. Closed adaptive pockets and 3D remain open. [Scope and checks](docs/windows-adaptiv-2026-12-05.en.md).

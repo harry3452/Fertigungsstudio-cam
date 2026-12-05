@@ -17,6 +17,8 @@ Stand: 05.12.2026. Vor größeren Änderungen bitte im passenden Issue abstimmen
 
 ## Fehlende Strategie: adaptives Schruppen
 
+Benutzertest 05.12.: Bahnen nach hoeherer Tiefenzustellung sichtbar, Auswahl spart Aufbau/Taschen aus. Offen: kleine Zustellungen erreichen Segmentbudget; Mengenabschaetzung und konkrete Fehlermeldung/Empfehlung verbessern. Keine pauschale Bahnfreigabe.
+
 Automatische Aufbau-Erkennung (05.12.): Zielhoehe/Zielflaeche genuegt; konservative Vollmodell-Projektion ersetzt manuelle Inselwahl. Automatisierte Geometrie- und Browsertests bestanden, Benutzertest offen. Grenzen siehe [Bericht](docs/windows-adaptiv-2026-12-05.md).
 
 Erster experimenteller Prototyp fuer offene Rohteilflaechen am 05.12.2026 vorbereitet; Benutzertest offen. Geschlossene adaptive Taschen und 3D bleiben offen. [Umfang und Nachweise](docs/windows-adaptiv-2026-12-05.md).
