@@ -6,18 +6,15 @@ Stand: 05.12.2026. Vor größeren Änderungen bitte im passenden Issue abstimmen
 
 ## Als Nächstes
 
-**Aufmaß und separate Schlichtbearbeitung** – vereinbart, noch nicht implementiert:
+**Separate Schlichtbearbeitung** – erste Version fuer Flaechen-/Wirbelschruppen vorbereitet, Benutzertest offen. Eigener verknuepfter Baumeintrag, kopierte Geometrie/Zielhoehe/Quellaufmasse und unabhaengige Werkzeug-/Schnittwerte. Boden und Waende getrennt; Quellenaenderung, Loeschung und falsche Reihenfolge werden abgefangen. [Umfang und Nachweise](docs/windows-schlichten-2026-12-05.md).
 
-- Seitliches und Bodenaufmaß in passenden Schruppstrategien.
-- Aus einer Schruppbearbeitung eine eigene Schlichtbearbeitung erstellen.
-- Geometrie und Zielhöhen übernehmen; Werkzeug, Vorschub und Zustellung separat einstellen.
-- Planfräsen: nur Flächenaufmaß. Bohren: nicht pauschal übernehmen.
+Offen: Adapter fuer Planen/Konturen/Taschen, exaktes Restmaterialmodell und allgemeine 3D-Freigaben.
 
 **Auswahlbedienung vereinheitlichen** – für den nächsten Arbeitstag vorgemerkt: Den großen Auswahl-/Hinweisbalken über der Modellansicht entfernen. Auswahlstatus, kurze Anleitung und Abbrechen ausschließlich in der offenen linken Einstellleiste anzeigen, auch bei Z-Kante sowie Kontur-/Flächenauswahl. Modellansicht und Leiste bleiben sichtbar. Noch nicht umgesetzt.
 
 ## Fehlende Strategie: adaptives Schruppen
 
-Normale Grundstrategie UND abschliessender Konturgang um Aufbauten vom Benutzer am 05.12.2026 erfolgreich bestaetigt. Seitliches/Bodenaufmass wird erhalten, separate Schlichtbearbeitung bleibt eigene offene Aufgabe.
+Normale Grundstrategie UND abschliessender Konturgang um Aufbauten vom Benutzer am 05.12.2026 erfolgreich bestaetigt. Seitliches/Bodenaufmass wird erhalten, separate Schlichtbearbeitung fuer diese Quellen ist zum Test vorbereitet.
 
 Praezisierung 05.12.: Normales Flaechenschruppen mit automatischer Aufbau-Erkennung und Konturgang bestaetigt; Wirbelfraesen separat vorbereitet. Normale Bahnen garantieren keinen konstanten Eingriff. [Aktueller Bericht](docs/windows-flaechenschruppen-2026-12-05.md).
 

@@ -89,3 +89,5 @@
 - [2026-12-05: Adaptiv-Schruppprototyp](../windows-adaptiv-2026-12-05.md)
 
 - [2026-12-05: Normales Flaechenschruppen und separates Wirbelfraesen](../windows-flaechenschruppen-2026-12-05.md)
+
+- [2026-12-05: Separate Schlichtbearbeitung](../windows-schlichten-2026-12-05.md)

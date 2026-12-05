@@ -6,18 +6,15 @@ As of 5 December 2026. Coordinate larger changes in the relevant issue first.
 
 ## Next
 
-**Stock allowances and separate finishing operations** – agreed, not implemented:
+**Separate finishing** – first version for surface/trochoidal roughing prepared, user validation pending. Independent linked tree entry, copied geometry/target/source allowances, independent tool/cutting values. Separate floor/walls; changed/deleted sources and invalid ordering are rejected. [Scope and checks](docs/windows-schlichten-2026-12-05.en.md).
 
-- Radial and axial stock to leave in applicable roughing strategies.
-- Create a separate finishing operation from a roughing operation.
-- Reuse geometry and target heights; independent tool, feed and stepover.
-- Facing: surface allowance only. Do not apply indiscriminately to drilling.
+Open: facing/contour/pocket adapters, exact residual-stock model and general 3D approval.
 
 **Unify selection controls** – recorded for the next work session: remove the large selection/help banner over the model viewport. Keep selection status, brief guidance and Cancel exclusively in the open left settings sidebar, including Z-edge and contour/face picking. Both model and sidebar remain visible. Not implemented yet.
 
 ## Missing strategy: adaptive roughing
 
-Basic conventional strategy AND final boundary circuits around features confirmed successful by the user on 5 December 2026. Radial/floor allowances are retained; separate finishing remains an independent open task.
+Basic conventional strategy AND final boundary circuits around features confirmed successful by the user on 5 December 2026. Radial/floor allowances are retained; separate finishing for these sources is prepared for testing.
 
 Clarification Dec 5: conventional surface roughing with automatic feature recognition and boundary circuits is confirmed; trochoidal milling is separately prepared. Conventional passes do not guarantee constant engagement. [Current report](docs/windows-flaechenschruppen-2026-12-05.en.md).
 

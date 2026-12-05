@@ -1,0 +1,15 @@
+CNC PathForge Studio - separate Schlichtbearbeitung
+
+Programm schliessen, ZIP vollstaendig entpacken und Update-starten.cmd ausfuehren.
+
+1. Flaechenschruppen oder Wirbelfraesen mit seitlichem/Bodenaufmass zuerst berechnen.
+2. Quelle markieren, Fraesen > Schlichten aus Schruppen. Geometrie, Zielhoehe und vorhandenes Aufmass werden uebernommen.
+3. Eigenes Werkzeug, Vorschub und Zustellung einstellen. Boden und Waende getrennt waehlbar. Restaufmasse standardmaessig null. Schlichtbahn berechnen.
+
+Eigener Eintrag im Baum, fuenf Reiter links, Quelle bleibt unveraendert. Nur Boden erhaelt seitliches Quellaufmass, nur Waende erhaelt Bodenaufmass. Nach Quellaenderung diese neu berechnen und Quelle neu uebernehmen; eigene Schlichtwerte bleiben erhalten. Schlichten muss nach der Quelle stehen. Nach neuem Laden eines Projekts die Quelle zuerst berechnen.
+
+Beispiel-Aufbauten.stl: Grundflaeche Z3, zwei Aufbauten. Zum Test in der Schruppquelle z.B. seitlich/Boden je0.2 mm stehen lassen, berechnen und daraus Schlichten erstellen.
+
+Erste Quellen: Flaechenschruppen/Wirbelfraesen. Planen/Konturen/Taschenadapter noch offen. Konservative Modellprojektion, noch kein exaktes Restmaterialmodell; Quelle muss tatsaechlich ausgefuehrt sein und Restbereiche sind zu pruefen. Keine allgemeine NC-/Kollisions-/Maschinenfreigabe.
+
+Automatische Kern-, Browser- und lokale Modelltests bestanden; Benutzertest OFFEN. Kleine Oberflaechenaktualisierung ohne neue native Abhaengigkeit, kein Vollinstaller.

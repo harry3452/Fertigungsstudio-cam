@@ -29,15 +29,17 @@ The user confirms conventional surface roughing and the final boundary circuits 
 
 ## Prepared for testing
 
+Separate finishing from surface/trochoidal roughing: linked source, independent tool/cutting values, separate floor/walls, inherited allowances and source-change invalidation. [Usage/limits/checks](windows-schlichten-2026-12-05.en.md). User validation pending.
+
 Pocket/island sidebar refinement and island-aware path generation are available as a small test update, not yet in release 0.3.2. [Scope and checks](windows-taschen-inseln-2026-12-03.en.md). User validation pending.
 
 DXF-to-solid integration is prepared as a complete local test update with portable CAD runtime, left sidebar and isolated draft preview. [Scope and checks](windows-dxf-3d-2026-12-04.en.md); installed-user validation pending.
 
 A first 2.5D adaptive/trochoidal open-stock prototype is prepared with raised features detected automatically from target height and the complete model, radial/floor allowances and cancellable worker calculation. [Scope and checks](windows-adaptiv-2026-12-05.en.md). Closed adaptive pockets/3D remain unavailable; user validation pending.
 
-## Agreed next step
+## Still open
 
-Stock to leave in applicable roughing strategies, separately radial and axial. Create a separate finishing operation that reuses geometry and target heights but has its own tool and cutting settings. Not implemented yet; [tasks](../TASKS.en.md).
+Finishing adapters for facing, contours and pockets, plus exact residual-stock/CAD modelling. The first separate finishing operation for surface/trochoidal roughing is now prepared for testing; [tasks](../TASKS.en.md).
 
 ## Verification
 

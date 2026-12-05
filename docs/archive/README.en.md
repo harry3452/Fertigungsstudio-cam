@@ -89,3 +89,5 @@
 - [2026-12-05: Adaptive roughing prototype](../windows-adaptiv-2026-12-05.en.md)
 
 - [2026-12-05: Conventional roughing and separate trochoidal milling](../windows-flaechenschruppen-2026-12-05.en.md)
+
+- [2026-12-05: Separate finishing operation](../windows-schlichten-2026-12-05.en.md)

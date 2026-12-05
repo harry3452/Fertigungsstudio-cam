@@ -29,6 +29,8 @@ Der Benutzer bestaetigt normales Flaechenschruppen und den abschliessenden Kontu
 
 ## Zum Test vorbereitet
 
+Separate Schlichtbearbeitung aus Flaechen-/Wirbelschruppen: verknuepfte Quelle, eigene Werkzeug-/Schnittwerte, Boden/Waende getrennt, Quellaufmasse und Aenderungssperre. [Bedienung/Grenzen/Pruefungen](windows-schlichten-2026-12-05.md). Benutzertest offen.
+
 Taschen-/Inselbedienung und inselgerechte Bahnberechnung als kleines Testupdate vorbereitet, noch nicht in Release 0.3.2. [Umfang und Nachweise](windows-taschen-inseln-2026-12-03.md). Benutzertest offen.
 
 DXF-zu-Volumen-Integration als vollstaendiges lokales Testupdate mit portabler CAD-Komponente, linker Leiste und getrennter Entwurfsvorschau vorbereitet. [Umfang und Nachweise](windows-dxf-3d-2026-12-04.md); Benutzertest offen.
@@ -37,9 +39,9 @@ Erster 2,5D-adaptiver/trochoidaler Prototyp fuer offene Rohteilflaechen mit auto
 
 Adaptiv: Benutzer meldet Segmentabbruch; doppelte Trochoiden auf Rueckwegen korrigiert und automatisiert reproduziert/geprueft. Begrenzte Erweiterung fuer lange Adaptiv-Vorschaubahnen (490000 erzeugt/500000 Anzeige), Benutzer bestaetigt angezeigte Bahnen nach Erhoehen der Tiefenzustellung. Kleine Zustellungen koennen weiter am Budget scheitern; bessere Mengenabschaetzung/Fehlermeldung offen. Keine allgemeine Bahn- oder Simulationsfreigabe.
 
-## Als Nächstes vereinbart
+## Weiter offen
 
-Aufmaß in passenden Schruppstrategien, seitlich und am Boden getrennt. Daraus eine eigene Schlichtbearbeitung mit übernommenen Geometrien und Zielhöhen sowie eigenen Werkzeug-/Schnittwerten erstellen. Noch nicht implementiert; [Aufgaben](../TASKS.md).
+Schlichtadapter fuer Planen, Konturen und Taschen sowie genaues Restmaterial-/CAD-Modell. Die erste separate Schlichtbearbeitung fuer Flaechen-/Wirbelschruppen ist jetzt zum Test vorbereitet; [Aufgaben](../TASKS.md).
 
 ## Prüfstand
 
