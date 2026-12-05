@@ -29,7 +29,7 @@ Pocket/island sidebar refinement and island-aware path generation are available 
 
 DXF-to-solid integration is prepared as a complete local test update with portable CAD runtime, left sidebar and isolated draft preview. [Scope and checks](windows-dxf-3d-2026-12-04.en.md); installed-user validation pending.
 
-A first 2.5D adaptive/trochoidal open-stock prototype is prepared with selected islands, radial/floor allowances and cancellable worker calculation. [Scope and checks](windows-adaptiv-2026-12-05.en.md). Closed adaptive pockets/3D remain unavailable; user validation pending.
+A first 2.5D adaptive/trochoidal open-stock prototype is prepared with raised features detected automatically from target height and the complete model, radial/floor allowances and cancellable worker calculation. [Scope and checks](windows-adaptiv-2026-12-05.en.md). Closed adaptive pockets/3D remain unavailable; user validation pending.
 
 ## Agreed next step
 

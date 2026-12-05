@@ -1,7 +1,9 @@
-Experimentelles Adaptiv-Schruppen fuer OFFENE rechteckige Rohteilflaechen. Alle vier Seiten muessen frei sein. Aufbauten werden einzeln als Inseln gewaehlt und ueber die gesamte Tiefe geschuetzt. Noch kein 3D-Adaptiv und keine geschlossene Tasche.
+CNC PathForge Studio - Adaptiv schruppen mit automatischer Aufbau-Erkennung
 
-Programm schliessen, ZIP ganz entpacken, Update-starten.cmd ausfuehren. Danach Fraesen > Adaptiv schruppen. Unter Geometrie alle Inselkanten am grossen Modell anklicken; unter Hoehen Zielflaeche waehlen oder eigene Ziel-Z-Hoehe ab Rohteilunterseite eingeben. Eingriff ae und seitliches Aufmass unter Bahnen; Bodenaufmass unter Hoehen. Beide Vorschuebe unter Werkzeug. Berechnung laeuft im Hintergrund und kann abgebrochen werden.
+Programm schliessen, ZIP vollstaendig entpacken und Update-starten.cmd ausfuehren. Danach Fraesen > Adaptiv schruppen. Unter Hoehen eine waagerechte Zielflaeche am Modell waehlen oder Ziel-Z ab Rohteilunterseite eingeben. Aufbauten werden automatisch erkannt und vor jeder Berechnung erneut geprueft. Keine manuelle Inselwahl noetig.
 
-Beispiel-Adaptiv.stl ist eine generierte Platte 60 x 40 x 8 mm mit Grundflaeche bei Z=3 und zwei Aufbauten. Als Bauteil laden, Schaftfraeser D8 waehlen, beide Aufbau-Oberkanten als Inseln und die Grundflaeche als Ziel waehlen. Keine persoenlichen Modelle enthalten.
+Beispiel-Adaptiv.stl liegt bei: 60 x 40 x 8 mm, Zielflaeche Z=3, zwei Aufbauten. D8-Schaftfraeser waehlen, Zielflaeche anklicken, Werkzeugbahn berechnen.
 
-Trochoiden, analytische Inselabstaende und Restmaterialmodell; kein umbenanntes Zickzack. Orbitraum ist breiter als der Werkzeugdurchmesser (bei D8 ca.14 mm plus Aufmass). Zu enge Bereiche bleiben als Restmaterial ausgewiesen. Noch keine optimierten Zykluszeiten, automatischen 3D-Inselhoehen, Schlichtbearbeitung oder allgemeine Maschinenfreigabe. Automatische Tests bestanden; Benutzertest offen. Kleines Oberflaechenupdate, kein Vollinstaller. Adaptive Berechnung benoetigt keine neue Python-Komponente. Vorbereitete DXF-Funktion braucht weiterhin ihr eigenes vollstaendiges Testpaket.
+Erste offene rechteckige Rohteilbearbeitung; alle vier Seiten muessen frei sein. Vollstaendige Modellgeometrie wird konservativ projiziert: Aufbauten bleiben etwas groesser geschuetzt, Innenbohrungen und Bereiche unter Ueberhaengen werden nicht ausgeraeumt. Sperrbereiche gelten ueber alle Tiefenlagen. Noch keine allgemeine 3D-Adaptivbearbeitung oder geschlossene Tasche. Engstellen koennen Restmaterial behalten. Kein Maschinenfreigabenachweis.
+
+Kleines Testupdate, kein Vollinstaller. Automatische Tests bestanden; Benutzertest offen. Keine neue native CAD-Komponente erforderlich.

@@ -17,6 +17,8 @@ Stand: 05.12.2026. Vor größeren Änderungen bitte im passenden Issue abstimmen
 
 ## Fehlende Strategie: adaptives Schruppen
 
+Automatische Aufbau-Erkennung (05.12.): Zielhoehe/Zielflaeche genuegt; konservative Vollmodell-Projektion ersetzt manuelle Inselwahl. Automatisierte Geometrie- und Browsertests bestanden, Benutzertest offen. Grenzen siehe [Bericht](docs/windows-adaptiv-2026-12-05.md).
+
 Erster experimenteller Prototyp fuer offene Rohteilflaechen am 05.12.2026 vorbereitet; Benutzertest offen. Geschlossene adaptive Taschen und 3D bleiben offen. [Umfang und Nachweise](docs/windows-adaptiv-2026-12-05.md).
 
 - Zuerst 2,5D-adaptives Ausraeumen um Aufbauten/Inseln auf einer Grundplatte, mit gleich hohen senkrechten Waenden. Sperrbereiche und Werkzeugradius beachten; fuer den Fraeser zu enge Durchgaenge erkennen.
