@@ -1,0 +1,7 @@
+Experimentelles Adaptiv-Schruppen fuer OFFENE rechteckige Rohteilflaechen. Alle vier Seiten muessen frei sein. Aufbauten werden einzeln als Inseln gewaehlt und ueber die gesamte Tiefe geschuetzt. Noch kein 3D-Adaptiv und keine geschlossene Tasche.
+
+Programm schliessen, ZIP ganz entpacken, Update-starten.cmd ausfuehren. Danach Fraesen > Adaptiv schruppen. Unter Geometrie alle Inselkanten am grossen Modell anklicken; unter Hoehen Zielflaeche waehlen oder eigene Ziel-Z-Hoehe ab Rohteilunterseite eingeben. Eingriff ae und seitliches Aufmass unter Bahnen; Bodenaufmass unter Hoehen. Beide Vorschuebe unter Werkzeug. Berechnung laeuft im Hintergrund und kann abgebrochen werden.
+
+Beispiel-Adaptiv.stl ist eine generierte Platte 60 x 40 x 8 mm mit Grundflaeche bei Z=3 und zwei Aufbauten. Als Bauteil laden, Schaftfraeser D8 waehlen, beide Aufbau-Oberkanten als Inseln und die Grundflaeche als Ziel waehlen. Keine persoenlichen Modelle enthalten.
+
+Trochoiden, analytische Inselabstaende und Restmaterialmodell; kein umbenanntes Zickzack. Orbitraum ist breiter als der Werkzeugdurchmesser (bei D8 ca.14 mm plus Aufmass). Zu enge Bereiche bleiben als Restmaterial ausgewiesen. Noch keine optimierten Zykluszeiten, automatischen 3D-Inselhoehen, Schlichtbearbeitung oder allgemeine Maschinenfreigabe. Automatische Tests bestanden; Benutzertest offen. Kleines Oberflaechenupdate, kein Vollinstaller. Adaptive Berechnung benoetigt keine neue Python-Komponente. Vorbereitete DXF-Funktion braucht weiterhin ihr eigenes vollstaendiges Testpaket.

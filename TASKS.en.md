@@ -17,7 +17,7 @@ As of 5 December 2026. Coordinate larger changes in the relevant issue first.
 
 ## Missing strategy: adaptive roughing
 
-Recorded by the user on 5 December 2026; planned, not implemented.
+First experimental open-stock prototype prepared on 5 December 2026; user validation pending. Closed adaptive pockets and 3D remain open. [Scope and checks](docs/windows-adaptiv-2026-12-05.en.md).
 
 - First: 2.5D adaptive clearing around raised features/islands on a base plate, with constant-height vertical walls. Keep protected regions and tool-radius clearance; detect passages too narrow for the cutter.
 - Plan passes for a specified maximum radial engagement with rounded linking moves; existing raster/contour paths alone are not adaptive clearing. Add radial/axial allowances for separate finishing.

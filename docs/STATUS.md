@@ -29,6 +29,8 @@ Taschen-/Inselbedienung und inselgerechte Bahnberechnung als kleines Testupdate 
 
 DXF-zu-Volumen-Integration als vollstaendiges lokales Testupdate mit portabler CAD-Komponente, linker Leiste und getrennter Entwurfsvorschau vorbereitet. [Umfang und Nachweise](windows-dxf-3d-2026-12-04.md); Benutzertest offen.
 
+Erster 2,5D-adaptiver/trochoidaler Prototyp fuer offene Rohteilflaechen mit gewaehlten Inseln, seitlichem/Bodenaufmass und abbrechbarer Worker-Berechnung vorbereitet. [Umfang und Nachweise](windows-adaptiv-2026-12-05.md). Geschlossene adaptive Taschen/3D noch nicht verfuegbar, Benutzertest offen.
+
 ## Als Nächstes vereinbart
 
 Aufmaß in passenden Schruppstrategien, seitlich und am Boden getrennt. Daraus eine eigene Schlichtbearbeitung mit übernommenen Geometrien und Zielhöhen sowie eigenen Werkzeug-/Schnittwerten erstellen. Noch nicht implementiert; [Aufgaben](../TASKS.md).

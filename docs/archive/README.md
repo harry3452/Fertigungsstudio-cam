@@ -85,3 +85,5 @@
 - [2026-12-04: Simulation bewegen](../windows-simulation-navigation-2026-12-04.md)
 
 - [2026-12-04: DXF-zu-Volumen-Integration](../windows-dxf-3d-2026-12-04.md)
+
+- [2026-12-05: Adaptiv-Schruppprototyp](../windows-adaptiv-2026-12-05.md)
