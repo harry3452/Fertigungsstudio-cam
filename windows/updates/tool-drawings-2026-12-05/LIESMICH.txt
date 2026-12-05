@@ -1,0 +1,9 @@
+CNC PathForge Studio - Technische Werkzeugzeichnungen / Testupdate 05.12.2026
+
+Programm beenden. ZIP komplett entpacken, Update-starten.cmd ausfuehren, neu starten. Prueft14 bekannte Ausgangsstaende und sichert das Original. Keine automatische Installation.
+
+Werkzeugliste/Editor: technische Prinzipskizzen auf weissem Zeichenblatt mit grauem Werkzeugkoerper, gelben Schneidplatten, Konturen, Mittellinien und Masspfeilen. Drehwerkzeuge: Seiten-/Draufsicht und Schaftquerschnitt, L/b/h bzw. Schaftdurchmesser, Eckenradius und Einstellwinkel. CCMT/CNMG80-, DCMT55-, VBMT35-Rauten und TNMG-Dreiecke werden unterschieden. Bohrer/Fraeser: Seiten-/Stirnansicht, Laengen, Durchmesser und typabhaengige Hinweise. Kleine Listenbilder zeigen die jeweilige Hauptansicht ohne Masslinien.
+
+Massangaben folgen den Eingabefeldern. Gezeichnete Halterkoepfe, Plattensitze und Nutdetails sind Prinzipskizzen, nicht massstaebliches Hersteller-CAD. Fehlende Angaben werden nicht als bekannte Masse ausgegeben. Keine Erweiterung der CAM-/Kollisionsgeometrie. Werkzeugdaten und Bibliotheken bleiben erhalten.
+
+DE/EN; vorherige Katalog-/Kategorie-/Rechner-/Mach4-Testaenderungen enthalten.24 JavaScript-Suiten, Browser mit Live-Massen/Plattenwechsel/Uebersetzung und Sichtpruefung bestanden; Benutzertest neuer Zeichnungen offen. main/Installer0.3.4 unveraendert.

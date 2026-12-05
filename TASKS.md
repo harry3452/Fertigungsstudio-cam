@@ -69,3 +69,5 @@ Direkte Schlichtverbindungen vom Benutzer bestätigt. NC-Endfahrt XY0 vorbereite
 294 editierbare Standardwerkzeuge (117 Bohrer, 135 Fräser, 42 Drehwerkzeuge), schematische Grafiken und bidirektionaler Schnittwertrechner vorbereitet. Bestehende Bibliotheken bleiben erhalten. Startwerte prüfen; Benutzertest offen. [Details](docs/windows-standard-tools-2026-12-05.md).
 
 Werkzeuglisten vom Benutzer als vorhanden gemeldet. Unterkategorien mit Stückzahlen, Typfilter und passenden neuen Werkzeugen vorbereitet; DE/EN, eigene Daten unverändert. Kategorien-Benutzertest offen. [Details](docs/windows-tool-categories-2026-12-05.md).
+
+Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnungen mit Ansichten, Maßen und typabhängigen Schneidplatten. Automatisiert und visuell geprüft; neuer Benutzertest offen. [Details](docs/windows-tool-drawings-2026-12-05.md).

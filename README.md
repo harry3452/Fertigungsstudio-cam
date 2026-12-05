@@ -20,7 +20,7 @@ Rohteil und Nullpunkt direkt am Modell einstellen, Werkzeuge verwalten, Planen/K
 
 **Entwicklungsvorschau:** Bekannte Grenzen bestehen; keine Freigabe für reale CNC-Bearbeitung. Version 0.3.4 enthält den aktuellen Entwicklungsstand; bestätigte Funktionen und offene Benutzertests stehen getrennt im Status. [Stand und Grenzen](docs/STATUS.md).
 
-Auf dev/mach4-post-20261205 ist ein erster [Mach4-Testpost für Fräsen, Bohren und Setups mit einem Werkzeug](docs/windows-mach4-strategies-2026-12-05.md) vorbereitet. Zusätzlich sind [kategorisierte Standardwerkzeuge und Schnittwertrechner](docs/windows-tool-categories-2026-12-05.md) zum Test vorbereitet. Noch nicht im obigen Installer 0.3.4; Anwender- und Maschinenprüfung offen.
+Auf dev/mach4-post-20261205 ist ein erster [Mach4-Testpost für Fräsen, Bohren und Setups mit einem Werkzeug](docs/windows-mach4-strategies-2026-12-05.md) vorbereitet. Zusätzlich sind [kategorisierte Standardwerkzeuge](docs/windows-tool-categories-2026-12-05.md) mit [technischen Zeichnungen](docs/windows-tool-drawings-2026-12-05.md) und Schnittwertrechner zum Test vorbereitet. Noch nicht im obigen Installer 0.3.4; Anwender- und Maschinenprüfung offen.
 
 Schlichten mit voller Wandtiefe und Federschnitt; NC-Endfahrt nach Z-Rückzug zu Werkstück-XY0. [Teststand](docs/windows-mach4-final-xy0-2026-12-05.md).
 

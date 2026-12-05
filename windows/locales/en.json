@@ -1206,5 +1206,12 @@
   "toolCategory.turn-thread": "Thread turning tools",
   "toolCategory.boring": "Boring bars",
   "toolCategory.other": "Other tools",
-  "toolCategory.all": "All tools"
+  "toolCategory.all": "All tools",
+  "toolDrawing.side": "Side view",
+  "toolDrawing.top": "Top view",
+  "toolDrawing.section": "Section",
+  "toolDrawing.end": "End view",
+  "toolDrawing.note": "Principle drawing · not to scale",
+  "toolDrawing.aria": "{type} · technical principle drawing",
+  "toolDrawing.missing": "Insert not specified"
 }

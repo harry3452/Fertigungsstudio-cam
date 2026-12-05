@@ -1,18 +1,84 @@
-﻿/* Original schematic SVGs generated from editable nominal geometry. */
-(function(root){'use strict';const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=(x,f)=>Number.isFinite(Number(x))&&Number(x)>0?Number(x):f;
-function svg(t,small=false){const type=t.type||'',turn=t.category==='turn',d=num(t.diameter,8),shaft=num(t.shaftDiameter,d),length=num(t.totalLength,60),cut=num(t.cutLength,20),scale=Math.min(110/length,70/Math.max(d,shaft)),w=d*scale,sw=shaft*scale,h=Math.min(85,cut*scale),top=18,bottom=125,cutTop=bottom-h,fill='#45b997',body='#94aab6',stroke='#38586a';let shapes='';
-if(turn){const shank=num(t.shankSize,16),bar=type==='Bohrstange'||type==='Innendrehmeißel',th=bar?18:Math.min(35,shank*1.3);shapes='<rect x="22" y="'+(70-th/2)+'" width="145" height="'+th+'" rx="'+(bar?8:1)+'" fill="'+body+'" stroke="'+stroke+'"/>';if(type==='Stechmeißel')shapes+='<path d="M167 55h30v20h-30z" fill="'+body+'" stroke="'+stroke+'"/><path d="M186 46h14v18h-14z" fill="#dbb762" stroke="'+stroke+'"/>';else if(type==='Gewindedrehmeißel')shapes+='<path d="M163 77l42-35 22 35z" fill="#dbb762" stroke="'+stroke+'"/>';else shapes+='<path d="M156 73l40-32 31 30-42 29z" fill="#dbb762" stroke="'+stroke+'"/><circle cx="190" cy="69" r="5" fill="'+stroke+'"/>';}
-else{shapes='<rect x="'+(120-sw/2)+'" y="'+top+'" width="'+sw+'" height="'+Math.max(4,cutTop-top)+'" rx="3" fill="'+body+'" stroke="'+stroke+'"/>';let path;
-if(type==='Bohrer'){const tip=Math.min(h*.4,w/(2*Math.tan(num(t.pointAngle,118)*Math.PI/360)));path='M'+(120-w/2)+' '+cutTop+'H'+(120+w/2)+'V'+(bottom-tip)+'L120 '+bottom+'L'+(120-w/2)+' '+(bottom-tip)+'Z';}
-else if(type==='Kugelfräser')path='M'+(120-w/2)+' '+cutTop+'H'+(120+w/2)+'V'+(bottom-w/2)+'A'+(w/2)+' '+(w/2)+' 0 0 1 '+(120-w/2)+' '+(bottom-w/2)+'Z';
-else if(type==='Fasenfräser')path='M'+(120-w/2)+' '+cutTop+'H'+(120+w/2)+'L120 '+bottom+'Z';
-else if(type==='Kegelfräser')path='M'+(120-w*.65)+' '+cutTop+'H'+(120+w*.65)+'L'+(120+w*.3)+' '+bottom+'H'+(120-w*.3)+'Z';
-else if(type==='Planfräser')path='M'+(120-w/2)+' '+Math.max(cutTop,bottom-18)+'H'+(120+w/2)+'V'+bottom+'H'+(120-w/2)+'Z';
-else path=null;
-shapes+=path?'<path d="'+path+'" fill="'+fill+'" stroke="'+stroke+'"/>':'<rect x="'+(120-w/2)+'" y="'+cutTop+'" width="'+w+'" height="'+h+'" rx="'+(type==='Torusfräser'?Math.min(w/3,num(t.radius,.5)*scale):2)+'" fill="'+fill+'" stroke="'+stroke+'"/>';
-const thread=/Gewinde/.test(type);for(let i=0;i<(thread?8:3);i++){const y=cutTop+4+(h-10)*i/(thread?8:3);shapes+='<path d="M'+(120-w*.42)+' '+Math.min(bottom-4,y+(thread?2:Math.min(15,h/3)))+'L'+(120+w*.42)+' '+y+'" stroke="'+stroke+'" fill="none" opacity=".8"/>';}
-if(type==='Planfräser')for(let i=0;i<3;i++)shapes+='<rect x="'+(120-w/2+i*w/3)+'" y="'+(bottom-6)+'" width="'+(w/5)+'" height="7" fill="#dbb762" stroke="'+stroke+'"/>';
+﻿/* Technical catalogue-style SVG illustrations from editable nominal tool data.
+   Holder heads/insert seats are principle geometry, not manufacturer CAD. */
+(function(root){'use strict';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=(v,f)=>Number.isFinite(Number(v))&&Number(v)>0?Number(v):f,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fmt=v=>v!==undefined&&v!==null&&v!==''&&Number.isFinite(Number(v))&&Number(v)>=0?String(Math.round(Number(v)*1000)/1000):'—';
+const P=(x,y)=>Math.round(x*100)/100+','+Math.round(y*100)/100;
+const line=(x1,y1,x2,y2,cls='cpf-td-outline')=>'<line class="'+cls+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>';
+const text=(x,y,s,cls='cpf-td-label',anchor='middle')=>'<text class="'+cls+'" x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+esc(s)+'</text>';
+const path=(d,cls='cpf-td-body')=>'<path class="'+cls+'" d="'+d+'"/>';
+const rect=(x,y,w,h,cls='cpf-td-body',rx=0)=>'<rect class="'+cls+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'"/>';
+const circle=(x,y,r,cls='cpf-td-body')=>'<circle class="'+cls+'" cx="'+x+'" cy="'+y+'" r="'+r+'"/>';
+function dimH(a,b,y,edge,label){return line(a,edge,a,y+7,'cpf-td-dim')+line(b,edge,b,y+7,'cpf-td-dim')+line(a,y,b,y,'cpf-td-dim')+path('M'+P(a+7,y-3)+'L'+P(a,y)+'L'+P(a+7,y+3)+'M'+P(b-7,y-3)+'L'+P(b,y)+'L'+P(b-7,y+3),'cpf-td-dim')+text((a+b)/2,y-8,label);}
+function dimV(a,b,x,edge,label){return line(edge,a,x+7,a,'cpf-td-dim')+line(edge,b,x+7,b,'cpf-td-dim')+line(x,a,x,b,'cpf-td-dim')+path('M'+P(x-3,a+7)+'L'+P(x,a)+'L'+P(x+3,a+7)+'M'+P(x-3,b-7)+'L'+P(x,b)+'L'+P(x+3,b-7),'cpf-td-dim')+(x<edge?'<text class="cpf-td-label" transform="translate('+(x-10)+' '+((a+b)/2)+') rotate(-90)" text-anchor="middle">'+esc(label)+'</text>':text(x+10,(a+b)/2+5,label,'cpf-td-label','start'));}
+function screw(x,y,r=7){let s=circle(x,y,r,'cpf-td-screw');const pts=Array.from({length:6},(_,i)=>{const a=i*Math.PI/3;return P(x+Math.cos(a)*r*.48,y+Math.sin(a)*r*.48)});return s+'<polygon class="cpf-td-socket" points="'+pts.join(' ')+'"/>';}
+function insertShape(code){const first=String(code||'').trim().toUpperCase()[0];if(['C','D','V','T','S','R','W'].includes(first))return first;return null;}
+function insert(code,x,y,size,kind='normal'){
+ const shape=kind==='thread'?'thread':kind==='parting'?'parting':insertShape(code);let s='';
+ if(['C','D','V'].includes(shape)){const angle={C:80,D:55,V:35}[shape],b=size*Math.tan(angle*Math.PI/360);s='<polygon class="cpf-td-insert" points="'+[P(x-size,y),P(x,y-b),P(x+size,y),P(x,y+b)].join(' ')+'"/>';}
+ else if(shape==='T'||shape==='thread')s='<polygon class="cpf-td-insert" points="'+[P(x-size,y),P(x+size/2,y-size*Math.sqrt(3)/2),P(x+size/2,y+size*Math.sqrt(3)/2)].join(' ')+'"/>';
+ else if(shape==='S')s=rect(x-size*.7,y-size*.7,size*1.4,size*1.4,'cpf-td-insert',2);
+ else if(shape==='R')s=circle(x,y,size*.8,'cpf-td-insert');
+ else if(shape==='W'){const pts=Array.from({length:6},(_,i)=>{const a=Math.PI+i*Math.PI/3,r=i%2?size*.72:size;return P(x+Math.cos(a)*r,y+Math.sin(a)*r)});s='<polygon class="cpf-td-insert" points="'+pts.join(' ')+'"/>';}
+ else if(shape==='parting')s=rect(x-size*.3,y-size,size*.6,size*2,'cpf-td-insert',2);
+ else s=path('M'+P(x-size,y)+'L'+P(x+size*.7,y-size*.6)+'L'+P(x+size*.7,y+size*.6)+'Z','cpf-td-insert');
+ return '<g data-insert-shape="'+(shape||'unspecified')+'">'+s+(kind==='parting'?'':screw(x,y,size*.18))+'</g>';
 }
-return '<svg viewBox="0 0 240 150" role="img" aria-label="'+esc(type+' · schematisch')+'"'+(small?' width="64" height="46"':' style="width:100%;max-height:190px"')+'>'+shapes+(small?'':'<text x="120" y="145" text-anchor="middle" fill="currentColor" font-size="10">'+'<tspan>'+esc(type)+'</tspan> · '+(turn?esc(t.insert||'Schneidplatte'):('Ø '+d+' / L '+length+' mm'))+'</text>')+'</svg>';}
-root.CPFStandardToolSketch={svg};if(typeof module==='object'&&module.exports)module.exports={svg};
+function turning(t,small){const bar=['Innendrehmeißel','Bohrstange'].includes(t.type),part=t.type==='Stechmeißel',thread=t.type==='Gewindedrehmeißel',L=n(t.totalLength,125),b=n(bar?t.shaftDiameter:t.shankSize,bar?n(t.diameter,16):16),x0=65,x1=580,w=x1-x0,th=clamp(b/L*w,32,78),cy=196,half=th/2,neck=x0+110,insertX=x0+(part?20:35),headTop=cy-half-7;let s='';
+ if(!small)s+=text(46,27,'Seitenansicht','cpf-td-view','start');
+ // Side elevation: distinct raised head, insert seat, shank and a front cutting edge.
+ const sideY=75,sh=bar?th*.75:th*.85;
+ s+=path('M'+P(x0+8,sideY-sh/2-5)+'H'+(neck-25)+'L'+P(neck,sideY-sh/2)+'H'+x1+'V'+(sideY+sh/2)+'H'+(x0+8)+'Z');
+ s+=line(neck,sideY-sh/2,neck,sideY+sh/2)+rect(x0+10,sideY-sh/2-11,part?15:55,9,'cpf-td-insert');
+ s+=line(x0,sideY,x1+12,sideY,'cpf-td-center');
+ if(!small)s+=dimV(sideY-sh/2,sideY+sh/2,622,x1,(bar?'Ød = ':'h = ')+fmt(bar?t.shaftDiameter:t.shankSize));
+ if(!small)s+=text(46,149,'Draufsicht','cpf-td-view','start');
+ // Plan view: shaped nose and seat instead of a generic square stuck to a bar.
+ if(bar)s+=path('M'+P(x0+8,cy-8)+'L'+P(x0+76,cy-half-5)+'L'+P(neck,cy-half)+'H'+x1+'V'+(cy+half)+'H'+(neck-10)+'L'+P(x0+8,cy+half+8)+'Z');
+ else if(part)s+=path('M'+P(x0+10,cy-half-17)+'H'+(neck-30)+'L'+P(neck,cy-half)+'H'+x1+'V'+(cy+half)+'H'+(neck-15)+'L'+P(x0+10,cy+half-5)+'Z');
+ else s+=path('M'+P(x0+5,cy-3)+'L'+P(neck-20,headTop)+'H'+x1+'V'+(cy+half)+'H'+(neck-15)+'L'+P(x0+5,cy+18)+'Z');
+ s+=line(neck,cy-half,neck,cy+half)+line(x0-10,cy,x1+14,cy,'cpf-td-center');
+ s+=path('M'+P(x0+12,cy-3)+'L'+P(neck-35,cy-half+7)+'L'+P(neck-15,cy+half-7)+'L'+P(x0+20,cy+16)+'Z','cpf-td-seat');
+ s+=insert(t.insert,insertX,cy,part?20:34,part?'parting':thread?'thread':'normal');
+ if(!part)s+=path('M'+P(insertX+12,cy-5)+'Q'+P(insertX+55,cy-22)+' '+P(insertX+62,cy-5)+'L'+P(insertX+50,cy+7)+'Z','cpf-td-clamp')+screw(insertX+47,cy-3,5);
+ if(bar)s+=line(neck,cy-half*.55,x1,cy-half*.55,'cpf-td-hidden')+line(neck,cy+half*.55,x1,cy+half*.55,'cpf-td-hidden');
+ if(!small){s+=dimH(x0+5,x1,292,cy+half+12,'L = '+fmt(t.totalLength)+' mm');s+=dimV(cy-half,cy+half,622,x1,(bar?'Ød = ':'b = ')+fmt(bar?t.shaftDiameter:t.shankSize));
+ s+=path('M'+P(insertX-20,cy+13)+'L'+P(insertX-34,cy+53)+'H'+(insertX+60),'cpf-td-dim')+text(insertX+66,cy+58,'rε = '+fmt(t.radius),'cpf-td-label','start');
+ s+=text(45,340,t.insert||'Schneidplatte nicht angegeben','cpf-td-title','start')+text(45,364,'κr = '+fmt(t.turnAngle)+'°','cpf-td-label','start');
+ // Square/round shank cross section is separate and readable.
+ s+=text(692,274,'Schnitt','cpf-td-view');s+=bar?circle(692,325,half,'cpf-td-body'):rect(692-half,325-half,th,th,'cpf-td-body');
+ for(let k=-2;k<5;k++)if(bar){/* Circular section is intentionally not hatched outside its boundary. */}else{const off=k*12;if(off>=0&&off<th)s+=line(692-half+off,325+half,692+half,325+half-(th-off),'cpf-td-hatch');}
+ s+=line(692-half-6,325,692+half+6,325,'cpf-td-center')+line(692,325-half-6,692,325+half+6,'cpf-td-center');}
+ return s;
+}
+function rotating(t,small){const d=n(t.diameter,10),ds=n(t.shaftDiameter,d),L=n(t.totalLength,75),lc=n(t.cutLength,25),x0=65,x1=580,cy=112,scale=(x1-x0)/L,cutW=clamp(lc*scale,35,345),cw=clamp(d*scale,16,104),sw=clamp(ds*scale,16,104),end=x0+cutW,thread=/Gewinde/.test(t.type),drill=t.type==='Bohrer',face=t.type==='Planfräser';let s='';
+ if(!small)s+=text(45,27,'Seitenansicht','cpf-td-view','start');
+ s+=rect(end,cy-sw/2,x1-end,sw,'cpf-td-body')+line(end+12,cy-sw/2,end+12,cy+sw/2,'cpf-td-seam');
+ let outline;
+ if(drill){const tip=clamp(cw/(2*Math.tan(n(t.pointAngle,118)*Math.PI/360)),5,cutW*.5);outline='M'+P(x0,cy)+'L'+P(x0+tip,cy-cw/2)+'H'+end+'V'+(cy+cw/2)+'H'+(x0+tip)+'Z';}
+ else if(t.type==='Kugelfräser')outline='M'+P(end,cy-cw/2)+'H'+(x0+cw/2)+'A'+P(cw/2,cw/2)+' 0 0 0 '+P(x0+cw/2,cy+cw/2)+'H'+end+'Z';
+ else if(t.type==='Fasenfräser')outline='M'+P(x0,cy)+'L'+P(end,cy-cw/2)+'V'+(cy+cw/2)+'Z';
+ else if(t.type==='Kegelfräser'){const minW=clamp(cw-2*cutW*Math.tan(n(t.coneAngle,3)*Math.PI/180),cw*.2,cw);outline='M'+P(x0,cy-minW/2)+'L'+P(end,cy-cw/2)+'V'+(cy+cw/2)+'L'+P(x0,cy+minW/2)+'Z';}
+ else if(t.type==='Torusfräser'){const r=clamp(n(t.radius,.5)*scale,2,Math.min(cw/2,cutW/2));outline='M'+P(end,cy-cw/2)+'H'+(x0+r)+'Q'+P(x0,cy-cw/2)+' '+P(x0,cy-cw/2+r)+'V'+(cy+cw/2-r)+'Q'+P(x0,cy+cw/2)+' '+P(x0+r,cy+cw/2)+'H'+end+'Z';}
+ else outline='M'+P(x0,cy-cw/2)+'H'+end+'V'+(cy+cw/2)+'H'+x0+'Z';
+ s+=path(outline,'cpf-td-cutting');
+ if(!['Fasenfräser','Kegelfräser'].includes(t.type)){
+ const start=x0+(drill?Math.min(cw*.6,cutW*.4):t.type==='Kugelfräser'?cw/2:5),usable=Math.max(10,end-start);
+ for(let k=0;k<3;k++){const a=cy-cw/2+cw*(k+.6)/3,b=cy-cw/2+cw*(k+.1)/3;s+=path('M'+P(start,a)+'C'+P(start+usable*.3,a+cw*.1)+' '+P(start+usable*.65,b-cw*.1)+' '+P(end-2,b),'cpf-td-flute');}
+ }
+ if(thread)for(let x=x0+8;x<end-3;x+=10)s+=path('M'+P(x,cy-cw/2)+'l5 5 -5 5v'+Math.max(1,cw-20)+'l5 5 -5 5','cpf-td-thread');
+ if(t.catalogShape==='roughing')for(let x=x0+8;x<end-5;x+=12)s+=line(x,cy-cw/2,x+3,cy-cw/2+5,'cpf-td-flute')+line(x,cy+cw/2,x+3,cy+cw/2-5,'cpf-td-flute');
+ if(face)for(let i=0;i<3;i++)s+=rect(x0-3,cy-cw/2+7+i*(cw-12)/3,12,Math.max(5,cw/5),'cpf-td-insert',1);
+ s+=line(x0-12,cy,x1+12,cy,'cpf-td-center');
+ if(!small){s+=dimH(x0,x1,231,cy+Math.max(sw,cw)/2+6,'L = '+fmt(t.totalLength)+' mm')+dimH(x0,end,191,cy+cw/2+3,'lc = '+fmt(t.cutLength));s+=dimV(cy-sw/2,cy+sw/2,613,x1,'Øds = '+fmt(t.shaftDiameter))+dimV(cy-cw/2,cy+cw/2,35,x0,'ØD = '+fmt(t.diameter));
+ s+=text(692,269,'Stirnansicht','cpf-td-view');s+=circle(692,325,cw/2,'cpf-td-cutting');const z=clamp(Math.round(n(t.teeth,2)),1,12);for(let i=0;i<z;i++){const a=2*Math.PI*i/z;s+=path('M'+P(692+Math.cos(a)*cw*.13,325+Math.sin(a)*cw*.13)+'Q'+P(692+Math.cos(a+.6)*cw*.35,325+Math.sin(a+.6)*cw*.35)+' '+P(692+Math.cos(a)*cw*.48,325+Math.sin(a)*cw*.48),'cpf-td-flute');}s+=circle(692,325,3,'cpf-td-socket');
+ const extra=drill?'σ = '+fmt(t.pointAngle)+'°':thread?'P = '+fmt(t.threadPitch)+' mm':t.type==='Torusfräser'||t.type==='Kugelfräser'?'R = '+fmt(t.radius)+' mm':t.type==='Kegelfräser'||t.type==='Fasenfräser'?'α = '+fmt(t.coneAngle)+'°':'z = '+fmt(t.teeth);s+=text(45,288,extra,'cpf-td-label','start');s+=text(45,322,'ØD / Øds · lc / L','cpf-td-title','start');}
+ return s;
+}
+function svg(t,small=false){t=t||{};const turn=t.category==='turn',type=t.type||'',styles='<style>.cpf-td-paper{fill:#fff;stroke:none}.cpf-td-body{fill:#dedede;stroke:#444;stroke-width:1.35}.cpf-td-cutting{fill:#c5cbd0;stroke:#3f474d;stroke-width:1.4}.cpf-td-insert{fill:#fbd12e;stroke:#464339;stroke-width:1.3;stroke-linejoin:round}.cpf-td-outline{fill:none;stroke:#444;stroke-width:1.2}.cpf-td-seat{fill:#b8b8b8;stroke:#555;stroke-width:1}.cpf-td-clamp{fill:#b6bcc0;stroke:#3f474d;stroke-width:1.1}.cpf-td-screw{fill:#e2d17e;stroke:#48473f;stroke-width:1.2}.cpf-td-socket{fill:#52565a;stroke:none}.cpf-td-dim{stroke:#64696d;stroke-width:.8;fill:none}.cpf-td-center{stroke:#8b9298;stroke-width:.7;stroke-dasharray:12 3 2 3;fill:none}.cpf-td-hidden{stroke:#8b9298;stroke-width:.7;stroke-dasharray:5 4}.cpf-td-flute{stroke:#515c64;stroke-width:1.1;fill:none}.cpf-td-thread{stroke:#626c74;stroke-width:.9;fill:none}.cpf-td-seam{stroke:#84898d;stroke-width:.8}.cpf-td-hatch{stroke:#999;stroke-width:.7}.cpf-td-label{fill:#454b50;font:14px Arial,sans-serif}.cpf-td-view{fill:#6c747a;font:13px Arial,sans-serif;letter-spacing:.5px}.cpf-td-title{fill:#31383d;font:600 16px Arial,sans-serif}.cpf-td-note{fill:#757d83;font:12px Arial,sans-serif}</style>';
+ const content=turn?turning(t,small):rotating(t,small),view=small?(turn?'45 143 560 105':'45 48 560 135'):'0 0 760 430';
+ return '<svg xmlns="http://www.w3.org/2000/svg" data-cpf-tool-drawing="technical-v2" role="img" viewBox="'+view+'" aria-label="'+esc(type+' · technische Prinzipskizze')+'"'+(small?' width="100" height="44"':' style="width:100%;height:auto;max-height:430px"')+'>'+styles+rect(0,0,760,430,'cpf-td-paper')+content+(small?'':line(35,384,725,384,'cpf-td-dim')+'<text x="45" y="405" class="cpf-td-title"><tspan>'+esc(type)+'</tspan></text>'+text(725,405,'Prinzipskizze · nicht maßstäblich','cpf-td-note','end'))+'</svg>';
+}
+root.CPFStandardToolSketch={svg,insertShape};if(typeof module==='object'&&module.exports)module.exports={svg,insertShape};
 })(globalThis);

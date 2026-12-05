@@ -1206,5 +1206,12 @@
   "toolCategory.turn-thread": "Gewindedrehmeißel",
   "toolCategory.boring": "Bohrstangen",
   "toolCategory.other": "Sonstige Werkzeuge",
-  "toolCategory.all": "Alle Werkzeuge"
+  "toolCategory.all": "Alle Werkzeuge",
+  "toolDrawing.side": "Seitenansicht",
+  "toolDrawing.top": "Draufsicht",
+  "toolDrawing.section": "Schnitt",
+  "toolDrawing.end": "Stirnansicht",
+  "toolDrawing.note": "Prinzipskizze · nicht maßstäblich",
+  "toolDrawing.aria": "{type} · technische Prinzipskizze",
+  "toolDrawing.missing": "Schneidplatte nicht angegeben"
 }

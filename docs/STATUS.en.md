@@ -76,3 +76,5 @@ Direct finishing links confirmed by user. NC final XY0 return prepared: Z cleara
 294 editable standard tools (117 drills, 135 milling cutters, 42 turning tools), schematic drawings and a bidirectional cutting-data calculator prepared. Existing libraries preserved. Check starting values; user testing pending. [Details](windows-standard-tools-2026-12-05.en.md).
 
 User reports tool lists present. Counted subcategories, type filters and matching new-tool defaults prepared; DE/EN, existing data unchanged. Category user testing pending. [Details](windows-tool-categories-2026-12-05.en.md).
+
+Tool illustrations revised after user feedback: technical principle views, dimensions and type-specific inserts. Automated and visual checks passed; new user test pending. [Details](windows-tool-drawings-2026-12-05.en.md).
