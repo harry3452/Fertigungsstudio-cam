@@ -961,5 +961,10 @@
   "stock.finishing.32": "Schnittvorschub: ungültiger Wert.",
   "stock.finishing.33": "Eintauchvorschub: ungültiger Wert.",
   "stock.finishing.sourceType": "Quellstrategie: {strategy}",
-  "stock.finishing.sourceTypeLabel": "Quellstrategie:"
+  "stock.finishing.sourceTypeLabel": "Quellstrategie:",
+  "views.button.0": "Links",
+  "views.button.1": "Rechts",
+  "views.button.2": "Vorne",
+  "views.button.3": "Hinten",
+  "views.button.4": "Ansicht wählen"
 }

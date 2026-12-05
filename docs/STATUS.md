@@ -54,3 +54,5 @@ Die sichtbaren Verbesserungen wurden positiv vom Anwender bewertet. Automatisier
 Projektwechsel/Speicherschutz einschließlich Fensterkreuz vom Benutzer am 05.12.2026 als funktionierend bestätigt. [Umfang/Prüfung](windows-projektwechsel-2026-12-05.md).
 
 Aufmaße und richtige markierte Schlichtquelle für Planen, Außen-/Innenkonturen und Taschen einschließlich Inseln ergänzt; [Umfang/Prüfungen](windows-aufmass-schlichtquellen-2026-12-05.md). Benutzertest dieses Folgeupdates offen.
+
+Standardansichten im Modellfenster und beim Materialabtrag ergänzt: Oben/Unten/Links/Rechts sowie kleine Vorne-/Hinten-Pfeile. [Umfang/Prüfung](windows-ansichtsbuttons-2026-12-05.md); Benutzertest offen.

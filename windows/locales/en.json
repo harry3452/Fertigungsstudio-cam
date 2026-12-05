@@ -961,5 +961,10 @@
   "stock.finishing.32": "Cutting feed: invalid value.",
   "stock.finishing.33": "Plunge feed: invalid value.",
   "stock.finishing.sourceType": "Source strategy: {strategy}",
-  "stock.finishing.sourceTypeLabel": "Source strategy:"
+  "stock.finishing.sourceTypeLabel": "Source strategy:",
+  "views.button.0": "Left",
+  "views.button.1": "Right",
+  "views.button.2": "Front",
+  "views.button.3": "Back",
+  "views.button.4": "Choose view"
 }

@@ -54,3 +54,5 @@ Adaptive: user reports move-limit failure; duplicate trochoids on return routes 
 Project replacement and unsaved-change protection including native window close reported working by the user on 2026-12-05. [Scope/tests](windows-projektwechsel-2026-12-05.en.md).
 
 Allowances and correct selected finishing source added for facing, outside/inside contours and pockets including islands; [scope/checks](windows-aufmass-schlichtquellen-2026-12-05.en.md). User validation of this follow-up update pending.
+
+Standard views added to model window and material removal: Top/Bottom/Left/Right and compact Front/Back arrows. [Scope/checks](windows-ansichtsbuttons-2026-12-05.en.md); user validation pending.

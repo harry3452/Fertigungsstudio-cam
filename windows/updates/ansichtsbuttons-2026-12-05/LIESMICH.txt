@@ -1,0 +1,7 @@
+CNC PathForge Studio - Ansichtsbuttons
+
+Projekt speichern, Programm schliessen, ZIP vollstaendig entpacken und Update-starten.cmd ausfuehren. Original-HTML wird geprueft und gesichert.
+
+Im Modellfenster: Isometrisch, Oben, Unten, kleiner Pfeil fuer Vorne, Links, Rechts, kleiner Pfeil fuer Hinten. Die Pfeile zeigen beim Ueberfahren ihren Namen. Gleiche Ansichten auch beim Materialabtrag. Seitenwechsel erhalten Zoom/Verschiebung; Isometrisch setzt wie bisher zurueck. Geometrie, Rohteil und Nullpunkt werden nicht geaendert. Deutsch/Englisch.
+
+Enthaelt auch das vorherige Aufmass-/Schlichtquellen-Update. Installierbar auf Projektwechselstand oder Aufmass-/Schlichtquellenstand vom 05.12.2026. Nur HTML, keine neuen nativen Komponenten. Automatische Kamera-/Browserpruefungen bestanden; Benutzertest offen.

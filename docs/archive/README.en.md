@@ -97,3 +97,5 @@
 - [Project replacement and unsaved-change protection · 2026-12-05](../windows-projektwechsel-2026-12-05.en.md) – prepared, user validation pending.
 
 - [Allowances and correct finishing source · 2026-12-05](../windows-aufmass-schlichtquellen-2026-12-05.en.md) – implemented, user validation pending.
+
+- [View buttons · 2026-12-05](../windows-ansichtsbuttons-2026-12-05.en.md) – implemented, user validation pending.
