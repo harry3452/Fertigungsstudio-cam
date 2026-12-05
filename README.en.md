@@ -31,4 +31,3 @@ Finishing offers full-depth radial passes and a spring pass; NC returns to work 
 [Documentation](docs/README.en.md) · [Development records and archive](docs/archive/README.en.md) · [Apache-2.0 license](LICENSE)
 
 Simulation presentation and navigation confirmed by the user on 4 December 2026. Experimental pocket/island and DXF additions remain on the development branch.
-
