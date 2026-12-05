@@ -105,3 +105,5 @@
 - [Werkzeugbahnen im Projekt · 05.12.2026](../windows-projekt-bahnen-2026-12-05.md) — umgesetzt, Benutzertest offen.
 
 - [Aktuelles Projekt schließen · 05.12.2026](../windows-projekt-schliessen-2026-12-05.md) — vorbereitet, Benutzertest offen.
+
+- [Vollständige Windows-Vorschau 0.3.4 · 05.12.2026](../windows-release-0.3.4-2026-12-05.md) — aktueller Entwicklungsstand, isolierte Installerprüfungen, offene Benutzertests bleiben offen.

@@ -49,7 +49,7 @@ Aufmaß-/Schlicht-Erweiterung für Planen, Konturen und Taschen vorbereitet; Ben
 
 Die sichtbaren Verbesserungen wurden positiv vom Anwender bewertet. Automatisierte Tests prüfen unter anderem Z-Bezüge, echte CAM-Konturberechnung, STEP-Auswahl, lange Bahnen und Fehlerkarten. ZIP/Installation/Start/STEP/Deinstallation wurden getrennt geprüft; kein Test auf einer sauberen Windows-VM.
 
-[Release-Prüfsummen und Nachweis](../windows/installer/releases/0.3.3-preview.20261204.json) · [Detaillierte Entwicklungsberichte](archive/README.md)
+[Release-Prüfsummen und Nachweis](../windows/installer/releases/0.3.4-preview.20261205.json) · [Detaillierte Entwicklungsberichte](archive/README.md)
 
 Projektwechsel/Speicherschutz einschließlich Fensterkreuz vom Benutzer am 05.12.2026 als funktionierend bestätigt. [Umfang/Prüfung](windows-projektwechsel-2026-12-05.md).
 

@@ -1,0 +1,77 @@
+{
+  "version": "0.3.4-preview.20261205",
+  "date": "2026-12-05",
+  "installerSourceCommit": "0180e78f504d1c5e144014a4ffab1a85b7013ef9",
+  "uiSha256": "980f82802eda5f75903377ecd67180c00b2090ad6fba252f9196b4fb0618a586",
+  "releaseUrl": "https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.4-preview.20261205",
+  "scope": "Entire current Windows development work promoted at explicit user request, including portable DXF runtime; pending user tests remain explicitly pending.",
+  "userConfirmed": [
+    "improved material simulation",
+    "conventional surface roughing and boundary cleanup",
+    "initial linked finishing",
+    "project replacement and save protection",
+    "complete setup simulation"
+  ],
+  "userTestsPending": [
+    "pocket/island additions",
+    "DXF-to-solid additions",
+    "trochoidal extensions",
+    "general allowance/finishing-source extensions",
+    "view buttons",
+    "saved toolpath reopening",
+    "close project"
+  ],
+  "files": [
+    {
+      "name": "CNC-PathForge-Studio-0.3.4-Windows-x64-Full.zip",
+      "bytes": 724544204,
+      "sha256": "600228a1e62259da8fc6208fb26dbc7262d8072f89db296ab7c394eb344673b5"
+    },
+    {
+      "name": "CNC-PathForge-Studio-0.3.4-build-metadata.zip",
+      "bytes": 845204,
+      "sha256": "76abeab7b11129b4790f65358d01353d29719e57e58464c6076c86928e9b4624"
+    },
+    {
+      "name": "OCCT-7.9.3-source.tar.gz",
+      "bytes": 48586815,
+      "sha256": "5ecf094ec6b12d5413dfb851d8c3590c354058aee556e32e408bdfbf8c357d57"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 317,
+      "sha256": "646b659568e19910f935a10aca1617b3d4b4799274be4f1b51d2257b6a012c95"
+    }
+  ],
+  "verification": {
+    "javascriptUnitSuites": 16,
+    "rustTests": 53,
+    "rustFormatting": true,
+    "rustClippy": true,
+    "prototypeSuites": 9,
+    "liveHttp": true,
+    "drawingGeometryAndProtocolTests": 11,
+    "drawingDependencyLockMatches": true,
+    "privateDataFilenameScan": true,
+    "archiveExtracted": true,
+    "extractedSetupMatchesBuild": true,
+    "installedPayloadFiles": 14914,
+    "isolatedInstall": true,
+    "nativeDesktop": true,
+    "english": true,
+    "projectFormatV6": true,
+    "toolpathCacheModules": true,
+    "camFacing": true,
+    "stepImport": true,
+    "dxfToStep": true,
+    "foreignOriginRejected": true,
+    "servicesStop": true,
+    "uninstallPreservesUserFiles": true,
+    "separateProfilePreserved": true,
+    "existingInstallationHashesUnchanged": true,
+    "cleanWindowsVm": false,
+    "missingWebViewRuntimeInstallForced": false
+  },
+  "signature": "Unsigned application/setup; original Microsoft prerequisite signature verified",
+  "remaining": "Full legacy CAM/STEP source rebuilding (#24), model-specific selection, SpacePilot camera, exact rest-material/collision checks, general NC output, multi-axis, turning, laser and SolidCraft integration remain open."
+}

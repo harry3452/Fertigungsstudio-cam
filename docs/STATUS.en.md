@@ -47,7 +47,7 @@ Allowance/finishing extensions for facing, contours and pockets are prepared; us
 
 The user positively reviewed visible improvements. Automated checks cover Z references, real CAM contour calculation, STEP picking, long paths and error cards. ZIP/install/start/STEP/uninstall were checked separately; no clean Windows VM test.
 
-[Release checksums and evidence](../windows/installer/releases/0.3.3-preview.20261204.json) · [Detailed development records](archive/README.en.md)
+[Release checksums and evidence](../windows/installer/releases/0.3.4-preview.20261205.json) · [Detailed development records](archive/README.en.md)
 
 Adaptive: user reports move-limit failure; duplicate trochoids on return routes corrected and verified with a reproduced regression. Long adaptive previews use bounded 490000/500000-move limits; user confirms displayed paths after increasing stepdown. Small stepdowns can still exceed the budget; clearer preflight/error reporting remains open. No general toolpath or simulation approval.
 

@@ -6,7 +6,7 @@ Ein CAM-Projekt mit deutscher und englischer Oberfläche für Windows.
 
 ## Herunterladen und starten
 
-**[Vollständige Windows-ZIP 0.3.4 herunterladen](https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.4-preview.20261205/CNC-PathForge-Studio-0.3.4-Windows-x64-Full.zip)** · Windows 10/11, 64 Bit · mit CAM-, STEP- und DXF-Komponenten
+**[Vollständige Windows-ZIP 0.3.4 herunterladen](https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.4-preview.20261205/CNC-PathForge-Studio-0.3.4-Windows-x64-Full.zip)** · Windows 10/11, 64 Bit · etwa 725 MB · CAM, STEP und DXF enthalten
 
 1. ZIP vollständig entpacken.
 2. Laufendes Programm schließen und **Start-Setup.cmd** ausführen.
