@@ -3,20 +3,20 @@
  const studio=root.FertigungsstudioStudio;
  if(!studio||typeof root.loadCore!=='function'||!root.CamPathData)return;
  const paths=new Map();
- const signatures=new Map();
+ const signatures=new Map();let pathRevision=0,savedPathRevision=0;
  let showSelectedRegardlessOfVisibility=false;
  let displayedOperationIds=[];
  const fingerprint=(op)=>{const {id,name,visible,...parameters}=op;return JSON.stringify({op:parameters,finishingSource:op.finishing?root.FertigungsstudioFinishingSources?.signature(studio.project().operations.find(s=>s.id===op.finishing.sourceId))||null:null,stock:studio.project().stock,origin:studio.project().origin,wcs:studio.project().wcs,tools:studio.project().tools,partPlacement:studio.project().partPlacement,stlInfo:studio.project().stlInfo,partOrientation:studio.project().partOrientation});};
  let activeProject=studio.project();
  let assembling=false;
- let sequence=null;
+ let sequence=null;let activeView={kind:'none'};
  const get=id=>document.getElementById(id);
  const state=get('studioSim');
  const label=document.createElement('span');label.id='studioSimulationScope';
  label.setAttribute('role','status');label.style.cssText='font-weight:600;max-width:310px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
  state.insertBefore(label,state.firstChild);
  function sync(){
-  if(studio.project()!==activeProject){activeProject=studio.project();paths.clear();signatures.clear();sequence=null;displayedOperationIds=[];}
+  if(studio.project()!==activeProject){activeProject=studio.project();pathRevision=savedPathRevision=0;paths.clear();signatures.clear();sequence=null;displayedOperationIds=[];}
   const ids=new Set(activeProject.operations.map(x=>x.id));
   for(const id of paths.keys())if(!ids.has(id)){paths.delete(id);signatures.delete(id);}
  }
@@ -27,19 +27,19 @@
   if(!assembling){showSelectedRegardlessOfVisibility=false;
    sync();const op=studio.currentOperation();
    if(op&&(op.finishing?d.finishing&&Number(d.finishing.sourceId)===Number(op.finishing.sourceId):d.operation===op.kind||op.kind==='facing'&&d.format==='fertigungsstudio-facing-v1')){
-    paths.set(op.id,JSON.parse(JSON.stringify(root.FertigungsstudioToolpath.get())));
+    paths.set(op.id,JSON.parse(JSON.stringify(root.FertigungsstudioToolpath.get())));pathRevision++;
     signatures.set(op.id,fingerprint(op));
     label.textContent='Einzelbearbeitung: '+op.name;
-    sequence=[{name:op.name,start:0,end:d.moves.length}];displayedOperationIds=[op.id];
+    sequence=[{name:op.name,start:0,end:d.moves.length}];displayedOperationIds=[op.id];activeView={kind:'single',id:op.id};
    }
   }
   return result;
  };
- function requirePath(op){if(op.finishing){if(!root.FertigungsstudioFinishingUI?.validateSource)throw Error('Schlichtmodul fehlt.');root.FertigungsstudioFinishingUI.validateSource(op.finishing,op);}
+ function requirePath(op,copy=true){if(op.finishing){if(!root.FertigungsstudioFinishingUI?.validateSource)throw Error('Schlichtmodul fehlt.');root.FertigungsstudioFinishingUI.validateSource(op.finishing,op);}
   const p=paths.get(op.id);
   if(!p)throw Error('Für „'+op.name+'“ fehlt eine berechnete Werkzeugbahn. Bearbeitung zuerst berechnen.');
   if(signatures.get(op.id)!==fingerprint(op))throw Error('Einstellungen für „'+op.name+'“ wurden geändert. Werkzeugbahn neu berechnen.');
-  return root.CamPathData.validate(JSON.parse(JSON.stringify(p)));
+  return root.CamPathData.validate(copy?JSON.parse(JSON.stringify(p)):p);
  }
  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  function aggregate(ops){
@@ -98,7 +98,7 @@
    const {data,sections}=aggregate(targets);
    assembling=true;
    try{root.loadCore(data);}finally{assembling=false;}
-   sequence=sections;displayedOperationIds=targets.map(o=>o.id);
+   sequence=sections;displayedOperationIds=targets.map(o=>o.id);activeView=kind==='setup'?{kind:'setup'}:{kind:'single',id};
    showSelectedRegardlessOfVisibility=true;
    studio.enterSimulation();
    label.textContent=(kind==='setup'?'Gesamtes Setup: ':'Einzelbearbeitung: ')+targets.map(o=>o.name).join(' → ');
@@ -119,7 +119,16 @@
   event.stopPropagation();event.preventDefault();
   if(setup)show('setup');else show('single',Number(op.dataset.simOp));
  },true);
- root.FertigungsstudioOperationSimulation={resetProject(){paths.clear();signatures.clear();root.FertigungsstudioToolpath?.clear();},isCurrent(id){sync();const op=studio.project().operations.find(o=>o.id===id);return !!op&&paths.has(id)&&signatures.get(id)===fingerprint(op);},previewOperation(id){const ok=show('single',id);if(!ok){const message=get('studioInfo')?.textContent||'Werkzeugbahn zuerst berechnen.';root.FertigungsstudioToolpath?.clear();studio.leaveSimulation();studio.status(message);}return ok;},runCurrent:current,runSetup:()=>show('setup'),runOperation:id=>show('single',id),available:()=>{sync();return [...paths.keys()]},isSimulating:()=>showSelectedRegardlessOfVisibility,
+
+ async function exportSavedPaths(geometry){sync();const io=root.FertigungsstudioProjectToolpaths,p=studio.project(),records=[];for(const op of p.operations){try{const path=requirePath(op,false),{work_coordinates,...portable}=path;records.push({operationId:op.id,signature:await io.signature(p,op),path:portable});}catch(error){if(paths.has(op.id)&&signatures.get(op.id)===fingerprint(op)&&!op.finishing)throw error;}}const data=await io.encode(records,root.FertigungsstudioToolpath.get()?activeView:{kind:'none'},geometry);return data?{...data,count:records.length}:null;}
+ function validateSavedPath(path,op){root.CamPathData.validate(path);if(path.work_coordinates||path.moves.some(m=>m.sim_operation!==undefined||m.sim_tool_number!==undefined))throw Error('Ungültige gespeicherte Einzelbahn.');if(op.finishing?Number(path.finishing?.sourceId)!==Number(op.finishing.sourceId):path.operation!==op.kind&&!(op.kind==='facing'&&path.format==='fertigungsstudio-facing-v1'))throw Error('Werkzeugbahn gehört zu einer anderen Bearbeitung.');const p=studio.project(),cfg=op.finishing||op.adaptive||op[op.kind],tool=p.tools.find(t=>t.id===Number(cfg?.toolId));if(!tool||!Number.isFinite(Number(path.cutting_length))||!Number.isFinite(Number(tool.cutLength))||path.tool_number!==tool.id||Math.abs(path.tool_diameter-Number(tool.diameter))>1e-7||Math.abs(Number(path.cutting_length)-Number(tool.cutLength))>1e-7)throw Error('Gespeicherte Werkzeugbahn passt nicht zum Werkzeug.');if(!path.stock.min.every(v=>v===0)||!path.stock.max.every((v,i)=>Math.abs(v-[p.stock.x,p.stock.y,p.stock.z][i])<1e-7))throw Error('Gespeicherte Werkzeugbahn passt nicht zum Rohteil.');return path;}
+ async function restoreSavedPaths(descriptor,geometry){sync();paths.clear();signatures.clear();activeView={kind:'none'};if(!descriptor)return {restored:0,skipped:0,view:{kind:'none'},warning:''};const io=root.FertigungsstudioProjectToolpaths,p=studio.project(),pending=[];let payload;try{payload=await io.decode(descriptor,geometry);for(const r of payload.records){const op=p.operations.find(o=>o.id===r.operationId);if(!op||r.signature!==await io.signature(p,op))continue;try{validateSavedPath(r.path,op);pending.push({op,path:root.FertigungsstudioFacingModel.attachWorkCoordinates(r.path,p)});}catch{}}
+  const stamp=root.FertigungsstudioFinishingUI.stamp();for(const {op}of pending)if(op.adaptive){op.adaptive.stamp=stamp;if(op.adaptive.floorStamp!==undefined)op.adaptive.floorStamp=stamp;}for(const {op}of pending)if(op.finishing){op.finishing.sourceStamp=stamp;const snapshot=op.finishing.sourceSnapshot;if(snapshot?.stamp!==undefined)snapshot.stamp=stamp;if(snapshot?.floorStamp!==undefined)snapshot.floorStamp=stamp;const source=p.operations.find(s=>s.id===Number(op.finishing.sourceId));op.finishing.sourceSignature=root.FertigungsstudioFinishingSources.signature(source);}
+  for(const {op,path}of pending){paths.set(op.id,path);signatures.set(op.id,fingerprint(op));}for(const {op}of pending)if(op.finishing){try{requirePath(op,false);}catch{paths.delete(op.id);signatures.delete(op.id);}}
+  return {restored:paths.size,skipped:payload.records.length-paths.size,view:payload.view,warning:paths.size<payload.records.length?'Nicht passende Werkzeugbahnen wurden verworfen. Bitte neu berechnen.':''};
+ }catch(error){paths.clear();signatures.clear();return {restored:0,skipped:payload?.records?.length||0,view:{kind:'none'},warning:'Werkzeugbahnen nicht wiederhergestellt: '+error.message};}}
+ function restoreSavedView(view){sync();if(!view||view.kind==='none')return false;if(view?.kind==='setup'){try{const ops=snapshot();if(!ops.length)return false;ops.forEach(op=>requirePath(op,false));return show('setup');}catch{return false;}}const id=view?.kind==='single'?view.id:studio.currentOperation()?.id;const op=studio.project().operations.find(o=>o.id===id);if(!op)return false;try{requirePath(op,false);return show('single',id);}catch{return false;}}
+ root.FertigungsstudioOperationSimulation={revision:()=>pathRevision,hasUnsavedPaths:()=>pathRevision!==savedPathRevision,markPathsSaved(revision=pathRevision){savedPathRevision=revision;},exportSavedPaths,restoreSavedPaths,restoreSavedView,resetProject(){pathRevision=savedPathRevision=0;activeView={kind:'none'};paths.clear();signatures.clear();root.FertigungsstudioToolpath?.clear();},isCurrent(id){sync();const op=studio.project().operations.find(o=>o.id===id);return !!op&&paths.has(id)&&signatures.get(id)===fingerprint(op);},previewOperation(id){const ok=show('single',id);if(!ok){const message=get('studioInfo')?.textContent||'Werkzeugbahn zuerst berechnen.';root.FertigungsstudioToolpath?.clear();studio.leaveSimulation();studio.status(message);}return ok;},runCurrent:current,runSetup:()=>show('setup'),runOperation:id=>show('single',id),available:()=>{sync();return [...paths.keys()]},isSimulating:()=>showSelectedRegardlessOfVisibility,
  isPathVisible(){const ids=root.FertigungsstudioToolpath?.get()?displayedOperationIds:[];return ids.length?ids.some(id=>studio.project().operations.some(o=>o.id===id&&o.visible)):studio.currentOperation()?.visible!==false;},
  isMoveVisible(move){const id=move?.sim_operation??displayedOperationIds[0];return id==null||studio.project().operations.some(o=>o.id===id&&o.visible);}
  };

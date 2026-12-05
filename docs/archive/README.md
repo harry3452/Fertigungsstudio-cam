@@ -101,3 +101,5 @@
 - [Ansichtsbuttons · 05.12.2026](../windows-ansichtsbuttons-2026-12-05.md) – umgesetzt, Benutzertest offen.
 
 - [Gesamtes Setup simulieren · 05.12.2026](../windows-setup-simulation-2026-12-05.md) – gemeldeten Fehler behoben, Benutzertest offen.
+
+- [Werkzeugbahnen im Projekt · 05.12.2026](../windows-projekt-bahnen-2026-12-05.md) — umgesetzt, Benutzertest offen.

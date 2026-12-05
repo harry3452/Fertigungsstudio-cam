@@ -7,7 +7,7 @@
  const text=(de,english)=>en()?english:de;
  const snapshot=()=>JSON.stringify(studio.project());
  const hasDraft=()=>!!draft?.isConnected&&document.getElementById('studioDialog')?.open;
- const hasChanges=()=>snapshot()!==baseline||hasDraft();
+ const hasChanges=()=>snapshot()!==baseline||hasDraft()||!!root.FertigungsstudioOperationSimulation?.hasUnsavedPaths?.();
  function ask(message,choices){
   return new Promise(resolve=>{const d=document.createElement('dialog');d.id='cpf-project-question';d.style.cssText='max-width:460px;width:calc(100vw - 48px);padding:24px;border:1px solid var(--accent,#69c9ad);border-radius:10px;background:var(--panel,#192b3a);color:var(--text,#e6eff4);box-shadow:0 12px 50px #0007';
    const title=document.createElement('h3');title.textContent=text('Ungespeicherte Änderungen','Unsaved changes');d.append(title);const p=document.createElement('p');p.textContent=message;d.append(p);
@@ -41,5 +41,5 @@
  if(native)native.addEventListener('message',e=>{const m=e.data;if(m?.type==='cpf-save-result'){const resolve=requests.get(m.requestId);if(resolve){requests.delete(m.requestId);if(m.error)studio.status(text('Projekt nicht gespeichert: ','Project not saved: ')+m.error);resolve(m.ok===true);}}});
  async function requestClose(){if(approved)return true;const allow=await confirmReplace();if(allow)approved=true;return allow;}
  root.addEventListener('beforeunload',e=>{if(!approved&&hasChanges()){e.preventDefault();e.returnValue='';}});
- root.FertigungsstudioLifecycle={hasChanges,confirmReplace,requestClose,saveFile,committed(){draft=null;},markSaved(){baseline=snapshot();draft=null;approved=false;}};
+ root.FertigungsstudioLifecycle={hasChanges,confirmReplace,requestClose,saveFile,committed(){draft=null;},markSaved(savedProject=studio.project(),pathRevision){baseline=JSON.stringify(savedProject);root.FertigungsstudioOperationSimulation?.markPathsSaved?.(pathRevision);draft=null;approved=false;}};
 })(globalThis);

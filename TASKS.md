@@ -49,3 +49,5 @@ Abnahme: generierte Testteile mit mehreren Inseln, Innenecken und Engstellen; We
 - [ ] Aufmaße und neue Schlichtquellen an eigenen Plan-/Kontur-/Taschenprojekten testen. Implementierung und automatische Kern-/Browserprüfungen fertig; [Umfang](docs/windows-aufmass-schlichtquellen-2026-12-05.md).
 
 - [ ] Korrektur Gesamtes Setup an eigenem Projekt testen: neue Schlichtquellen, reine Taschen-Wände und unterschiedliche Sicherheitshöhen automatisiert geprüft. [Nachweise](docs/windows-setup-simulation-2026-12-05.md).
+
+**Werkzeugbahnen im Projekt** — gemeldetes Fehlen korrigiert; v6-Speicherung/Wiederöffnen und Schutz vor veralteten/beschädigten Bahnen automatisiert geprüft, Benutzertest offen. [Nachweis](docs/windows-projekt-bahnen-2026-12-05.md).

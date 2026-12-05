@@ -58,3 +58,5 @@ Allowances and correct selected finishing source added for facing, outside/insid
 Standard views added to model window and material removal: Top/Bottom/Left/Right and compact Front/Back arrows. [Scope/checks](windows-ansichtsbuttons-2026-12-05.en.md); user validation pending.
 
 User reports complete setup simulation failure. Causes reproduced/fixed: new finishing sources, wall-only pockets and mixed clearance heights. [Fix/evidence](windows-setup-simulation-2026-12-05.en.md); automated checks passed, user validation pending.
+
+Calculated toolpaths are now included in v6 projects and restored after model/settings checks. Old projects require one calculation and save. [Fix and tests](windows-projekt-bahnen-2026-12-05.en.md); automated checks passed, user validation pending.

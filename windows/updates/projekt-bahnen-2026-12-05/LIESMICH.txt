@@ -1,0 +1,9 @@
+CNC PathForge Studio - Werkzeugbahnen im Projekt speichern
+
+Projekt speichern, Programm schliessen, ZIP ganz entpacken und Update-starten.cmd ausfuehren. Original-HTML wird geprueft und gesichert. Nur HTML-Update; bisheriger Projektwechsel-Starter erforderlich. Akzeptiert Projektwechsel-, Aufmass-, Ansichts- und Setup-Simulationsupdate vom 05.12.2026. Vorherige Verbesserungen sind enthalten.
+
+Berechnete, aktuelle Einzelbahnen werden komprimiert in der FSCAM-Datei gespeichert. Beim Oeffnen stehen passende Bahnen und die gespeicherte Einzel-/Setup-Vorschau ohne Neuberechnung bereit. Modell, Parameter, Werkzeuge, Rohteil und Quellverknuepfung werden geprueft. Veraltete/beschaedigte Bahnen werden verworfen; Fehler erscheinen als Hinweis. Neu berechnete Bahnen aktivieren den Speicherschutz.
+
+Alte Projekte v1-v5 bleiben lesbar, enthalten aber keine Bahnen: nach dem Update einmal berechnen und erneut speichern. Neue v6-Dateien benoetigen diesen oder einen neueren Programmstand. Alte Projektdateien fuer ein Downgrade aufbewahren.
+
+Test: Projekt berechnen, speichern, schliessen, wieder oeffnen und Einzel-/Setup-Simulation starten. Automatisierte Pruefungen bestanden; Benutzertest offen. Kein Vollinstaller und keine NC-/Kollisionsfreigabe.
