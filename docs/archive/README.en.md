@@ -99,3 +99,5 @@
 - [Allowances and correct finishing source · 2026-12-05](../windows-aufmass-schlichtquellen-2026-12-05.en.md) – implemented, user validation pending.
 
 - [View buttons · 2026-12-05](../windows-ansichtsbuttons-2026-12-05.en.md) – implemented, user validation pending.
+
+- [Complete setup simulation · 2026-12-05](../windows-setup-simulation-2026-12-05.en.md) – reported failure corrected, user validation pending.

@@ -966,5 +966,21 @@
   "views.button.1": "Right",
   "views.button.2": "Front",
   "views.button.3": "Back",
-  "views.button.4": "Choose view"
+  "views.button.4": "Choose view",
+  "setup.simulation.error.0": "Simulation did not start: Finishing module is unavailable.",
+  "setup.simulation.error.1": "Simulation did not start: The finishing operation roughing source is missing.",
+  "setup.simulation.error.2": "Simulation did not start: Finishing must follow its roughing source in the operation tree.",
+  "setup.simulation.error.3": "Simulation did not start: Calculate the roughing source with its current settings first.",
+  "setup.simulation.error.4": "Simulation did not start: Roughing source changed. Refresh the source.",
+  "setup.simulation.error.5": "Simulation did not start: Part placement changed. Recalculate and refresh the roughing source.",
+  "setup.simulation.error.6": "Simulation did not start: Recalculate the roughing source geometry first.",
+  "setup.simulation.error.7": "Simulation did not start: No calculated toolpath for “{operation}”. Calculate the operation first.",
+  "setup.simulation.error.8": "Simulation did not start: Settings for “{operation}” changed. Recalculate the toolpath.",
+  "setup.simulation.error.9": "Simulation did not start: Stock in “{operation}” differs. Recalculate the toolpath.",
+  "setup.simulation.error.10": "Simulation did not start: Different coordinate systems — recalculate the paths.",
+  "setup.simulation.error.11": "Simulation did not start: Different work origins — recalculate the paths.",
+  "setup.simulation.error.12": "Simulation did not start: Too many moves for setup simulation.",
+  "setup.simulation.error.13": "Simulation did not start: The setup contains no operations yet.",
+  "setup.simulation.error.14": "Simulation did not start: Operation not found.",
+  "setup.simulation.error.15": "Simulation did not start: Invalid rapid-travel height."
 }

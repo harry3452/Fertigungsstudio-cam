@@ -966,5 +966,21 @@
   "views.button.1": "Rechts",
   "views.button.2": "Vorne",
   "views.button.3": "Hinten",
-  "views.button.4": "Ansicht wählen"
+  "views.button.4": "Ansicht wählen",
+  "setup.simulation.error.0": "Simulation nicht gestartet: Schlichtmodul fehlt.",
+  "setup.simulation.error.1": "Simulation nicht gestartet: Schruppquelle der Schlichtbearbeitung fehlt.",
+  "setup.simulation.error.2": "Simulation nicht gestartet: Schlichten muss im Bearbeitungsbaum nach der Schruppquelle stehen.",
+  "setup.simulation.error.3": "Simulation nicht gestartet: Schruppquelle zuerst mit ihren aktuellen Einstellungen berechnen.",
+  "setup.simulation.error.4": "Simulation nicht gestartet: Schruppquelle geändert. Quelle neu übernehmen.",
+  "setup.simulation.error.5": "Simulation nicht gestartet: Bauteillage geändert. Schruppquelle neu berechnen und übernehmen.",
+  "setup.simulation.error.6": "Simulation nicht gestartet: Geometrie der Schruppquelle zuerst neu berechnen.",
+  "setup.simulation.error.7": "Simulation nicht gestartet: Für „{operation}“ fehlt eine berechnete Werkzeugbahn. Bearbeitung zuerst berechnen.",
+  "setup.simulation.error.8": "Simulation nicht gestartet: Einstellungen für „{operation}“ wurden geändert. Werkzeugbahn neu berechnen.",
+  "setup.simulation.error.9": "Simulation nicht gestartet: Rohteil in „{operation}“ weicht ab. Werkzeugbahn neu berechnen.",
+  "setup.simulation.error.10": "Simulation nicht gestartet: Unterschiedliche Koordinatensysteme – Bahnen neu berechnen.",
+  "setup.simulation.error.11": "Simulation nicht gestartet: Unterschiedliche Werkstücknullpunkte – Bahnen neu berechnen.",
+  "setup.simulation.error.12": "Simulation nicht gestartet: Zu viele Bewegungen für die Setup-Simulation.",
+  "setup.simulation.error.13": "Simulation nicht gestartet: Im Setup sind noch keine Bearbeitungen.",
+  "setup.simulation.error.14": "Simulation nicht gestartet: Bearbeitung nicht gefunden.",
+  "setup.simulation.error.15": "Simulation nicht gestartet: Ungültige Eilganghöhe."
 }

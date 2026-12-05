@@ -56,3 +56,5 @@ Projektwechsel/Speicherschutz einschließlich Fensterkreuz vom Benutzer am 05.12
 Aufmaße und richtige markierte Schlichtquelle für Planen, Außen-/Innenkonturen und Taschen einschließlich Inseln ergänzt; [Umfang/Prüfungen](windows-aufmass-schlichtquellen-2026-12-05.md). Benutzertest dieses Folgeupdates offen.
 
 Standardansichten im Modellfenster und beim Materialabtrag ergänzt: Oben/Unten/Links/Rechts sowie kleine Vorne-/Hinten-Pfeile. [Umfang/Prüfung](windows-ansichtsbuttons-2026-12-05.md); Benutzertest offen.
+
+Benutzer meldet Ausfall der gesamten Setup-Simulation. Ursachen reproduziert und korrigiert: neue Schlichtquellen, reine Taschen-Wände und gemischte Sicherheitshöhen. [Fix/Nachweise](windows-setup-simulation-2026-12-05.md); automatisiert bestanden, Benutzertest offen.

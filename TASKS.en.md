@@ -47,3 +47,5 @@ Acceptance: generated fixtures with multiple islands, internal corners and narro
 - [x] Project replacement/unsaved-change protection reported working by the user on 2026-12-05; automated and manual evidence remain separated in the [detail report](docs/windows-projektwechsel-2026-12-05.en.md).
 
 - [ ] Validate allowances and new finishing sources on personal facing/contour/pocket projects. Implementation and automated core/browser checks complete; [scope](docs/windows-aufmass-schlichtquellen-2026-12-05.en.md).
+
+- [ ] Validate complete-setup correction on a personal project: new finishing sources, wall-only pockets and differing clearances passed automated checks. [Evidence](docs/windows-setup-simulation-2026-12-05.en.md).

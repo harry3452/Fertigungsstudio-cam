@@ -99,3 +99,5 @@
 - [Aufmaße und richtige Schlichtquelle · 05.12.2026](../windows-aufmass-schlichtquellen-2026-12-05.md) – umgesetzt, Benutzertest offen.
 
 - [Ansichtsbuttons · 05.12.2026](../windows-ansichtsbuttons-2026-12-05.md) – umgesetzt, Benutzertest offen.
+
+- [Gesamtes Setup simulieren · 05.12.2026](../windows-setup-simulation-2026-12-05.md) – gemeldeten Fehler behoben, Benutzertest offen.

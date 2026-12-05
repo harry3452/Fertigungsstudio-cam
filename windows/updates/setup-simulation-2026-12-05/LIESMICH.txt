@@ -1,0 +1,9 @@
+CNC PathForge Studio - Gesamtes Setup simulieren
+
+Projekt speichern, Programm schliessen, ZIP vollstaendig entpacken und Update-starten.cmd ausfuehren. Original-HTML wird geprueft und gesichert.
+
+Korrekturen: Setup-Simulation akzeptiert alle unterstuetzten Schlichtquellen. Reine Taschen-Wandschlichtgaenge werden korrekt gespeichert. Unterschiedliche Sicherheitshoehen werden fuer die Setup-Luftfahrten auf die hoechste Ebene vereinheitlicht, ohne Schnitttiefen zu aendern. Werkzeug, Vorschub, Reihenfolge und WCS bleiben je Bearbeitung erhalten. Fehler erscheinen als Hinweis in Deutsch/Englisch.
+
+Nach Neustart alle Bearbeitungen berechnen (Quelle vor Schlichten; falls angefordert Quelle neu uebernehmen), danach Gesamtes Setup > Sim waehlen. Fehlende/veraltete Bahnen oder falsche Reihenfolge werden weiterhin gesperrt.
+
+Enthaelt die bisherigen Ansichtsbuttons und Aufmass-/Schlicht-Erweiterungen. Akzeptiert Projektwechsel-, Aufmass- und Ansichtsstand vom 05.12.2026. Nur HTML, keine neuen nativen Komponenten. Gemischtes Setup einschliesslich reiner Taschen-Waende sowie Flaechen-/Wirbelschruppen mit Schlichten automatisch geprueft. Benutzertest offen. Keine automatische Installation, keine NC-/Kollisionsfreigabe.

@@ -47,3 +47,5 @@ Abnahme: generierte Testteile mit mehreren Inseln, Innenecken und Engstellen; We
 - [x] Projektwechsel/Speicherschutz am 05.12.2026 allgemein vom Benutzer als funktionierend bestätigt; automatisierte und manuelle Nachweise bleiben im [Detailbericht](docs/windows-projektwechsel-2026-12-05.md) getrennt.
 
 - [ ] Aufmaße und neue Schlichtquellen an eigenen Plan-/Kontur-/Taschenprojekten testen. Implementierung und automatische Kern-/Browserprüfungen fertig; [Umfang](docs/windows-aufmass-schlichtquellen-2026-12-05.md).
+
+- [ ] Korrektur Gesamtes Setup an eigenem Projekt testen: neue Schlichtquellen, reine Taschen-Wände und unterschiedliche Sicherheitshöhen automatisiert geprüft. [Nachweise](docs/windows-setup-simulation-2026-12-05.md).
