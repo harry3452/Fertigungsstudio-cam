@@ -2,7 +2,7 @@
 
 [Deutsch](TASKS.md) · [English](TASKS.en.md)
 
-As of 2 December 2026. Coordinate larger changes in the relevant issue first.
+As of 5 December 2026. Coordinate larger changes in the relevant issue first.
 
 ## Next
 
@@ -14,6 +14,17 @@ As of 2 December 2026. Coordinate larger changes in the relevant issue first.
 - Facing: surface allowance only. Do not apply indiscriminately to drilling.
 
 **Unify selection controls** – recorded for the next work session: remove the large selection/help banner over the model viewport. Keep selection status, brief guidance and Cancel exclusively in the open left settings sidebar, including Z-edge and contour/face picking. Both model and sidebar remain visible. Not implemented yet.
+
+## Missing strategy: adaptive roughing
+
+Recorded by the user on 5 December 2026; planned, not implemented.
+
+- First: 2.5D adaptive clearing around raised features/islands on a base plate, with constant-height vertical walls. Keep protected regions and tool-radius clearance; detect passages too narrow for the cutter.
+- Plan passes for a specified maximum radial engagement with rounded linking moves; existing raster/contour paths alone are not adaptive clearing. Add radial/axial allowances for separate finishing.
+- Use the existing Tool/Geometry/Heights/Passes/Entry tab layout and sidebar help, with geometry picked on the main model. Unverified entry modes remain unavailable.
+- Later: 3D adaptive roughing for varying feature heights, slopes and curved surfaces, using a separate stock/geometry approach. No general 3D collision approval is implied.
+
+Acceptance: generated fixtures with multiple islands, internal corners and narrow passages; verify cutter clearance, depth limits and maximum engagement independently. User testing on actual models remains required.
 
 ## Open work
 

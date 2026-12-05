@@ -2,7 +2,7 @@
 
 [Deutsch](TASKS.md) · [English](TASKS.en.md)
 
-Stand: 02.12.2026. Vor größeren Änderungen bitte im passenden Issue abstimmen.
+Stand: 05.12.2026. Vor größeren Änderungen bitte im passenden Issue abstimmen.
 
 ## Als Nächstes
 
@@ -14,6 +14,17 @@ Stand: 02.12.2026. Vor größeren Änderungen bitte im passenden Issue abstimmen
 - Planfräsen: nur Flächenaufmaß. Bohren: nicht pauschal übernehmen.
 
 **Auswahlbedienung vereinheitlichen** – für den nächsten Arbeitstag vorgemerkt: Den großen Auswahl-/Hinweisbalken über der Modellansicht entfernen. Auswahlstatus, kurze Anleitung und Abbrechen ausschließlich in der offenen linken Einstellleiste anzeigen, auch bei Z-Kante sowie Kontur-/Flächenauswahl. Modellansicht und Leiste bleiben sichtbar. Noch nicht umgesetzt.
+
+## Fehlende Strategie: adaptives Schruppen
+
+Vom Anwender am 05.12.2026 festgehalten; geplant, noch nicht implementiert.
+
+- Zuerst 2,5D-adaptives Ausraeumen um Aufbauten/Inseln auf einer Grundplatte, mit gleich hohen senkrechten Waenden. Sperrbereiche und Werkzeugradius beachten; fuer den Fraeser zu enge Durchgaenge erkennen.
+- Bahnen fuer einen vorgegebenen maximalen seitlichen Eingriff mit gerundeten Verbindungen planen; bestehende Raster-/Konturbahnen allein sind noch kein Adaptivfraesen. Seitliches und Bodenaufmass fuer separate Schlichtgaenge vorsehen.
+- Einstellprinzip Werkzeug/Geometrie/Hoehen/Bahnen/Eintauchen und seitliche Hilfen wie bei den vorhandenen Strategien; Geometrie am Hauptmodell auswaehlen. Ungepruefte Eintaucharten bleiben gesperrt.
+- Spaeter 3D-adaptives Schruppen fuer unterschiedliche Aufbauhoehen, Schraegen und gekruemmte Flaechen mit eigenem Rohteil-/Geometrieansatz. Daraus folgt keine allgemeine 3D-Kollisionsfreigabe.
+
+Abnahme: generierte Testteile mit mehreren Inseln, Innenecken und Engstellen; Werkzeugabstand, Tiefengrenzen und maximalen Eingriff unabhaengig pruefen. Benutzertests an realen Modellen bleiben erforderlich.
 
 ## Offene Aufgaben
 
