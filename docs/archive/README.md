@@ -111,3 +111,5 @@
 - [Mach4-NC-Testpost ·05.12.2026](../windows-mach4-post-2026-12-05.md) — umgesetzt,Anwender-/Maschinenprüfung offen.
 
 Mach4-Setup-Ausgabe mit demselben Werkzeug vorbereitet; alle Bearbeitungen in Baumreihenfolge und gemeinsame Übergangshöhe. Benutzertest offen. Vorherigen Einzelcode vom Benutzer positiv beurteilt; Maschinenausführung ungeprüft. [Umfang und Nachweise](../windows-mach4-setup-2026-12-05.md).
+
+Weitere Mach4-Strategien vorbereitet: Taschen, Flächenschruppen, verknüpftes Schlichten, Wirbelfräsen und Bohren. Gemeldete Quellenablehnung angepasst; Benutzertest offen. [Nachweise](../windows-mach4-strategies-2026-12-05.md).

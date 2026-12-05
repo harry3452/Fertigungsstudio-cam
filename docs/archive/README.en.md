@@ -111,3 +111,5 @@
 - [Mach4 NC test post ·2026-12-05](../windows-mach4-post-2026-12-05.en.md) — implemented,installed-user/machine validation pending.
 
 Same-tool Mach4 setup output prepared; includes every operation in tree order with common-clearance transfers. User testing pending. Previous single-operation code reviewed positively by user; machine execution unverified. [Scope and evidence](../windows-mach4-setup-2026-12-05.en.md).
+
+Additional Mach4 strategies prepared: pockets, surface roughing, linked finishing, trochoidal milling and drilling. Reported unsupported-source message addressed; user testing pending. [Details](../windows-mach4-strategies-2026-12-05.en.md).

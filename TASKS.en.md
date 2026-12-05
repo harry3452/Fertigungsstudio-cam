@@ -57,3 +57,5 @@ Acceptance: generated fixtures with multiple islands, internal corners and narro
 **Mach4 NC output** — first facing/contour single-tool post implemented and checked automatically,user validation pending. Next: actual machine reference program,complete setup/tool changes,length offsets,remaining strategy audits and arcs/cycles. [Scope](docs/windows-mach4-post-2026-12-05.en.md).
 
 Same-tool Mach4 setup output prepared; includes every operation in tree order with common-clearance transfers. User testing pending. Previous single-operation code reviewed positively by user; machine execution unverified. [Scope and evidence](docs/windows-mach4-setup-2026-12-05.en.md).
+
+Additional Mach4 strategies prepared: pockets, surface roughing, linked finishing, trochoidal milling and drilling. Reported unsupported-source message addressed; user testing pending. [Details](docs/windows-mach4-strategies-2026-12-05.en.md).

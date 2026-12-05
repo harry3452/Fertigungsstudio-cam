@@ -1,0 +1,9 @@
+CNC PathForge Studio - Mach4 Strategien-Testupdate
+
+Programm schliessen, ZIP ganz entpacken und Update-starten.cmd starten. Original-HTML wird geprueft und gesichert. Enthalten sind alle bisherigen Mach4-Aenderungen einschliesslich Einzel-/Setup-Auswahl. Akzeptiert acht bekannte Ausgangsstaende ab Projektwechsel/0.3.4, Einzelpost und Setup-Post. Kein neuer Starter, keine Bibliotheksdaten.
+
+Planen, Innen-/Aussenkontur, Taschen mit/ohne Inseln, Flaechenschruppen, verknuepftes Schlichten, Wirbelfraesen und Bohren werden als berechnete Einzelbahnen erkannt. Im Baum markieren, Post oeffnen, Drehzahl und Laengenbezug waehlen. Falls keine Richtung gespeichert ist: Spindelrichtung M3/M4 im Post auswaehlen. Gespeicherte Strategierichtungen werden nicht ueberschrieben. NC-Vorschau erzeugen und exportieren.
+
+Gesamtes Setup: alle Bearbeitungen in Baumreihenfolge, auch ausgeblendete, weiterhin nur mit demselben Werkzeug. Wechselnde Werkzeuge werden nicht still uebersprungen. Schrupp-/Schlichtquelle und Geometrie werden geprueft; fehlende oder veraltete Bahnen neu berechnen. Bekannte experimentelle Planer bleiben gekennzeichnet und erhalten gezielte Quellen-/Geometriepruefungen; beliebige Vorschaubahnen bleiben gesperrt.
+
+Bohren als vorhandene G0/G1-Einzelbewegungen, keine G81/G83-Zyklen. Kein M6/Werkzeugwechsel, keine Kollisionspruefung oder Maschinenfreigabe. Anwendertest und Mach4-Konfigurationspruefung offen.

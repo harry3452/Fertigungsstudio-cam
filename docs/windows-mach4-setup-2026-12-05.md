@@ -11,3 +11,5 @@ Automatisierte Nachweise: 18 JS-Suiten, darunter 48 unabhängig zurückgelesene 
 Benutzer hat die Codeansicht des vorherigen Einzelposts als gut beurteilt; das ist keine Ausführung in Mach4. Neue Setup-Ausgabe bleibt im Benutzertest offen. Keine Kollisions-/Maschinenfreigabe. Werkzeugwechsel, weitere Strategien und anschließende Kollisionsprüfung bleiben nächste Schritte.
 
 [Update-Quellen](../windows/updates/mach4-setup-2026-12-05/) · [Grundpost und Befehlsreferenz](windows-mach4-post-2026-12-05.md). Entwicklungszweig dev/mach4-post-20261205; noch nicht im vollständigen Installer 0.3.4.
+
+Fortsetzung: [weitere Strategien](windows-mach4-strategies-2026-12-05.md), einschließlich Flächenschruppen und verknüpftem Schlichten.

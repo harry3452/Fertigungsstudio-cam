@@ -2,6 +2,7 @@
 (()=>{'use strict';
  const body=document.getElementById('studioDialogBody'),dialog=document.getElementById('studioDialog');if(!body||!dialog)return;
  const entries={
+ 'nc-spindle':['Spindelrichtung','Nur wenn die Strategie keine Richtung gespeichert hat: M3 für Rechtslauf oder M4 für Linkslauf wählen. Gespeicherte Strategierichtungen bleiben maßgeblich.',null],
  'nc-rpm':['Spindeldrehzahl','Die Drehzahl wird als S-Wert ausgegeben. Maschinen- und Werkzeuggrenzen beachten.',null],
  'nc-length-mode':['Werkzeuglängenbezug','Ohne Längentabelle: Werkzeugspitze am gewählten Werkstücknullpunkt mit G49 einmessen. Mit Tabelle: passende H-Nummer in Mach4 verwenden.','ncLength'],
  'nc-offset':['H-Nummer','Nummer des geprüften Werkzeuglängeneintrags in Mach4. Sie muss nicht der Werkzeugnummer entsprechen.','ncLength'],

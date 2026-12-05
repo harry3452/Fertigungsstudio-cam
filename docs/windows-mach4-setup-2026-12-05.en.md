@@ -11,3 +11,5 @@ Automated evidence: 18 JS suites, including 48 independently replayed setup/fram
 The user reviewed the previous single-operation code and said it looked good; this is not execution in Mach4. New setup output awaits user testing. No collision or machine approval. Tool changes, other strategies and then collision checking remain next steps.
 
 [Update sources](../windows/updates/mach4-setup-2026-12-05/) · [Base post and command reference](windows-mach4-post-2026-12-05.en.md). Development branch dev/mach4-post-20261205; not included in the complete 0.3.4 installer.
+
+Follow-up: [additional strategy support](windows-mach4-strategies-2026-12-05.en.md), including surface roughing and linked finishing.
