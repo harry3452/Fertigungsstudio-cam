@@ -70,3 +70,5 @@ Additional Mach4 strategies prepared: pockets, surface roughing, linked finishin
 Finishing update prepared: configurable full-depth radial wall passes,optional extra spring pass and clearance-plane connections. Existing finishing paths must be recalculated; user test pending. [Details](windows-finishing-passes-2026-12-05.en.md).
 
 Finishing pass function confirmed by user; XY-zero/outside-anchor detour correction prepared. Recalculate finishing,user test pending. [Details](windows-finishing-direct-2026-12-05.en.md).
+
+Direct finishing links confirmed by user. NC final XY0 return prepared: Z clearance first,once after the last operation. User test pending. [Details](windows-mach4-final-xy0-2026-12-05.en.md).

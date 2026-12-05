@@ -117,3 +117,5 @@ Weitere Mach4-Strategien vorbereitet: Taschen, Flächenschruppen, verknüpftes S
 Schlichtupdate vorbereitet: einstellbare radiale Wandgänge über volle Tiefe,optionaler zusätzlicher Federschnitt und angehobene Verbindungen. Vorhandenes Schlichten neu berechnen; Benutzertest offen. [Nachweise](../windows-finishing-passes-2026-12-05.md).
 
 Schlichtgangfunktion vom Benutzer bestätigt; Korrektur der XY0-/Außenanker-Umwege vorbereitet. Schlichten neu berechnen,Benutzertest offen. [Nachweise](../windows-finishing-direct-2026-12-05.md).
+
+Direkte Schlichtverbindungen vom Benutzer bestätigt. NC-Endfahrt XY0 vorbereitet: zuerst Z-Sicherheitshöhe,einmal nach letzter Bearbeitung. Benutzertest offen. [Nachweise](../windows-mach4-final-xy0-2026-12-05.md).

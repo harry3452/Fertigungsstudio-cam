@@ -1,0 +1,7 @@
+CNC PathForge Studio - NC-Endfahrt XY0
+
+Programm schliessen, ZIP ganz entpacken, Update-starten.cmd ausfuehren. Original-HTML geprueft und gesichert. Elf bekannte Ausgangsstaende bis Direkte-Schlichtverbindungen akzeptiert. Alle vorherigen Aenderungen enthalten.
+
+Nach dem Update NC-Vorschau neu erzeugen. Am Programmende: Kuehlung/Spindel stoppen,Z ausdruecklich auf Sicherheitshoehe,dann G0 X0 Y0 im gewaehlten Werkstuecknullpunkt,danach M30. Setup nur einmal nach letzter Bearbeitung bei hoechster Quell-Sicherheitshoehe. Direkte Verbindungen zwischen Schlichtgaengen bleiben.
+
+Die Endfahrt gehoert zum NC-Programmabschluss; die reine Bahnsimulation ergaenzt diese Post-Endfahrt nicht. Keine Maschinen-Referenzfahrt,kein Werkzeugwechsel oder Kollisionsnachweis. Anwender-/Steuerungspruefung offen.

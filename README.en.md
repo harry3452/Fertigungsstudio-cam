@@ -22,7 +22,7 @@ Set up stock and work origin directly on the model, manage tools, try facing/con
 
 The dev/mach4-post-20261205 branch provides an initial [Mach4 test post for milling, drilling and same-tool setups](docs/windows-mach4-strategies-2026-12-05.en.md). Not included in the 0.3.4 installer above; user and machine validation remain pending.
 
-Finishing now offers full-depth radial passes and an optional spring pass; recalculate existing finishing paths. [Test update](docs/windows-finishing-direct-2026-12-05.en.md).
+Finishing offers full-depth radial passes and a spring pass; NC returns to work XY0 after the final clearance retract. [Test update](docs/windows-mach4-final-xy0-2026-12-05.en.md).
 
 ## Get involved
 
