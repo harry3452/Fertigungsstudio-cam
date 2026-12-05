@@ -60,3 +60,5 @@ Standardansichten im Modellfenster und beim Materialabtrag ergänzt: Oben/Unten/
 Benutzer meldet Ausfall der gesamten Setup-Simulation. Ursachen reproduziert und korrigiert: neue Schlichtquellen, reine Taschen-Wände und gemischte Sicherheitshöhen. [Fix/Nachweise](windows-setup-simulation-2026-12-05.md); automatisiert bestanden, Benutzertest offen.
 
 Berechnete Werkzeugbahnen werden jetzt in v6-Projekten mitgespeichert und nach Modell-/Parameterprüfung wiederhergestellt. Alte Projekte einmal berechnen und erneut speichern. [Fix und Tests](windows-projekt-bahnen-2026-12-05.md); automatisiert bestanden, Benutzertest offen.
+
+Datei → Projekt schließen leert das aktuelle Projekt bei erhaltener Anwendung/Bibliotheken mit Speichern/Verwerfen/Abbrechen-Schutz. [Details/Tests](windows-projekt-schliessen-2026-12-05.md); Benutzertest offen.

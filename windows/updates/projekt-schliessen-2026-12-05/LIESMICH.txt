@@ -1,0 +1,9 @@
+CNC PathForge Studio - Projekt schliessen
+
+Programm schliessen, ZIP ganz entpacken, Update-starten.cmd ausfuehren. Original-HTML wird geprueft und gesichert.
+
+Neu: Datei > Projekt schliessen. Schliesst das aktuelle Projekt, das Programm bleibt geoeffnet. Ungespeicherte Aenderungen/Bahnen: Speichern / Verwerfen / Abbrechen. Nach Bestaetigung verschwinden Modell, Bearbeitungen, Bahnen und Simulation. Eine saubere leere Arbeitsflaeche steht bereit. Werkzeug-/Materialbibliotheken bleiben erhalten. Abgebrochene/fehlgeschlagene Speicherung laesst das Projekt offen.
+
+Enthaelt auch Projektspeicherung mit Werkzeugbahnen und Setup-Simulationsfix. Alte Projekte einmal neu berechnen und speichern. Neue v6-Projekte brauchen den neuen Programmstand.
+
+Akzeptiert fuenf Entwicklungsstaende vom 05.12.2026 ab Projektwechselupdate. Nur HTML, kein neuer Starter. Automatisierte Browserpruefung mit Abbruch, Speicherfehler, Speichern, Verwerfen, Bereinigung und erhaltener Anwendung/Bibliotheken bestanden; Benutzertest offen. Nicht automatisch installiert.

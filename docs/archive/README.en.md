@@ -103,3 +103,5 @@
 - [Complete setup simulation · 2026-12-05](../windows-setup-simulation-2026-12-05.en.md) – reported failure corrected, user validation pending.
 
 - [Save toolpaths in projects · 2026-12-05](../windows-projekt-bahnen-2026-12-05.en.md) — implemented, user validation pending.
+
+- [Close the current project · 2026-12-05](../windows-projekt-schliessen-2026-12-05.en.md) — prepared, user validation pending.

@@ -1,0 +1,9 @@
+# Aktuelles Projekt schließen
+
+[Deutsch](windows-projekt-schliessen-2026-12-05.md) · [English](windows-projekt-schliessen-2026-12-05.en.md)
+
+**Datei → Projekt schließen** schließt das aktuelle Projekt, während das Programm geöffnet bleibt. Der bestehende Schutz **Speichern / Verwerfen / Abbrechen** berücksichtigt ungespeicherte Einstellungen und berechnete Bahnen. Abgebrochenes oder fehlgeschlagenes Speichern erhält das Projekt. Der Schutz noch nicht übernommener Eingaben bleibt erhalten. Nach Bestätigung werden Modell, STEP-Daten, Bearbeitungen, Bahncaches, aktive Simulation und projektbezogene Einstellfenster/Hilfen geleert; eine saubere leere Arbeitsfläche steht für das nächste Projekt bereit. Gemeinsame Werkzeug-/Materialbibliotheken bleiben erhalten.
+
+Projekt-Schließen und Neues Projekt verwenden denselben geprüften Rücksetzablauf. Der bestehende Befehl zum Programm-Beenden bleibt unverändert. [Update-Quellen](../windows/updates/projekt-schliessen-2026-12-05/); enthält die vorherige [Projektspeicherung mit Bahnen](windows-projekt-bahnen-2026-12-05.md). Programm schließen, ZIP entpacken, Update-starten.cmd ausführen. Originalprüfung und Backup, keine automatische Installation oder native Änderung.
+
+Automatisiert mit project-close.browser.cjs und generiertem STL sowie gültiger gesetzter Testbahn bestanden: Abbrechen erhält Modell/Bearbeitungen/Cache; Speicherabbruch/-fehler verhindern Schließen; erfolgreiches Speichern schreibt Modell und Bahn vor dem Leeren; Bibliotheken bleiben erhalten; aktive Setup-Simulation wird geleert; Anwendung bleibt offen und sauber. Verwerfen sowie englisches Menü/Status bestanden; sauberes Schließen ohne unnötige Abfrage. Bestehende Projektwechsel-/Schreibfehler-/Eingabeschutzprüfungen ebenfalls bestanden. Benutzertest offen. Main/Vollinstaller unverändert.

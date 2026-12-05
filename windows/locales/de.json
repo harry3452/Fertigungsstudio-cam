@@ -1036,5 +1036,7 @@
   "project.paths.50": "Projekt nicht gespeichert: Ungültige gespeicherte Einzelbahn.",
   "project.paths.51": "Projekt nicht gespeichert: Werkzeugbahn gehört zu einer anderen Bearbeitung.",
   "project.paths.52": "Projekt nicht gespeichert: Gespeicherte Werkzeugbahn passt nicht zum Werkzeug.",
-  "project.paths.53": "Projekt nicht gespeichert: Gespeicherte Werkzeugbahn passt nicht zum Rohteil."
+  "project.paths.53": "Projekt nicht gespeichert: Gespeicherte Werkzeugbahn passt nicht zum Rohteil.",
+  "project.close.action": "Projekt schließen",
+  "project.close.status": "Projekt geschlossen. Die gemeinsame Werkzeug- und Materialbibliothek bleibt erhalten."
 }

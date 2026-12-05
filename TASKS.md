@@ -51,3 +51,5 @@ Abnahme: generierte Testteile mit mehreren Inseln, Innenecken und Engstellen; We
 - [ ] Korrektur Gesamtes Setup an eigenem Projekt testen: neue Schlichtquellen, reine Taschen-Wände und unterschiedliche Sicherheitshöhen automatisiert geprüft. [Nachweise](docs/windows-setup-simulation-2026-12-05.md).
 
 **Werkzeugbahnen im Projekt** — gemeldetes Fehlen korrigiert; v6-Speicherung/Wiederöffnen und Schutz vor veralteten/beschädigten Bahnen automatisiert geprüft, Benutzertest offen. [Nachweis](docs/windows-projekt-bahnen-2026-12-05.md).
+
+**Aktuelles Projekt schließen** — Datei-Befehl mit Speicherschutz, vollständiger Arbeitsflächenbereinigung und erhaltenen Bibliotheken automatisiert geprüft; Benutzertest offen. [Details](docs/windows-projekt-schliessen-2026-12-05.md).

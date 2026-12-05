@@ -60,3 +60,5 @@ Standard views added to model window and material removal: Top/Bottom/Left/Right
 User reports complete setup simulation failure. Causes reproduced/fixed: new finishing sources, wall-only pockets and mixed clearance heights. [Fix/evidence](windows-setup-simulation-2026-12-05.en.md); automated checks passed, user validation pending.
 
 Calculated toolpaths are now included in v6 projects and restored after model/settings checks. Old projects require one calculation and save. [Fix and tests](windows-projekt-bahnen-2026-12-05.en.md); automated checks passed, user validation pending.
+
+File → Close project now clears the current workspace while keeping the application/libraries open, with Save/Discard/Cancel protection. [Details/tests](windows-projekt-schliessen-2026-12-05.en.md); user validation pending.

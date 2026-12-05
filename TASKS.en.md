@@ -51,3 +51,5 @@ Acceptance: generated fixtures with multiple islands, internal corners and narro
 - [ ] Validate complete-setup correction on a personal project: new finishing sources, wall-only pockets and differing clearances passed automated checks. [Evidence](docs/windows-setup-simulation-2026-12-05.en.md).
 
 **Project toolpath persistence** — reported missing paths fixed; v6 storage/reopen and stale/corrupt guards tested automatically, user validation pending. [Evidence](docs/windows-projekt-bahnen-2026-12-05.en.md).
+
+**Close current project** — File command with save guard, complete workspace cleanup and retained libraries checked automatically; user validation pending. [Details](docs/windows-projekt-schliessen-2026-12-05.en.md).
