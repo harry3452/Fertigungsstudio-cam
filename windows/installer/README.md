@@ -23,3 +23,5 @@ Die normale Installation uebernimmt die bisherige Desktop-Installer-Kennung und 
 Als Vorschau veroeffentlichen; bestehende CAM-Grenzen und offene Tests bleiben erhalten.
 
 Für den vollständigen Funktionsstand 0.3.4 zusätzlich -DrawingRuntimeDir mit der gebauten portablen DXF-Komponente angeben. Der Builder gleicht beide Python-Helfer mit den aktuellen Projektquellen ab und legt Anforderungen sowie Drittanbieterhinweise im Paket ab. BUILD-INFO.json vermerkt die enthaltene DXF-Komponente.
+
+Der isolierte Testmodus verwendet auch eine leere Setup-Instanzsperre. Dadurch kann die echte Benutzeranwendung geöffnet bleiben; normale Installationen behalten ihre bisherige Instanzsperre.

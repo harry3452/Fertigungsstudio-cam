@@ -31,3 +31,5 @@ Uninstall only that isolated installation, then verify user-added files and the 
 The produced application/installer is unsigned. Microsoft prerequisites retain their own signatures. Release as a prerelease with documented existing CAM limitations; do not describe it as a stable machining release.
 
 For the complete 0.3.4 feature set also pass -DrawingRuntimeDir pointing to the built portable DXF runtime. The builder checks both Python helpers against the current project sources and retains requirements and third-party notices. BUILD-INFO.json records the bundled drawing component.
+
+Isolated test mode also uses an empty setup instance mutex. The real user application can remain open; normal installations retain their existing instance check.

@@ -26,7 +26,7 @@ UsePreviousAppDir=yes
 UsePreviousLanguage=no
 CreateUninstallRegKey=not IsIsolatedTest
 UninstallDisplayIcon={app}\CNCPathForgeStudio.exe
-AppMutex=Local\CNCPathForgeStudio.47632
+AppMutex={code:GetSetupMutex}
 SetupIconFile=..\assets\CNC-PathForge-Studio.ico
 OutputDir={#OutputDir}
 OutputBaseFilename=CNC-PathForge-Studio-0.3.4-preview-Windows-x64-Setup
@@ -63,6 +63,11 @@ Filename: "{app}\CNCPathForgeStudio.exe"; Description: "{cm:RunApp}"; Flags: now
 function IsIsolatedTest: Boolean;
 begin
   Result := ExpandConstant('{param:ISOLATEDTEST|0}') = '1';
+end;
+function GetSetupMutex(Param: String): String;
+begin
+  if IsIsolatedTest then Result := ''
+  else Result := 'Local\CNCPathForgeStudio.47632';
 end;
 function GetInstallerId(Param: String): String;
 begin
