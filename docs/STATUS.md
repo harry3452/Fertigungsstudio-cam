@@ -77,4 +77,4 @@ Direkte Schlichtverbindungen vom Benutzer bestätigt. NC-Endfahrt XY0 vorbereite
 
 Werkzeuglisten vom Benutzer als vorhanden gemeldet. Unterkategorien mit Stückzahlen, Typfilter und passenden neuen Werkzeugen vorbereitet; DE/EN, eigene Daten unverändert. Kategorien-Benutzertest offen. [Details](windows-tool-categories-2026-12-05.md).
 
-Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnungen mit Ansichten, Maßen und typabhängigen Schneidplatten. Automatisiert und visuell geprüft; neuer Benutzertest offen. [Details](windows-tool-drawings-2026-12-05.md).
+Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnungen mit Ansichten, Maßen und typabhängigen Schneidplatten. Automatisiert und visuell geprüft; Benutzer bewertet die Zeichnungen als besser und lässt den aktuellen Stand abschließen. Weitere optische Verfeinerungen bleiben für später; keine neue Aufgabe und kein Issue angelegt. [Details](windows-tool-drawings-2026-12-05.md).

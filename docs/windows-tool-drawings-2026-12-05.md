@@ -2,7 +2,7 @@
 
 [Deutsch](windows-tool-drawings-2026-12-05.md) · [English](windows-tool-drawings-2026-12-05.en.md)
 
-05.12.2026 · dev/mach4-post-20261205 · Benutzertest offen.
+05.12.2026 · dev/mach4-post-20261205 · aktueller Stand auf Benutzerwunsch abgeschlossen.
 
 Die bisher vom Benutzer beanstandeten einfachen Symbole sind durch technische Prinzipskizzen ersetzt: weißer Zeichenhintergrund, grauer Werkzeugkörper, gelbe Schneidplatte, feine Konturen, Mittellinien und Maßpfeile. Drehwerkzeuge zeigen Seiten-/Draufsicht und Schaftquerschnitt; Bohrer und Fräser Seiten-/Stirnansicht. Die Listenbilder verwenden eine kompakte Hauptansicht ohne Maßtexte.
 
@@ -12,4 +12,4 @@ Die Zeichnungen sind ausdrücklich nicht maßstäbliche Prinzipskizzen. Halterko
 
 Prüfung:24 JavaScript-Suiten bestanden,alle294 Vorlagen und deren Listenbilder ohne ungültige Zahlen geprüft. Browser prüft TNMG-Dreieck,ausreichende Darstellungshöhe,Live-Maße/Plattenwechsel und englische Beschriftung. Gerenderte Ansichten von Außen-/Innendrehen,Stechen/Gewinde,Bohrer,Schaft-/Kugelfräser visuell geprüft.68 Inline-Skripte sowie kanonische Module und DE/EN-Einbettungen geprüft.
 
-Kumulatives ZIP:CNC-PathForge-Werkzeugzeichnungen-Testupdate.zip in Update-Downloads. [Updater](../windows/updates/tool-drawings-2026-12-05/Update-Werkzeugzeichnungen.ps1). Vierzehn bekannte Ausgangsstände mit Originalbackup isoliert geprüft; fremde Versionen werden unverändert abgewiesen. Keine automatische Installation. main/vollständiger Installer0.3.4 unverändert. Benutzer bewertete die alte Grafik als unzureichend; neue Darstellung noch nicht bestätigt.
+Kumulatives ZIP:CNC-PathForge-Werkzeugzeichnungen-Testupdate.zip in Update-Downloads. [Updater](../windows/updates/tool-drawings-2026-12-05/Update-Werkzeugzeichnungen.ps1). Vierzehn bekannte Ausgangsstände mit Originalbackup isoliert geprüft; fremde Versionen werden unverändert abgewiesen. Keine automatische Installation. main/vollständiger Installer0.3.4 unverändert. Benutzer bewertet die neue Darstellung als besser und lässt diesen Stand abschließen. Weitere optische Verfeinerungen bleiben für später; keine neue Aufgabe und kein Issue angelegt.
