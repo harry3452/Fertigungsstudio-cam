@@ -1,0 +1,15 @@
+# Normales Flaechenschruppen und vorbereitetes Wirbelfraesen
+
+[English](windows-flaechenschruppen-2026-12-05.en.md)
+
+Benutzerpraezisierung: normale Fraesstrategie um Aufbauten, Wirbelfraesen separat bereithalten. Fraesen → Flaechenschruppen erzeugt gerade parallele Raeumbahnen, keine Trochoiden. Fraesen → Wirbelfraesen (vorbereitet) behaelt den bisherigen experimentellen Trochoidenplaner als eigene Auswahl. Beide nutzen automatische Modellprojektion nach Zielflaechen-/Zielhoehenwahl, linke Einstellleiste und Werkzeug/Geometrie/Hoehen/Bahnen/Eintauchen.
+
+Alte Bearbeitungen mit bisherigem Namen Adaptiv schruppen und ohne ausdruecklichen Methodentyp werden beim naechsten Bearbeiten/Berechnen auf normales Flaechenschruppen umgestellt. Die Rohgeometrie und Schnittwerte bleiben erhalten; neu berechnen. Explizit gewaehltes Wirbelfraesen wird mit method=trochoidal gespeichert und bleibt unabhaengig. Normale Methode: method=parallel, geometry_source=parallel-open-stock. Bestehende Taschenstrategien bleiben unveraendert.
+
+Normale Bahnen: waagerechte Geraden, abwechselnde Richtung, seitliche Zustellung 3 bis 80 Prozent des Werkzeugdurchmessers. Inseln werden analytisch um Werkzeugradius plus seitliches Aufmass erweitert; Kreisabschnitte/Segmentabstaende sperren belegte Intervalle. Verbindung nach Sichtpruefung oder ueber ein analytisch geprueftes Freiraumgitter um Aufbauten. Z-Einstieg je Lage ausserhalb des Rohteils, am Ende seitlich zur Aussenposition und dort hoch. Keine senkrechten Einstiche in bestehendes Material. Verbindungen koennen im Vollschnitt liegen: KEINE konstante Eingriffsbegrenzung und keine adaptive/trochoidale Strategie. Schnittwerte dafuer passend waehlen.
+
+Umfang: offene rechteckige Rohteilflaeche, allseitig freie Anfahrt. Konservative Vollmodellprojektion bleibt ueber alle Tiefenlagen geschuetzt; Innenbohrungen in Aufbauten und Bereiche unter Ueberhaengen werden nicht ausgeraeumt. An Konturen/Engstellen kann Restmaterial stehen bleiben; separate Schlichtstrategie noch offen. Keine 3D-Freiform-, Spannmittel-/Halterkollisions- oder Maschinenfreigabe. Maximal 95000 normale Bewegungen/200 Tiefenlagen/2000 Rasterreihen; kein Abschneiden. Wirbelgrenzen und historische Nachweise: [Bericht](windows-adaptiv-2026-12-05.md).
+
+Pruefungen: 18 Lagen bei 0.5-mm-Zustellung und zwei Inseln ergeben 5886 Bewegungen, keine Wirbel, gerade Schnittbahnen, analytischer Insel-/Aufmassabstand und sichere Aussenpositionen. Vorhandenes lokales Testmodell 200 x 100 x 35 mm, Ziel-Z25, D8/35-mm-Schneide, ae1.6/ap0.5 ergibt 16420 Bewegungen/20 Lagen. Parameter sind Entwicklerprueffaelle; private Modelle bleiben lokal. Realer Browser prueft nur Zielflaechenklick, automatische Aufbauten, normale Worker-Bahn, Abbruch, Parameter-/Projekt-Roundtrip, DE/EN-Hilfe und veraltete Referenzen. Bestehende Wirbel-Geometrie-/Eingriffs- und Erkennungstests bestanden. Benutzertest der normalen Strategie OFFEN.
+
+Testupdate: Update-Downloads/CNC-PathForge-Flaechenschruppen-Update.zip, entpacken und Update-starten.cmd ausfuehren. Keine neue native Abhaengigkeit, kein Vollinstaller, keine automatische Installation und keine main-Freigabe.

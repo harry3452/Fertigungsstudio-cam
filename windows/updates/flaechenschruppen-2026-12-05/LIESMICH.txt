@@ -1,0 +1,11 @@
+CNC PathForge Studio - normales Flaechenschruppen
+
+Programm schliessen, ZIP vollstaendig entpacken und Update-starten.cmd ausfuehren. Danach Fraesen > Flaechenschruppen. Unter Hoehen eine Zielflaeche am Modell waehlen oder Ziel-Z ab Rohteilunterseite eingeben. Aufbauten werden automatisch erkannt. Werkzeugbahn neu berechnen. Es entstehen gerade parallele Fraesbahnen, keine Wirbelkreise.
+
+Wirbelfraesen ist separat unter Fraesen > Wirbelfraesen (vorbereitet) erhalten. Alte Adaptiv-Bearbeitungen ohne ausdruecklichen Methodentyp verwenden beim naechsten Berechnen die normale Methode. Eigene Werkzeug- und Zustellwerte bleiben erhalten.
+
+Beispiel-Aufbauten.stl: Grundflaeche Z3, zwei Aufbauten. Normales Fraesen: ae = Abstand der Bahnen; Verbindungen koennen im Vollschnitt liegen, Schnittwerte entsprechend waehlen. Keine konstante Eingriffsbegrenzung.
+
+Offene rechteckige Rohteilflaeche mit allseitig freiem Zugang. Konservative Modellprojektion schuetzt Aufbauten ueber alle Tiefenlagen. Innenbohrungen in Aufbauten und Bereiche unter Ueberhaengen werden nicht ausgeraeumt; Restmaterial an Konturen/Engstellen moeglich. Noch keine separate Schlichtstrategie oder Maschinenfreigabe.
+
+Automatische Tests bestanden; Benutzertest OFFEN. Kleine Oberflaechenaktualisierung ohne neue native Abhaengigkeit, kein Vollinstaller.

@@ -17,6 +17,8 @@ Stand: 05.12.2026. Vor größeren Änderungen bitte im passenden Issue abstimmen
 
 ## Fehlende Strategie: adaptives Schruppen
 
+Praezisierung 05.12.: Benutzer wuenscht normales Flaechenschruppen, Wirbelfraesen separat. Parallele Standardstrategie mit automatischer Aufbau-Erkennung ist vorbereitet, bisheriger Wirbelplaner als eigene Auswahl erhalten; Benutzertest offen. Normale Bahnen garantieren keinen konstanten Eingriff. [Aktueller Bericht](docs/windows-flaechenschruppen-2026-12-05.md).
+
 Benutzertest 05.12.: Bahnen nach hoeherer Tiefenzustellung sichtbar, Auswahl spart Aufbau/Taschen aus. Offen: kleine Zustellungen erreichen Segmentbudget; Mengenabschaetzung und konkrete Fehlermeldung/Empfehlung verbessern. Keine pauschale Bahnfreigabe.
 
 Automatische Aufbau-Erkennung (05.12.): Zielhoehe/Zielflaeche genuegt; konservative Vollmodell-Projektion ersetzt manuelle Inselwahl. Automatisierte Geometrie- und Browsertests bestanden, Benutzertest offen. Grenzen siehe [Bericht](docs/windows-adaptiv-2026-12-05.md).

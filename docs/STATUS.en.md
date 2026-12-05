@@ -25,6 +25,8 @@ The user confirmed the simulation: contour-smoothed stock, separate cutter/holde
 
 ## Prepared for testing
 
+New: **Conventional surface roughing** with straight parallel passes around automatically detected features. **Trochoidal milling (prepared)** is retained separately. This replaces the previously misleading adaptive default choice. [Scope/checks](windows-flaechenschruppen-2026-12-05.en.md); user validation pending.
+
 Pocket/island sidebar refinement and island-aware path generation are available as a small test update, not yet in release 0.3.2. [Scope and checks](windows-taschen-inseln-2026-12-03.en.md). User validation pending.
 
 DXF-to-solid integration is prepared as a complete local test update with portable CAD runtime, left sidebar and isolated draft preview. [Scope and checks](windows-dxf-3d-2026-12-04.en.md); installed-user validation pending.

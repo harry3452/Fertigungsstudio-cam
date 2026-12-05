@@ -87,3 +87,5 @@
 - [2026-12-04: DXF-to-solid integration](../windows-dxf-3d-2026-12-04.en.md)
 
 - [2026-12-05: Adaptive roughing prototype](../windows-adaptiv-2026-12-05.en.md)
+
+- [2026-12-05: Conventional roughing and separate trochoidal milling](../windows-flaechenschruppen-2026-12-05.en.md)
