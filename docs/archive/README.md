@@ -91,3 +91,5 @@
 - [2026-12-05: Normales Flaechenschruppen und separates Wirbelfraesen](../windows-flaechenschruppen-2026-12-05.md)
 
 - [2026-12-05: Separate Schlichtbearbeitung](../windows-schlichten-2026-12-05.md)
+
+- [2026-12-05: Eingabemarkierung ohne Dialogverlust](../windows-eingabemarkierung-2026-12-05.md)

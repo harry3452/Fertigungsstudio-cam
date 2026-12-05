@@ -1,0 +1,7 @@
+CNC PathForge Studio - Eingabewerte sicher markieren
+
+Projekt speichern und Programm schliessen. ZIP vollstaendig entpacken, Update-starten.cmd ausfuehren.
+
+Korrektur: Das Einstellfenster bleibt beim Markieren/Ersetzen von Feldwerten offen, auch wenn der Zeiger kurz ueber den Feldrand gezogen wird. Andere ungespeicherte Eingaben bleiben erhalten. Freie Flaechen innerhalb der Einstellleiste schliessen sie nicht. Bewusstes Schliessen ueber X/Schliessen, Escape oder einen echten Hintergrundklick bei modalen Fenstern bleibt moeglich. Feldhilfen bleiben verfuegbar.
+
+Gemeinsamer Dialogschutz fuer Strategie, Setup und normale Studio-Dialoge. Keine Aenderung an CAM-Berechnung oder gespeicherten Bibliotheken. Automatische echte Maustests bestanden; Benutzertest OFFEN. Kleine Oberflaechenaktualisierung ohne neue native Komponenten, kein Vollinstaller.

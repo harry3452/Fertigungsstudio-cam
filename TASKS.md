@@ -6,6 +6,8 @@ Stand: 05.12.2026. Vor größeren Änderungen bitte im passenden Issue abstimmen
 
 ## Als Nächstes
 
+**Eingabewerte markieren** – gemeldeten Dialogverlust reproduziert und korrigiert, echte Mauspruefung bestanden; Benutzertest offen. [Nachweis](docs/windows-eingabemarkierung-2026-12-05.md).
+
 **Separate Schlichtbearbeitung** – erste Version fuer Flaechen-/Wirbelschruppen am 05.12.2026 vom Benutzer als funktionierend bestaetigt. Eigener verknuepfter Baumeintrag, kopierte Geometrie/Zielhoehe/Quellaufmasse und unabhaengige Werkzeug-/Schnittwerte. Boden und Waende getrennt; Quellenaenderung, Loeschung und falsche Reihenfolge werden abgefangen. [Umfang und Nachweise](docs/windows-schlichten-2026-12-05.md).
 
 Offen: Adapter fuer Planen/Konturen/Taschen, exaktes Restmaterialmodell und allgemeine 3D-Freigaben.

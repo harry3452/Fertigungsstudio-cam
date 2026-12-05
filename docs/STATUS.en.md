@@ -31,6 +31,8 @@ Separate finishing also confirmed by the user on 5 December 2026 (reported worki
 
 ## Prepared for testing
 
+Prepared correction for dialog dismissal while selecting/replacing field values. Mouse selection preserves settings and unsaved values; deliberate closing remains available. [Cause/checks](windows-eingabemarkierung-2026-12-05.en.md). User validation pending.
+
 Pocket/island sidebar refinement and island-aware path generation are available as a small test update, not yet in release 0.3.2. [Scope and checks](windows-taschen-inseln-2026-12-03.en.md). User validation pending.
 
 DXF-to-solid integration is prepared as a complete local test update with portable CAD runtime, left sidebar and isolated draft preview. [Scope and checks](windows-dxf-3d-2026-12-04.en.md); installed-user validation pending.

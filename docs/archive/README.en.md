@@ -91,3 +91,5 @@
 - [2026-12-05: Conventional roughing and separate trochoidal milling](../windows-flaechenschruppen-2026-12-05.en.md)
 
 - [2026-12-05: Separate finishing operation](../windows-schlichten-2026-12-05.en.md)
+
+- [2026-12-05: Field selection without dialog dismissal](../windows-eingabemarkierung-2026-12-05.en.md)

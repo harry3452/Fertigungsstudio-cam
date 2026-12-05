@@ -31,6 +31,8 @@ Separate Schlichtbearbeitung am 05.12.2026 ebenfalls vom Benutzer bestaetigt (â€
 
 ## Zum Test vorbereitet
 
+Korrektur fuer Dialogverlust beim Markieren/Ersetzen von Eingabewerten vorbereitet. Mausmarkierungen erhalten Fenster und ungespeicherte Werte; bewusstes Schliessen bleibt. [Ursache/Pruefung](windows-eingabemarkierung-2026-12-05.md). Benutzertest offen.
+
 Taschen-/Inselbedienung und inselgerechte Bahnberechnung als kleines Testupdate vorbereitet, noch nicht in Release 0.3.2. [Umfang und Nachweise](windows-taschen-inseln-2026-12-03.md). Benutzertest offen.
 
 DXF-zu-Volumen-Integration als vollstaendiges lokales Testupdate mit portabler CAD-Komponente, linker Leiste und getrennter Entwurfsvorschau vorbereitet. [Umfang und Nachweise](windows-dxf-3d-2026-12-04.md); Benutzertest offen.
