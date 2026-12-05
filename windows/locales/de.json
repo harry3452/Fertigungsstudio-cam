@@ -840,5 +840,11 @@
   "roughing.parallel.17": "Bodenaufmaß unterschritten.",
   "roughing.common.0": "Schruppparameter gespeichert.",
   "roughing.common.1": "Schruppberechnung fehlgeschlagen.",
-  "roughing.common.2": "Wirbelfräsen: {visited} / {nodes} · {loops} Umläufe"
+  "roughing.common.2": "Wirbelfräsen: {visited} / {nodes} · {loops} Umläufe",
+  "help.roughing.boundary.title": "Kontur nachfahren",
+  "help.roughing.boundary.text": "Nach den parallelen Räumbahnen folgt in jeder Tiefenlage ein geschlossener Konturgang um jeden Aufbau. Werkzeugradius und seitliches Aufmaß bleiben berücksichtigt. Nicht erreichbare Konturen melden einen Fehler; es wird keine unvollständige Umfahrt als fertig ausgegeben. Die konservative Modellprojektion begrenzt die Konturgenauigkeit.",
+  "roughing.boundary.0": "Kontur nachfahren",
+  "roughing.boundary.1": "Konturumfahrt geometrisch nicht eindeutig. Kleineres Werkzeug verwenden oder Kontur nachfahren ausschalten.",
+  "roughing.boundary.2": "Konturumfahrt nicht mit Werkzeug und Aufmaß erreichbar. Kleineres Werkzeug verwenden oder Kontur nachfahren ausschalten.",
+  "roughing.boundary.3": "Flächenschruppen berechnet: {moves} Bewegungen · {passes} Tiefenlagen · {loops} Konturumfahrten je Lage. Restmaterial und Aufmaß vor dem Schlichten prüfen."
 }

@@ -840,5 +840,11 @@
   "roughing.parallel.17": "Floor allowance violated.",
   "roughing.common.0": "Roughing parameters saved.",
   "roughing.common.1": "Roughing calculation failed.",
-  "roughing.common.2": "Trochoidal milling: {visited} / {nodes} · {loops} loops"
+  "roughing.common.2": "Trochoidal milling: {visited} / {nodes} · {loops} loops",
+  "help.roughing.boundary.title": "Follow boundary contour",
+  "help.roughing.boundary.text": "After parallel roughing, a closed circuit follows each raised-feature boundary at every depth layer. Cutter radius and radial allowance are preserved. Unreachable contours report an error rather than showing an incomplete circuit as finished. Conservative model projection limits contour accuracy.",
+  "roughing.boundary.0": "Follow boundary contour",
+  "roughing.boundary.1": "Boundary circuit is geometrically ambiguous. Use a smaller cutter or disable Follow boundary contour.",
+  "roughing.boundary.2": "Boundary circuit is not reachable with the tool and allowance. Use a smaller cutter or disable Follow boundary contour.",
+  "roughing.boundary.3": "Surface roughing calculated: {moves} moves · {passes} depth layers · {loops} boundary circuits per layer. Check residual material and allowance before finishing."
 }

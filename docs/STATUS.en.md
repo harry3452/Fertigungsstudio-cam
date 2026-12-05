@@ -25,6 +25,8 @@ The user confirmed the simulation: contour-smoothed stock, separate cutter/holde
 
 ## Prepared for testing
 
+User confirms basic conventional roughing. New prepared extension: closed boundary circuits around raised features after each depth layer (Passes → Follow boundary contour, enabled by default), preserving allowance. Boundary-pass user validation pending.
+
 New: **Conventional surface roughing** with straight parallel passes around automatically detected features. **Trochoidal milling (prepared)** is retained separately. This replaces the previously misleading adaptive default choice. [Scope/checks](windows-flaechenschruppen-2026-12-05.en.md); user validation pending.
 
 Pocket/island sidebar refinement and island-aware path generation are available as a small test update, not yet in release 0.3.2. [Scope and checks](windows-taschen-inseln-2026-12-03.en.md). User validation pending.

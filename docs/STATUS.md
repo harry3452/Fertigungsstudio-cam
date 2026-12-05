@@ -25,6 +25,8 @@ Der Anwender hat die Simulation bestaetigt: geglaettetes Restmaterial, getrennt 
 
 ## Zum Test vorbereitet
 
+Benutzer bestaetigt normale Raeumbahnen. Neu vorbereitet: abschliessende geschlossene Konturumfahrt um Aufbauten je Tiefenlage (Bahnen → Kontur nachfahren, standardmaessig an), Aufmass bleibt erhalten. Benutzertest des Konturgangs offen.
+
 Neu: **Normales Flaechenschruppen** mit geraden parallelen Bahnen um automatisch erkannte Aufbauten. **Wirbelfraesen (vorbereitet)** separat erhalten. Dies ersetzt die zuvor missverstaendlich als Adaptiv angebotene Standardwahl. [Umfang/Pruefungen](windows-flaechenschruppen-2026-12-05.md); Benutzertest offen.
 
 Taschen-/Inselbedienung und inselgerechte Bahnberechnung als kleines Testupdate vorbereitet, noch nicht in Release 0.3.2. [Umfang und Nachweise](windows-taschen-inseln-2026-12-03.md). Benutzertest offen.

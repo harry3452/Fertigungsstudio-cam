@@ -1,5 +1,20 @@
 ﻿/* Conventional parallel open-stock roughing around automatically recognized islands. */
 (function(root){'use strict';
+function boundaryContour(raw,distance,gridCell){
+ const g=root.CamPolygonPocket,ring=g.normalize(raw).points.slice(),cross=(a,b,c)=>(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);
+ const sorted=ring.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]),lower=[],upper=[];for(const p of sorted){while(lower.length>1&&cross(lower.at(-2),lower.at(-1),p)<=1e-10)lower.pop();lower.push(p);}for(const p of sorted.slice().reverse()){while(upper.length>1&&cross(upper.at(-2),upper.at(-1),p)<=1e-10)upper.pop();upper.push(p);}const hull=lower.slice(0,-1).concat(upper.slice(0,-1));
+ const segmentDistance=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy);};
+ const tolerance=Array.isArray(gridCell)&&gridCell.every(Number.isFinite)?Math.hypot(...gridCell)+1e-6:1e-6,indent=Math.max(...ring.map(p=>Math.min(...hull.map((a,i)=>segmentDistance(p,a,hull[(i+1)%hull.length])))));
+ // Only smooth raster stair steps within the known conservative projection cell.
+ let contour=indent<=tolerance?hull:ring;const area=contour.reduce((n,a,i)=>{const b=contour[(i+1)%contour.length];return n+a[0]*b[1]-b[0]*a[1];},0);if(area<0)contour=contour.slice().reverse();
+ const D=distance+.006,maxAngle=Math.min(Math.PI/12,2*Math.acos((distance+.001)/D)),out=[];
+ for(let i=0;i<contour.length;i++){const a=contour[(i+contour.length-1)%contour.length],b=contour[i],c=contour[(i+1)%contour.length],u=[b[0]-a[0],b[1]-a[1]],v=[c[0]-b[0],c[1]-b[1]],L=Math.hypot(...u),M=Math.hypot(...v),n=[u[1]/L,-u[0]/L],m=[v[1]/M,-v[0]/M],turn=u[0]*v[1]-u[1]*v[0];
+  if(turn>1e-10){const start=Math.atan2(n[1],n[0]),angle=Math.atan2(n[0]*m[1]-n[1]*m[0],n[0]*m[0]+n[1]*m[1]),steps=Math.max(1,Math.ceil(angle/maxAngle));for(let j=0;j<=steps;j++){const t=start+angle*j/steps;out.push([b[0]+D*Math.cos(t),b[1]+D*Math.sin(t)]);}}
+  else if(turn< -1e-10){const p=[b[0]+n[0]*D,b[1]+n[1]*D],q=[b[0]+m[0]*D,b[1]+m[1]*D],t=((q[0]-p[0])*v[1]-(q[1]-p[1])*v[0])/turn;out.push([p[0]+t*u[0],p[1]+t*u[1]]);}
+  else out.push([b[0]+m[0]*D,b[1]+m[1]*D]);
+ }
+ try{return g.normalize(out).points;}catch{throw Error('Konturumfahrt geometrisch nicht eindeutig. Kleineres Werkzeug verwenden oder Kontur nachfahren ausschalten.');}
+}
 function plan(o,progress=()=>{}){
  const g=root.CamPolygonPocket;if(!g)throw Error('Polygon-Geometrie fehlt.');
  const num=(x,label,min=0,max=100000)=>{if(!Number.isFinite(x)||x<min||x>max)throw Error(label+': ungültiger Wert.');return x;};
@@ -26,10 +41,12 @@ function plan(o,progress=()=>{}){
   blocked.sort((a,b)=>a[0]-b[0]);const merged=[];for(const p of blocked){const last=merged.at(-1);if(last&&p[0]<=last[1]+1e-7)last[1]=Math.max(last[1],p[1]);else merged.push(p.slice());}const free=[];let x=-margin;for(const [a,b]of merged){if(a>x+1e-6)free.push([x,Math.min(w+margin,a-.0002)]);x=Math.max(x,b+.0002);}if(x<w+margin)free.push([x,w+margin]);return free.filter(([a,b])=>b-a>.0001&&b>-r&&a<w+r);
  }
  const rows=Math.ceil((h+diameter)/ae);if(rows>2000)throw Error('Zu viele parallele Fräsbahnen.');let cuts=0;
- for(let j=0;j<=rows;j++){const y=-r+(h+diameter)*j/rows,free=intervals(y);if(j%2)free.reverse();for(const range of free){const a=[j%2?range[1]:range[0],y],b=[j%2?range[0]:range[1],y];if(!safePoint(a)||!safePoint(b)||!safeSegment(a,b))throw Error('Werkzeugbahn unterschreitet Konturabstand.');route(a);append(b,'cut');cuts++;}if(j%10===0)progress({parallel:true,row:j,rows});}route(startXY);if(!cuts)throw Error('Keine erreichbare Bearbeitungsfläche gefunden.');
+ for(let j=0;j<=rows;j++){const y=-r+(h+diameter)*j/rows,free=intervals(y);if(j%2)free.reverse();for(const range of free){const a=[j%2?range[1]:range[0],y],b=[j%2?range[0]:range[1],y];if(!safePoint(a)||!safePoint(b)||!safeSegment(a,b))throw Error('Werkzeugbahn unterschreitet Konturabstand.');route(a);append(b,'cut');cuts++;}if(j%10===0)progress({parallel:true,row:j,rows});}
+ const boundaries=[];if(o.finishBoundary!==false)for(let k=0;k<rings.length;k++){const points=boundaryContour(rings[k],R,o.recognition?.gridCell);for(let i=0;i<points.length;i++)if(!safeSegment(points[i],points[(i+1)%points.length]))throw Error('Konturumfahrt nicht mit Werkzeug und Aufmaß erreichbar. Kleineres Werkzeug verwenden oder Kontur nachfahren ausschalten.');let first=0;for(let i=1;i<points.length;i++)if(Math.hypot(points[i][0]-here[0],points[i][1]-here[1])<Math.hypot(points[first][0]-here[0],points[first][1]-here[1]))first=i;const loop=points.slice(first).concat(points.slice(0,first));route(loop[0]);for(let i=1;i<loop.length;i++)append(loop[i],'boundary');append(loop[0],'boundary');boundaries.push({island:k,points:loop});}
+ route(startXY);if(!cuts)throw Error('Keine erreichbare Bearbeitungsfläche gefunden.');
  const safe=top+clearance,start=[...startXY,safe],moves=[];for(let layer=1;layer<=passes;layer++){const z=Math.max(bottom,top-layer*ap);moves.push({motion:'feed',to:[...startXY,z],feed:plunge,roughing_kind:'entry'});for(const m of trace)moves.push({motion:'feed',to:[...m.point,z],feed,roughing_kind:m.kind});moves.push({motion:'rapid',to:[...startXY,safe]});}
- const data={format:'fertigungsstudio-toolpath-v1',operation:'pocket',units:'mm',stock:{min:[0,0,0],max:[w,h,top]},start,moves,tool_number:o.toolNumber,tool_diameter:diameter,cutting_length:length,cutting_feed:feed,plunge_feed:plunge,bottom_z:bottom,clearance_z:safe,geometry_source:'parallel-open-stock',preview_only:true,roughing:{method:'parallel',passes,rows:rows+1,cutsPerLayer:cuts,linksPerLayer:links,radialAllowance:side,floorAllowance:floor,targetZ:target,stepover:ae,envelope,constantEngagement:false}};verify(data,o);return data;
+ const data={format:'fertigungsstudio-toolpath-v1',operation:'pocket',units:'mm',stock:{min:[0,0,0],max:[w,h,top]},start,moves,tool_number:o.toolNumber,tool_diameter:diameter,cutting_length:length,cutting_feed:feed,plunge_feed:plunge,bottom_z:bottom,clearance_z:safe,geometry_source:'parallel-open-stock',preview_only:true,roughing:{method:'parallel',boundaryPass:o.finishBoundary!==false,boundaryContours:boundaries,boundaryLoopsPerLayer:boundaries.length,boundaryProjectionCell:o.recognition?.gridCell||null,passes,rows:rows+1,cutsPerLayer:cuts,linksPerLayer:links,radialAllowance:side,floorAllowance:floor,targetZ:target,stepover:ae,envelope,constantEngagement:false}};verify(data,o);return data;
 }
 function verify(data,o){const g=root.CamPolygonPocket,meta=data.roughing;if(!meta||meta.method!=='parallel'||data.tool_diameter!==o.diameter)throw Error('Ungültige Schruppbahn.');g.verify({...data,tool_diameter:data.tool_diameter+2*(o.sideAllowance||0)},meta.envelope,o.islands||[]);for(const m of data.moves)if(m.to[2]<o.targetZ+(o.floorAllowance||0)-1e-6)throw Error('Bodenaufmaß unterschritten.');return true;}
-const api={plan,verify};root.FertigungsstudioParallelRoughing=api;if(typeof module==='object'&&module.exports)module.exports=api;
+const api={plan,verify,boundaryContour};root.FertigungsstudioParallelRoughing=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
