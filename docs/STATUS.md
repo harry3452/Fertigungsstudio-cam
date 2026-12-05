@@ -31,6 +31,8 @@ DXF-zu-Volumen-Integration als vollstaendiges lokales Testupdate mit portabler C
 
 Erster 2,5D-adaptiver/trochoidaler Prototyp fuer offene Rohteilflaechen mit automatisch aus Zielhoehe und vollstaendigem Modell erkannten Aufbauten, seitlichem/Bodenaufmass und abbrechbarer Worker-Berechnung vorbereitet. [Umfang und Nachweise](windows-adaptiv-2026-12-05.md). Geschlossene adaptive Taschen/3D noch nicht verfuegbar, Benutzertest offen.
 
+Adaptiv: Benutzer meldet Segmentabbruch; doppelte Trochoiden auf Rueckwegen korrigiert und automatisiert reproduziert/geprueft. Begrenzte Erweiterung fuer lange Adaptiv-Vorschaubahnen (490000 erzeugt/500000 Anzeige), konkreter Benutzertest der Korrektur offen.
+
 ## Als Nächstes vereinbart
 
 Aufmaß in passenden Schruppstrategien, seitlich und am Boden getrennt. Daraus eine eigene Schlichtbearbeitung mit übernommenen Geometrien und Zielhöhen sowie eigenen Werkzeug-/Schnittwerten erstellen. Noch nicht implementiert; [Aufgaben](../TASKS.md).

@@ -7,3 +7,5 @@ Beispiel-Adaptiv.stl liegt bei: 60 x 40 x 8 mm, Zielflaeche Z=3, zwei Aufbauten.
 Erste offene rechteckige Rohteilbearbeitung; alle vier Seiten muessen frei sein. Vollstaendige Modellgeometrie wird konservativ projiziert: Aufbauten bleiben etwas groesser geschuetzt, Innenbohrungen und Bereiche unter Ueberhaengen werden nicht ausgeraeumt. Sperrbereiche gelten ueber alle Tiefenlagen. Noch keine allgemeine 3D-Adaptivbearbeitung oder geschlossene Tasche. Engstellen koennen Restmaterial behalten. Kein Maschinenfreigabenachweis.
 
 Kleines Testupdate, kein Vollinstaller. Automatische Tests bestanden; Benutzertest offen. Keine neue native CAD-Komponente erforderlich.
+
+Korrektur Segmentabbruch: doppelte Trochoiden auf Rueckwegen entfernt. Lange Adaptiv-Vorschaubahnen bis 490000 erzeugte Bewegungen; komplette Anzeige/Simulation bis 500000. Keine Bahnkuerzung. Test mit lokalem 200 x 100 x 35-mm-Modell, D8, fuenf Lagen: 339535 Bewegungen. Erneuter Benutzertest offen.
