@@ -19,3 +19,9 @@ Im Entwicklungszweig vom Benutzer bestätigt: Maschinenverwaltung in Einstellung
 Maschinenauswahl lokal mit zehn detaillierten CAD-artigen Renderbildern überarbeitet; neue Bilder im kumulativen Maschinenbilder-Testupdate. Neue Bilder und Funktion am06.12.2026 vom Benutzer bestätigt.
 
 Am 06.12.2026 vom Benutzer positiv beurteilt: optionale Drehzahl-/Vorschubgrenzen, NC-Sperre bei Überschreitung und Projektformat v8. [Details](windows-machine-limits-2026-12-06.md). Nicht im öffentlichen Installer 0.3.6 enthalten.
+
+Zum Test vorbereitet: Werkzeug-/Haltermaßprüfung vor NC und eigenes Auskragungsfeld. Alte Bahncaches neu berechnen. [Details](windows-tool-preflight-2026-12-06.md). Benutzerabnahme offen.
+
+Live-Werkzeugeditor mit bemaßter Sofortvorschau am 06.12.2026 vom Benutzer als funktionierend bestätigt. [Details](windows-live-tool-editor-2026-12-06.md). Im Entwicklungszweig; nicht im Vollinstaller 0.3.6.
+
+Weiteres Plattformziel: Linux. Portierung noch nicht begonnen; Windows-Starter, CAD-Laufzeit und Updates benötigen eigene Anpassung und Prüfung.

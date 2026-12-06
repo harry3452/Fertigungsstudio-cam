@@ -1592,5 +1592,6 @@
   "machine.limit.7": "Bitte eine positive Zahl eingeben.",
   "machine.limit.8": "Für dieses Projekt die bearbeitete Maschine im Setup erneut auswählen und speichern.",
   "machine.limit.9": "Keine Maschinengrenzen hinterlegt.",
-  "machine.limit.10": "Bahn, Maschine oder Post-Einstellungen geändert. NC-Vorschau neu erzeugen."
+  "machine.limit.10": "Bahn, Maschine oder Post-Einstellungen geändert. NC-Vorschau neu erzeugen.",
+  "tool.preflight.stickout": "Auskragung ab Halter (mm)"
 }

@@ -1,0 +1,7 @@
+Programm schliessen, ZIP vollstaendig entpacken und Update-starten.cmd ausfuehren. Vollinstallation 0.3.6 empfohlen. Originaldateien werden vor Austausch geprueft und gesichert.
+
+Werkzeugliste > Werkzeug bearbeiten: Auskragung ab Halter in mm eintragen (Werkzeugspitze bis Halterunterkante). Nicht mit Gesamtlänge verwechseln. Keine automatischen Schaetzwerte. Auskragung muss mindestens Schneidenlaenge und kleiner als Gesamtlaenge sein.
+
+Vor NC werden positive Schneiden-/Schaftdurchmesser, Schneiden-/Gesamtlaenge und Auskragung geprueft. Tiefe ab Rohteiloberseite darf Schneidenlaenge nicht ueberschreiten; Auskragung muss darueber hinausreichen. Zugeordnete Halter brauchen positive Laenge und Durchmesser; fehlende Zuordnung ist ein ausdruecklicher Hinweis, keine Halterfreigabe.
+
+Werkzeug- und Halteraenderungen erfordern neue Bahnberechnung. Auch alte gespeicherte Bahncaches vor diesem Update neu berechnen. Projekte/Bibliotheken bleiben erhalten. Simulationshalter wird bei eingetragener Auskragung dort positioniert. Keine geometrische Kollisionspruefung. Benutzerabnahme offen. Kumulativ einschliesslich Maschinenbildern und Maschinengrenzen.

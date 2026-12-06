@@ -15,3 +15,7 @@ windows/updates/machine-library-2026-12-06/*.py -text
 windows/updates/machine-renders-2026-12-06/*.py -text
 
 windows/updates/machine-limits-2026-12-06/*.py -text
+
+windows/updates/tool-preflight-2026-12-06/*.py -text
+
+windows/updates/live-tool-geometry-2026-12-06/*.py -text

@@ -141,3 +141,7 @@ Tool illustrations revised after user feedback: technical principle views, dimen
 [6 December 2026: Machine library and default](../windows-machine-library-2026-12-06.en.md).
 
 - [Machine limits / Maschinengrenzen](../windows-machine-limits-2026-12-06.en.md)
+
+- [Tool checks / Werkzeugprüfung](../windows-tool-preflight-2026-12-06.en.md)
+
+- [Live tool editor / Werkzeugeditor](../windows-live-tool-editor-2026-12-06.en.md)

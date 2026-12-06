@@ -141,3 +141,7 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 [06.12.2026: Maschinenverwaltung und Vorgabe](../windows-machine-library-2026-12-06.md).
 
 - [Machine limits / Maschinengrenzen](../windows-machine-limits-2026-12-06.md)
+
+- [Tool checks / Werkzeugprüfung](../windows-tool-preflight-2026-12-06.md)
+
+- [Live tool editor / Werkzeugeditor](../windows-live-tool-editor-2026-12-06.md)

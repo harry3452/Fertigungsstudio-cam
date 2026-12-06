@@ -1592,5 +1592,6 @@
   "machine.limit.7": "Please enter a positive number.",
   "machine.limit.8": "To update this project, select the edited machine again in Setup and save.",
   "machine.limit.9": "No machine limits configured.",
-  "machine.limit.10": "Toolpath, machine or post settings changed. Generate the NC preview again."
+  "machine.limit.10": "Toolpath, machine or post settings changed. Generate the NC preview again.",
+  "tool.preflight.stickout": "Stickout from holder (mm)"
 }

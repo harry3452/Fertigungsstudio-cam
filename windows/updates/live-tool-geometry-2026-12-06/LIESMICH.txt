@@ -1,0 +1,5 @@
+Programm schliessen, ZIP ganz entpacken, Update-starten.cmd ausfuehren. Vollinstallation 0.3.6 empfohlen. Originaldateien werden vor Austausch geprueft und gesichert.
+
+Werkzeugliste > Werkzeug bearbeiten: links Eingaben, rechts Live-Geometrie. Form und Masse von Fraesern/Bohrern reagieren sofort. Masslinie anklicken fokussiert das Feld. Ungueltige Werte zeigen Feldhinweise, behalten letzte gueltige Vorschau und verhindern Speichern. Auskragung ist Spitze bis Halterunterkante. Zugeordnete Halter werden als Masshuelle dargestellt, kein STEP-Kollisionsmodell. Drehwerkzeuge verwenden weiterhin die technische Prinzipskizze.
+
+Kumulativ einschliesslich Werkzeug-/Halterpruefung und Maschinengrenzen. Alte Bahncaches neu berechnen. Keine automatische Installation, keine geometrische Kollisionspruefung. Live-Editor am 06.12.2026 vom Benutzer als funktionierend bestaetigt. Werkzeugpruefung nicht separat praktisch bestaetigt.
