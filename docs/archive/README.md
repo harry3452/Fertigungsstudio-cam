@@ -4,6 +4,8 @@
 
 [Aktueller Stand](../STATUS.md) ist die maßgebliche Kurzfassung. Datierte Berichte beschreiben den damaligen Code, Tests und offene Punkte; neuere Statusangaben ersetzen ältere Aussagen.
 
+- [Windows-Vorschau 0.3.7: Installer- und Updateprüfung](../windows-release-0.3.7-2026-12-06.md)
+
 <details>
 <summary>2026-12-02</summary>
 

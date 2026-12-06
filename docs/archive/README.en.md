@@ -4,6 +4,8 @@
 
 [Current status](../STATUS.en.md) is the authoritative short overview. Dated reports describe the code, tests and open issues at that time; a newer status supersedes older claims.
 
+- [Windows preview 0.3.7: installer and upgrade verification](../windows-release-0.3.7-2026-12-06.en.md)
+
 <details>
 <summary>2026-12-02</summary>
 

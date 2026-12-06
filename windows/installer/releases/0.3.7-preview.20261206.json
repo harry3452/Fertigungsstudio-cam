@@ -1,0 +1,76 @@
+{
+  "version": "0.3.7-preview.20261206",
+  "date": "2026-12-06",
+  "installerSourceCommit": "b4081635b91f922235ebeda978c081c4d1b04402",
+  "uiSha256": "4cea28da808137f517952060a49ef0aca81ccd173d2ab0b7d9d379f4b9702e85",
+  "releaseUrl": "https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.7-preview.20261206",
+  "scope": "Complete Windows preview with machine library/limits, live tool editor/profiles, dimensional NC preflight, pocket ramp/helix entry and bounded repeated-layer short-flute checks.",
+  "runtimeProvenance": "Pinned legacy runtime snapshot; packaging is reproducible with these inputs, full CAM/STEP source rebuild remains tracked separately.",
+  "backendSha256": "c14ee876646fc46d017e255adca65a5ccf3cddd8157504009758cd58ddbf98e7",
+  "stepHelperSha256": "8bc8c903ab243f62fb764d82ae6ed4932ec08d3fc850b2a635f941c1b88e8430",
+  "files": [
+    {
+      "name": "CNC-PathForge-Studio-0.3.7-build-metadata.zip",
+      "bytes": 551631,
+      "sha256": "b9ddefd7e98a38cb327937b3b8771cf917dd01755d7997457fda65e84257e953"
+    },
+    {
+      "name": "CNC-PathForge-Studio-0.3.7-preview-Windows-x64-Setup.exe",
+      "bytes": 698024919,
+      "sha256": "dea5d5a412595426432f310956dd4a7ce57c031580affada2eb3a3886b1bac2c"
+    },
+    {
+      "name": "CNC-PathForge-Studio-0.3.7-Windows-x64-Full.zip",
+      "bytes": 698135089,
+      "sha256": "58dd912f0343c2cb02c2e5d50a2948e2ad377194a9a6e4d1630cf5563df0d92e"
+    },
+    {
+      "name": "OCCT-7.9.3-source.tar.gz",
+      "bytes": 48586815,
+      "sha256": "5ecf094ec6b12d5413dfb851d8c3590c354058aee556e32e408bdfbf8c357d57"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 440,
+      "sha256": "c9b3ea1af7bb7a71cdb59ef100f1f0641eb60c200c3f824a8716cb2752917f50"
+    }
+  ],
+  "verification": {
+    "javascriptSuites": 35,
+    "csharpUpdatePolicyChecks": 10,
+    "nativeDesktop": true,
+    "english": true,
+    "actualReleaseChannel": true,
+    "legacy036Upgrade": true,
+    "finalIsolatedInstall": true,
+    "allInstalledPayloadHashes": true,
+    "installedPayloadFiles": 10741,
+    "allPayloadHashesAfterNativeImports": true,
+    "drawingBytecodeCachesAfterImports": 0,
+    "wrongDigestRejected": true,
+    "userAddedProjectRetained": true,
+    "separateProfileMarkerRetained": true,
+    "isolatedRestartSuppressed": true,
+    "saveDiscardCloseGuard": true,
+    "servicesStop": true,
+    "camFacing": true,
+    "stepImport": true,
+    "dxfImport": true,
+    "foreignOriginRejected": true,
+    "fullZipSetupHashVerified": true,
+    "userInstallationUnchanged": true,
+    "cleanWindowsVm": false
+  },
+  "userTestsPending": [
+    "Full ramp/helix and short-flute case acceptance (positive first impression only)",
+    "Turning-tool depiction remains unsatisfactory and deferred",
+    "26 experimental strategies remain excluded from NC",
+    "Normal-installation update workflow and machine-specific verification"
+  ],
+  "signature": "Unsigned application/setup; original Microsoft prerequisite signature verified",
+  "publication": {
+    "status": "verified draft; upload in progress",
+    "releaseId": 471275626,
+    "releaseTagCommit": "b4081635b91f922235ebeda978c081c4d1b04402"
+  }
+}

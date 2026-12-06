@@ -12,4 +12,8 @@ Fräser-/Bohrervorschau vom Benutzer positiv getestet. Eintauchen/Schaftprüfung
 
 Unsignierte Entwicklungsvorschau, keine Maschinenfreigabe. Avast-CyberCapture-Analyse eines 0.3.6-Installers bei einem Tester noch ohne Ergebnis; kein bestätigter Schadsoftwarefund bekannt. Schutz nicht abschalten. Eigene Projekte separat sichern; Installations-/Updatetests prüfen keine echte Maschinenfahrt.
 
-Veröffentlichung vorbereitet: Build und isolierte Installer-/Updatetests stehen aus. Noch nicht veröffentlicht.
+## Prüfung
+
+Automatisiert geprüft: 35 numerische JS-Suiten, Browser-CAM/NC-Abläufe und 10 C#-Updateprüfungen. Der endgültige Installer bestand die isolierte Neuinstallation mit nativer WebView-Oberfläche, CAM-Berechnung, STEP- und DXF-Import, Herkunftsschutz und Speicherrückfrage beim Beenden; seine Dienste wurden sauber beendet. Ein echtes Update einer vollständigen 0.3.6-Testinstallation auf 0.3.7 bestand einschließlich Ablehnung eines falschen Prüfcodes sowie Erhalt zusätzlicher Projektdatei und separatem Profilmarker. Alle 10.741 installierten Dateien stimmen mit dem Manifest überein; auch nach den Importtests entstanden keine Python-Bytecode-Caches und die Prüfsummen blieben unverändert. Die laufende Benutzerinstallation blieb unberührt. Kein Test auf einer sauberen Windows-VM und keine reale Maschinenfreigabe.
+
+Paketprüfung abgeschlossen; Veröffentlichung wird fertiggestellt.
