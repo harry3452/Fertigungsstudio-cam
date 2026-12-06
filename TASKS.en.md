@@ -71,3 +71,5 @@ Direct finishing links confirmed by user. NC final XY0 return prepared: Z cleara
 User reports tool lists present. Counted subcategories, type filters and matching new-tool defaults prepared; DE/EN, existing data unchanged. Category user testing pending. [Details](docs/windows-tool-categories-2026-12-05.en.md).
 
 **3D milling development** — checked ramp/helix for level/rest roughing and theoretical cusp-height spacing for four finishing methods prepared. 38 numerical suites and six browser workflows passed; human/new native Linux testing pending. 3D NC and general collision verification remain open. [Details](docs/milling-entry-quality-2026-12-06.en.md).
+
+**Cylindrical stock** — Z cylinder setup/display/volume mask/v11 save implemented and automatically checked; human/native Linux test pending. CAM still uses rectangular bounds; arbitrary cylinder axes and stock-shaped path optimization remain open. [Details](docs/cylinder-stock-2026-12-06.en.md).

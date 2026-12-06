@@ -7,7 +7,7 @@ function mesh(sim){
  const gradient=p=>{if(p.gx===undefined){p.gx=(zAt(p.i+1,p.j)-zAt(p.i-1,p.j))/(2*dx);p.gy=(zAt(p.i,p.j+1)-zAt(p.i,p.j-1))/(2*dy);}return p;};
  const mid=(aa,bb)=>{const a=gradient(aa),b=gradient(bb);return ({x:(a.x+b.x)/2,y:(a.y+b.y)/2,gx:(a.gx+b.gx)/2,gy:(a.gy+b.gy)/2});};
  function vertex(p,z,n){out.push(p.x,p.y,z,...n);}
- function top(poly,z){for(let k=1;k<poly.length-1;k++)for(const p of [poly[0],poly[k],poly[k+1]])vertex(p,z,[0,0,1]);}
+ function top(poly,z){if(sim.stockMask&&z<=bottom+1e-6)return;for(let k=1;k<poly.length-1;k++)for(const p of [poly[0],poly[k],poly[k+1]])vertex(p,z,[0,0,1]);}
  function wall(a,b,low,high,toward){if(high-low<1e-6)return;let n=[b.y-a.y,a.x-b.x,0],len=Math.hypot(n[0],n[1]);if(len<1e-12)return;n=n.map(v=>v/len);if(n[0]*toward[0]+n[1]*toward[1]<0)n=n.map(v=>-v);
   const normal=p=>{gradient(p);const len=Math.hypot(p.gx,p.gy);if(len<1e-9)return n;const smooth=[-p.gx/len,-p.gy/len,0];return smooth[0]*n[0]+smooth[1]*n[1]>.35?smooth:n;};
   const na=normal(a),nb=normal(b);vertex(a,low,na);vertex(b,low,nb);vertex(b,high,nb);vertex(a,low,na);vertex(b,high,nb);vertex(a,high,na);

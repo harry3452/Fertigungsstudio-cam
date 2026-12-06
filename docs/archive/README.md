@@ -161,3 +161,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [Pocket entry / Eintauchen](../windows-pocket-entry-2026-12-06.md)
 
 - [3D-Fräsen: Einstieg und Rautiefenabstand](../milling-entry-quality-2026-12-06.md).
+
+- [Zylinderrohteil](../cylinder-stock-2026-12-06.md).

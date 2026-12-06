@@ -1,0 +1,23 @@
+{
+  "format": "cpf-html-test-update-v1",
+  "scope": "cylinder-stock-setup-display-material-mask-v11-plus-current-milling",
+  "baseHashes": [
+    "4cea28da808137f517952060a49ef0aca81ccd173d2ab0b7d9d379f4b9702e85",
+    "32e4de65a0b9e07613f030d2983a42d7ce7abf28f6764c7363794d222acd285e",
+    "1b3686bde06d959f1336e951b0ca29bf71c0c1201f5a55a296e029883c6971c3",
+    "43d9592210537bb57f736184ed4ea2366a9604e97a21973a8750abff0605bf59"
+  ],
+  "resultHash": "b3769d9862fa466f2c37b7530d95ed718201b4fe13cc70224885a04f3683e6ec",
+  "inlineScriptsChecked": 89,
+  "canonicalModules": 62,
+  "windowsBrowserVerified": true,
+  "linuxNativeWithNewPayload": false,
+  "userTestPending": true,
+  "publicFullReleaseUpdated": false,
+  "projectFormatFor3d": "fertigungsstudio-project-v9",
+  "ncOutputFor3d": false,
+  "numericSuites": 39,
+  "browserWorkflows": 4,
+  "projectFormatForEntryOrQuality": "fertigungsstudio-project-v10",
+  "projectFormatForCylinder": "fertigungsstudio-project-v11"
+}

@@ -19,3 +19,7 @@ Application and installer are unsigned. A tester's Avast analysis of 0.3.6 remai
 ## Development: 3D milling test update
 
 Seven 3D methods with polygon regions/exclusions, XY/Z allowances and supported angle/one-way passes. Added checked ramp/helix for level/rest roughing and theoretical cusp-height spacing for ball/torus finishing. Tool-picker calculation freeze fixed. 38 numerical suites and six browser workflows passed; human/new native Linux acceptance pending. Entry/quality projects use v10, other 3D projects v9. Public full packages remain 0.3.7; 3D NC stays blocked. [Scope and checks](milling-entry-quality-2026-12-06.en.md).
+
+## Development: cylindrical stock
+
+Setup now offers a Z cylinder with diameter/length, fit and actual-vertex containment. Circular wireframe/top view and masked removal; CAM still uses enclosing rectangular bounds. v11 cylinder projects preserve calculated paths. 39 numerical suites and four browser workflows passed; human/new native Linux acceptance pending. Public full packages remain 0.3.7. [Scope and checks](cylinder-stock-2026-12-06.en.md).

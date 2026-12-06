@@ -1,0 +1,9 @@
+CNC PathForge Studio - Zylinder-Rohteil-Testupdate
+
+Programm schliessen, ZIP ganz entpacken, Update-starten.cmd ausfuehren. Linux: sh Update-Linux.sh; portable App ggf. als Pfadargument. Nur die gemeinsame HTML wird nach Pruefsumme und Sicherung ersetzt. Keine Bibliotheken/Projekte werden kopiert.
+
+Setup > Rohteil und Material > Rohteilform > Zylinder. Durchmesser in XY, Laenge entlang Z. Passend umrahmen, zentrieren, Z-Kante/Z-Umkehr bleiben verfuegbar. Modellpunkte muessen in den Kreis passen. Anzeige und gerasterter Materialabtrag starten rund. Fräsbahnen verwenden weiterhin das umschliessende Rechteck; zusaetzliche Luftwege moeglich.
+
+Zylinderprojekte verwenden v11; beide Plattformen brauchen diesen Stand. Aeltere Projekte werden gelesen. Bahnen neu berechnen. Kumulativ: beinhaltet die vorherigen 3D-Bereiche, Aufmasse, Rampen/Helix und Rautiefenabstaende. 3D-NC bleibt gesperrt. Kein allgemeiner Kollisionsnachweis.
+
+39 numerische Suiten und vier Browserablaeufe bestanden. Benutzer- und neuer nativer Linux-Test offen. Kein oeffentlicher Vollinstaller aktualisiert, nichts automatisch installiert.

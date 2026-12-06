@@ -36,3 +36,5 @@ linux/tests/*.py text eol=lf
 .github/workflows/linux-publish.yml text eol=lf
 
 windows/updates/milling-regions-2026-12-06/Update-Linux.sh text eol=lf
+
+windows/updates/cylinder-stock-2026-12-06/Update-Linux.sh text eol=lf
