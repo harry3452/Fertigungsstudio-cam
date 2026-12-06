@@ -1,0 +1,7 @@
+Programm schliessen, ZIP ganz entpacken und Update-starten.cmd ausfuehren. Originaldateien werden vor Austausch geprueft und gesichert.
+
+Taschenfraesen > Eintauchen: Schraege Rampe oder Helix auswaehlen, Winkel 0,5 bis15Grad einstellen. Helix-Bahnradius ist der Radius der WerkzeugMITTELPUNKTSbahn, nicht der Fraeserradius. Helix derzeit nur fuer Rechtecktaschen ohne Inseln; benoetigter Platz wird inklusive Werkzeug geprueft. Rampe pendelt bei kurzer erster Strecke. Alles sind echte berechnete XYZ-Vorschubbewegungen, auch in Simulation und Mach4-NC.
+
+Kurze Schneide: gleich dicker oder schlankerer Schaft kann bei wiederholten Tiefenlagen zulaessig sein. Zustellung je Lage hoechstens Schneidenlaenge, tieferliegende Bahnen muessen in bereits abgefahrenen oberen Bahnen liegen. Dickere Schaftsegmente/Absaetze bleiben gesperrt. Kein pauschales Freigeben nur nach Durchmesser. Reine Volltiefen-Schlichtgaenge bleiben bei zu kurzer Schneide gesperrt. Auskragung/Halterlaenge weiter pruefen.
+
+Kurze-Schneide-Regel in Taschen- und Konturplanung sowie vor NC. Allgemeine Kontur-Eintaucharten sind noch nicht umgestellt. Alte gespeicherte Bahnen nach diesem Update neu berechnen. Kumulatives Testupdate; keine allgemeine Kollisionspruefung oder Maschinenfreigabe. Erster Benutzertest am06.12.2026 positiv; vollstaendige Abnahme aller Faelle noch offen.

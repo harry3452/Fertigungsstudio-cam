@@ -145,3 +145,11 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [Tool checks / Werkzeugprüfung](../windows-tool-preflight-2026-12-06.md)
 
 - [Live tool editor / Werkzeugeditor](../windows-live-tool-editor-2026-12-06.md)
+
+- [Turning contours / Drehwerkzeugkonturen](../windows-clean-turning-2026-12-06.md)
+
+- [Tool assembly editor / Körperansicht](../windows-tool-body-editor-2026-12-06.md)
+
+- [Turning geometry / Drehgeometrie](../windows-turn-geometry-2026-12-06.md)
+
+- [Pocket entry / Eintauchen](../windows-pocket-entry-2026-12-06.md)

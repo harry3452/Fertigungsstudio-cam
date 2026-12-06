@@ -28,7 +28,7 @@ function verify(input){const {operation:op,path:d,tool,project:p}=input,c=config
   }
  }else if(c.type==='pocket'){
   if(d.operation!=='pocket'||d.finishing||d.roughing||d.adaptive||!['contour-parallel-convex-pocket','stl-pocket-with-islands','stl-freeform-outline','stl-rectangular-inner-edge','manual-positioned-rectangle'].includes(d.geometry_source))error();
-  const g=geometry(c);dependency('CamPolygonPocket').verify({...d,tool_diameter:Number(tool.diameter)+2*(Number(c.sideAllowance)||0)},g.outer,g.islands);
+  const g=geometry(c);(root.CamPocketEntry||(typeof require==='function'?require('./pocket-entry.js'):dependency('CamPocketEntry'))).verify(d,{type:c.entry||'plunge',angle:Number(c.entryAngle??2),radius:Number(c.helixRadius??2)});dependency('CamPolygonPocket').verify({...d,tool_diameter:Number(tool.diameter)+2*(Number(c.sideAllowance)||0)},g.outer,g.islands);
  }else if(c.type==='drilling'){
   if(d.operation!=='drilling'||d.geometry_source!=='selected-model-holes'||d.preview_only===true||d.finishing||d.adaptive||d.roughing||!close(d.bottom_z,p.stock.z-Number(c.depth))||d.drill_mode!==c.mode||!Number.isInteger(d.drill_count)||d.drill_count<1||!Array.isArray(c.holes)||d.drill_count!==c.holes.length||c.mode==='peck'&&!close(d.drill_step_mm,Number(c.step)))error();
  }else{

@@ -19,3 +19,11 @@ windows/updates/machine-limits-2026-12-06/*.py -text
 windows/updates/tool-preflight-2026-12-06/*.py -text
 
 windows/updates/live-tool-geometry-2026-12-06/*.py -text
+
+windows/updates/clean-turning-2026-12-06/*.py -text
+
+windows/updates/tool-body-editor-2026-12-06/*.py -text
+
+windows/updates/turn-geometry-2026-12-06/*.py -text
+
+windows/updates/pocket-entry-2026-12-06/*.py -text

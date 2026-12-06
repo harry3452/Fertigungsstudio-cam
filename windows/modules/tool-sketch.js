@@ -14,7 +14,7 @@ function dimH(a,b,y,edge,label){return line(a,edge,a,y+7,'cpf-td-dim')+line(b,ed
 function dimV(a,b,x,edge,label){return line(edge,a,x+7,a,'cpf-td-dim')+line(edge,b,x+7,b,'cpf-td-dim')+line(x,a,x,b,'cpf-td-dim')+path('M'+P(x-3,a+7)+'L'+P(x,a)+'L'+P(x+3,a+7)+'M'+P(x-3,b-7)+'L'+P(x,b)+'L'+P(x+3,b-7),'cpf-td-dim')+(x<edge?'<text class="cpf-td-label" transform="translate('+(x-10)+' '+((a+b)/2)+') rotate(-90)" text-anchor="middle">'+esc(label)+'</text>':text(x+10,(a+b)/2+5,label,'cpf-td-label','start'));}
 function screw(x,y,r=7){let s=circle(x,y,r,'cpf-td-screw');const pts=Array.from({length:6},(_,i)=>{const a=i*Math.PI/3;return P(x+Math.cos(a)*r*.48,y+Math.sin(a)*r*.48)});return s+'<polygon class="cpf-td-socket" points="'+pts.join(' ')+'"/>';}
 function insertShape(code){const first=String(code||'').trim().toUpperCase()[0];if(['C','D','V','T','S','R','W'].includes(first))return first;return null;}
-function insert(code,x,y,size,kind='normal'){
+function insert(code,x,y,size,kind='normal',corner=0){
  const shape=kind==='thread'?'thread':kind==='parting'?'parting':insertShape(code);let s='';
  if(['C','D','V'].includes(shape)){const angle={C:80,D:55,V:35}[shape],b=size*Math.tan(angle*Math.PI/360);s='<polygon class="cpf-td-insert" points="'+[P(x-size,y),P(x,y-b),P(x+size,y),P(x,y+b)].join(' ')+'"/>';}
  else if(shape==='T'||shape==='thread')s='<polygon class="cpf-td-insert" points="'+[P(x-size,y),P(x+size/2,y-size*Math.sqrt(3)/2),P(x+size/2,y+size*Math.sqrt(3)/2)].join(' ')+'"/>';
@@ -23,34 +23,26 @@ function insert(code,x,y,size,kind='normal'){
  else if(shape==='W'){const pts=Array.from({length:6},(_,i)=>{const a=Math.PI+i*Math.PI/3,r=i%2?size*.72:size;return P(x+Math.cos(a)*r,y+Math.sin(a)*r)});s='<polygon class="cpf-td-insert" points="'+pts.join(' ')+'"/>';}
  else if(shape==='parting')s=rect(x-size*.3,y-size,size*.6,size*2,'cpf-td-insert',2);
  else s=path('M'+P(x-size,y)+'L'+P(x+size*.7,y-size*.6)+'L'+P(x+size*.7,y+size*.6)+'Z','cpf-td-insert');
- return '<g data-insert-shape="'+(shape||'unspecified')+'">'+s+(kind==='parting'?'':screw(x,y,size*.18))+'</g>';
+ if(corner>0)s=s.replace(/<polygon class="cpf-td-insert" points="([^"]+)"\/>/,(_,raw)=>{const pts=raw.split(' ').map(p=>p.split(',').map(Number)),v=pts.map((at,i)=>{const prev=pts[(i+pts.length-1)%pts.length],next=pts[(i+1)%pts.length],a=Math.hypot(prev[0]-at[0],prev[1]-at[1]),b=Math.hypot(next[0]-at[0],next[1]-at[1]),r=Math.min(corner,a/5,b/5);return {at,in:[at[0]+(prev[0]-at[0])*r/a,at[1]+(prev[1]-at[1])*r/a],out:[at[0]+(next[0]-at[0])*r/b,at[1]+(next[1]-at[1])*r/b]};});return '<path class="cpf-td-insert" data-rounded-insert="true" d="M'+P(...v[0].in)+v.map(p=>'Q'+P(...p.at)+' '+P(...p.out)).map((q,i)=>q+'L'+P(...v[(i+1)%v.length].in)).join('')+'Z"/>';});
+ return '<g data-insert-shape="'+(shape||'unspecified')+'">'+s+'</g>';
 }
-function turning(t,small){const bar=['Innendrehmeißel','Bohrstange'].includes(t.type),part=t.type==='Stechmeißel',thread=t.type==='Gewindedrehmeißel',L=n(t.totalLength,125),b=n(bar?t.shaftDiameter:t.shankSize,bar?n(t.diameter,16):16),x0=65,x1=580,w=x1-x0,th=clamp(b/L*w,32,78),cy=196,half=th/2,neck=x0+110,insertX=x0+(part?20:35),headTop=cy-half-7;let s='';
- if(!small)s+=text(46,27,'Seitenansicht','cpf-td-view','start');
- // Side elevation: distinct raised head, insert seat, shank and a front cutting edge.
- const sideY=75,sh=bar?th*.75:th*.85;
- s+=path('M'+P(x0+8,sideY-sh/2-5)+'H'+(neck-25)+'L'+P(neck,sideY-sh/2)+'H'+x1+'V'+(sideY+sh/2)+'H'+(x0+8)+'Z');
- s+=line(neck,sideY-sh/2,neck,sideY+sh/2)+rect(x0+10,sideY-sh/2-11,part?15:55,9,'cpf-td-insert');
- s+=line(x0,sideY,x1+12,sideY,'cpf-td-center');
- if(!small)s+=dimV(sideY-sh/2,sideY+sh/2,622,x1,(bar?'Ød = ':'h = ')+fmt(bar?t.shaftDiameter:t.shankSize));
- if(!small)s+=text(46,149,'Draufsicht','cpf-td-view','start');
- // Plan view: shaped nose and seat instead of a generic square stuck to a bar.
- if(bar)s+=path('M'+P(x0+8,cy-8)+'L'+P(x0+76,cy-half-5)+'L'+P(neck,cy-half)+'H'+x1+'V'+(cy+half)+'H'+(neck-10)+'L'+P(x0+8,cy+half+8)+'Z');
- else if(part)s+=path('M'+P(x0+10,cy-half-17)+'H'+(neck-30)+'L'+P(neck,cy-half)+'H'+x1+'V'+(cy+half)+'H'+(neck-15)+'L'+P(x0+10,cy+half-5)+'Z');
- else s+=path('M'+P(x0+5,cy-3)+'L'+P(neck-20,headTop)+'H'+x1+'V'+(cy+half)+'H'+(neck-15)+'L'+P(x0+5,cy+18)+'Z');
- s+=line(neck,cy-half,neck,cy+half)+line(x0-10,cy,x1+14,cy,'cpf-td-center');
- s+=path('M'+P(x0+12,cy-3)+'L'+P(neck-35,cy-half+7)+'L'+P(neck-15,cy+half-7)+'L'+P(x0+20,cy+16)+'Z','cpf-td-seat');
- s+=insert(t.insert,insertX,cy,part?20:34,part?'parting':thread?'thread':'normal');
- if(!part)s+=path('M'+P(insertX+12,cy-5)+'Q'+P(insertX+55,cy-22)+' '+P(insertX+62,cy-5)+'L'+P(insertX+50,cy+7)+'Z','cpf-td-clamp')+screw(insertX+47,cy-3,5);
- if(bar)s+=line(neck,cy-half*.55,x1,cy-half*.55,'cpf-td-hidden')+line(neck,cy+half*.55,x1,cy+half*.55,'cpf-td-hidden');
- if(!small){s+=dimH(x0+5,x1,292,cy+half+12,'L = '+fmt(t.totalLength)+' mm');s+=dimV(cy-half,cy+half,622,x1,(bar?'Ød = ':'b = ')+fmt(bar?t.shaftDiameter:t.shankSize));
- s+=path('M'+P(insertX-20,cy+13)+'L'+P(insertX-34,cy+53)+'H'+(insertX+60),'cpf-td-dim')+text(insertX+66,cy+58,'rε = '+fmt(t.radius),'cpf-td-label','start');
- s+=text(45,340,t.insert||'Schneidplatte nicht angegeben','cpf-td-title','start')+text(45,364,'κr = '+fmt(t.turnAngle)+'°','cpf-td-label','start');
- // Square/round shank cross section is separate and readable.
- s+=text(692,274,'Schnitt','cpf-td-view');s+=bar?circle(692,325,half,'cpf-td-body'):rect(692-half,325-half,th,th,'cpf-td-body');
- for(let k=-2;k<5;k++)if(bar){/* Circular section is intentionally not hatched outside its boundary. */}else{const off=k*12;if(off>=0&&off<th)s+=line(692-half+off,325+half,692+half,325+half-(th-off),'cpf-td-hatch');}
- s+=line(692-half-6,325,692+half+6,325,'cpf-td-center')+line(692,325-half-6,692,325+half+6,'cpf-td-center');}
- return s;
+function turning(t,small){const bar=['Innendrehmeißel','Bohrstange'].includes(t.type),part=t.type==='Stechmeißel',thread=t.type==='Gewindedrehmeißel',L=n(t.totalLength,125),b=n(bar?t.shaftDiameter:t.shankSize,bar?n(t.diameter,16):16),x0=65,x1=580,th=clamp(b/L*(x1-x0),30,78),cy=196,half=th/2,neck=x0+110,size=part?18:32,shape=insertShape(t.insert),center=x0+(part?size*.3:shape==='S'?size*.7:shape==='R'?size*.8:size),insertHalf=part?size:['C','D','V'].includes(shape)?size*Math.tan({C:80,D:55,V:35}[shape]*Math.PI/360):shape==='T'||thread?size*Math.sqrt(3)/2:shape==='R'?size*.8:shape==='S'?size*.7:size*.65,en=root.FertigungsstudioI18n?.getLanguage?.()==='en',label=(de,english)=>en?english:de;let s='';
+if(!small)s+=text(46,27,label('Seitenansicht','Side view'),'cpf-td-view','start');
+const sideY=75,sh=bar?th*.75:th*.85;
+s+='<g data-turning-contour="side">'+path('M'+P(x0+5,sideY-sh/2-3)+'H'+(neck-28)+'L'+P(neck,sideY-sh/2)+'H'+x1+'V'+(sideY+sh/2)+'H'+(x0+5)+'Z')+rect(x0,sideY-sh/2-9,part?12:50,6,'cpf-td-insert')+'</g>';
+s+=line(x0-8,sideY,x1+12,sideY,'cpf-td-center');if(!small)s+=dimV(sideY-sh/2,sideY+sh/2,622,x1,(bar?'Ød = ':'h = ')+fmt(bar?t.shaftDiameter:t.shankSize));
+if(!small)s+=text(46,149,label('Draufsicht','Top view'),'cpf-td-view','start');
+// One clean holder silhouette; nose retreats behind the active insert tip.
+const lower=Math.min(half+10,insertHalf+5),front=x0+9;
+const outline=part?'M'+P(front,cy-half-7)+'H'+(neck-28)+'L'+P(neck,cy-half)+'H'+x1+'V'+(cy+half)+'H'+(neck-18)+'L'+P(front,cy+half-5)+'Z':bar?'M'+P(front,cy+5)+'L'+P(center+size*.7,cy-half)+'H'+x1+'V'+(cy+half)+'H'+(neck-18)+'L'+P(center,cy+lower)+'Z':'M'+P(front,cy+5)+'L'+P(center+size*.8,cy-half)+'H'+x1+'V'+(cy+half)+'H'+(neck-18)+'L'+P(center,cy+lower)+'Z';
+s+='<g data-turning-contour="top">'+path(outline)+insert(t.insert,center,cy,size,part?'parting':thread?'thread':'normal',Math.min(7,Math.max(0,Number(t.radius)||0)*th/b))+'</g>';
+s+=line(x0-10,cy,x1+14,cy,'cpf-td-center');
+if(!small){s+=dimH(x0,x1,292,cy+Math.max(half,insertHalf)+10,'L = '+fmt(t.totalLength)+' mm')+dimV(cy-half,cy+half,622,x1,(bar?'Ød = ':'b = ')+fmt(bar?t.shaftDiameter:t.shankSize));
+// Radius leader ends at the active nose, away from the lower holder outline.
+s+=path('M'+P(x0+3,cy+3)+'L'+P(x0-14,cy+61)+'H'+(x0+76),'cpf-td-dim')+text(x0+82,cy+66,'rε = '+fmt(t.radius),'cpf-td-label','start');
+s+=text(45,340,t.insert||label('Schneidplatte nicht angegeben','Insert not specified'),'cpf-td-title','start')+text(45,364,'κr = '+fmt(t.turnAngle)+'°','cpf-td-label','start');
+s+=text(692,274,label('Schnitt','Section'),'cpf-td-view')+(bar?circle(692,325,half,'cpf-td-body'):rect(692-half,325-half,th,th,'cpf-td-body'))+line(692-half-6,325,692+half+6,325,'cpf-td-center')+line(692,325-half-6,692,325+half+6,'cpf-td-center');}
+return '<g data-turning-style="clean-contour">'+s+'</g>';
 }
 function rotating(t,small){const d=n(t.diameter,10),ds=n(t.shaftDiameter,d),L=n(t.totalLength,75),lc=n(t.cutLength,25),x0=65,x1=580,cy=112,scale=(x1-x0)/L,cutW=clamp(lc*scale,35,345),cw=clamp(d*scale,16,104),sw=clamp(ds*scale,16,104),end=x0+cutW,thread=/Gewinde/.test(t.type),drill=['Bohrer','Zentrierbohrer'].includes(t.type),face=t.type==='Planfräser';let s='';
  if(!small)s+=text(45,27,'Seitenansicht','cpf-td-view','start');

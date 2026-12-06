@@ -145,3 +145,11 @@ Tool illustrations revised after user feedback: technical principle views, dimen
 - [Tool checks / Werkzeugprüfung](../windows-tool-preflight-2026-12-06.en.md)
 
 - [Live tool editor / Werkzeugeditor](../windows-live-tool-editor-2026-12-06.en.md)
+
+- [Turning contours / Drehwerkzeugkonturen](../windows-clean-turning-2026-12-06.en.md)
+
+- [Tool assembly editor / Körperansicht](../windows-tool-body-editor-2026-12-06.en.md)
+
+- [Turning geometry / Drehgeometrie](../windows-turn-geometry-2026-12-06.en.md)
+
+- [Pocket entry / Eintauchen](../windows-pocket-entry-2026-12-06.en.md)

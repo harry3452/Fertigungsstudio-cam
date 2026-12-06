@@ -25,3 +25,9 @@ Prepared for testing: tool/holder dimensional NC checks and explicit stickout. O
 Live dimensioned tool editor confirmed working by the user on 2026-12-06. [Details](windows-live-tool-editor-2026-12-06.en.md). In the development branch, not in full installer 0.3.6.
 
 Additional platform target: Linux. Porting has not started; the Windows launcher, CAD runtime and updater require platform-specific adaptation and verification.
+
+Current development branch additions:
+
+- Shaded tabbed tool editor: milling/drilling feedback positive. Turning preview remains unsatisfactory and is deferred; not a verified manufacturer geometry. [Editor](windows-tool-body-editor-2026-12-06.en.md) · [Turning status](windows-turn-geometry-2026-12-06.en.md).
+- Pocket ramp/helix and repeated-layer short-flute checks: positive first user impression on2026-12-06; full acceptance pending.35 numerical suites and actual browser CAM/NC workflows passed. [Details](windows-pocket-entry-2026-12-06.en.md).
+- These additions are in development source/test updates, not the public0.3.6 full installer.

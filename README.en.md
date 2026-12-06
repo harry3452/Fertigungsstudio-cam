@@ -23,7 +23,7 @@ Tool libraries, model/stock setup, existing milling/drilling methods and Mach4 t
 
 From this version, updates are indicated in the app and installed per click. **Report a bug** and **Idea / improvement** open GitHub forms. Graphical tool selection and planar laser DXF are included.
 
-Development branch: machine management with ten detailed views and a remembered last-machine default and optional RPM/feed limits has received positive user feedback. Not yet included in full package0.3.6. Live tool editor with immediate dimensioned preview is also user-confirmed; tool dimensional checks passed automated tests, separate practical acceptance remains pending.
+Development branch: machine management and live tool editor available. Milling/drilling feedback positive; turning display deferred. Pocket ramp/helix and short-flute checks received a positive first test. Not yet in public full installer0.3.6. [Development status](docs/STATUS.en.md).
 
 ## Get involved
 

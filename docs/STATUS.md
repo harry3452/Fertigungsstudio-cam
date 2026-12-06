@@ -25,3 +25,9 @@ Zum Test vorbereitet: Werkzeug-/Haltermaßprüfung vor NC und eigenes Auskragung
 Live-Werkzeugeditor mit bemaßter Sofortvorschau am 06.12.2026 vom Benutzer als funktionierend bestätigt. [Details](windows-live-tool-editor-2026-12-06.md). Im Entwicklungszweig; nicht im Vollinstaller 0.3.6.
 
 Weiteres Plattformziel: Linux. Portierung noch nicht begonnen; Windows-Starter, CAD-Laufzeit und Updates benötigen eigene Anpassung und Prüfung.
+
+Aktuelle Ergänzungen im Entwicklungszweig:
+
+- Körperhafter Werkzeugeditor mit Reitern: Rückmeldung zu Fräsern/Bohrern positiv. Drehvorschau noch unbefriedigend und vorerst zurückgestellt; keine geprüfte Herstellergeometrie. [Editor](windows-tool-body-editor-2026-12-06.md) · [Drehstatus](windows-turn-geometry-2026-12-06.md).
+- Taschen-Rampe/Helix und Kurzschneidenprüfung wiederholter Tiefenlagen: erster Benutzereindruck am06.12.2026 positiv; vollständige Abnahme offen.35 numerische Suiten und echte Browser-CAM-/NC-Abläufe bestanden. [Details](windows-pocket-entry-2026-12-06.md).
+- Diese Ergänzungen stehen im Entwicklungsquellcode/Testupdate, nicht im öffentlichen Vollinstaller0.3.6.

@@ -1,0 +1,5 @@
+Programm schliessen, ZIP ganz entpacken, Update-starten.cmd ausfuehren. Vollinstallation 0.3.6 empfohlen. Originaldateien werden vor Austausch geprueft und gesichert.
+
+Werkzeugliste > Drehwerkzeug bearbeiten: vereinfachte Seiten-/Draufsicht mit sauberer Halterkontur und Schneidplatte, ohne Spanner und Schrauben. ISO-Grundformen C/D/V/T/W/S/R folgen dem eingegebenen Plattencode. Polygonplatten erhalten schematisch gerundete Ecken entsprechend dem eingetragenen Radius. Kein Hersteller-CAD und kein Kollisionsmodell.
+
+Kumulativ einschliesslich Live-Editor und Werkzeugpruefung. Bahncaches vor der Werkzeugpruefung neu berechnen. Benutzerabnahme dieser Konturaenderung offen.

@@ -1593,5 +1593,13 @@
   "machine.limit.8": "Für dieses Projekt die bearbeitete Maschine im Setup erneut auswählen und speichern.",
   "machine.limit.9": "Keine Maschinengrenzen hinterlegt.",
   "machine.limit.10": "Bahn, Maschine oder Post-Einstellungen geändert. NC-Vorschau neu erzeugen.",
-  "tool.preflight.stickout": "Auskragung ab Halter (mm)"
+  "tool.preflight.stickout": "Auskragung ab Halter (mm)",
+  "entry.v2.0": "Rampe mit einstellbarem Winkel; bei kurzer Strecke pendelnd. Helix nur in Rechtecktaschen ohne Inseln. Fräser und Eintauchbahn werden gegen die Taschenkontur geprüft. Kein Halter-/Spannmittel-Kollisionsnachweis.",
+  "entry.v2.1": "Zielhöhe überschreitet Schneidenlänge: nur mit nicht dickerem Schaft und Tiefenzustellung höchstens Schneidenlänge möglich.",
+  "entry.v2.2": "Kurze Schneide: wiederholte freigefräste Lagen konnten nicht nachgewiesen werden.",
+  "entry.v2.3": "Kurze Schneide: Schaftfreiheit und wiederholte Tiefenlagen nicht nachgewiesen.",
+  "entry.v2.4": "Helix einschließlich Fräser passt nicht in die Tasche.",
+  "entry.v2.5": "Helix benötigt eine Rechtecktasche ohne Inseln.",
+  "entry.v2.6": "Keine ausreichend freie Rampenstrecke.",
+  "entry.v2.7": "Winkel muss zwischen 0,5° und 15° liegen."
 }

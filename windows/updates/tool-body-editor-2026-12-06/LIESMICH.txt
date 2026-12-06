@@ -1,0 +1,9 @@
+Programm schliessen, ZIP ganz entpacken und Update-starten.cmd ausfuehren. Vollinstallation 0.3.6 empfohlen. Originaldateien werden vor Austausch geprueft und gesichert.
+
+Werkzeugliste > Werkzeug bearbeiten: neuer Editor mit Reitern und senkrechter schattierter Gesamtansicht. Fraesen/Bohren: Allgemein, Werkzeug, Schaft, Halter, Haltergeometrie, Schnittdaten. Drehen: Allgemein, Wendeplatte, Halter, Schnittdaten. Werte aendern die Grafik sofort; ungueltige Werte behalten letzte gueltige Vorschau und sperren Speichern.
+
+Schaftsegmente beginnen oberhalb der Schneidenlaenge und laufen zur Aufnahme. Haltersegmente laufen ab Halterunterkante nach oben. Jede Zeile: Hoehe, Durchmesser unten/oben. Zeile anklicken markiert den Abschnitt; Hinzufuegen, Entfernen, Alle entfernen. Maximal32 Segmente pro Kontur. Schaftsegmente duerfen die restliche Werkzeuglaenge nicht ueberschreiten.
+
+Eigene Halterkontur ist eine Kopie fuer dieses Werkzeug, keine Aenderung der gemeinsamen Halterbibliothek. Ohne eigene Segmente nutzt die Vorschau den zugeordneten Halter als Durchmesser-/Laengenhuelle. Kein erfundener Stufenhalter. Profile werden in Werkzeugbibliothek und Projekt gespeichert.
+
+Kumulativ einschliesslich Werkzeugpruefung. Bahnen bei Werkzeugaenderungen neu berechnen. Segmente werden im Editor voll dargestellt; die bisherige Simulation verwendet weiterhin vereinfachte Huellen. Keine STEP-/Kollisionsanalyse, keine Herstellergeometrie. Benutzerabnahme offen.

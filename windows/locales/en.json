@@ -1593,5 +1593,13 @@
   "machine.limit.8": "To update this project, select the edited machine again in Setup and save.",
   "machine.limit.9": "No machine limits configured.",
   "machine.limit.10": "Toolpath, machine or post settings changed. Generate the NC preview again.",
-  "tool.preflight.stickout": "Stickout from holder (mm)"
+  "tool.preflight.stickout": "Stickout from holder (mm)",
+  "entry.v2.0": "Adjustable ramp angle; short paths use back-and-forth entry. Helix is limited to rectangular pockets without islands. Cutter and entry path are checked against the pocket boundary. No holder/fixture collision check.",
+  "entry.v2.1": "Target depth exceeds flute length: requires a shank no larger than the cutter and axial steps no greater than flute length.",
+  "entry.v2.2": "Short flute: repeated cleared layers could not be verified.",
+  "entry.v2.3": "Short flute: shank clearance and repeated layers were not verified.",
+  "entry.v2.4": "The helix including cutter does not fit inside the pocket.",
+  "entry.v2.5": "Helix requires a rectangular pocket without islands.",
+  "entry.v2.6": "No sufficiently clear ramp path.",
+  "entry.v2.7": "Angle must be between 0.5° and 15°."
 }

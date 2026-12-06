@@ -1,0 +1,5 @@
+Programm schliessen, ZIP ganz entpacken, Update-starten.cmd ausfuehren. Originaldateien werden vor Austausch geprueft und gesichert.
+
+Drehwerkzeug bearbeiten > Wendeplatte: Plattengroesse (Inkreis-Durchmesser) und Plattendicke eintragen. Im Reiter Halter: Kopflaenge, Kopfbreite, Schafthoehe und seitlicher Plattenversatz. Rechts/Links waehlen. Schaftvierkant beschreibt die Breite. Eckenradius und Einstellwinkel veraendern die Platte.
+
+Jedes Feld aendert die Kontur sofort. Der ISO-Code waehlt nur die Grundform; keine automatische Entschluesselung aller Ziffern. Fehlende neue Masse werden nicht als echte Herstellergeometrie ausgegeben: Hinweis schematisch bleibt sichtbar. Masse bitte am Werkzeug/Herstellerblatt ablesen. Speicherung mit Werkzeug und Projekt. Keine Dreh-NC-Freigabe oder Kollisionspruefung. Fraeser-/Bohrerdarstellung unveraendert. Benutzerabnahme offen.

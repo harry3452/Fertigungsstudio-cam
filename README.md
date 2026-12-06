@@ -23,7 +23,7 @@ Werkzeugbibliotheken, Modell-/Rohteilsetup, bisherige Fräs-/Bohrverfahren und M
 
 Updates werden ab dieser Version im Programm angezeigt und per Klick installiert. **Fehler melden** und **Idee / Verbesserung** öffnen GitHub-Formulare. Grafische Werkzeugwahl und Laser-DXF sind enthalten.
 
-Entwicklungszweig: Maschinenverwaltung mit zehn detaillierten Ansichten und gemerkter letzter Maschine sowie optionalen Drehzahl-/Vorschubgrenzen ist vom Benutzer positiv beurteilt. Noch nicht im Vollpaket0.3.6 enthalten. Live-Werkzeugeditor mit sofortiger bemaßter Vorschau ebenfalls bestätigt; Werkzeugmaßprüfung automatisiert geprüft, praktische Abnahme noch offen.
+Entwicklungszweig: Maschinenverwaltung und Live-Werkzeugeditor verfügbar. Fräser/Bohrer positiv getestet; Drehdarstellung vorerst zurückgestellt. Rampe/Helix für Taschen und Kurzschneidenprüfung mit positivem Ersttest. Noch nicht im öffentlichen Vollinstaller0.3.6. [Entwicklungsstand](docs/STATUS.md).
 
 ## Mitmachen
 
