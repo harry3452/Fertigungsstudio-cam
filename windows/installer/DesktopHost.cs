@@ -26,7 +26,7 @@ internal sealed class Desktop : Form {
         return Directory.Exists(Path.Combine(parent,"Quellcode"))?parent:here;
     }
     private readonly string data, smoke, ready;
-    private readonly int requestedPort;
+    private readonly int requestedPort, smokeDuration;
     private Process backend, bridge;
     private bool closing, readyHandled, closeApproved, closePending;
     private string closeToken;
@@ -45,6 +45,7 @@ internal sealed class Desktop : Form {
     }
     private Desktop(string[] args) {
         smoke = Arg(args,"--smoke-report",null);
+        smokeDuration=Math.Max(5000,Math.Min(180000,int.Parse(Arg(args,"--smoke-ms","30000"))));
         data = Path.GetFullPath(Arg(args,"--data-dir",Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Fertigungsstudio CAM","DesktopProfile")));
         requestedPort = int.Parse(Arg(args,"--port","47632"));
         if(requestedPort<0 || requestedPort>65535) throw new ArgumentOutOfRangeException("port");
@@ -192,7 +193,7 @@ internal sealed class Desktop : Form {
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(smoke)));
             File.WriteAllText(smoke,json.Serialize(new {ok=true,ui=report,uiPort=port,backendPid=backend.Id,bridgePid=bridge.Id,dataDirectory=data}),new UTF8Encoding(false));
             // Leave a bounded window for HTTP integration checks performed by the test harness.
-            await Task.Delay(30000); Close();
+            await Task.Delay(smokeDuration); if(!IsDisposed)Close();
         } catch(Exception ex) { Fail(ex); }
     }
     private void Fail(Exception ex) {
