@@ -94,7 +94,7 @@ internal sealed class Desktop : Form {
             await web.EnsureCoreWebView2Async(environment);
             web.CoreWebView2.Settings.IsStatusBarEnabled=false;
             await web.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync("globalThis.CPFDesktopProtocol=1;globalThis.CPFDesktopUpdates=1;globalThis.CPFInstalledVersion="+json.Serialize(Updates.Current)+";");
-            web.CoreWebView2.WindowCloseRequested+=delegate { Close(); };
+            web.CoreWebView2.WindowCloseRequested+=delegate { BeginInvoke(new Action(Close)); };
             web.CoreWebView2.WebMessageReceived+=OnMessage;
             web.CoreWebView2.NewWindowRequested+=delegate(object sender, CoreWebView2NewWindowRequestedEventArgs e) {
                 e.Handled=true; Uri target; if(Uri.TryCreate(e.Uri,UriKind.Absolute,out target) && (target.Scheme=="https"||target.Scheme=="http"))
@@ -163,7 +163,7 @@ internal sealed class Desktop : Form {
                 if(!await ApproveUpdateClose()){UpdateState("ready");return;}
                 string helper=Path.Combine(root,"Install-Update.ps1");if(!File.Exists(helper))throw new IOException("Update helper missing");
                 var info=new ProcessStartInfo(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System),"WindowsPowerShell","v1.0","powershell.exe"),"-NoProfile -ExecutionPolicy Bypass -File "+Q(helper)+" -Installer "+Q(updateFile)+" -Hash "+Q(updateCandidate.Sha256)+" -AppRoot "+Q(root.TrimEnd(Path.DirectorySeparatorChar))+" -HostPid "+Process.GetCurrentProcess().Id+" -ExpectedVersion "+Q(updateCandidate.Version));
-                info.UseShellExecute=false;info.CreateNoWindow=true;Process.Start(info);closeApproved=true;Close();
+                info.UseShellExecute=false;info.CreateNoWindow=true;Process.Start(info);closeApproved=true;BeginInvoke(new Action(Close));
             }
         } catch(Exception ex){UpdateState("error",0,ex.Message);}finally{updateBusy=false;}
     }
