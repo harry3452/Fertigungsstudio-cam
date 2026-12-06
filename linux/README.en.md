@@ -12,7 +12,7 @@ tests. Windows installation and updates are unchanged.
 
 ## Start
 
-undefined
+[Download Linux preview 0.3.7](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.7-linux-preview.20261206). Extract the complete tar.gz and launch
 CNCPathForgeStudio. Optionally run ./Installieren-Install.sh once and then use
 the application-menu entry. Choose Settings → Language.
 
