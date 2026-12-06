@@ -37,6 +37,13 @@ if($DrawingRuntimeDir){
  foreach($name in @('python.exe','drawing_cli.py','drawing_geometry.py','laser_geometry.py')){if(!(Test-Path -LiteralPath (Join-Path $drawing $name) -PathType Leaf)){throw "Missing drawing runtime: $name"}}
  foreach($name in @('drawing_cli.py','drawing_geometry.py','laser_geometry.py')) { if((Get-FileHash -LiteralPath (Join-Path $drawing $name)).Hash -ne (Get-FileHash -LiteralPath (Join-Path $repo ('windows\drawing\'+$name))).Hash) { throw "Drawing helper differs from current source: $name" } }
  Copy-Item -LiteralPath $drawing -Destination (Join-Path $payload 'tools\drawing') -Recurse
+ # Bytecode caches are regenerable, path-dependent build artefacts, not runtime inputs.
+ $drawingPayload=[IO.Path]::GetFullPath((Join-Path $payload 'tools\drawing'))
+ foreach($cacheDir in @(Get-ChildItem -LiteralPath $drawingPayload -Directory -Recurse -Filter '__pycache__' | Sort-Object FullName -Descending)) {
+  $resolvedCache=[IO.Path]::GetFullPath($cacheDir.FullName)
+  if(!$resolvedCache.StartsWith($drawingPayload+'\',[StringComparison]::OrdinalIgnoreCase)){throw 'Invalid bytecode cache path'}
+  Remove-Item -LiteralPath $resolvedCache -Recurse -Force
+ }
  Copy-Item -LiteralPath (Join-Path $repo 'windows\drawing\requirements-lock.txt') -Destination (Join-Path $payload 'tools\drawing\requirements-lock.txt')
 }
 $sourceDir=Join-Path $payload 'Quellcode'

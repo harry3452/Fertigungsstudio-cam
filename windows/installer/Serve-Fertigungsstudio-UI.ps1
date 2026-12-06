@@ -92,7 +92,7 @@ try {
                     $inputPath=Join-Path $dir 'request.json';$outputPath=Join-Path $dir 'response.json'
                     [IO.File]::WriteAllBytes($inputPath,$r.Body)
                     $info=New-Object Diagnostics.ProcessStartInfo
-                    $info.FileName=$runner;$info.Arguments='"'+$helper+'" "'+$inputPath+'" "'+$outputPath+'"'
+                    $info.FileName=$runner;$info.Arguments='-B "'+$helper+'" "'+$inputPath+'" "'+$outputPath+'"'
                     $info.WorkingDirectory=Split-Path -Parent $runner
                     $info.UseShellExecute=$false;$info.CreateNoWindow=$true
                     $info.RedirectStandardOutput=$true;$info.RedirectStandardError=$true
