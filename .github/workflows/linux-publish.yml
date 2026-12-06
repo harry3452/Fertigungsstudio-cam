@@ -1,0 +1,33 @@
+name: Publish verified Linux preview
+on:
+  workflow_dispatch:
+    inputs:
+      build_run:
+        description: Successful Linux desktop preview run ID
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Shared Windows/Linux strategy checks
+        run: |
+          node -e "const fs=require('fs'),cp=require('child_process');for(const f of fs.readdirSync('windows/tests').filter(f=>f.endsWith('.test.cjs'))){console.log(f);cp.execFileSync(process.execPath,['windows/tests/'+f],{stdio:'inherit'});}"
+      - uses: actions/download-artifact@v4
+        with:
+          name: CNC-PathForge-Studio-0.3.7-Linux-x86_64
+          run-id: ${{ inputs.build_run }}
+          github-token: ${{ github.token }}
+          path: linux-artifact
+      - name: Verify native build provenance and publish Linux-only release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          LINUX_BUILD_RUN: ${{ inputs.build_run }}
+        run: node linux/publish.cjs linux-artifact
