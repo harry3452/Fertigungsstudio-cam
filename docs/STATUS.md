@@ -2,7 +2,7 @@
 
 [Deutsch](STATUS.md) · [English](STATUS.en.md)
 
-**06.12.2026 · Entwicklungszweig dev/mach4-post-20261205.** Der öffentliche Vollinstaller bleibt 0.3.4; die nachstehenden Erweiterungen gehören zum Entwicklungszweig und kumulativen Testupdate.
+**06.12.2026 · Vollständige Windows-Vorschau 0.3.5 gebaut und geprüft; Veröffentlichung ausstehend.** Entwicklungszweig enthält den aktuellen Stand. Alle vier Release-Dateien sind als Entwurf hochgeladen. main und öffentlicher Installer bleiben 0.3.4 bis zur ausdrücklichen Freigabe. Neue Strategien sind weiterhin experimentell und ohne NC-Ausgabe.
 
 ## Enthalten und bestätigt
 
@@ -27,3 +27,5 @@ Wirbelfräsen benötigt offene rechteckige Rohteile mit vier freien Seiten; Engs
 Aktuellstes kumulatives Testupdate: [Quellen und Anleitung](../windows/updates/ribbon-label-fit-2026-12-06/). Im lokalen Entwicklungsordner: Update-Downloads/CNC-PathForge-Kacheldarstellung-Testupdate.zip. Programm schließen, entpacken und Update-starten.cmd ausführen. Bekannte Ausgangsdatei und Zielhash werden geprüft, Original wird gesichert. Kein vollständiger Installer oder Bibliotheksbackup. NC bleibt auf 100000 Bewegungen begrenzt, Wirbelvorschau auf 490000.
 
 [Berichte und frühere Teststände](archive/README.md).
+
+Vollinstaller 0.3.5 isoliert installiert und geprüft: exakte aktuelle Oberfläche, Englisch, CAM-Berechnung, echter STEP- und DXF-Import, Schutz vor fremden Origins und Ende eigener Dienste. Alle Paketdateien geprüft; Testdeinstallation erhält eigene Dateien und Testprofil. Bestehende Benutzerinstallation nach Hash unverändert. [Releasebericht](windows-release-0.3.5-2026-12-06.md).

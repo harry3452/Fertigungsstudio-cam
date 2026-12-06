@@ -2,7 +2,7 @@
 
 [Deutsch](STATUS.md) · [English](STATUS.en.md)
 
-**6 December 2026 · Development branch dev/mach4-post-20261205.** The public full installer remains 0.3.4; the additions below belong to the development branch and cumulative test update.
+**6 December 2026 · Complete Windows preview 0.3.5 built and verified; publication pending.** Development branch contains the current snapshot. All four release assets are uploaded as a draft. main and public installer remain 0.3.4 until explicit approval. New strategies remain experimental and excluded from NC output.
 
 ## Included and confirmed
 
@@ -27,3 +27,5 @@ Trochoidal clearing needs open rectangular stock with all four sides free; narro
 Latest cumulative test update: [sources and instructions](../windows/updates/ribbon-label-fit-2026-12-06/). Local development folder: Update-Downloads/CNC-PathForge-Kacheldarstellung-Testupdate.zip. Close the application, extract and run Update-starten.cmd. Known source and target hashes are checked; original file is backed up. Not a complete installer or library-data backup. NC is limited to 100000 moves, trochoidal preview to 490000.
 
 [Reports and previous test records](archive/README.en.md).
+
+Full installer 0.3.5 installed and checked in isolation: exact current UI, English, CAM calculation, actual STEP/DXF import, foreign-origin rejection and owned-service shutdown. Every payload file checked; test uninstall preserves added files and the test profile. Existing user installation hashes unchanged. [Release report](windows-release-0.3.5-2026-12-06.en.md).

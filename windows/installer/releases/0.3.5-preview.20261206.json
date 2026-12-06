@@ -1,0 +1,74 @@
+{
+  "version": "0.3.5-preview.20261206",
+  "date": "2026-12-06",
+  "installerSourceCommit": "c3abbc5689109b02a3a63ec20eeb0da01af4d3b1",
+  "verificationSourceCommit": "f28c4054e951c2e8ecc31d54c4cdf2218d3c65c5",
+  "uiSha256": "3e71f3ec8015100c37075656ab60b945935c61018abac5f6e69cfca59347c356",
+  "releaseUrl": "https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.5-preview.20261206",
+  "scope": "Complete Windows development snapshot at user request. New experimental strategies remain excluded from NC output.",
+  "userConfirmed": [
+    "corrected ribbon appearance and requested tile order",
+    "previous simulation/navigation, conventional roughing and initial linked finishing confirmations"
+  ],
+  "userTestsPending": [
+    "26 new drilling/milling/3D/turning strategy results",
+    "trochoidal configuration extensions",
+    "general machine-specific verification"
+  ],
+  "files": [
+    {
+      "name": "CNC-PathForge-Studio-0.3.5-build-metadata.zip",
+      "bytes": 846570,
+      "sha256": "7b376c39e09dafdf9e6173a402593f97d09d5a932013d94366b52917970d796d"
+    },
+    {
+      "name": "CNC-PathForge-Studio-0.3.5-Windows-x64-Full.zip",
+      "bytes": 724605766,
+      "sha256": "1627260de6275c2fe2eb81d7b488110bb68f16d126baf66b74d2ec6276151dd6"
+    },
+    {
+      "name": "OCCT-7.9.3-source.tar.gz",
+      "bytes": 48586815,
+      "sha256": "5ecf094ec6b12d5413dfb851d8c3590c354058aee556e32e408bdfbf8c357d57"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 317,
+      "sha256": "fd9de97356de0a13d798378d9cb0cba587bd5164a9ca037e69ed6060f5784432"
+    }
+  ],
+  "verification": {
+    "javascriptUnitSuites": 28,
+    "inlineScripts": 73,
+    "canonicalModules": 45,
+    "installedPayloadFiles": 14915,
+    "independentPayloadHashes": true,
+    "sourceHtmlExactWithKnownLoopbackActivation": true,
+    "archiveExtracted": true,
+    "extractedSetupMatchesBuild": true,
+    "isolatedInstall": true,
+    "nativeDesktop": true,
+    "english": true,
+    "camFacing": true,
+    "stepImport": true,
+    "dxfToStep": true,
+    "foreignOriginRejected": true,
+    "nativeSaveDiscardCloseGuard": true,
+    "servicesStop": true,
+    "uninstallPreservesUserFiles": true,
+    "separateProfilePreserved": true,
+    "existingInstallationHashesUnchanged": true,
+    "cleanWindowsVm": false,
+    "missingWebViewRuntimeInstallForced": false
+  },
+  "signature": "Unsigned application/setup; original Microsoft prerequisite signature verified",
+  "buildNotes": "Pinned legacy CAM/STEP runtime integrity verified. Optional bounded-parallel Node manifest generation added; independently replayed hashes. Installer build source and later verification-only revisions are recorded separately.",
+  "remaining": "New methods are previews only; no general holder/fixture collision checking, machine approval, 3+2/5-axis output or completed laser CAM. Legacy CAM/STEP clean-source rebuild and SpacePilot/STEP selection remain open.",
+  "publication": {
+    "status": "draft-awaiting-explicit-user-approval",
+    "draftId": 470928143,
+    "mainPromoted": false,
+    "published": false,
+    "approvalReview": "Public release/main promotion rejected pending explicit user confirmation."
+  }
+}
