@@ -20,6 +20,8 @@ Werkzeugbibliotheken, Modell-/Rohteilsetup, bisherige Fräs-/Bohrverfahren und M
 
 **Entwicklungsvorschau, keine Maschinenfreigabe.** Alle 26 neuen Strategien sind von NC-Ausgabe ausgeschlossen und benötigen weitere Benutzertests. Kein allgemeiner Halter-/Spannmittelkollisionsnachweis oder fertiges 3+2/5-Achs-/Laser-CAM. [Aktueller Stand](docs/STATUS.md) · [Releasehinweise](windows/installer/release-notes.md).
 
+Entwicklungszweig: grafische Werkzeugauswahl mit Bibliotheken, Kategorien und Vorschau im ersten Benutzertest bestätigt; Vollpaket 0.3.5 enthält diesen Nachtrag noch nicht.
+
 ## Mitmachen
 
 [Aufgaben](TASKS.md) · [Beitragsregeln](CONTRIBUTING.md) · [Fehler und Ideen](https://github.com/harry3452/Fertigungsstudio-cam/issues) · [Projekt unterstützen](https://github.com/sponsors/harry3452)

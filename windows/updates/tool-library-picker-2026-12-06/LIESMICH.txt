@@ -1,0 +1,7 @@
+Grafische Werkzeugauswahl – Testupdate
+
+Programm schliessen, ZIP vollstaendig entpacken und Update-starten.cmd ausfuehren. Bestehende Windows-Installation mit DXF-Laufzeit erforderlich. Bekannte Ausgangsdateien werden geprueft und vor Austausch gesichert. Kein vollstaendiger Installer.
+
+In einer Strategie: Werkzeugliste oeffnen, links Bibliothek/Kategorie waehlen, rechts Werkzeug markieren und Werkzeug benutzen anklicken. Suche und technische Vorschau sind enthalten. Nur passende Werkzeuge werden angeboten. Abbrechen behaelt bisherige Auswahl und Eingaben. Dasselbe Werkzeug erneut benutzen ueberschreibt keine manuell geaenderten Schnittwerte. Verwaltung ueber die Werkzeugkachel bleibt erhalten.
+
+Kumulativ einschliesslich bestaetigtem Laser-DXF und Werkzeugkachel. Erster Benutzertest der neuen Auswahl bestaetigt; keine Aenderung am NC-Umfang.

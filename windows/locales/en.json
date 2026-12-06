@@ -1509,5 +1509,17 @@
   "laser.import.fromdrawing": "Open DXF for laser",
   "laser.import.stats": "Closed: {closed} · Open: {open}",
   "laser.import.help.0": "Arcs and splines are approximated as line segments within this setting. Smaller values require more points. This is not a laser toolpath.",
-  "laser.import.help.1": "Confirm only if the unitless drawing was actually created in millimetres. Existing DXF units are converted automatically."
+  "laser.import.help.1": "Confirm only if the unitless drawing was actually created in millimetres. Existing DXF units are converted automatically.",
+  "tool.picker.0": "Open tool library",
+  "tool.picker.1": "Choose tool from library",
+  "tool.picker.2": "Select a tool, then confirm with “Use tool”.",
+  "tool.picker.3": "Search tools",
+  "tool.picker.4": "Name, type, number or diameter",
+  "tool.picker.5": "Use tool",
+  "tool.picker.6": "No suitable tool selected",
+  "tool.picker.7": "Unassigned library",
+  "tool.picker.8": "Compatible tools",
+  "tool.picker.dim.0": "Cutting length",
+  "tool.picker.dim.1": "Overall length",
+  "tool.picker.dim.2": "Flutes"
 }

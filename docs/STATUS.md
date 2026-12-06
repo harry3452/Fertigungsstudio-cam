@@ -33,3 +33,5 @@ Vollinstaller 0.3.5 isoliert installiert und geprüft: exakte aktuelle Oberfläc
 Neu lokal zum Benutzertest: flacher Laser-DXF-Import mit Ebenen und Projektpersistenz. PDF/Bilder später vorgesehen, noch nicht unterstützt. [Details](windows-laser-dxf-2026-12-06.md).
 
 06.12.2026: Benutzer bestätigt den Laser-DXF-Import als funktionierend. Werkzeugliste wieder als letzte Kachel rechts hinter Postprozessor ergänzt; Zugriff unter Datei bleibt erhalten. Kachelposition und Bibliotheksaufruf im Browser geprüft und anschließend vom Benutzer als funktionierend bestätigt. Entwicklungszweig/Testupdate; öffentlicher Vollinstaller0.3.5 unverändert.
+
+Grafische Werkzeugauswahl am 06.12.2026 im ersten Benutzertest als funktionierend bestätigt; im Entwicklungszweig enthalten. [Umfang und Prüfung](windows-tool-library-picker-2026-12-06.md).

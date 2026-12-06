@@ -20,6 +20,8 @@ Tool libraries, model/stock setup, existing milling/drilling methods and Mach4 t
 
 **Development preview, not machine-approved.** All 26 new strategies are excluded from NC output and need further user tests. No general holder/fixture collision checking or complete 3+2/5-axis/laser CAM. [Current status](docs/STATUS.en.md) · [Release notes](windows/installer/release-notes.md).
 
+Development branch: graphical tool selection with libraries, categories and preview confirmed in an initial user test; full package 0.3.5 does not yet include this addition.
+
 ## Get involved
 
 [Tasks](TASKS.en.md) · [Contributing](CONTRIBUTING.md) · [Bugs and ideas](https://github.com/harry3452/Fertigungsstudio-cam/issues) · [Support the project](https://github.com/sponsors/harry3452)

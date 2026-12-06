@@ -1509,5 +1509,17 @@
   "laser.import.fromdrawing": "DXF für Laser öffnen",
   "laser.import.stats": "Geschlossen: {closed} · Offen: {open}",
   "laser.import.help.0": "Bögen und Splines werden innerhalb dieser Näherung in Liniensegmente umgewandelt. Kleinere Werte benötigen mehr Punkte. Noch keine Laserbahn.",
-  "laser.import.help.1": "Nur bestätigen, wenn die Zeichnung tatsächlich in Millimetern angelegt wurde. Vorhandene DXF-Einheiten werden automatisch umgerechnet."
+  "laser.import.help.1": "Nur bestätigen, wenn die Zeichnung tatsächlich in Millimetern angelegt wurde. Vorhandene DXF-Einheiten werden automatisch umgerechnet.",
+  "tool.picker.0": "Werkzeugliste öffnen",
+  "tool.picker.1": "Werkzeug aus Bibliothek wählen",
+  "tool.picker.2": "Werkzeug markieren und mit „Werkzeug benutzen“ übernehmen.",
+  "tool.picker.3": "Werkzeuge suchen",
+  "tool.picker.4": "Name, Typ, Nummer oder Durchmesser",
+  "tool.picker.5": "Werkzeug benutzen",
+  "tool.picker.6": "Kein passendes Werkzeug gewählt",
+  "tool.picker.7": "Ohne Bibliothek",
+  "tool.picker.8": "Passende Werkzeuge",
+  "tool.picker.dim.0": "Schneidenlänge",
+  "tool.picker.dim.1": "Gesamtlänge",
+  "tool.picker.dim.2": "Schneiden"
 }
