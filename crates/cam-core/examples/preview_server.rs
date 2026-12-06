@@ -94,7 +94,12 @@ fn read_request(stream: &mut TcpStream) -> std::io::Result<Request> {
         }
     }
     let length = length.unwrap_or(0);
-    if length > 1024 {
+    let limit = if req.path == "/api/poly-contour" {
+        65_536
+    } else {
+        1024
+    };
+    if length > limit {
         return Err(bad());
     }
     while data.len() < end + length {
