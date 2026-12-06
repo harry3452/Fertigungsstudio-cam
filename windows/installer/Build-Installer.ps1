@@ -69,8 +69,14 @@ $info=[ordered]@{Version='0.3.5-preview.20261206';SourceRevision=$revision;HtmlS
 $info.DrawingRuntimeBundled=[bool]$DrawingRuntimeDir
 if($DrawingRuntimeDir) { $info.DrawingRequirementsSHA256=(Get-FileHash -LiteralPath (Join-Path $repo 'windows\drawing\requirements-lock.txt')).Hash.ToLowerInvariant() }
 $info | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $payload 'BUILD-INFO.json') -Encoding UTF8
+# Node is optional; use bounded parallel I/O when available, otherwise retain PowerShell hashing.
+if(Get-Command node -ErrorAction SilentlyContinue){
+ & node (Join-Path $PSScriptRoot 'Build-Payload-Manifest.cjs') $payload
+ if($LASTEXITCODE -ne 0){throw 'Payload manifest generation failed'}
+}else{
 $manifest = Get-ChildItem -LiteralPath $payload -Recurse -File | Sort-Object FullName | ForEach-Object { [ordered]@{Path=$_.FullName.Substring($payload.Length+1).Replace('\','/');Size=$_.Length;SHA256=(Get-FileHash -LiteralPath $_.FullName).Hash.ToLowerInvariant()} }
 $manifest | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $payload 'PAYLOAD-MANIFEST.json') -Encoding UTF8
+}
 if(!$StageOnly) {
  $runtimeInstaller=Join-Path $tools 'MicrosoftEdgeWebView2RuntimeInstallerX64.exe'
  $signature=Get-AuthenticodeSignature -LiteralPath $runtimeInstaller

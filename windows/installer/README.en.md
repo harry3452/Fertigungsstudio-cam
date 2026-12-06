@@ -33,3 +33,5 @@ The produced application/installer is unsigned. Microsoft prerequisites retain t
 For the complete 0.3.4 feature set also pass -DrawingRuntimeDir pointing to the built portable DXF runtime. The builder checks both Python helpers against the current project sources and retains requirements and third-party notices. BUILD-INFO.json records the bundled drawing component.
 
 Isolated test mode also uses an empty setup instance mutex. The real user application can remain open; normal installations retain their existing instance check.
+
+When available, Node.js accelerates manifest generation with four concurrent file streams. Without Node, the PowerShell fallback remains; file scope and SHA256 checks are unchanged.

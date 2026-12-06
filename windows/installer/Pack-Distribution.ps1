@@ -22,10 +22,9 @@ individual update packages, Python installation or Rust toolchain is required.
 STEP import requires the installed application. Do not start the HTML in Chrome.
 Missing WebView2 Runtime is included in the installer for offline installation.
 
-Includes all changes through 2 December 2026: setup/model selection, material
-sidebar, field help, automatic/custom facing depth, contour Z, complete path
-display and operation error cards. Roughing allowances and separate finishing
-operations are planned next and are not implemented yet.
+Includes the 6 December 2026 development preview. See release notes for strategy
+scope, user confirmations and pending tests. New strategy previews do not
+generate NC output.
 
 No private models, libraries or browser profile included. Your own project files
 remain your responsibility. This unsigned development preview is not approved

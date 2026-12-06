@@ -25,3 +25,5 @@ Als Vorschau veroeffentlichen; bestehende CAM-Grenzen und offene Tests bleiben e
 Für den vollständigen Funktionsstand 0.3.4 zusätzlich -DrawingRuntimeDir mit der gebauten portablen DXF-Komponente angeben. Der Builder gleicht beide Python-Helfer mit den aktuellen Projektquellen ab und legt Anforderungen sowie Drittanbieterhinweise im Paket ab. BUILD-INFO.json vermerkt die enthaltene DXF-Komponente.
 
 Der isolierte Testmodus verwendet auch eine leere Setup-Instanzsperre. Dadurch kann die echte Benutzeranwendung geöffnet bleiben; normale Installationen behalten ihre bisherige Instanzsperre.
+
+Optional beschleunigt vorhandenes Node.js die Manifestbildung mit vier parallelen Dateistreams. Ohne Node bleibt die PowerShell-Prüfung erhalten; Inhalt und SHA256-Prüfung bleiben gleich.
