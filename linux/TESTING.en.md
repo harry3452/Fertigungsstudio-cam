@@ -3,7 +3,7 @@
 [Deutsch](TESTING.md)
 
 Automated: byte-identical HTML, native UI in German/English, CAM, STEP topology,
-DXF solid with hole/laser, origin restrictions, clean-project close, service
+DXF solid with hole/laser, origin restrictions, save/discard close protection, service
 shutdown and immutable payload. Update checks: channel selection, wrong hashes,
 archive traversal/links, preservation of profile and old version.
 Headless CI disables Chromium sandboxing only for the isolated test process;

@@ -3,8 +3,7 @@
 [English](TESTING.en.md)
 
 Automatisch: byteidentisches HTML, native Oberfläche Deutsch/Englisch, CAM,
-STEP-Topologie, DXF-Volumen mit Loch/Laser, Herkunftsschutz, unverändertes Projekt
-schließen, Dienstende und unveränderte Paketdateien. Updateprüfungen:
+STEP-Topologie, DXF-Volumen mit Loch/Laser, Herkunftsschutz, Speicherrückfrage mit Verwerfen eines Testprojekts, Dienstende und unveränderte Paketdateien. Updateprüfungen:
 Kanalauswahl, falsche Hashes, Archivpfade/Links, Profil-/Altversionserhalt.
 Headless-CI schaltet die Chromium-Sandbox nur für den isolierten Testprozess ab;
 das ausgelieferte Programm setzt diese Option nicht.

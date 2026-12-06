@@ -32,3 +32,5 @@ linux/*.sh text eol=lf
 linux/*.py text eol=lf
 linux/tests/*.py text eol=lf
 .github/workflows/linux.yml text eol=lf
+
+.github/workflows/linux-publish.yml text eol=lf

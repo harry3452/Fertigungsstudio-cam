@@ -14,7 +14,7 @@ werden benötigt; andere Distributionen/ARM sind noch nicht freigegeben.
 
 Automatisch auf Linux geprüft: native Oberfläche, gleicher HTML-Prüfcode wie
 Windows, CAM, STEP mit Topologie, DXF-Volumen mit Loch und Laser-DXF,
-Herkunftsschutz, Schließen eines unveränderten Projekts, Dienstende und
+Herkunftsschutz, Speicherrückfrage mit Verwerfen eines synthetischen Testprojekts, Dienstende und
 unveränderte Paketdateien. Menschlicher Test auf einem echten Linux-Arbeitsplatz
 steht ausdrücklich aus (Grafiktreiber, Wayland/X11, Dateidialoge, 3D-Maus,
 Speichern/Verwerfen und spätere Updateinstallation). Entwicklungsvorschau,
@@ -39,7 +39,7 @@ are required. Other distributions/ARM are not yet approved.
 
 Automated Linux checks: native UI, identical HTML digest to Windows, CAM,
 STEP topology, solid DXF with a hole and laser DXF, origin restrictions,
-clean-project close, service shutdown and immutable payload. Human acceptance
+save/discard close protection, service shutdown and immutable payload. Human acceptance
 on a real Linux workstation remains explicitly pending (graphics drivers,
 Wayland/X11, file dialogs, 3D mouse, save/discard and later update installation).
 Development preview, no machining approval/general collision certification;
