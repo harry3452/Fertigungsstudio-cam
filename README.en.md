@@ -14,7 +14,7 @@ CAM development preview for Windows with German and English interface languages.
 
 No earlier version, separate Python installation or individual updates required. Do not open the HTML from the GitHub source-code ZIP directly in a browser. Back up personal projects.
 
-Linux preview in preparation: same UI and shared CAM source. [Linux build and test plan](linux/README.en.md).
+**[Linux preview 0.3.7](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.7-linux-preview.20261206)** · Ubuntu 24.04+, x86_64 · same UI/CAM source · [Guide](linux/README.en.md). Human Linux acceptance pending.
 
 ## Status and limitations
 

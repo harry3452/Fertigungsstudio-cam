@@ -2,7 +2,7 @@
 
 [Deutsch](STATUS.md)
 
-**Windows preview 0.3.7 — published Windows preview.** [Release report](windows-release-0.3.7-2026-12-06.en.md). Linux port using the exact same UI is undergoing native package verification; human Linux acceptance remains pending. [Linux](../linux/README.en.md).
+**Windows preview 0.3.7 — published Windows preview.** [Release report](windows-release-0.3.7-2026-12-06.en.md). Linux 0.3.7 with the same UI is published as an automatically verified preview; human acceptance remains pending. [Linux report](linux-release-0.3.7-2026-12-06.en.md).
 
 - Complete Windows installer with CAM, STEP/DXF, startup/manual update checks and bug/idea buttons.
 - Illustrated machine library and optional RPM/feed limits. Projects with limits use v8.

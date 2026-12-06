@@ -6,6 +6,8 @@
 
 - [Windows preview 0.3.7: installer and upgrade verification](../windows-release-0.3.7-2026-12-06.en.md)
 
+- [Linux 0.3.7: native package verification](../linux-release-0.3.7-2026-12-06.en.md)
+
 <details>
 <summary>2026-12-02</summary>
 

@@ -6,6 +6,8 @@
 
 - [Windows-Vorschau 0.3.7: Installer- und Updateprüfung](../windows-release-0.3.7-2026-12-06.md)
 
+- [Linux 0.3.7: native Paketprüfung](../linux-release-0.3.7-2026-12-06.md)
+
 <details>
 <summary>2026-12-02</summary>
 

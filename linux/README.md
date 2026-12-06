@@ -12,7 +12,7 @@ Windows-Installation und Windows-Updates bleiben unverändert.
 
 ## Starten
 
-Nach erfolgreichem Linux-Build: vollständiges tar.gz entpacken und
+[Linux-Vorschau 0.3.7 herunterladen](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.7-linux-preview.20261206). Vollständiges tar.gz entpacken und
 CNCPathForgeStudio starten. Optional einmal ./Installieren-Install.sh ausführen;
 danach über das Startmenü öffnen. Sprache unter Einstellungen → Sprache.
 
@@ -42,9 +42,4 @@ für beide Plattformen gebaut; keine zweite Kopie der Oberfläche bearbeiten.
 
 ## Teststand
 
-Sechs CAM-Fälle lokal identisch zum veröffentlichten Windows-Kern. Rust- und
-plattformunabhängige Protokoll-/Updateprüfungen bestanden. Linux-Build und native
-Ausführung werden im Workflow geprüft; bis zum positiven Ergebnis kein
-getestetes Linux-Paket behaupten. Menschlicher Linux-Test offen.
-[Prüfplan](TESTING.md). Gleiche CAM-Grenzen wie Windows: Entwicklungsvorschau,
-keine Maschinenfreigabe/allgemeine Kollisionsprüfung, 26 experimentelle Strategien ohne NC.
+Nativer Linux-Build und vollständige Pakettests mit CAM/STEP/DXF/Speichern-Verwerfen bestanden, einschließlich unveränderter Paket-Prüfsummen. Sieben Protokoll-/Updateprüfungen und 35 gemeinsame JS-Suiten bestanden. Menschliche Abnahme offen. [Prüfbericht](../docs/linux-release-0.3.7-2026-12-06.md) · [Testplan](TESTING.md). Gleiche CAM-Grenzen wie die Windows-Entwicklungsvorschau; keine Maschinenfreigabe oder allgemeine Kollisionsprüfung.

@@ -14,7 +14,7 @@ CAM-Entwicklungsvorschau für Windows mit deutscher und englischer Oberfläche.
 
 Keine Vorversion, separate Python-Installation oder Einzelupdates erforderlich. Die HTML aus dem GitHub-Quellcode-ZIP nicht direkt im Browser öffnen. Eigene Projekte separat sichern.
 
-Linux-Vorschau in Vorbereitung: gleiche Oberfläche und gemeinsamer CAM-Kern. [Linux-Build und Prüfplan](linux/README.md).
+**[Linux-Vorschau 0.3.7](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.7-linux-preview.20261206)** · Ubuntu 24.04+, x86_64 · gleiche Oberfläche/CAM-Quellen · [Anleitung](linux/README.md). Menschliche Linux-Abnahme offen.
 
 ## Stand und Grenzen
 

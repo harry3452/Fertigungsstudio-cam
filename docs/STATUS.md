@@ -2,7 +2,7 @@
 
 [English](STATUS.en.md)
 
-**Windows-Vorschau 0.3.7 — als Windows-Vorschau veröffentlicht.** [Releasebericht](windows-release-0.3.7-2026-12-06.md). Linux-Port mit derselben Oberfläche wird nativ als Paket geprüft; menschliche Linux-Abnahme noch offen. [Linux](../linux/README.md).
+**Windows-Vorschau 0.3.7 — als Windows-Vorschau veröffentlicht.** [Releasebericht](windows-release-0.3.7-2026-12-06.md). Linux 0.3.7 mit derselben Oberfläche ist als automatisiert geprüfte Vorschau veröffentlicht; menschliche Abnahme offen. [Linux-Bericht](linux-release-0.3.7-2026-12-06.md).
 
 - Vollständiger Windows-Installer mit CAM, STEP/DXF, automatischer/manueller Updateprüfung und Fehler-/Ideenbuttons.
 - Bebilderte Maschinenbibliothek und optionale Drehzahl-/Vorschubgrenzen. Projekte mit Grenzen verwenden v8.

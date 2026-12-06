@@ -12,7 +12,7 @@ tests. Windows installation and updates are unchanged.
 
 ## Start
 
-After a successful Linux build, extract the complete tar.gz and launch
+undefined
 CNCPathForgeStudio. Optionally run ./Installieren-Install.sh once and then use
 the application-menu entry. Choose Settings → Language.
 
@@ -41,9 +41,4 @@ platforms; do not edit a separate copy of the UI.
 
 ## Verification
 
-Six local CAM cases exactly match the published Windows runtime. Rust and
-platform-independent protocol/update tests passed. The workflow tests the
-Linux build and native execution; do not claim a tested Linux package until
-it succeeds. Human Linux acceptance pending. [Test plan](TESTING.en.md).
-Same CAM limits as Windows: development preview, no machining approval/general
-collision certification, 26 experimental strategies excluded from NC.
+Native Linux build and complete frozen CAM/STEP/DXF/save-discard tests passed, including immutable payload verification. Seven protocol/update tests and 35 shared JS suites passed. Human acceptance is pending. [Verification report](../docs/linux-release-0.3.7-2026-12-06.en.md) · [Test plan](TESTING.en.md). Same development-preview CAM limits as Windows apply; no machining approval or general collision certification.
