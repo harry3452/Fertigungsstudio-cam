@@ -158,7 +158,10 @@ internal sealed class Desktop : Form {
                 updateFile=await Task.Run(()=>Updates.Download(candidate,cache,pct=>{if(!IsDisposed&&!closing)BeginInvoke(new Action(()=>UpdateState("downloading",pct)));}));UpdateState("ready");
             } else if(action=="cpf-update-install") {
                 if(smoke!=null)throw new IOException("Installation disabled in smoke mode");
-                if(updateCandidate==null||updateFile==null||!File.Exists(updateFile)||Updates.Hash(updateFile)!=updateCandidate.Sha256)throw new IOException("Update not verified / Update nicht geprueft.");
+                if(updateCandidate==null||updateFile==null||!File.Exists(updateFile))throw new IOException("Update not verified / Update nicht geprueft.");
+                string finalHash=await Task.Run(()=>Updates.Hash(updateFile));
+                if(closing||IsDisposed)return;
+                if(finalHash!=updateCandidate.Sha256)throw new IOException("SHA256 mismatch");
                 // Repeat save/discard protection natively, even if a stale UI sends this message.
                 if(!await ApproveUpdateClose()){UpdateState("ready");return;}
                 string helper=Path.Combine(root,"Install-Update.ps1");if(!File.Exists(helper))throw new IOException("Update helper missing");
