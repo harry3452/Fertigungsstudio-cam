@@ -6,7 +6,7 @@ CAM-Entwicklungsvorschau für Windows mit deutscher und englischer Oberfläche.
 
 ## Herunterladen und starten
 
-**[Vollständiges Windows-Paket 0.3.6](https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.6-preview.20261206/CNC-PathForge-Studio-0.3.6-Windows-x64-Full.zip)** · Windows 10/11, 64 Bit · CAM, STEP und DXF enthalten.
+**[Vollständiges Windows-Paket 0.3.7](https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.7-preview.20261206/CNC-PathForge-Studio-0.3.7-Windows-x64-Full.zip)** · Windows 10/11, 64 Bit · CAM, STEP und DXF enthalten.
 
 1. ZIP vollständig entpacken und laufendes PathForge schließen.
 2. **Start-Setup.cmd** ausführen.
@@ -23,7 +23,7 @@ Werkzeugbibliotheken, Modell-/Rohteilsetup, bisherige Fräs-/Bohrverfahren und M
 
 Updates werden ab dieser Version im Programm angezeigt und per Klick installiert. **Fehler melden** und **Idee / Verbesserung** öffnen GitHub-Formulare. Grafische Werkzeugwahl und Laser-DXF sind enthalten.
 
-Entwicklungszweig: Maschinenverwaltung und Live-Werkzeugeditor verfügbar. Fräser/Bohrer positiv getestet; Drehdarstellung vorerst zurückgestellt. Rampe/Helix für Taschen und Kurzschneidenprüfung mit positivem Ersttest. Noch nicht im öffentlichen Vollinstaller0.3.6. [Entwicklungsstand](docs/STATUS.md).
+In 0.3.7 enthalten: bebilderte Maschinenverwaltung, Live-Werkzeugeditor und Maßprüfung. Fräser/Bohrer positiv getestet; Drehdarstellung zurückgestellt. Taschen-Rampe/Helix und Kurzschneidenprüfung wiederholter Lagen mit positivem Ersttest. [Aktueller Stand](docs/STATUS.md).
 
 ## Mitmachen
 

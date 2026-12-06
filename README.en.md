@@ -6,7 +6,7 @@ CAM development preview for Windows with German and English interface languages.
 
 ## Download and start
 
-**[Complete Windows package 0.3.6](https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.6-preview.20261206/CNC-PathForge-Studio-0.3.6-Windows-x64-Full.zip)** · Windows 10/11, 64 bit · CAM, STEP and DXF included.
+**[Complete Windows package 0.3.7](https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.7-preview.20261206/CNC-PathForge-Studio-0.3.7-Windows-x64-Full.zip)** · Windows 10/11, 64 bit · CAM, STEP and DXF included.
 
 1. Extract the complete ZIP and close running PathForge.
 2. Run **Start-Setup.cmd**.
@@ -23,7 +23,7 @@ Tool libraries, model/stock setup, existing milling/drilling methods and Mach4 t
 
 From this version, updates are indicated in the app and installed per click. **Report a bug** and **Idea / improvement** open GitHub forms. Graphical tool selection and planar laser DXF are included.
 
-Development branch: machine management and live tool editor available. Milling/drilling feedback positive; turning display deferred. Pocket ramp/helix and short-flute checks received a positive first test. Not yet in public full installer0.3.6. [Development status](docs/STATUS.en.md).
+Included in 0.3.7: illustrated machine management, live tool editor and dimensional preflight. Milling/drilling feedback positive; turning depiction deferred. Pocket ramp/helix entry and repeated-layer short-flute checks received a positive first test. [Current status](docs/STATUS.en.md).
 
 ## Get involved
 

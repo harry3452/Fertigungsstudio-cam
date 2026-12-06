@@ -59,7 +59,10 @@
     "foreignOriginRejected": true,
     "fullZipSetupHashVerified": true,
     "userInstallationUnchanged": true,
-    "cleanWindowsVm": false
+    "cleanWindowsVm": false,
+    "inlineScripts": 84,
+    "canonicalModules": 58,
+    "actualPublic036UpdateDetection": true
   },
   "userTestsPending": [
     "Full ramp/helix and short-flute case acceptance (positive first impression only)",
@@ -69,8 +72,15 @@
   ],
   "signature": "Unsigned application/setup; original Microsoft prerequisite signature verified",
   "publication": {
-    "status": "verified draft; upload in progress",
+    "status": "published",
     "releaseId": 471275626,
-    "releaseTagCommit": "b4081635b91f922235ebeda978c081c4d1b04402"
+    "publishedAt": "2026-12-06T15:30:24Z",
+    "releaseTagCommit": "b4081635b91f922235ebeda978c081c4d1b04402",
+    "userRequestDate": "2026-12-06",
+    "mainPromoted": true,
+    "remoteAssetDigestsVerified": true,
+    "publicDownloadHeadStatus": 200,
+    "publicFullZipBytes": 698135089,
+    "checksumsDownloadMatches": true
   }
 }

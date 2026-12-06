@@ -2,7 +2,7 @@
 
 [Deutsch](STATUS.md)
 
-**Windows preview 0.3.7 — release preparation in progress.** [Release report](windows-release-0.3.7-2026-12-06.en.md). No Linux package yet; platform-neutral development remains a goal.
+**Windows preview 0.3.7 — published Windows preview.** [Release report](windows-release-0.3.7-2026-12-06.en.md). No Linux package yet; platform-neutral development remains a goal.
 
 - Complete Windows installer with CAM, STEP/DXF, startup/manual update checks and bug/idea buttons.
 - Illustrated machine library and optional RPM/feed limits. Projects with limits use v8.
