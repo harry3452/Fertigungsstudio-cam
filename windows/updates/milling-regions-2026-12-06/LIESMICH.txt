@@ -1,0 +1,15 @@
+CNC PathForge Studio - 3D-Fraesstrategien-Testupdate
+
+Voraussetzung: vollstaendige 0.3.7 oder der zuletzt hier getestete Windows-Stand. Andere aeltere Installationen erst mit dem aktuellen Vollpaket aktualisieren.
+
+Programm schliessen und ZIP vollstaendig entpacken.
+Windows: Update-starten.cmd ausfuehren.
+Linux: sh Update-Linux.sh (bei installierter Linux-Vorschau). Fuer einen entpackten portablen Ordner: sh Update-Linux.sh "/pfad/zum/CNC-PathForge-Studio".
+
+Beide ersetzen nach Ausgangs-/Zielpruefsumme und Sicherung nur dieselbe HTML-Oberflaeche. Bibliotheken und Projekte bleiben erhalten. Nicht unter windows/prototype manuell mischen. Die installierte Anwendung wurde durch die Entwicklung nicht geaendert.
+
+Neu bei sieben vorhandenen 3D-Strategien: echte konkave Bereichskontur, bis 32 ausgesparte Bereiche, Werkzeugmitten-/Ganzfraeserbegrenzung, getrenntes XY-/Z-Aufmass. Parallel/Kreuz/Ebenenschruppen/Rest: freier Bahnwinkel, Einweg/Zickzack. Vorhandenes Einfrieren der Werkzeugwahl beim Berechnen behoben.
+
+Bahnen neu berechnen. Neue 3D-Projekte verwenden Format v9 und benoetigen auf BEIDEN Plattformen diesen oder einen neueren Stand. Alte Projekte werden weiterhin gelesen. NC fuer diese 3D-Vorschauen bleibt gesperrt. Keine neue Kollisions- oder Maschinenfreigabe.
+
+Windows-Browser und numerische Pruefungen bestanden; manueller Benutzertest offen. Linux-Patch mit neuem Payload noch nicht nativ getestet. Vollstaendige oeffentliche Installer bleiben 0.3.7.

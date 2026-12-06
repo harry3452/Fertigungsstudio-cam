@@ -8,6 +8,8 @@
 
 - [Linux 0.3.7: native package verification](../linux-release-0.3.7-2026-12-06.en.md)
 
+- [3D milling regions and calculation freeze](../milling-regions-2026-12-06.en.md)
+
 <details>
 <summary>2026-12-02</summary>
 

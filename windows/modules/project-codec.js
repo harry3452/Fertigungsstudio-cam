@@ -1,6 +1,6 @@
 (function(root){
 'use strict';
-const VERSION='fertigungsstudio-project-v6',MACHINE_VERSION='fertigungsstudio-project-v7',LIMITS_VERSION='fertigungsstudio-project-v8';
+const VERSION='fertigungsstudio-project-v6',MACHINE_VERSION='fertigungsstudio-project-v7',LIMITS_VERSION='fertigungsstudio-project-v8',MILLING_VERSION='fertigungsstudio-project-v9';
 const MAX_PATH_RAW_BYTES=128000000;
 function pathContext(value){return [value.mesh?value.mesh.format+':'+value.mesh.byteLength+':'+value.mesh.crc32:null,value.preview?value.preview.byteLength+':'+value.preview.crc32:null,value.topology?value.topology.byteLength+':'+value.topology.crc32:null];}
 function savedPaths(value,context){if(!obj(value)||value.format!=='cpf-saved-toolpaths-v1'||!['gzip-base64','json-base64'].includes(value.encoding)||typeof value.engine!=='string'||value.engine.length>100||!Number.isInteger(value.rawByteLength)||value.rawByteLength<2||value.rawByteLength>MAX_PATH_RAW_BYTES||!/^[0-9a-f]{8}$/.test(value.crc32)||JSON.stringify(value.context)!==JSON.stringify(context))fail('Ungültige gespeicherte Werkzeugbahnen.');const bytes=decode(value.base64,value.byteLength);if(checksum(bytes)!==value.crc32)fail('Werkzeugbahn-Prüfsumme stimmt nicht.');return {format:value.format,engine:value.engine,encoding:value.encoding,rawByteLength:value.rawByteLength,bytes};}
@@ -32,7 +32,7 @@ function safeProject(p){
  const materials=ids(p.materials,'Material'),tools=ids(p.tools,'Werkzeug'),operations=ids(p.operations,'Bearbeitung');
  if(!materials.has(p.stock.materialId))fail('Rohteilmaterial nicht in Materialliste.');
  for(const op of p.operations){if(!['facing','contour','pocket','drilling','surface3d','turning'].includes(op.kind)||typeof op.visible!=='boolean')fail('Unbekannte Bearbeitungsart.');}
- for(const op of p.operations){if(['surface3d','turning'].includes(op.kind)&&!op.strategy)fail('Lokale Strategie fehlt.');if(op.strategy){const c=op.strategy,def=root.CPFStrategyLab?.defs.find(d=>d.id===c.id);if(!obj(c)||c.version!==1||!def||def.kind!==op.kind||!obj(c.params)||JSON.stringify(c.params).length>300000)fail('Ungültige lokale Strategie.');for(const key of ['contour','profile'])if(c.params[key]!==undefined&&(!Array.isArray(c.params[key])||c.params[key].length>(key==='contour'?2048:1000)||!c.params[key].every(p=>Array.isArray(p)&&p.length===2&&p.every(finite))))fail('Ungültige Strategie-Geometrie.');if(c.params.holes!==undefined&&(!Array.isArray(c.params.holes)||c.params.holes.length>200||!c.params.holes.every(h=>obj(h)&&[h.x,h.y,h.diameter].every(finite))))fail('Ungültige Strategie-Bohrungen.');}if(op.turningPreview){if(op.kind!=='turning'||!obj(op.turningPreview)||typeof op.turningPreview.context!=='string'||op.turningPreview.context.length>400000||!root.CPFTurningStrategies)fail('Ungültige gespeicherte Drehvorschau.');root.CPFTurningStrategies.validate(op.turningPreview.path);}}
+ for(const op of p.operations){if(['surface3d','turning'].includes(op.kind)&&!op.strategy)fail('Lokale Strategie fehlt.');if(op.strategy){const c=op.strategy,def=root.CPFStrategyLab?.defs.find(d=>d.id===c.id);if(!obj(c)||c.version!==1||!def||def.kind!==op.kind||!obj(c.params)||JSON.stringify(c.params).length>300000)fail('Ungültige lokale Strategie.');for(const key of ['contour','profile'])if(c.params[key]!==undefined&&(!Array.isArray(c.params[key])||c.params[key].length>(key==='contour'?2048:1000)||!c.params[key].every(p=>Array.isArray(p)&&p.length===2&&p.every(finite))))fail('Ungültige Strategie-Geometrie.');if(c.params.islands!==undefined&&(!Array.isArray(c.params.islands)||c.params.islands.length>32||c.params.islands.some(poly=>!Array.isArray(poly)||poly.length<3||poly.length>2048||!poly.every(p=>Array.isArray(p)&&p.length===2&&p.every(finite)))||c.params.islands.reduce((n,poly)=>n+poly.length,0)>4096))fail('Ungültige ausgesparte Strategiebereiche.');if(c.params.holes!==undefined&&(!Array.isArray(c.params.holes)||c.params.holes.length>200||!c.params.holes.every(h=>obj(h)&&[h.x,h.y,h.diameter].every(finite))))fail('Ungültige Strategie-Bohrungen.');}if(op.turningPreview){if(op.kind!=='turning'||!obj(op.turningPreview)||typeof op.turningPreview.context!=='string'||op.turningPreview.context.length>400000||!root.CPFTurningStrategies)fail('Ungültige gespeicherte Drehvorschau.');root.CPFTurningStrategies.validate(op.turningPreview.path);}}
  // Bohrungen dürfen nur strukturierte Geometriereferenzen enthalten.
  for(const op of p.operations){
   if(op.drilling===undefined)continue;
@@ -104,12 +104,12 @@ function pack(project,modelBytes,selectedOperationId,selectedToolId,previewBytes
   if(contents.length>4000000)fail('STEP-Topologie überschreitet das Größenlimit.');
   topology={byteLength:contents.length,crc32:checksum(contents),data:validated};
  }else if(stepTopology!=null)fail('STEP-Topologie ohne STEP-Modell.');
- const result={format:root.CPFMachineProfiles?.hasLimits(project.machine)?LIMITS_VERSION:project.machine!=null?MACHINE_VERSION:VERSION,savedAt:new Date().toISOString(),units:'mm',project:JSON.parse(JSON.stringify(project)),view:{selectedOperationId,selectedToolId},mesh,preview,topology};return withToolpaths(result,toolpaths);
+ const result={format:project.operations.some(op=>op.kind==='surface3d')?MILLING_VERSION:root.CPFMachineProfiles?.hasLimits(project.machine)?LIMITS_VERSION:project.machine!=null?MACHINE_VERSION:VERSION,savedAt:new Date().toISOString(),units:'mm',project:JSON.parse(JSON.stringify(project)),view:{selectedOperationId,selectedToolId},mesh,preview,topology};return withToolpaths(result,toolpaths);
 }
 function unpack(value){
  if(!obj(value))fail('Projektdatei ist kein gültiges Objekt.');
  const legacy=value.format==='fertigungsstudio-project-v1';
- if(!legacy&&value.format!==VERSION&&value.format!==MACHINE_VERSION&&value.format!==LIMITS_VERSION&&value.format!=='fertigungsstudio-project-v2'&&value.format!=='fertigungsstudio-project-v3'&&value.format!=='fertigungsstudio-project-v4'&&value.format!=='fertigungsstudio-project-v5')fail('Unbekannte Projektversion.');
+ if(!legacy&&value.format!==VERSION&&value.format!==MACHINE_VERSION&&value.format!==LIMITS_VERSION&&value.format!==MILLING_VERSION&&value.format!=='fertigungsstudio-project-v2'&&value.format!=='fertigungsstudio-project-v3'&&value.format!=='fertigungsstudio-project-v4'&&value.format!=='fertigungsstudio-project-v5')fail('Unbekannte Projektversion.');
  safeProject(value.project);
  const p=value.project;
  let bytes=null;
@@ -137,11 +137,11 @@ function unpack(value){
     fail('STEP-Topologie-Prüfsumme stimmt nicht.');
   stepTopology=root.FertigungsstudioSTEP.validateTopology(value.topology.data);
  }
- let toolpaths=null,toolpathWarning='';if((value.format===VERSION||value.format===MACHINE_VERSION||value.format===LIMITS_VERSION)&&value.toolpaths!=null){try{toolpaths=savedPaths(value.toolpaths,pathContext(value));}catch(e){toolpathWarning=e.message;}}
+ let toolpaths=null,toolpathWarning='';if((value.format===VERSION||value.format===MACHINE_VERSION||value.format===LIMITS_VERSION||value.format===MILLING_VERSION)&&value.toolpaths!=null){try{toolpaths=savedPaths(value.toolpaths,pathContext(value));}catch(e){toolpathWarning=e.message;}}
  const view=obj(value.view)?value.view:{};
  return {toolpaths,toolpathWarning,project:p,meshBytes:bytes,previewMeshBytes,meshFormat:value.mesh?.format||null,stepTopology,legacy,selectedOperationId:p.operations.some(o=>o.id===view.selectedOperationId)?view.selectedOperationId:(p.operations[0]?.id??null),selectedToolId:p.tools.some(t=>t.id===view.selectedToolId)?view.selectedToolId:p.tools[0].id};
 }
-const api={VERSION,MACHINE_VERSION,LIMITS_VERSION,MAX_MODEL_BYTES,MAX_FILE_BYTES,MAX_PATH_RAW_BYTES,checksum,encode,decode,pack,unpack,safeProject,withToolpaths};
+const api={VERSION,MACHINE_VERSION,LIMITS_VERSION,MILLING_VERSION,MAX_MODEL_BYTES,MAX_FILE_BYTES,MAX_PATH_RAW_BYTES,checksum,encode,decode,pack,unpack,safeProject,withToolpaths};
 root.FertigungsstudioProjectCodec=api;
 if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof globalThis==='object'?globalThis:this);

@@ -8,6 +8,8 @@
 
 - [Linux 0.3.7: native Paketprüfung](../linux-release-0.3.7-2026-12-06.md)
 
+- [3D-Fräsbereiche und Berechnungsblockade](../milling-regions-2026-12-06.md)
+
 <details>
 <summary>2026-12-02</summary>
 
