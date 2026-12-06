@@ -2,6 +2,8 @@
 
 [English](milling-regions-2026-12-06.en.md)
 
+Der spätere Ausbau ergänzt [geprüfte Einstiege, Rautiefenabstand und v10](milling-entry-quality-2026-12-06.md); das Testupdate ist kumulativ.
+
 Entwicklungsstand vom 06.12.2026 auf feat/milling-regions-20261206. Erster Ausbau der vorhandenen sieben 3D-Verfahren: Parallel, Kreuz, Radial, Spiral, Ebenenschruppen, Wasserlinie und Restmaterial. Noch kein neuer öffentlicher Vollinstaller; Windows/Linux 0.3.7 bleiben veröffentlicht.
 
 ## Neu

@@ -18,4 +18,4 @@ Anwendung und Setup unsigniert. Avast-Analyse eines Testers zu 0.3.6 weiterhin o
 
 ## Entwicklung: 3D-Fräs-Testupdate
 
-Sieben 3D-Verfahren mit tatsächlichen Polygonbereichen/Aussparungen, XY-/Z-Aufmaß und je nach Verfahren Winkel/Einwegbahnen. Einfrieren der Werkzeugwahl beim Berechnen behoben. 36 numerische Suiten und vier Browserabläufe bestanden; Benutzer-/neuer nativer Linux-Test offen. Neue 3D-Projekte v9; öffentliche Vollpakete bleiben 0.3.7. [Umfang und Nachweise](milling-regions-2026-12-06.md).
+Sieben 3D-Verfahren mit Polygonbereichen/Aussparungen, XY-/Z-Aufmaß und passenden Winkel-/Einwegbahnen. Neu: geprüfte Rampe/Helix für Ebenen-/Restschruppen und theoretischer Rautiefenabstand für Kugel-/Torusschlichten. Einfrieren der Werkzeugwahl behoben. 38 numerische Suiten und sechs Browserabläufe bestanden; Benutzer-/neuer nativer Linux-Test offen. Einstieg/Qualität verwenden v10, andere 3D-Projekte v9. Öffentliche Vollpakete bleiben 0.3.7; 3D-NC bleibt gesperrt. [Umfang und Nachweise](milling-entry-quality-2026-12-06.md).

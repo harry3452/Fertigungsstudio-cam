@@ -13,3 +13,9 @@ Neu bei sieben vorhandenen 3D-Strategien: echte konkave Bereichskontur, bis 32 a
 Bahnen neu berechnen. Neue 3D-Projekte verwenden Format v9 und benoetigen auf BEIDEN Plattformen diesen oder einen neueren Stand. Alte Projekte werden weiterhin gelesen. NC fuer diese 3D-Vorschauen bleibt gesperrt. Keine neue Kollisions- oder Maschinenfreigabe.
 
 Windows-Browser und numerische Pruefungen bestanden; manueller Benutzertest offen. Linux-Patch mit neuem Payload noch nicht nativ getestet. Vollstaendige oeffentliche Installer bleiben 0.3.7.
+
+Zusaetzlich: 3D-Ebenen-/Restschruppen mit gepruefter Rampe oder Helix, Winkel und Helixradius. Einstieg immer ab Rohteiloberseite; getrennte Bereiche starten erneut. Kein stiller Wechsel zum senkrechten Eintauchen. Helixsuche ist lokal und begrenzt.
+
+Parallel/Kreuz/Radial/Spiral: optional Bahnabstand aus theoretischer Rautiefe bei Kugel-/Torusfraesern. Richtwert fuer waagerechten Querschnitt, keine zugesicherte Rauheit an geneigten Flaechen.
+
+Projekte MIT Rampe/Helix oder Rautiefenautomatik verwenden v10; aeltere Programme lehnen sie ab. Beide Betriebssysteme brauchen dieses Update. Andere 3D-Projekte bleiben v9. Bahnen neu berechnen.

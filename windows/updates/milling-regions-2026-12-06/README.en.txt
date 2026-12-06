@@ -13,3 +13,9 @@ Seven existing 3D methods now support real concave boundaries, up to 32 excluded
 Recalculate paths. New 3D projects use format v9 and need this or a newer build on BOTH platforms. Older projects remain readable. NC remains blocked for these 3D previews; no new collision/machining certification.
 
 Windows browser/numerical checks passed; human acceptance pending. The new Linux patch payload has not yet been tested natively. Published complete installers remain 0.3.7.
+
+Also included: 3D level/rest roughing with checked ramp or helix, entry angle and helix radius. Entry always starts at stock top; separate runs receive new entries. No silent vertical-plunge fallback. Helix search is local and bounded.
+
+Parallel/cross/radial/spiral: optional stepover from theoretical cusp height for ball/torus tools. A reference for a horizontal section, not certified roughness on slopes.
+
+Projects WITH ramp/helix or automatic cusp-height spacing use v10; older readers reject them. Both operating systems need this update. Other 3D projects remain v9. Recalculate toolpaths.

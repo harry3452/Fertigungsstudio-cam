@@ -69,3 +69,5 @@ Direkte Schlichtverbindungen vom Benutzer bestätigt. NC-Endfahrt XY0 vorbereite
 294 editierbare Standardwerkzeuge (117 Bohrer, 135 Fräser, 42 Drehwerkzeuge), schematische Grafiken und bidirektionaler Schnittwertrechner vorbereitet. Bestehende Bibliotheken bleiben erhalten. Startwerte prüfen; Benutzertest offen. [Details](docs/windows-standard-tools-2026-12-05.md).
 
 Werkzeuglisten vom Benutzer als vorhanden gemeldet. Unterkategorien mit Stückzahlen, Typfilter und passenden neuen Werkzeugen vorbereitet; DE/EN, eigene Daten unverändert. Kategorien-Benutzertest offen. [Details](docs/windows-tool-categories-2026-12-05.md).
+
+**3D-Fräsentwicklung** — geprüfte Rampe/Helix für Ebenen-/Restschruppen und theoretischer Rautiefenabstand für vier Schlichtverfahren vorbereitet. 38 numerische Suiten und sechs Browserabläufe bestanden; Benutzer-/neuer nativer Linux-Test offen. 3D-NC und allgemeine Kollisionsprüfung bleiben offen. [Details](docs/milling-entry-quality-2026-12-06.md).

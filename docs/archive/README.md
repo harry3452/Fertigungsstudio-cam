@@ -159,3 +159,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [Turning geometry / Drehgeometrie](../windows-turn-geometry-2026-12-06.md)
 
 - [Pocket entry / Eintauchen](../windows-pocket-entry-2026-12-06.md)
+
+- [3D-Fräsen: Einstieg und Rautiefenabstand](../milling-entry-quality-2026-12-06.md).

@@ -69,3 +69,5 @@ Direct finishing links confirmed by user. NC final XY0 return prepared: Z cleara
 294 editable standard tools (117 drills, 135 milling cutters, 42 turning tools), schematic drawings and a bidirectional cutting-data calculator prepared. Existing libraries preserved. Check starting values; user testing pending. [Details](docs/windows-standard-tools-2026-12-05.en.md).
 
 User reports tool lists present. Counted subcategories, type filters and matching new-tool defaults prepared; DE/EN, existing data unchanged. Category user testing pending. [Details](docs/windows-tool-categories-2026-12-05.en.md).
+
+**3D milling development** — checked ramp/helix for level/rest roughing and theoretical cusp-height spacing for four finishing methods prepared. 38 numerical suites and six browser workflows passed; human/new native Linux testing pending. 3D NC and general collision verification remain open. [Details](docs/milling-entry-quality-2026-12-06.en.md).

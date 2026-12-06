@@ -2,6 +2,8 @@
 
 [Deutsch](milling-regions-2026-12-06.md)
 
+Later development adds [checked entries, quality spacing and v10](milling-entry-quality-2026-12-06.en.md); use the cumulative test update.
+
 Development snapshot of 6 December 2026 on feat/milling-regions-20261206. First extension of seven existing 3D methods: parallel, cross, radial, spiral, level roughing, waterline and rest material. No new public full installer; Windows/Linux 0.3.7 remain published.
 
 ## Changes

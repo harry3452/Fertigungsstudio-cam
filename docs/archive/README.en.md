@@ -159,3 +159,5 @@ Tool illustrations revised after user feedback: technical principle views, dimen
 - [Turning geometry / Drehgeometrie](../windows-turn-geometry-2026-12-06.en.md)
 
 - [Pocket entry / Eintauchen](../windows-pocket-entry-2026-12-06.en.md)
+
+- [3D milling entries and cusp-height spacing](../milling-entry-quality-2026-12-06.en.md).

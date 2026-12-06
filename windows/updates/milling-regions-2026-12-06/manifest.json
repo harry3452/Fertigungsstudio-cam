@@ -1,17 +1,21 @@
 {
   "format": "cpf-html-test-update-v1",
-  "scope": "3d-milling-regions-angles-xy-z-allowance-picker-lock-fix",
+  "scope": "3d-regions-allowances-angles-ramp-helix-cusp-height-picker-lock-fix",
   "baseHashes": [
     "4cea28da808137f517952060a49ef0aca81ccd173d2ab0b7d9d379f4b9702e85",
-    "32e4de65a0b9e07613f030d2983a42d7ce7abf28f6764c7363794d222acd285e"
+    "32e4de65a0b9e07613f030d2983a42d7ce7abf28f6764c7363794d222acd285e",
+    "1b3686bde06d959f1336e951b0ca29bf71c0c1201f5a55a296e029883c6971c3"
   ],
-  "resultHash": "1b3686bde06d959f1336e951b0ca29bf71c0c1201f5a55a296e029883c6971c3",
-  "inlineScriptsChecked": 86,
-  "canonicalModules": 59,
+  "resultHash": "43d9592210537bb57f736184ed4ea2366a9604e97a21973a8750abff0605bf59",
+  "inlineScriptsChecked": 87,
+  "canonicalModules": 60,
   "windowsBrowserVerified": true,
   "linuxNativeWithNewPayload": false,
   "userTestPending": true,
   "publicFullReleaseUpdated": false,
   "projectFormatFor3d": "fertigungsstudio-project-v9",
-  "ncOutputFor3d": false
+  "ncOutputFor3d": false,
+  "numericSuites": 38,
+  "browserWorkflows": 6,
+  "projectFormatForEntryOrQuality": "fertigungsstudio-project-v10"
 }

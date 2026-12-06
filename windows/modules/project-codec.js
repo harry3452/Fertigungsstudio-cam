@@ -1,6 +1,6 @@
 (function(root){
 'use strict';
-const VERSION='fertigungsstudio-project-v6',MACHINE_VERSION='fertigungsstudio-project-v7',LIMITS_VERSION='fertigungsstudio-project-v8',MILLING_VERSION='fertigungsstudio-project-v9';
+const VERSION='fertigungsstudio-project-v6',MACHINE_VERSION='fertigungsstudio-project-v7',LIMITS_VERSION='fertigungsstudio-project-v8',MILLING_VERSION='fertigungsstudio-project-v9',ENTRY_VERSION='fertigungsstudio-project-v10';
 const MAX_PATH_RAW_BYTES=128000000;
 function pathContext(value){return [value.mesh?value.mesh.format+':'+value.mesh.byteLength+':'+value.mesh.crc32:null,value.preview?value.preview.byteLength+':'+value.preview.crc32:null,value.topology?value.topology.byteLength+':'+value.topology.crc32:null];}
 function savedPaths(value,context){if(!obj(value)||value.format!=='cpf-saved-toolpaths-v1'||!['gzip-base64','json-base64'].includes(value.encoding)||typeof value.engine!=='string'||value.engine.length>100||!Number.isInteger(value.rawByteLength)||value.rawByteLength<2||value.rawByteLength>MAX_PATH_RAW_BYTES||!/^[0-9a-f]{8}$/.test(value.crc32)||JSON.stringify(value.context)!==JSON.stringify(context))fail('Ungültige gespeicherte Werkzeugbahnen.');const bytes=decode(value.base64,value.byteLength);if(checksum(bytes)!==value.crc32)fail('Werkzeugbahn-Prüfsumme stimmt nicht.');return {format:value.format,engine:value.engine,encoding:value.encoding,rawByteLength:value.rawByteLength,bytes};}
@@ -104,12 +104,12 @@ function pack(project,modelBytes,selectedOperationId,selectedToolId,previewBytes
   if(contents.length>4000000)fail('STEP-Topologie überschreitet das Größenlimit.');
   topology={byteLength:contents.length,crc32:checksum(contents),data:validated};
  }else if(stepTopology!=null)fail('STEP-Topologie ohne STEP-Modell.');
- const result={format:project.operations.some(op=>op.kind==='surface3d')?MILLING_VERSION:root.CPFMachineProfiles?.hasLimits(project.machine)?LIMITS_VERSION:project.machine!=null?MACHINE_VERSION:VERSION,savedAt:new Date().toISOString(),units:'mm',project:JSON.parse(JSON.stringify(project)),view:{selectedOperationId,selectedToolId},mesh,preview,topology};return withToolpaths(result,toolpaths);
+ const needsEntryVersion=project.operations.some(op=>op.kind==='surface3d'&&(op.strategy?.params?.spacingMode==='scallop'||['ramp','helix'].includes(op.strategy?.params?.entryType)));const result={format:needsEntryVersion?ENTRY_VERSION:project.operations.some(op=>op.kind==='surface3d')?MILLING_VERSION:root.CPFMachineProfiles?.hasLimits(project.machine)?LIMITS_VERSION:project.machine!=null?MACHINE_VERSION:VERSION,savedAt:new Date().toISOString(),units:'mm',project:JSON.parse(JSON.stringify(project)),view:{selectedOperationId,selectedToolId},mesh,preview,topology};return withToolpaths(result,toolpaths);
 }
 function unpack(value){
  if(!obj(value))fail('Projektdatei ist kein gültiges Objekt.');
  const legacy=value.format==='fertigungsstudio-project-v1';
- if(!legacy&&value.format!==VERSION&&value.format!==MACHINE_VERSION&&value.format!==LIMITS_VERSION&&value.format!==MILLING_VERSION&&value.format!=='fertigungsstudio-project-v2'&&value.format!=='fertigungsstudio-project-v3'&&value.format!=='fertigungsstudio-project-v4'&&value.format!=='fertigungsstudio-project-v5')fail('Unbekannte Projektversion.');
+ if(!legacy&&value.format!==VERSION&&value.format!==MACHINE_VERSION&&value.format!==LIMITS_VERSION&&value.format!==MILLING_VERSION&&value.format!==ENTRY_VERSION&&value.format!=='fertigungsstudio-project-v2'&&value.format!=='fertigungsstudio-project-v3'&&value.format!=='fertigungsstudio-project-v4'&&value.format!=='fertigungsstudio-project-v5')fail('Unbekannte Projektversion.');
  safeProject(value.project);
  const p=value.project;
  let bytes=null;
@@ -137,11 +137,11 @@ function unpack(value){
     fail('STEP-Topologie-Prüfsumme stimmt nicht.');
   stepTopology=root.FertigungsstudioSTEP.validateTopology(value.topology.data);
  }
- let toolpaths=null,toolpathWarning='';if((value.format===VERSION||value.format===MACHINE_VERSION||value.format===LIMITS_VERSION||value.format===MILLING_VERSION)&&value.toolpaths!=null){try{toolpaths=savedPaths(value.toolpaths,pathContext(value));}catch(e){toolpathWarning=e.message;}}
+ let toolpaths=null,toolpathWarning='';if((value.format===VERSION||value.format===MACHINE_VERSION||value.format===LIMITS_VERSION||value.format===MILLING_VERSION||value.format===ENTRY_VERSION)&&value.toolpaths!=null){try{toolpaths=savedPaths(value.toolpaths,pathContext(value));}catch(e){toolpathWarning=e.message;}}
  const view=obj(value.view)?value.view:{};
  return {toolpaths,toolpathWarning,project:p,meshBytes:bytes,previewMeshBytes,meshFormat:value.mesh?.format||null,stepTopology,legacy,selectedOperationId:p.operations.some(o=>o.id===view.selectedOperationId)?view.selectedOperationId:(p.operations[0]?.id??null),selectedToolId:p.tools.some(t=>t.id===view.selectedToolId)?view.selectedToolId:p.tools[0].id};
 }
-const api={VERSION,MACHINE_VERSION,LIMITS_VERSION,MILLING_VERSION,MAX_MODEL_BYTES,MAX_FILE_BYTES,MAX_PATH_RAW_BYTES,checksum,encode,decode,pack,unpack,safeProject,withToolpaths};
+const api={VERSION,MACHINE_VERSION,LIMITS_VERSION,MILLING_VERSION,ENTRY_VERSION,MAX_MODEL_BYTES,MAX_FILE_BYTES,MAX_PATH_RAW_BYTES,checksum,encode,decode,pack,unpack,safeProject,withToolpaths};
 root.FertigungsstudioProjectCodec=api;
 if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof globalThis==='object'?globalThis:this);

@@ -18,4 +18,4 @@ Application and installer are unsigned. A tester's Avast analysis of 0.3.6 remai
 
 ## Development: 3D milling test update
 
-Seven 3D methods now have actual polygon boundaries/excluded areas, XY/Z stock allowance and angled/one-way passes where applicable. Calculation-time picker freeze fixed. 36 numerical suites and four browser flows passed; human/new native Linux acceptance pending. New 3D projects use v9; public full packages remain 0.3.7. [Scope and tests](milling-regions-2026-12-06.en.md).
+Seven 3D methods with polygon regions/exclusions, XY/Z allowances and supported angle/one-way passes. Added checked ramp/helix for level/rest roughing and theoretical cusp-height spacing for ball/torus finishing. Tool-picker calculation freeze fixed. 38 numerical suites and six browser workflows passed; human/new native Linux acceptance pending. Entry/quality projects use v10, other 3D projects v9. Public full packages remain 0.3.7; 3D NC stays blocked. [Scope and checks](milling-entry-quality-2026-12-06.en.md).

@@ -6,8 +6,8 @@ APP=${1:-"${XDG_DATA_HOME:-$HOME/.local/share}/cnc-pathforge-studio/current"}
 APP=$(realpath -- "$APP")
 TARGET="$APP/_internal/ui/CNC-PathForge-Studio.html"
 SOURCE="$ROOT/CNC-PathForge-Studio.html"
-EXPECTED='1b3686bde06d959f1336e951b0ca29bf71c0c1201f5a55a296e029883c6971c3'
-BASES='4cea28da808137f517952060a49ef0aca81ccd173d2ab0b7d9d379f4b9702e85 32e4de65a0b9e07613f030d2983a42d7ce7abf28f6764c7363794d222acd285e'
+EXPECTED='43d9592210537bb57f736184ed4ea2366a9604e97a21973a8750abff0605bf59'
+BASES='4cea28da808137f517952060a49ef0aca81ccd173d2ab0b7d9d379f4b9702e85 32e4de65a0b9e07613f030d2983a42d7ce7abf28f6764c7363794d222acd285e 1b3686bde06d959f1336e951b0ca29bf71c0c1201f5a55a296e029883c6971c3'
 [ -f "$APP/CNCPathForgeStudio" ] && [ -f "$TARGET" ] && [ ! -L "$TARGET" ] || { echo 'Choose the complete Linux app directory / Vollstaendigen Linux-Programmordner waehlen.' >&2; exit 1; }
 for PROC in /proc/[0-9]*/exe; do
  [ -e "$PROC" ] || continue
