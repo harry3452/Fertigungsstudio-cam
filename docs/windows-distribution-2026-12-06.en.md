@@ -21,3 +21,9 @@ Two tiles open prepared public GitHub forms. Version is prefilled; testers suppl
 Development preview for testing, not machine-approved. The 26 experimental strategies remain excluded from NC output. Existing collision, five-axis, turning/laser and SpacePilot limitations remain. Automated checks and user testing are recorded separately.
 
 Asset contract: [GitHub REST documentation](https://docs.github.com/en/rest/releases/assets).
+
+## Verification status, 6 December 2026
+
+29 numerical JS suites, 77 inline scripts/49 embedded modules, DE/EN browser flows, C# update policy and native GitHub channel checked. Actual download transport was tested using the known OCCT release source archive, including redirects, size and SHA-256; the archive was not executed. Native host loads current UI and STEP/DXF imports work. Save/discard protection and owned-service shutdown passed separate native tests.
+
+An actual isolated upgrade from 0.3.5 to a 0.3.6 candidate passed: wrong digest blocked before changes, user-added project and separate profile marker retained, all 14919 installed files independently hash-checked. Final large-file verification was subsequently moved off the UI thread and the final host was checked natively again. The final installer is also being checked separately. Isolated mode suppresses automatic restart to avoid opening a normal user profile. Actual user installation remains untouched.

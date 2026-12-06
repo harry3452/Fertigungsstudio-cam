@@ -21,3 +21,9 @@ Zwei Kacheln öffnen vorbereitete öffentliche GitHub-Formulare. Programmversion
 Entwicklungsvorschau zum Testen, keine Maschinenfreigabe. 26 experimentelle Strategien weiterhin ohne NC-Ausgabe. Bestehende Grenzen bei Kollision, 5 Achsen, Drehen/Laser und SpacePilot gelten unverändert. Automatische Prüfungen und tatsächlicher Benutzertest bleiben getrennt.
 
 Update-Assetformat: [GitHub REST-Dokumentation](https://docs.github.com/en/rest/releases/assets).
+
+## Pr?fstand 06.12.2026
+
+29 numerische JS-Suiten, 77 Inline-Skripte/49 eingebettete Module, DE/EN-Browserabl?ufe, C#-Updatepolicy und nativer GitHub-Kanal gepr?ft. Der echte Downloadpfad wurde mit dem bekannten OCCT-Releasearchiv einschlie?lich Weiterleitungen, L?nge und SHA-256 getestet; das Archiv wurde nicht ausgef?hrt. Der native Starter l?dt die aktuelle Oberfl?che, STEP und DXF funktionieren. Speicherschutz/Verwerfen und Beenden der eigenen Dienste sind separat nativ bestanden.
+
+Ein tats?chliches isoliertes Upgrade von 0.3.5 auf einen 0.3.6-Kandidaten ist bestanden: falsche Pr?fsumme vorab blockiert, zus?tzlich abgelegte Projektdatei und getrennte Profil-Testdatei erhalten; alle 14919 installierten Paketdateien unabh?ngig nach Hash gepr?ft. Nachfolgend wurde die letzte gro?e Hashpr?fung in den Hintergrundthread verschoben und der endg?ltige Starter erneut nativ gepr?ft. Der finale Installer wird zus?tzlich separat gepr?ft. Der Testmodus unterdr?ckt den automatischen Neustart, damit kein normales Benutzerprofil ge?ffnet wird. Keine Installation oder ?nderung der echten Benutzeranwendung.
