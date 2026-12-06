@@ -1,0 +1,5 @@
+Kachelreihenfolge: Datei, Einstellungen, Setup, Bohren, Fräsen, 3D Fräsen, Drehen, Laser, Sim, Zeichnung importieren, Postprozessor. Werkzeugliste ist unter Datei erreichbar. Zeichnung importieren öffnet den vorhandenen DXF-Import.
+
+Programm schließen, ZIP entpacken und Update-starten.cmd ausführen. Originaldatei wird vor Austausch gesichert; unbekannte Fassungen werden abgewiesen. Kumulatives Testupdate mit allen bisherigen lokalen Änderungen, kein vollständiger Installer. Nichts auf GitHub veröffentlicht oder automatisch installiert.
+
+Browser: Reihenfolge, verschobene Einstellungen, Zeichnungsimport, Werkzeuglistenzugang, Deutsch/Englisch und alle Strategiemenüs geprüft. Benutzertest offen. Wirbelfräsen weiterhin für offene Rohteile; neue Lab-Strategien weiterhin nur Vorschau ohne NC-Ausgabe.

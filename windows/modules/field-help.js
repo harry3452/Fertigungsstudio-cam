@@ -2,6 +2,9 @@
 (()=>{'use strict';
  const body=document.getElementById('studioDialogBody'),dialog=document.getElementById('studioDialog');if(!body||!dialog)return;
  const entries={
+ 'adaptive-orbitRadius':['Wirbelradius (mm)','Radius der kreisförmigen Werkzeugmittelpunktbahn. Größere Wirbel benötigen breitere freie Bereiche. Schmale Restbereiche anschließend separat schlichten.','contour'],
+ 'adaptive-arcTolerance':['Sehnentoleranz (mm)','Maximaler Abstand zwischen Kreisbogen und geradem Bahnsegment. Kleinere Werte ergeben mehr Segmente. Die Zustellung wird konservativ an die Auflösung angepasst.','contour'],
+ 'adaptive-rotation':['Wirbelrichtung','Umlaufrichtung der Kreisbewegungen, unabhängig von der Spindelrichtung. Keine pauschale Gleichlauf-Zusage für eine vollständige Kreisbahn.','contour'],
  'finish-wallPasses':['Anzahl Schlichtgänge (Wände)','Das seitliche Aufmaß wird gleichmäßig auf diese Anzahl verteilt. Jeder Wandschlichtgang läuft über die volle Bearbeitungstiefe.',null],
  'finish-spring-pass':['Federschnitt','Nach dem letzten Wandschlichtgang wird die fertige Kontur einmal ohne zusätzliche Zustellung wiederholt. Dieser Gang kommt zur Anzahl der Schlichtgänge hinzu.',null],
  'nc-spindle':['Spindelrichtung','Nur wenn die Strategie keine Richtung gespeichert hat: M3 für Rechtslauf oder M4 für Linkslauf wählen. Gespeicherte Strategierichtungen bleiben maßgeblich.',null],
@@ -88,5 +91,5 @@
  popup.addEventListener('pointerenter',()=>clearTimeout(hideTimer));popup.addEventListener('pointerleave',()=>{if(!pinned)hideTimer=setTimeout(close,220);});
  document.addEventListener('click',e=>{if(!popup.hidden&&!popup.contains(e.target)&&!e.target.closest('.cpf-field-wrap'))close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!popup.hidden){e.preventDefault();e.stopPropagation();close();}},true);
  body.addEventListener('click',e=>{if(e.target.closest('[role=tab]'))close();});dialog.addEventListener('close',close);window.addEventListener('cpf-field-help-change',()=>{if(!enabled())close();});window.addEventListener('resize',close);dialog.addEventListener('scroll',close);
- globalThis.FertigungsstudioFieldHelp={close};new MutationObserver(decorate).observe(body,{childList:true,subtree:true});decorate();
+ globalThis.FertigungsstudioFieldHelp={close,register(map){Object.assign(entries,map);decorate();}};new MutationObserver(decorate).observe(body,{childList:true,subtree:true});decorate();
 })();

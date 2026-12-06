@@ -39,7 +39,7 @@
   }
  });
  const wrap=document.createElement('div');wrap.className='studio-menu-wrap';const button=document.createElement('button');button.type='button';button.className='studio-menu-tile';button.dataset.studioMenu='Einstellungen';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls',dialog.id);button.title='Programm anpassen';button.innerHTML='<svg class="cam-icon" viewBox="0 0 32 32" aria-hidden="true"><path class="face" d="M13 3h6l1 4 3 2 4-1 3 5-3 3v3l3 3-3 5-4-1-3 2-1 3h-6l-1-3-3-2-4 1-3-5 3-3v-3l-3-3 3-5 4 1 3-2Z" transform="translate(0 -1) scale(1 .94)"/><circle cx="16" cy="15" r="5"/></svg><span>Einstellungen</span>';
- button.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open();});wrap.appendChild(button);nav.appendChild(wrap);
+ button.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open();});wrap.appendChild(button);nav.insertBefore(wrap,nav.querySelector('[data-studio-menu=Setup]').closest('.studio-menu-wrap'));
  system.addEventListener('change',()=>{if(prefs.theme==='system')apply();});
  // Keep the existing quick light/dark buttons consistent with these preferences.
  document.addEventListener('click',e=>{const theme=e.target.closest('[data-theme]')?.dataset.theme;if(theme!=='light'&&theme!=='dark')return;prefs={...prefs,theme};try{localStorage.setItem(key,JSON.stringify(prefs));}catch{};});

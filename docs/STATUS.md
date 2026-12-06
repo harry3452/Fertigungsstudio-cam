@@ -2,79 +2,28 @@
 
 [Deutsch](STATUS.md) · [English](STATUS.en.md)
 
-**Stand: 05.12.2026 · Windows-Entwicklungsvorschau 0.3.4**
+**06.12.2026 · Entwicklungszweig dev/mach4-post-20261205.** Der öffentliche Vollinstaller bleibt 0.3.4; die nachstehenden Erweiterungen gehören zum Entwicklungszweig und kumulativen Testupdate.
 
-## Enthalten
+## Enthalten und bestätigt
 
-- Deutsch/Englisch, Programmeinstellungen und kompakte Feldhilfen.
-- STEP-/STL-Import, Rohteil und Nullpunkt am großen Modell bei offener Einstellleiste.
-- Werkzeug-/Halterverwaltung mit Bibliotheken und Materialwerten.
-- Experimentelles Planen, Konturen, Taschen und Bohren sowie Bahnvorschau und Simulation.
-- Automatische oder eigene Plan-Abtragstiefe, Kontur-Z unter der Rohteiloberseite, vollständige Bahnanzeige und seitliche Fehlerkarten.
+- Deutsch/Englisch, Programmeinstellungen, Werkzeug-/Halterbibliotheken, 294 Standardwerkzeuge mit Kategorien und technischen Prinzipzeichnungen.
+- STEP/STL, Rohteil/Nullpunkt am Hauptmodell, bisherige Plan-/Kontur-/Taschen-/Bohrstrategien, Flächenschruppen und getrenntes Schlichten.
+- Simulation und Navigation sowie normale Schruppbahnen mit Konturumfahrt wurden in früheren Benutzertests bestätigt; fachlicher Umfang siehe datierte Berichte.
+- **06.12. vom Benutzer bestätigt:** Kachelreihenfolge und korrigierte Darstellung einschließlich Importsymbol und passender Beschriftungen. Werkzeugliste unter Datei; Zeichnung importieren öffnet DXF.
 
-## Bekannte Grenzen
+## Neu zum Testen
 
-- Entwicklungsvorschau ohne Maschinenfreigabe; keine geprüfte allgemeine NC-Ausgabe oder verlässliche Kollisionsprüfung.
-- STEP-Flächen-/Geometrieauswahl benötigt weitere Praxistests. SpacePilot verbindet sich, steuert die Kamera beim Anwender aber noch nicht.
-- 3+2/5-Achs-Bearbeitung, Drehen, Laserschneiden und SolidCraft-Integration sind Ziele, keine fertigen Funktionen.
-- Der Installer enthält gepinnte ältere CAM-/STEP-Binärdateien. Ein vollständiger Quell-Neuaufbau bleibt [offen](https://github.com/harry3452/Fertigungsstudio-cam/issues/24).
+- 26 zusätzliche berechnete Bohr-/Fräs-/3D-/Drehvorschauen mit linker Einstellleiste, Modellwahl und Projektpersistenz. Alle 26 sind ausdrücklich von NC-Ausgabe ausgeschlossen. [Umfang](windows-local-strategies-2026-12-05.md).
+- 37 Strategiebilder in Menüs, Baum und Einstellkopf. Eigene Bohrkachel mit Bohr-/Gewindeverfahren.
+- Wirbelfräsen: Wirbelradius, Umlaufrichtung, Sehnentoleranz, automatische Aufbautenerkennung und genaue Segmentbudgetmeldung. Keine starre 40-Lagen-Grenze. [Details](windows-wirbelfraesen-bohren-2026-12-06.md).
+- Vorhandener Mach4-Testpost für bisherige unterstützte 3-Achs-Verfahren und Setups mit einem Werkzeug; keine Maschinenfreigabe. [Postumfang](windows-mach4-strategies-2026-12-05.md).
 
-## Am 04.12.2026 bestaetigt
+28 numerische JS-Suiten sowie Browserprüfungen für reale Worker, Modellwahl, Projekt-Rundlauf, Menüs und DE/EN bestanden. Kacheldarstellung zusätzlich vom Anwender bestätigt; die neuen Strategie-Ergebnisse benötigen weitere Benutzertests.
 
-Der Anwender hat die Simulation bestaetigt: geglaettetes Restmaterial, getrennt schaltbarer Fraeser/Halter sowie Drehen, Zoomen und Verschieben bei erhaltener Wiedergabeansicht. Der eigene Simulationsstand wurde nochmals mit WebGL/Canvas geprueft und nach main/0.3.3 uebernommen. Neue Taschen-/Insel- und DXF-Funktionen bleiben auf dem Entwicklungszweig im Benutzertest offen.
+## Grenzen und Updates
 
-## Am 05.12.2026 bestaetigt
+Wirbelfräsen benötigt offene rechteckige Rohteile mit vier freien Seiten; Engstellen können Restmaterial behalten. 3D arbeitet mit einer oberen Rasterhülle, Drehen mit eigener XZ-Vorschau. Keine allgemeine Halter-/Spannmittelkollisionsprüfung, 3+2/5-Achs-Ausgabe oder fertige Laserbearbeitung. SpacePilot steuert die Kamera beim Benutzer weiterhin nicht. STEP-Auswahl und reproduzierbarer kompletter Quell-Neuaufbau bleiben offen.
 
-Der Benutzer bestaetigt normales Flaechenschruppen und den abschliessenden Konturgang um Aufbauten: „gefaellt mir und funktioniert“. Automatische Auswahl und parallele Raeumbahnen mit geschlossenem Konturgang je Tiefenlage sind damit im beschriebenen Test bestaetigt. Wirbelfraesen bleibt separat vorbereitet. [Umfang, Grenzen und Nachweise](windows-flaechenschruppen-2026-12-05.md). Keine allgemeine NC-/Maschinenfreigabe.
+Aktuellstes kumulatives Testupdate: [Quellen und Anleitung](../windows/updates/ribbon-label-fit-2026-12-06/). Im lokalen Entwicklungsordner: Update-Downloads/CNC-PathForge-Kacheldarstellung-Testupdate.zip. Programm schließen, entpacken und Update-starten.cmd ausführen. Bekannte Ausgangsdatei und Zielhash werden geprüft, Original wird gesichert. Kein vollständiger Installer oder Bibliotheksbackup. NC bleibt auf 100000 Bewegungen begrenzt, Wirbelvorschau auf 490000.
 
-Separate Schlichtbearbeitung am 05.12.2026 ebenfalls vom Benutzer bestaetigt („funktioniert“). Verknuepfte Quelle, eigene Werkzeug-/Schnittwerte sowie Boden-/Wandschlichten sind im beschriebenen Praxistest bestaetigt. [Bedienung, Grenzen und Nachweise](windows-schlichten-2026-12-05.md). Keine pauschale Bestaetigung weiterer Modelle, Quelltypen oder NC-/Maschinensicherheit.
-
-## Zum Test vorbereitet
-
-Korrektur fuer Dialogverlust beim Markieren/Ersetzen von Eingabewerten vorbereitet. Mausmarkierungen erhalten Fenster und ungespeicherte Werte; bewusstes Schliessen bleibt. [Ursache/Pruefung](windows-eingabemarkierung-2026-12-05.md). Benutzertest offen.
-
-Taschen-/Inselbedienung und inselgerechte Bahnberechnung als kleines Testupdate vorbereitet, noch nicht in Release 0.3.2. [Umfang und Nachweise](windows-taschen-inseln-2026-12-03.md). Benutzertest offen.
-
-DXF-zu-Volumen-Integration als vollstaendiges lokales Testupdate mit portabler CAD-Komponente, linker Leiste und getrennter Entwurfsvorschau vorbereitet. [Umfang und Nachweise](windows-dxf-3d-2026-12-04.md); Benutzertest offen.
-
-Erster 2,5D-adaptiver/trochoidaler Prototyp fuer offene Rohteilflaechen mit automatisch aus Zielhoehe und vollstaendigem Modell erkannten Aufbauten, seitlichem/Bodenaufmass und abbrechbarer Worker-Berechnung vorbereitet. [Umfang und Nachweise](windows-adaptiv-2026-12-05.md). Geschlossene adaptive Taschen/3D noch nicht verfuegbar, Benutzertest offen.
-
-Adaptiv: Benutzer meldet Segmentabbruch; doppelte Trochoiden auf Rueckwegen korrigiert und automatisiert reproduziert/geprueft. Begrenzte Erweiterung fuer lange Adaptiv-Vorschaubahnen (490000 erzeugt/500000 Anzeige), Benutzer bestaetigt angezeigte Bahnen nach Erhoehen der Tiefenzustellung. Kleine Zustellungen koennen weiter am Budget scheitern; bessere Mengenabschaetzung/Fehlermeldung offen. Keine allgemeine Bahn- oder Simulationsfreigabe.
-
-## Weiter offen
-
-Aufmaß-/Schlicht-Erweiterung für Planen, Konturen und Taschen vorbereitet; Benutzertest offen. Genaues Restmaterial-/CAD-Modell bleibt offen. Die erste separate Schlichtbearbeitung fuer Flaechen-/Wirbelschruppen ist im beschriebenen Benutzertest bestaetigt; [Aufgaben](../TASKS.md).
-
-## Prüfstand
-
-Die sichtbaren Verbesserungen wurden positiv vom Anwender bewertet. Automatisierte Tests prüfen unter anderem Z-Bezüge, echte CAM-Konturberechnung, STEP-Auswahl, lange Bahnen und Fehlerkarten. ZIP/Installation/Start/STEP/Deinstallation wurden getrennt geprüft; kein Test auf einer sauberen Windows-VM.
-
-[Release-Prüfsummen und Nachweis](../windows/installer/releases/0.3.4-preview.20261205.json) · [Detaillierte Entwicklungsberichte](archive/README.md)
-
-Projektwechsel/Speicherschutz einschließlich Fensterkreuz vom Benutzer am 05.12.2026 als funktionierend bestätigt. [Umfang/Prüfung](windows-projektwechsel-2026-12-05.md).
-
-Aufmaße und richtige markierte Schlichtquelle für Planen, Außen-/Innenkonturen und Taschen einschließlich Inseln ergänzt; [Umfang/Prüfungen](windows-aufmass-schlichtquellen-2026-12-05.md). Benutzertest dieses Folgeupdates offen.
-
-Standardansichten im Modellfenster und beim Materialabtrag ergänzt: Oben/Unten/Links/Rechts sowie kleine Vorne-/Hinten-Pfeile. [Umfang/Prüfung](windows-ansichtsbuttons-2026-12-05.md); Benutzertest offen.
-
-Gesamte Setup-Simulation am 05.12.2026 vom Benutzer als funktionierend bestätigt. Vorher gemeldete Startfehler korrigiert; neue Schlichtquellen, reine Taschen-Wände und gemischte Sicherheitshöhen zusätzlich automatisiert geprüft. [Fix und getrennte Nachweise](windows-setup-simulation-2026-12-05.md).
-
-Berechnete Werkzeugbahnen werden jetzt in v6-Projekten mitgespeichert und nach Modell-/Parameterprüfung wiederhergestellt. Alte Projekte einmal berechnen und erneut speichern. [Fix und Tests](windows-projekt-bahnen-2026-12-05.md); automatisiert bestanden, Benutzertest offen.
-
-Datei → Projekt schließen leert das aktuelle Projekt bei erhaltener Anwendung/Bibliotheken mit Speichern/Verwerfen/Abbrechen-Schutz. [Details/Tests](windows-projekt-schliessen-2026-12-05.md); Benutzertest offen.
-
-Version 0.3.4 übernimmt auf ausdrücklichen Benutzerwunsch den gesamten aktuellen Entwicklungsstand in main und den vollständigen Windows-Download, einschließlich portabler DXF-Komponente. Die oben getrennt aufgeführten offenen Benutzertests bleiben offen. [Releaseumfang](../windows/installer/release-notes.md).
-
-Weitere Mach4-Strategien vorbereitet: Taschen, Flächenschruppen, verknüpftes Schlichten, Wirbelfräsen und Bohren. Gemeldete Quellenablehnung angepasst; Benutzertest offen. [Nachweise](windows-mach4-strategies-2026-12-05.md).
-
-Schlichtupdate vorbereitet: einstellbare radiale Wandgänge über volle Tiefe,optionaler zusätzlicher Federschnitt und angehobene Verbindungen. Vorhandenes Schlichten neu berechnen; Benutzertest offen. [Nachweise](windows-finishing-passes-2026-12-05.md).
-
-Schlichtgangfunktion vom Benutzer bestätigt; Korrektur der XY0-/Außenanker-Umwege vorbereitet. Schlichten neu berechnen,Benutzertest offen. [Nachweise](windows-finishing-direct-2026-12-05.md).
-
-Direkte Schlichtverbindungen vom Benutzer bestätigt. NC-Endfahrt XY0 vorbereitet: zuerst Z-Sicherheitshöhe,einmal nach letzter Bearbeitung. Benutzertest offen. [Nachweise](windows-mach4-final-xy0-2026-12-05.md).
-
-294 editierbare Standardwerkzeuge (117 Bohrer, 135 Fräser, 42 Drehwerkzeuge), schematische Grafiken und bidirektionaler Schnittwertrechner vorbereitet. Bestehende Bibliotheken bleiben erhalten. Startwerte prüfen; Benutzertest offen. [Details](windows-standard-tools-2026-12-05.md).
-
-Werkzeuglisten vom Benutzer als vorhanden gemeldet. Unterkategorien mit Stückzahlen, Typfilter und passenden neuen Werkzeugen vorbereitet; DE/EN, eigene Daten unverändert. Kategorien-Benutzertest offen. [Details](windows-tool-categories-2026-12-05.md).
-
-Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnungen mit Ansichten, Maßen und typabhängigen Schneidplatten. Automatisiert und visuell geprüft; Benutzer bewertet die Zeichnungen als besser und lässt den aktuellen Stand abschließen. Weitere optische Verfeinerungen bleiben für später; keine neue Aufgabe und kein Issue angelegt. [Details](windows-tool-drawings-2026-12-05.md).
+[Berichte und frühere Teststände](archive/README.md).

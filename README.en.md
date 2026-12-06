@@ -18,11 +18,13 @@ CAM and STEP components are included. No separate patches required. Do not open 
 
 Set up stock and work origin directly on the model, manage tools, try facing/contours/pockets/drilling, and inspect calculated paths.
 
-**Development preview:** Known limitations remain; not approved for real CNC machining. Version 0.3.4 includes the current development work; user-confirmed features and pending tests are listed separately in the status. [Status and limitations](docs/STATUS.en.md).
+**Development preview:** Known limitations remain; not approved for real CNC machining. Installer 0.3.4 contains the earlier release snapshot; newer additions are on the development branch. [Status and limitations](docs/STATUS.en.md).
 
 The dev/mach4-post-20261205 branch provides an initial [Mach4 test post for milling, drilling and same-tool setups](docs/windows-mach4-strategies-2026-12-05.en.md). Also prepared for testing: [categorized standard tools](docs/windows-tool-categories-2026-12-05.en.md) with [technical drawings](docs/windows-tool-drawings-2026-12-05.en.md) and a cutting-data calculator. Not included in the 0.3.4 installer above; user and machine validation remain pending.
 
 Finishing offers full-depth radial passes and a spring pass; NC returns to work XY0 after the final clearance retract. [Test update](docs/windows-mach4-final-xy0-2026-12-05.en.md).
+
+New on the development branch: [26 additional strategy previews](docs/windows-local-strategies-2026-12-05.en.md), configurable trochoidal milling and user-accepted ribbon appearance. New strategies have no NC output; user testing remains pending. The [cumulative test update](windows/updates/ribbon-label-fit-2026-12-06/) updates an existing installation.
 
 ## Get involved
 

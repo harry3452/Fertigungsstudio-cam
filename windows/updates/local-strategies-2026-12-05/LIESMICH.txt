@@ -1,0 +1,17 @@
+CNC PathForge Studio - lokale Strategievorschau, 05.12.2026
+
+Nur lokal vorbereitet. Nicht auf GitHub hochgeladen,keine neue Veroeffentlichung. Installation erst bewusst zum Test:Programm beenden,ZIP komplett entpacken,Update-starten.cmd starten,Programm neu oeffnen. Prueft15 bekannte Ausgangsstaende und sichert vor Austausch die Originaldatei. Nicht automatisch installiert.
+
+26 NEUE VORSCHAUSTRATEGIEN
+Bohren:Zentrieren,Tiefloch,Spanbrechen,Reiben,Senken,Ausspindeln,Gewindebohren.
+Fraesen:Helix-Bohrfraesen,Gewindefraesen,Nut,Fase,Gravur.
+3D:Parallel,Kreuz,Radial,Spiral,Ebenenschruppen,Wasserlinie,Restmaterial.
+Drehen:Planen,Laengsschruppen,Profilschlichten,Innen,Einstechen,Abstechen,Gewinde.
+
+Bedienung wie bisher:Kachelleiste > Strategie > linke Leiste mit Werkzeug/Geometrie/Hoehen/Bahnen/Eintauchen. Auswahl direkt am Modell. Fehlende Werkzeugarten ueber Weitere Werkzeugvorlagen ergaenzen (11 allgemeine editierbare Startvorlagen). Eigene Daten bleiben erhalten; vor Ergaenzung interne Bibliothekssicherung.
+
+3D-Restmaterial braucht eine davor stehende,aktuell berechnete Quelle und einen kleineren Fraeser. Kegel:groessten Schneidendurchmesser,Spitze und Halbwinkel pruefen. Drehen hat eigene Zylinderabmessungen und XZ-Vorschau mit X als Durchmesser,Z negativ ab Front0. Wiedergabe/Tempo/Zoom/Rechtsziehen/Einpassen. Parameter/Bahnen werden im Projekt gespeichert; diese Projekte mit neuen Strategien brauchen die neue Programmfassung.
+
+Alle neuen Verfahren sind experimentelle Bahnvorschauen. NC-Ausgabe fuer neue Strategien gesperrt. Kein Maschinentest,keine 3+2/5-Achs-Ausgabe,keine Halter-/Spannmittelkollisionspruefung. Gewindesynchronisierung/realer Gewindeflankenaufbau und Radiuskompensation sind nicht als Maschinenfunktion umgesetzt. Fuer neue Formen/Drehen noch kein Materialabtrag; Bahnvorschau verwenden. Bestehende Mach4-Funktionen fuer alte Strategien bleiben.
+
+27 JS-Suiten und Browserpruefungen bestanden. UEBERSICHT.md/OVERVIEW.en.md nennen Umfang und Grenzen. Gemeinsamer Benutzertest morgen.

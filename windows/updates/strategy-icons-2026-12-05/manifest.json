@@ -1,0 +1,32 @@
+{
+  "baseHashes": [
+    "18dbf3d65a11b995cdca160b06ac6259316f16c2b484e5a20d43e14f3ef5304d",
+    "b5d37b2f766b2fd9248ac09580b7e2d4a5119b1f033ece1972a63f3af0e86546",
+    "e070a3a16d903c78d3037f70dba15b8b4c10dbb682016bc0934d5a83585e5205",
+    "b99af8c6d4ff8648acda3171565d5664373617c0b00593a6df688dcbe705bcbb",
+    "1c0c4752fb2ab1e0c3a2ceab2c899c57e74accd32b86699c680732b3458b84c0",
+    "980f82802eda5f75903377ecd67180c00b2090ad6fba252f9196b4fb0618a586",
+    "65aeb2e599ced8b40cc11df2e458f37bc40e1a892c293f2e92fbddc5747df989",
+    "abf4a0f40a79e14637d2eb1f44ad54bef74ca606372446718886cb2a13827cb6",
+    "8ba4735ca5054d47127bb2a0c6d93458b7f09f86daa1fe32b8c366c52a3cb3dc",
+    "d230c6d2a247d9de2fe01408deb73ad178612320d80c8ab3d6506d3b169602ac",
+    "8b18c1159ff1f06b3785e1c5e393edf13758f2bc7928a2fa42a66dfafc4cf9bb",
+    "64787e0e2d1a00831482b5677df62d9118cc9053fcf4a42fc00b29d3355a2a82",
+    "408caad16f5a2239d4ad0677732073873ed65d4e6adfbc6c9c0e877113d32505",
+    "edf17ba6f7d4c5fa2c78d00cb9fba1911895ae4f4ef32bb1026bca7b12036dc9",
+    "3951254cb3406b6b88d87007784f6db586d274001a2d5a1b0e2148fbb95a721a",
+    "84260fd90f1ce95aa70737c6b366dc769fda7820c33fea144899d3cc037bf083"
+  ],
+  "resultHash": "f89cd7854fcec1251252db8396110e5a8ce232c55d4d187a9ffa4e71bb19552b",
+  "inlineScriptsChecked": 73,
+  "projectFormat": "fertigungsstudio-project-v6",
+  "postProfile": "mach4-mill-3-axis-v1",
+  "scope": "local-strategy-suite-with-operation-pictograms",
+  "catalogVersion": "standard-tools-20261205-v1",
+  "templateCount": 294,
+  "strategyCount": 26,
+  "localOnly": true,
+  "gitBase": "c0ad85a91fe0d81be3f6bbe125dc4b3bfca9e042",
+  "newStrategyNcOutput": false,
+  "strategyIconCount": 37
+}

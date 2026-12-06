@@ -18,11 +18,13 @@ CAM und STEP-Komponente sind enthalten. Keine Einzelupdates nötig. Die HTML-Dat
 
 Rohteil und Nullpunkt direkt am Modell einstellen, Werkzeuge verwalten, Planen/Konturen/Taschen/Bohren erproben und berechnete Bahnen anzeigen.
 
-**Entwicklungsvorschau:** Bekannte Grenzen bestehen; keine Freigabe für reale CNC-Bearbeitung. Version 0.3.4 enthält den aktuellen Entwicklungsstand; bestätigte Funktionen und offene Benutzertests stehen getrennt im Status. [Stand und Grenzen](docs/STATUS.md).
+**Entwicklungsvorschau:** Bekannte Grenzen bestehen; keine Freigabe für reale CNC-Bearbeitung. Installer 0.3.4 enthält den früheren Release-Stand; neuere Erweiterungen liegen auf dem Entwicklungszweig. [Stand und Grenzen](docs/STATUS.md).
 
 Auf dev/mach4-post-20261205 ist ein erster [Mach4-Testpost für Fräsen, Bohren und Setups mit einem Werkzeug](docs/windows-mach4-strategies-2026-12-05.md) vorbereitet. Zusätzlich sind [kategorisierte Standardwerkzeuge](docs/windows-tool-categories-2026-12-05.md) mit [technischen Zeichnungen](docs/windows-tool-drawings-2026-12-05.md) und Schnittwertrechner zum Test vorbereitet. Noch nicht im obigen Installer 0.3.4; Anwender- und Maschinenprüfung offen.
 
 Schlichten mit voller Wandtiefe und Federschnitt; NC-Endfahrt nach Z-Rückzug zu Werkstück-XY0. [Teststand](docs/windows-mach4-final-xy0-2026-12-05.md).
+
+Neu auf dem Entwicklungszweig: [26 zusätzliche Strategievorschauen](docs/windows-local-strategies-2026-12-05.md), einstellbares Wirbelfräsen und die bestätigte Kacheldarstellung. Neue Strategien bleiben ohne NC-Ausgabe; Benutzertests offen. Das [kumulative Testupdate](windows/updates/ribbon-label-fit-2026-12-06/) ergänzt eine vorhandene Installation.
 
 ## Mitmachen
 

@@ -125,3 +125,7 @@ Direct finishing links confirmed by user. NC final XY0 return prepared: Z cleara
 User reports tool lists present. Counted subcategories, type filters and matching new-tool defaults prepared; DE/EN, existing data unchanged. Category user testing pending. [Details](../windows-tool-categories-2026-12-05.en.md).
 
 Tool illustrations revised after user feedback: technical principle views, dimensions and type-specific inserts. Automated and visual checks passed; user rates the drawings as improved and requests completion of the current revision. Further visual refinements are reserved for later; no new task or issue created. [Details](../windows-tool-drawings-2026-12-05.en.md).
+
+- [2026-12-06: Trochoidal milling and drilling tile](../windows-wirbelfraesen-bohren-2026-12-06.en.md)
+
+- [2026-12-06: Status before Git synchronization](status-before-sync-2026-12-06.en.md)

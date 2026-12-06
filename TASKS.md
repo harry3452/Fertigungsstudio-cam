@@ -2,7 +2,7 @@
 
 [Deutsch](TASKS.md) · [English](TASKS.en.md)
 
-Stand: 05.12.2026. Vor größeren Änderungen bitte im passenden Issue abstimmen.
+Stand: 06.12.2026. Vor größeren Änderungen bitte im passenden Issue abstimmen.
 
 ## Als Nächstes
 
@@ -20,7 +20,7 @@ Normale Grundstrategie UND abschliessender Konturgang um Aufbauten vom Benutzer 
 
 Praezisierung 05.12.: Normales Flaechenschruppen mit automatischer Aufbau-Erkennung und Konturgang bestaetigt; Wirbelfraesen separat vorbereitet. Normale Bahnen garantieren keinen konstanten Eingriff. [Aktueller Bericht](docs/windows-flaechenschruppen-2026-12-05.md).
 
-Benutzertest 05.12.: Bahnen nach hoeherer Tiefenzustellung sichtbar, Auswahl spart Aufbau/Taschen aus. Offen: kleine Zustellungen erreichen Segmentbudget; Mengenabschaetzung und konkrete Fehlermeldung/Empfehlung verbessern. Keine pauschale Bahnfreigabe.
+Benutzertest 05.12.: Bahnen nach hoeherer Tiefenzustellung sichtbar, Auswahl spart Aufbau/Taschen aus. 06.12.: Exakte Mengenberechnung und Fehlermeldung mit Mindestzustellung umgesetzt; 50-Lagen- und Wiederholungsprüfung bestanden. Praktischer Benutzertest kleiner Zustellungen noch offen. Keine pauschale Bahnfreigabe.
 
 Automatische Aufbau-Erkennung (05.12.): Zielhoehe/Zielflaeche genuegt; konservative Vollmodell-Projektion ersetzt manuelle Inselwahl. Automatisierte Geometrie- und Browsertests bestanden, Benutzertest offen. Grenzen siehe [Bericht](docs/windows-adaptiv-2026-12-05.md).
 

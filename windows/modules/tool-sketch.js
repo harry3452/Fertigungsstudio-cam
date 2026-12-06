@@ -52,24 +52,24 @@ function turning(t,small){const bar=['Innendrehmeißel','Bohrstange'].includes(t
  s+=line(692-half-6,325,692+half+6,325,'cpf-td-center')+line(692,325-half-6,692,325+half+6,'cpf-td-center');}
  return s;
 }
-function rotating(t,small){const d=n(t.diameter,10),ds=n(t.shaftDiameter,d),L=n(t.totalLength,75),lc=n(t.cutLength,25),x0=65,x1=580,cy=112,scale=(x1-x0)/L,cutW=clamp(lc*scale,35,345),cw=clamp(d*scale,16,104),sw=clamp(ds*scale,16,104),end=x0+cutW,thread=/Gewinde/.test(t.type),drill=t.type==='Bohrer',face=t.type==='Planfräser';let s='';
+function rotating(t,small){const d=n(t.diameter,10),ds=n(t.shaftDiameter,d),L=n(t.totalLength,75),lc=n(t.cutLength,25),x0=65,x1=580,cy=112,scale=(x1-x0)/L,cutW=clamp(lc*scale,35,345),cw=clamp(d*scale,16,104),sw=clamp(ds*scale,16,104),end=x0+cutW,thread=/Gewinde/.test(t.type),drill=['Bohrer','Zentrierbohrer'].includes(t.type),face=t.type==='Planfräser';let s='';
  if(!small)s+=text(45,27,'Seitenansicht','cpf-td-view','start');
  s+=rect(end,cy-sw/2,x1-end,sw,'cpf-td-body')+line(end+12,cy-sw/2,end+12,cy+sw/2,'cpf-td-seam');
  let outline;
  if(drill){const tip=clamp(cw/(2*Math.tan(n(t.pointAngle,118)*Math.PI/360)),5,cutW*.5);outline='M'+P(x0,cy)+'L'+P(x0+tip,cy-cw/2)+'H'+end+'V'+(cy+cw/2)+'H'+(x0+tip)+'Z';}
  else if(t.type==='Kugelfräser')outline='M'+P(end,cy-cw/2)+'H'+(x0+cw/2)+'A'+P(cw/2,cw/2)+' 0 0 0 '+P(x0+cw/2,cy+cw/2)+'H'+end+'Z';
- else if(t.type==='Fasenfräser')outline='M'+P(x0,cy)+'L'+P(end,cy-cw/2)+'V'+(cy+cw/2)+'Z';
- else if(t.type==='Kegelfräser'){const minW=clamp(cw-2*cutW*Math.tan(n(t.coneAngle,3)*Math.PI/180),cw*.2,cw);outline='M'+P(x0,cy-minW/2)+'L'+P(end,cy-cw/2)+'V'+(cy+cw/2)+'L'+P(x0,cy+minW/2)+'Z';}
+ else if(['Fasenfräser','Senker','Gravierstichel'].includes(t.type))outline='M'+P(x0,cy)+'L'+P(end,cy-cw/2)+'V'+(cy+cw/2)+'Z';
+ else if(t.type==='Kegelfräser'){const minW=clamp(t.tipDiameter!=null?Number(t.tipDiameter)/d*cw:cw-2*cutW*Math.tan(n(t.coneAngle,3)*Math.PI/180),cw*.02,cw);outline='M'+P(x0,cy-minW/2)+'L'+P(end,cy-cw/2)+'V'+(cy+cw/2)+'L'+P(x0,cy+minW/2)+'Z';}
  else if(t.type==='Torusfräser'){const r=clamp(n(t.radius,.5)*scale,2,Math.min(cw/2,cutW/2));outline='M'+P(end,cy-cw/2)+'H'+(x0+r)+'Q'+P(x0,cy-cw/2)+' '+P(x0,cy-cw/2+r)+'V'+(cy+cw/2-r)+'Q'+P(x0,cy+cw/2)+' '+P(x0+r,cy+cw/2)+'H'+end+'Z';}
  else outline='M'+P(x0,cy-cw/2)+'H'+end+'V'+(cy+cw/2)+'H'+x0+'Z';
  s+=path(outline,'cpf-td-cutting');
- if(!['Fasenfräser','Kegelfräser'].includes(t.type)){
+ if(!['Fasenfräser','Senker','Gravierstichel','Kegelfräser'].includes(t.type)){
  const start=x0+(drill?Math.min(cw*.6,cutW*.4):t.type==='Kugelfräser'?cw/2:5),usable=Math.max(10,end-start);
  for(let k=0;k<3;k++){const a=cy-cw/2+cw*(k+.6)/3,b=cy-cw/2+cw*(k+.1)/3;s+=path('M'+P(start,a)+'C'+P(start+usable*.3,a+cw*.1)+' '+P(start+usable*.65,b-cw*.1)+' '+P(end-2,b),'cpf-td-flute');}
  }
  if(thread)for(let x=x0+8;x<end-3;x+=10)s+=path('M'+P(x,cy-cw/2)+'l5 5 -5 5v'+Math.max(1,cw-20)+'l5 5 -5 5','cpf-td-thread');
  if(t.catalogShape==='roughing')for(let x=x0+8;x<end-5;x+=12)s+=line(x,cy-cw/2,x+3,cy-cw/2+5,'cpf-td-flute')+line(x,cy+cw/2,x+3,cy+cw/2-5,'cpf-td-flute');
- if(face)for(let i=0;i<3;i++)s+=rect(x0-3,cy-cw/2+7+i*(cw-12)/3,12,Math.max(5,cw/5),'cpf-td-insert',1);
+ if(t.type==='Ausdrehwerkzeug')s+=rect(x0-2,cy-cw/2,12,Math.max(7,cw*.25),'cpf-td-insert',1);if(face)for(let i=0;i<3;i++)s+=rect(x0-3,cy-cw/2+7+i*(cw-12)/3,12,Math.max(5,cw/5),'cpf-td-insert',1);
  s+=line(x0-12,cy,x1+12,cy,'cpf-td-center');
  if(!small){s+=dimH(x0,x1,231,cy+Math.max(sw,cw)/2+6,'L = '+fmt(t.totalLength)+' mm')+dimH(x0,end,191,cy+cw/2+3,'lc = '+fmt(t.cutLength));s+=dimV(cy-sw/2,cy+sw/2,613,x1,'Øds = '+fmt(t.shaftDiameter))+dimV(cy-cw/2,cy+cw/2,35,x0,'ØD = '+fmt(t.diameter));
  s+=text(692,269,'Stirnansicht','cpf-td-view');s+=circle(692,325,cw/2,'cpf-td-cutting');const z=clamp(Math.round(n(t.teeth,2)),1,12);for(let i=0;i<z;i++){const a=2*Math.PI*i/z;s+=path('M'+P(692+Math.cos(a)*cw*.13,325+Math.sin(a)*cw*.13)+'Q'+P(692+Math.cos(a+.6)*cw*.35,325+Math.sin(a+.6)*cw*.35)+' '+P(692+Math.cos(a)*cw*.48,325+Math.sin(a)*cw*.48),'cpf-td-flute');}s+=circle(692,325,3,'cpf-td-socket');

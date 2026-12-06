@@ -2,7 +2,7 @@
 
 [Deutsch](TASKS.md) · [English](TASKS.en.md)
 
-As of 5 December 2026. Coordinate larger changes in the relevant issue first.
+As of 6 December 2026. Coordinate larger changes in the relevant issue first.
 
 ## Next
 
@@ -20,7 +20,7 @@ Basic conventional strategy AND final boundary circuits around features confirme
 
 Clarification Dec 5: conventional surface roughing with automatic feature recognition and boundary circuits is confirmed; trochoidal milling is separately prepared. Conventional passes do not guarantee constant engagement. [Current report](docs/windows-flaechenschruppen-2026-12-05.en.md).
 
-User test Dec 5: paths visible with increased depth stepdown; selection excludes raised feature/pockets. Open: small stepdowns hit the move budget; improve preflight size estimate and specific error/recommendation. No general toolpath approval.
+User test Dec 5: paths visible with increased depth stepdown; selection excludes raised feature/pockets. 6 December: exact move counting and error diagnostics with a minimum depth increment implemented; 50-layer and suggested-increment retry checks passed. Practical user testing of small increments remains pending. No general toolpath approval.
 
 Automatic raised-feature recognition (Dec 5): target height/face is sufficient; conservative full-model projection replaces manual island picking. Automated geometry/browser checks passed; user validation pending. Limits: [report](docs/windows-adaptiv-2026-12-05.en.md).
 
