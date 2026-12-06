@@ -29,3 +29,7 @@ Aktuellstes kumulatives Testupdate: [Quellen und Anleitung](../windows/updates/r
 [Berichte und frühere Teststände](archive/README.md).
 
 Vollinstaller 0.3.5 isoliert installiert und geprüft: exakte aktuelle Oberfläche, Englisch, CAM-Berechnung, echter STEP- und DXF-Import, Schutz vor fremden Origins und Ende eigener Dienste. Alle Paketdateien geprüft; Testdeinstallation erhält eigene Dateien und Testprofil. Bestehende Benutzerinstallation nach Hash unverändert. [Releasebericht](windows-release-0.3.5-2026-12-06.md).
+
+Neu lokal zum Benutzertest: flacher Laser-DXF-Import mit Ebenen und Projektpersistenz. PDF/Bilder später vorgesehen, noch nicht unterstützt. [Details](windows-laser-dxf-2026-12-06.md).
+
+06.12.2026: Benutzer bestätigt den Laser-DXF-Import als funktionierend. Werkzeugliste wieder als letzte Kachel rechts hinter Postprozessor ergänzt; Zugriff unter Datei bleibt erhalten. Kachelposition und Bibliotheksaufruf im Browser geprüft, Benutzertest der Kachel noch offen. Entwicklungszweig/Testupdate; öffentlicher Vollinstaller0.3.5 unverändert.

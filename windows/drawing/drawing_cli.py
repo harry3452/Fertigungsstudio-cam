@@ -1,15 +1,15 @@
-﻿"""Bounded JSON CLI for the local PathForge drawing endpoint; no GUI or network."""
+"""Bounded JSON CLI for the local PathForge drawing endpoint; no GUI or network."""
 import base64
 import json
 from pathlib import Path
 import sys
 import tempfile
-from drawing_geometry import load_dxf, layers, analyze, make_solid, save_step
+
 
 MAX_REQUEST = 11_000_000
 
 def execute(request):
-    if not isinstance(request, dict) or request.get('action') not in ('inspect', 'build'):
+    if not isinstance(request, dict) or request.get('action') not in ('inspect', 'build', 'laser'):
         raise ValueError('Unbekannter Zeichnungsauftrag / Unknown drawing action.')
     encoded = request.get('base64')
     if not isinstance(encoded, str) or len(encoded) > 10_666_672:
@@ -20,6 +20,10 @@ def execute(request):
     with tempfile.TemporaryDirectory(prefix='cpf-drawing-') as folder:
         source = Path(folder) / 'drawing.dxf'
         source.write_bytes(data)
+        if request['action'] == 'laser':
+            from laser_geometry import read_drawing
+            return {'version': 1, 'drawing': read_drawing(source, request.get('assumeMm', False), request.get('tolerance', 0.02))}
+        from drawing_geometry import load_dxf, layers, analyze, make_solid, save_step
         doc = load_dxf(source)
         names = layers(doc)
         if len(names) > 512 or any(len(name) > 255 for name in names):

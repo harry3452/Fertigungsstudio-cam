@@ -34,8 +34,8 @@ Copy-Item -LiteralPath (Join-Path $runtime 'tools\step') -Destination (Join-Path
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Serve-Fertigungsstudio-UI.ps1') -Destination $payload
 if($DrawingRuntimeDir){
  $drawing=(Resolve-Path -LiteralPath $DrawingRuntimeDir).Path
- foreach($name in @('python.exe','drawing_cli.py','drawing_geometry.py')){if(!(Test-Path -LiteralPath (Join-Path $drawing $name) -PathType Leaf)){throw "Missing drawing runtime: $name"}}
- foreach($name in @('drawing_cli.py','drawing_geometry.py')) { if((Get-FileHash -LiteralPath (Join-Path $drawing $name)).Hash -ne (Get-FileHash -LiteralPath (Join-Path $repo ('windows\drawing\'+$name))).Hash) { throw "Drawing helper differs from current source: $name" } }
+ foreach($name in @('python.exe','drawing_cli.py','drawing_geometry.py','laser_geometry.py')){if(!(Test-Path -LiteralPath (Join-Path $drawing $name) -PathType Leaf)){throw "Missing drawing runtime: $name"}}
+ foreach($name in @('drawing_cli.py','drawing_geometry.py','laser_geometry.py')) { if((Get-FileHash -LiteralPath (Join-Path $drawing $name)).Hash -ne (Get-FileHash -LiteralPath (Join-Path $repo ('windows\drawing\'+$name))).Hash) { throw "Drawing helper differs from current source: $name" } }
  Copy-Item -LiteralPath $drawing -Destination (Join-Path $payload 'tools\drawing') -Recurse
  Copy-Item -LiteralPath (Join-Path $repo 'windows\drawing\requirements-lock.txt') -Destination (Join-Path $payload 'tools\drawing\requirements-lock.txt')
 }

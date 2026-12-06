@@ -131,3 +131,5 @@ Tool illustrations revised after user feedback: technical principle views, dimen
 - [2026-12-06: Status before Git synchronization](status-before-sync-2026-12-06.en.md)
 
 - [2026-12-06: Complete Windows installer 0.3.5](../windows-release-0.3.5-2026-12-06.en.md)
+
+- [2026-12-06: Laser DXF import](../windows-laser-dxf-2026-12-06.en.md)

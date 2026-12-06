@@ -2,3 +2,9 @@
 windows/CNC-PathForge-Studio.html -text -whitespace
 windows/updates/**/CNC-PathForge-Studio.html -text -whitespace
 windows/updates/projektwechsel-2026-12-05/Desktop-LICENSE.txt -whitespace
+
+# Keep checksum-bound Python update payloads byte-identical across checkouts.
+windows/updates/laser-dxf-2026-12-06/*.py -text
+windows/drawing/drawing_cli.py text eol=lf
+windows/drawing/laser_geometry.py text eol=lf
+windows/updates/tools-ribbon-2026-12-06/*.py -text

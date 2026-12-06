@@ -131,3 +131,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [2026-12-06: Status vor Git-Synchronisierung](status-before-sync-2026-12-06.md)
 
 - [2026-12-06: Vollständiger Windows-Installer 0.3.5](../windows-release-0.3.5-2026-12-06.md)
+
+- [2026-12-06: Laser-DXF-Import](../windows-laser-dxf-2026-12-06.md)

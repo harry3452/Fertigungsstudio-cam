@@ -1,0 +1,7 @@
+NEU: Werkzeugliste als letzte Kachel hinter Postprozessor. Laser-DXF-Import bereits vom Benutzer bestaetigt.
+
+Programm schliessen, ZIP ganz entpacken und Update-starten.cmd ausfuehren. Vollstaendige DXF-Laufzeit aus Installer 0.3.5 erforderlich. HTML und zwei Python-Helfer werden gemeinsam geprueft, gesichert und aktualisiert; bei Austauschfehler werden ersetzte Dateien wiederhergestellt.
+
+Laser > DXF oeffnen. Datei waehlen, Zeichnung laden. Flache Konturen im Hauptfenster, Ebenen sichtbar/unsichtbar und Schneiden/Gravieren/Markieren/Referenz. Original-DXF und Konturen werden im Projekt gespeichert. Text, Masse und Schraffuren werden mit Hinweis ausgelassen; fuer Schriftkonturen zuerst im CAD in Kurven umwandeln. Keine Laserbahn oder NC-Ausgabe.
+
+PDF und Bilder sind fuer spaeter vorgesehen: Vektoruebernahme bzw. Konturerkennung mit ausdruecklicher Skalierung. Noch nicht in diesem Update.

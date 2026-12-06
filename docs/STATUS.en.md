@@ -29,3 +29,7 @@ Latest cumulative test update: [sources and instructions](../windows/updates/rib
 [Reports and previous test records](archive/README.en.md).
 
 Full installer 0.3.5 installed and checked in isolation: exact current UI, English, CAM calculation, actual STEP/DXF import, foreign-origin rejection and owned-service shutdown. Every payload file checked; test uninstall preserves added files and the test profile. Existing user installation hashes unchanged. [Release report](windows-release-0.3.5-2026-12-06.en.md).
+
+New local user-test update: planar laser DXF import with layers and project persistence. PDF/images planned for later, not yet supported. [Details](windows-laser-dxf-2026-12-06.en.md).
+
+6 December 2026: user confirms laser DXF import works. Tool library restored as final ribbon tile after Postprocessor; File-menu access retained. Position and library opening browser-checked; user test of the tile pending. Development branch/test update; public full installer0.3.5 unchanged.

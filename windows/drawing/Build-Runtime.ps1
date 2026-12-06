@@ -13,5 +13,5 @@ if((Get-FileHash $pipWheel).Hash -ne 'F3B60B20FFAADD4415ED7957212A38AC63FA4C5FA3
 "python313.zip`n.`npip.whl`nLib/site-packages`nimport site" | Set-Content (Join-Path $out 'python313._pth') -Encoding ASCII
 & (Join-Path $out 'python.exe') -m pip install --no-cache-dir --disable-pip-version-check --no-warn-script-location --report (Join-Path $out 'pip-install-report.json') -r (Join-Path $PSScriptRoot 'requirements-lock.txt')
 if($LASTEXITCODE -ne 0){throw 'Dependency installation failed.'}
-Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'drawing_geometry.py'),(Join-Path $PSScriptRoot 'drawing_cli.py'),(Join-Path $PSScriptRoot 'requirements-lock.txt') -Destination $out
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'laser_geometry.py'),(Join-Path $PSScriptRoot 'drawing_geometry.py'),(Join-Path $PSScriptRoot 'drawing_cli.py'),(Join-Path $PSScriptRoot 'requirements-lock.txt') -Destination $out
 Write-Output 'Runtime built. Preserve package licenses and add Open CASCADE/VTK notices before redistribution; see README.en.md. Build tools/download archives need not be shipped.'

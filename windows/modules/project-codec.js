@@ -17,6 +17,8 @@ function asBytes(bytes){if(bytes instanceof Uint8Array)return bytes;if(bytes ins
 function encode(bytes){bytes=asBytes(bytes);if(!bytes.length||bytes.length>MAX_MODEL_BYTES)fail('Modell-Datei muss zwischen 1 Byte und 24 MB groß sein.');let chunks=[];const step=24576;for(let pos=0;pos<bytes.length;pos+=step){const end=Math.min(pos+step,bytes.length);let part='';for(let i=pos;i<end;i++)part+=String.fromCharCode(bytes[i]);chunks.push(btoa(part));}return chunks.join('');}
 function decode(base64,expectedLength){if(typeof base64!=='string'||!Number.isInteger(expectedLength)||expectedLength<1||expectedLength>MAX_MODEL_BYTES||base64.length>Math.ceil(MAX_MODEL_BYTES/3)*4||base64.length%4!==0||!/^[A-Za-z0-9+/]*={0,2}$/.test(base64))fail('Ungültige eingebettete Modelldaten.');let binary;try{binary=atob(base64);}catch{fail('Modelldaten können nicht dekodiert werden.');}if(binary.length!==expectedLength)fail('STL-Größe stimmt nicht mit der Projektdatei überein.');const bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);return bytes;}
 function safeProject(p){
+ if(p?.laserDrawing!==undefined){if(!root.CPFLaserDrawing||p.stlInfo)fail('Ungültiges Laserprojekt / Invalid laser project.');root.CPFLaserDrawing.validate(p.laserDrawing);}
+
  if(!obj(p)||typeof p.name!=='string'||!p.name.trim()||p.name.length>240)fail('Ungültiger Projektname.');
  if(!obj(p.stock)||![p.stock.x,p.stock.y,p.stock.z].every(x=>finite(x)&&x>0&&x<=100000))fail('Ungültige Rohteilabmessungen.');
  if(!obj(p.origin)||![p.origin.x,p.origin.y,p.origin.z].every(finite)||
