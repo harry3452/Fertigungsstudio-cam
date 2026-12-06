@@ -13,3 +13,7 @@
 26 experimental drilling/milling/3D/turning strategies remain excluded from NC. No machine approval, general collision checking, completed five-axis/laser NC. SpacePilot and model-dependent STEP selection remain open. Separate automated H-help hover check remains open. Unsigned preview; no clean-VM or forced missing-WebView2 reinstall tested.
 
 [Scope/updates](windows-distribution-2026-12-06.en.md) · [Tool selection](windows-tool-library-picker-2026-12-06.en.md) · [Archive](archive/README.en.md)
+
+User-confirmed development update: Settings machine management, illustrated Setup selection and remembered last-machine default. Not yet in the public installer. [Details](windows-machine-library-2026-12-06.en.md).
+
+Local machine selector revised with ten detailed CAD-style rendered images; included in the cumulative machine-image test update. Revised pictures and functionality confirmed by the user on6December2026.

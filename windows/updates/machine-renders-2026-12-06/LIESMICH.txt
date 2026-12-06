@@ -1,0 +1,15 @@
+Detaillierte Maschinenbilder – Testupdate
+
+Zehn neue CAD-artige Ansichten mit Fuehrungen, Spindeln, Motoren und Werkstueckaufnahmen. Kleine transparente WebP-Bilder, zusammen583530Bytes, direkt eingebettet. Enthalten sind auch Maschinenverwaltung, Auswahl im Setup und letzte Maschine als Vorgabe.
+
+Maschinenverwaltung – Testupdate
+
+Programm schliessen, ZIP ganz entpacken und Update-starten.cmd ausfuehren. Bestehende Windows-Version erforderlich; empfohlen ist das neue Vollpaket0.3.6. Dies ist kein vollstaendiger Installer und aktualisiert nicht den nativen Windows-Starter. Ausgangsdateien werden geprueft und gesichert.
+
+Einstellungen > Maschinen verwalten: bebilderte Auswahl von zehn Bauarten, Neue Maschine, Bearbeiten, Kopieren und Loeschen. Eigene Bezeichnung und Notizen speichern. Im Setup gibt es nur Maschine auswaehlen und die aktuelle Bezeichnung. Auswahl ueber Maschine verwenden und anschliessend Setup speichern uebernehmen. Erst dann wird sie auch als letzte Vorgabe gemerkt.
+
+Letzte Maschine bleibt nach Programmneustart und fuer neue Projekte vorbelegt. Gespeicherte Projekte behalten ihre eigene Maschinenkopie; Bibliotheksaenderungen oder Loeschen ersetzen diese nicht.
+
+Bauartauswahl ist noch keine Maschinenkinematik. Bestehender Mach4-Post nur fuer drei translatorische Fraesachsen; andere Bauarten bleiben von NC-Ausgabe ausgeschlossen. Keine Verfahrweg-/Kollisionspruefung. Projekte mit Maschine werden als v7 gespeichert: zum erneuten Oeffnen wird dieses oder ein neueres Update benoetigt. Alte Projekte bleiben lesbar.
+
+Automatisierte Pruefungen bestanden; neue Bilder und Funktion am06.12.2026 vom Benutzer bestaetigt.

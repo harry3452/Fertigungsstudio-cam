@@ -23,6 +23,8 @@ Werkzeugbibliotheken, Modell-/Rohteilsetup, bisherige Fräs-/Bohrverfahren und M
 
 Updates werden ab dieser Version im Programm angezeigt und per Klick installiert. **Fehler melden** und **Idee / Verbesserung** öffnen GitHub-Formulare. Grafische Werkzeugwahl und Laser-DXF sind enthalten.
 
+Entwicklungszweig: Maschinenverwaltung mit zehn detaillierten Ansichten und gemerkter letzter Maschine ist vom Benutzer bestätigt. Noch nicht im Vollpaket0.3.6 enthalten.
+
 ## Mitmachen
 
 [Aufgaben](TASKS.md) · [Beitragsregeln](CONTRIBUTING.md) · [Fehler und Ideen](https://github.com/harry3452/Fertigungsstudio-cam/issues) · [Projekt unterstützen](https://github.com/sponsors/harry3452)

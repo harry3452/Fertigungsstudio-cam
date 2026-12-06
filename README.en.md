@@ -23,6 +23,8 @@ Tool libraries, model/stock setup, existing milling/drilling methods and Mach4 t
 
 From this version, updates are indicated in the app and installed per click. **Report a bug** and **Idea / improvement** open GitHub forms. Graphical tool selection and planar laser DXF are included.
 
+Development branch: machine management with ten detailed views and a remembered last-machine default is user-confirmed. Not yet included in full package0.3.6.
+
 ## Get involved
 
 [Tasks](TASKS.en.md) · [Contributing](CONTRIBUTING.md) · [Bugs and ideas](https://github.com/harry3452/Fertigungsstudio-cam/issues) · [Support the project](https://github.com/sponsors/harry3452)

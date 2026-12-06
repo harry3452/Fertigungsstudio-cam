@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "created": "2026-12-06",
+  "source": "Original image_gen renders; user-provided machine illustration used as visual style guidance only.",
+  "optimization": "640x480 WebP with alpha, browser Canvas encoder. No machine/project behavior changes.",
+  "assets": [
+    {
+      "typeId": "portal-3",
+      "file": "portal-3-cad-v1.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 63754,
+      "sha256": "5bef034b3b9948f1330342b4e505d26bdf422fc727299361c29913e9f2667e33",
+      "sourceWidth": 1448,
+      "sourceHeight": 1086
+    },
+    {
+      "typeId": "vertical-3",
+      "file": "vertical-3-cad-v1.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 38972,
+      "sha256": "bf73bc60c52842492fba0d666aff017aa47748e788327b43003f5d38ba1c9536",
+      "sourceWidth": 1448,
+      "sourceHeight": 1086
+    },
+    {
+      "typeId": "horizontal-3",
+      "file": "horizontal-3-cad-v1.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 53934,
+      "sha256": "95f87eb836f0613e5f79473be0c1469942817d0dfd169cd3dc020b930e255c89",
+      "sourceWidth": 1448,
+      "sourceHeight": 1086
+    },
+    {
+      "typeId": "mill-4",
+      "file": "mill-4-cad-v1.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 49682,
+      "sha256": "e9e20ec66da67e5389440ebcbc8b0d6c09bf3f0a5400096d3efc33a1683fa426",
+      "sourceWidth": 1448,
+      "sourceHeight": 1086
+    },
+    {
+      "typeId": "five-table-table",
+      "file": "five-table-table-cad-v1.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 46468,
+      "sha256": "cb0967d950457e33ab6724cf464488fc27c3b17e2ac68f5a43d9c40e94ddb774",
+      "sourceWidth": 1448,
+      "sourceHeight": 1086
+    },
+    {
+      "typeId": "five-head-table",
+      "file": "five-head-table-cad-v1.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 42454,
+      "sha256": "7690ebba43420861357e2046238e3f7dc9109e509d4e11a32cb82c4b0aef4eb9",
+      "sourceWidth": 1448,
+      "sourceHeight": 1086
+    },
+    {
+      "typeId": "five-head-head",
+      "file": "five-head-head-cad-v1.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 66854,
+      "sha256": "e528a7b4a1ff6b97595a355f636d9ce07331e0439d3c4951b39eb16f595b2ae8",
+      "sourceWidth": 1448,
+      "sourceHeight": 1086
+    },
+    {
+      "typeId": "lathe-2",
+      "file": "lathe-2-cad-v1.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 76484,
+      "sha256": "ed1bad4ef80f12ac66dd00fd4f44adc92727a64d519f28fdf5523b41cef11374",
+      "sourceWidth": 1448,
+      "sourceHeight": 1086
+    },
+    {
+      "typeId": "mill-turn",
+      "file": "mill-turn-cad-v1.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 74638,
+      "sha256": "56d9fb1e9c697354b855956e20fe461c9fb5e53f83ed76148127a661818c32d8",
+      "sourceWidth": 1448,
+      "sourceHeight": 1086
+    },
+    {
+      "typeId": "laser-2",
+      "file": "laser-2-cad-v1.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 70290,
+      "sha256": "9c2775a746dd259ab2f958746aacee3a220574514282be74bba30a130cf994ed",
+      "sourceWidth": 1448,
+      "sourceHeight": 1086
+    }
+  ]
+}

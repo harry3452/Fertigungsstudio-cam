@@ -9,3 +9,7 @@ windows/drawing/drawing_cli.py text eol=lf
 windows/drawing/laser_geometry.py text eol=lf
 windows/updates/tools-ribbon-2026-12-06/*.py -text
 windows/updates/tool-library-picker-2026-12-06/*.py -text
+
+windows/updates/machine-library-2026-12-06/*.py -text
+
+windows/updates/machine-renders-2026-12-06/*.py -text

@@ -137,3 +137,5 @@ Tool illustrations revised after user feedback: technical principle views, dimen
 [6 December 2026: Graphical tool picker](../windows-tool-library-picker-2026-12-06.en.md).
 
 [6 December 2026: Tester distribution, updates and feedback](../windows-distribution-2026-12-06.en.md).
+
+[6 December 2026: Machine library and default](../windows-machine-library-2026-12-06.en.md).

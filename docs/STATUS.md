@@ -13,3 +13,7 @@
 26 experimentelle Bohr-/Fräs-/3D-/Drehstrategien bleiben von NC ausgeschlossen. Keine Maschinenfreigabe, allgemeine Kollisionsprüfung, fertige 5-Achs-/Laser-NC-Ausgabe. SpacePilot und modellabhängige STEP-Auswahl bleiben offen. Separater automatischer H-Hinweis-Hovertest offen. Unsignierte Vorschau, keine Clean-VM- oder erzwungene WebView2-Neuinstallation geprüft.
 
 [Umfang/Updates](windows-distribution-2026-12-06.md) · [Werkzeugwahl](windows-tool-library-picker-2026-12-06.md) · [Archiv](archive/README.md)
+
+Im Entwicklungszweig vom Benutzer bestätigt: Maschinenverwaltung in Einstellungen, bebilderte Auswahl im Setup und zuletzt verwendete Maschine als Vorgabe. Noch nicht im öffentlichen Installer. [Details](windows-machine-library-2026-12-06.md).
+
+Maschinenauswahl lokal mit zehn detaillierten CAD-artigen Renderbildern überarbeitet; neue Bilder im kumulativen Maschinenbilder-Testupdate. Neue Bilder und Funktion am06.12.2026 vom Benutzer bestätigt.

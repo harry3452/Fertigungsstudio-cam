@@ -137,3 +137,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 [06.12.2026: Grafische Werkzeugauswahl](../windows-tool-library-picker-2026-12-06.md).
 
 [06.12.2026: Testerversion, Updates und Meldekacheln](../windows-distribution-2026-12-06.md).
+
+[06.12.2026: Maschinenverwaltung und Vorgabe](../windows-machine-library-2026-12-06.md).

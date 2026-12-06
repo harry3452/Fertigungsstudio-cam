@@ -1,6 +1,6 @@
 (function(root){
 'use strict';
-const VERSION='fertigungsstudio-project-v6';
+const VERSION='fertigungsstudio-project-v6',MACHINE_VERSION='fertigungsstudio-project-v7';
 const MAX_PATH_RAW_BYTES=128000000;
 function pathContext(value){return [value.mesh?value.mesh.format+':'+value.mesh.byteLength+':'+value.mesh.crc32:null,value.preview?value.preview.byteLength+':'+value.preview.crc32:null,value.topology?value.topology.byteLength+':'+value.topology.crc32:null];}
 function savedPaths(value,context){if(!obj(value)||value.format!=='cpf-saved-toolpaths-v1'||!['gzip-base64','json-base64'].includes(value.encoding)||typeof value.engine!=='string'||value.engine.length>100||!Number.isInteger(value.rawByteLength)||value.rawByteLength<2||value.rawByteLength>MAX_PATH_RAW_BYTES||!/^[0-9a-f]{8}$/.test(value.crc32)||JSON.stringify(value.context)!==JSON.stringify(context))fail('Ungültige gespeicherte Werkzeugbahnen.');const bytes=decode(value.base64,value.byteLength);if(checksum(bytes)!==value.crc32)fail('Werkzeugbahn-Prüfsumme stimmt nicht.');return {format:value.format,engine:value.engine,encoding:value.encoding,rawByteLength:value.rawByteLength,bytes};}
@@ -17,6 +17,8 @@ function asBytes(bytes){if(bytes instanceof Uint8Array)return bytes;if(bytes ins
 function encode(bytes){bytes=asBytes(bytes);if(!bytes.length||bytes.length>MAX_MODEL_BYTES)fail('Modell-Datei muss zwischen 1 Byte und 24 MB groß sein.');let chunks=[];const step=24576;for(let pos=0;pos<bytes.length;pos+=step){const end=Math.min(pos+step,bytes.length);let part='';for(let i=pos;i<end;i++)part+=String.fromCharCode(bytes[i]);chunks.push(btoa(part));}return chunks.join('');}
 function decode(base64,expectedLength){if(typeof base64!=='string'||!Number.isInteger(expectedLength)||expectedLength<1||expectedLength>MAX_MODEL_BYTES||base64.length>Math.ceil(MAX_MODEL_BYTES/3)*4||base64.length%4!==0||!/^[A-Za-z0-9+/]*={0,2}$/.test(base64))fail('Ungültige eingebettete Modelldaten.');let binary;try{binary=atob(base64);}catch{fail('Modelldaten können nicht dekodiert werden.');}if(binary.length!==expectedLength)fail('STL-Größe stimmt nicht mit der Projektdatei überein.');const bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);return bytes;}
 function safeProject(p){
+ if(p?.machine!=null){if(!root.CPFMachineProfiles)fail("Machine profile validation missing");root.CPFMachineProfiles.validate(p.machine);}
+
  if(p?.laserDrawing!==undefined){if(!root.CPFLaserDrawing||p.stlInfo)fail('Ungültiges Laserprojekt / Invalid laser project.');root.CPFLaserDrawing.validate(p.laserDrawing);}
 
  if(!obj(p)||typeof p.name!=='string'||!p.name.trim()||p.name.length>240)fail('Ungültiger Projektname.');
@@ -102,12 +104,12 @@ function pack(project,modelBytes,selectedOperationId,selectedToolId,previewBytes
   if(contents.length>4000000)fail('STEP-Topologie überschreitet das Größenlimit.');
   topology={byteLength:contents.length,crc32:checksum(contents),data:validated};
  }else if(stepTopology!=null)fail('STEP-Topologie ohne STEP-Modell.');
- const result={format:VERSION,savedAt:new Date().toISOString(),units:'mm',project:JSON.parse(JSON.stringify(project)),view:{selectedOperationId,selectedToolId},mesh,preview,topology};return withToolpaths(result,toolpaths);
+ const result={format:project.machine!=null?MACHINE_VERSION:VERSION,savedAt:new Date().toISOString(),units:'mm',project:JSON.parse(JSON.stringify(project)),view:{selectedOperationId,selectedToolId},mesh,preview,topology};return withToolpaths(result,toolpaths);
 }
 function unpack(value){
  if(!obj(value))fail('Projektdatei ist kein gültiges Objekt.');
  const legacy=value.format==='fertigungsstudio-project-v1';
- if(!legacy&&value.format!==VERSION&&value.format!=='fertigungsstudio-project-v2'&&value.format!=='fertigungsstudio-project-v3'&&value.format!=='fertigungsstudio-project-v4'&&value.format!=='fertigungsstudio-project-v5')fail('Unbekannte Projektversion.');
+ if(!legacy&&value.format!==VERSION&&value.format!==MACHINE_VERSION&&value.format!=='fertigungsstudio-project-v2'&&value.format!=='fertigungsstudio-project-v3'&&value.format!=='fertigungsstudio-project-v4'&&value.format!=='fertigungsstudio-project-v5')fail('Unbekannte Projektversion.');
  safeProject(value.project);
  const p=value.project;
  let bytes=null;
@@ -135,11 +137,11 @@ function unpack(value){
     fail('STEP-Topologie-Prüfsumme stimmt nicht.');
   stepTopology=root.FertigungsstudioSTEP.validateTopology(value.topology.data);
  }
- let toolpaths=null,toolpathWarning='';if(value.format===VERSION&&value.toolpaths!=null){try{toolpaths=savedPaths(value.toolpaths,pathContext(value));}catch(e){toolpathWarning=e.message;}}
+ let toolpaths=null,toolpathWarning='';if((value.format===VERSION||value.format===MACHINE_VERSION)&&value.toolpaths!=null){try{toolpaths=savedPaths(value.toolpaths,pathContext(value));}catch(e){toolpathWarning=e.message;}}
  const view=obj(value.view)?value.view:{};
  return {toolpaths,toolpathWarning,project:p,meshBytes:bytes,previewMeshBytes,meshFormat:value.mesh?.format||null,stepTopology,legacy,selectedOperationId:p.operations.some(o=>o.id===view.selectedOperationId)?view.selectedOperationId:(p.operations[0]?.id??null),selectedToolId:p.tools.some(t=>t.id===view.selectedToolId)?view.selectedToolId:p.tools[0].id};
 }
-const api={VERSION,MAX_MODEL_BYTES,MAX_FILE_BYTES,MAX_PATH_RAW_BYTES,checksum,encode,decode,pack,unpack,safeProject,withToolpaths};
+const api={VERSION,MACHINE_VERSION,MAX_MODEL_BYTES,MAX_FILE_BYTES,MAX_PATH_RAW_BYTES,checksum,encode,decode,pack,unpack,safeProject,withToolpaths};
 root.FertigungsstudioProjectCodec=api;
 if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof globalThis==='object'?globalThis:this);
