@@ -1,25 +1,25 @@
-# CNC PathForge Studio 0.3.4 – Windows preview
-
-## English
-
-Download **CNC-PathForge-Studio-0.3.4-Windows-x64-Full.zip**, extract completely, close PathForge and run **Start-Setup.cmd** or the included Setup. No older application, Python installation or separate patches are required.
-
-This preview includes the current Windows development work: pocket/island handling, optional DXF-to-solid conversion, conventional surface roughing around raised features, a prepared trochoidal preview, separate linked finishing with independent tools, allowances for facing/contours/pockets, standard views, corrected complete-setup simulation, project-switch/save protection, v6 projects containing calculated paths, and File → Close project. German and English interface/documentation are included.
-
-**User confirmed:** the improved simulation on 4 December, conventional surface roughing/boundary cleanup, the first linked finishing implementation, project-switch/save protection and complete-setup simulation on 5 December. **Still pending user validation:** pocket/island and DXF additions, trochoidal extensions, general allowance/finishing-source extensions, view buttons, saved-path reopening and Close project. Automated tests are separate from these user confirmations.
-
-Old v1–v5 projects remain readable but contain no saved paths: calculate once and save again. New v6 projects need this or a newer application; retain old files when downgrading. Keep backups of your own projects. Existing personal libraries/profiles are not included in the download.
-
-SpacePilot camera control, model-specific STEP selection, exact rest-material/collision verification, 3+2/5-axis machining, turning, laser and SolidCraft integration remain open. No approved general NC output or machine-safety claim. The source-built desktop host packages pinned legacy CAM/STEP components; full source rebuilding remains issue #24. OCCT sources/licenses accompany the release. Application/setup are unsigned; the Microsoft prerequisite retains its signature. Clean-VM and forced missing-WebView installation are not claimed.
+# CNC PathForge Studio 0.3.5 – Windows preview
 
 ## Deutsch
 
-**CNC-PathForge-Studio-0.3.4-Windows-x64-Full.zip** vollständig entpacken, PathForge schließen und **Start-Setup.cmd** oder das enthaltene Setup starten. Keine Vorversion, separate Python-Installation oder Einzelpatches erforderlich.
+**CNC-PathForge-Studio-0.3.5-Windows-x64-Full.zip** vollständig entpacken, PathForge schließen und **Start-Setup.cmd** ausführen. Anschließend die installierte Anwendung aus dem Startmenü öffnen. CAM, STEP und DXF sind enthalten; keine Vorversion, separate Python-Installation oder Einzelupdates erforderlich. Die HTML aus dem GitHub-Quellcode-ZIP nicht direkt im Browser öffnen.
 
-Diese Vorschau enthält den aktuellen Windows-Entwicklungsstand: Taschen/Inseln, optionale DXF-zu-Volumen-Konvertierung, normales Flächenschruppen um Aufbauten, vorbereitete Wirbelfräs-Vorschau, verknüpftes Schlichten mit eigenem Werkzeug, Aufmaße bei Planen/Konturen/Taschen, Standardansichten, korrigierte gesamte Setup-Simulation, Projektwechsel-/Speicherschutz, v6-Projekte mit berechneten Bahnen sowie Datei → Projekt schließen. Oberfläche und Dokumentation sind deutsch/englisch.
+Enthalten sind alle bisherigen Funktionen und der Stand vom 06.12.2026: 294 kategorisierte Werkzeugvorlagen mit technischen Zeichnungen und Schnittwertrechner, 26 zusätzliche berechnete Bohr-/Fräs-/3D-/Drehvorschauen, 37 Strategiebilder, eigene Bohrkachel und einstellbares Wirbelfräsen mit konkreter Segmentbudgetmeldung. Reihenfolge der Kacheln: Datei, Einstellungen, Setup, Bohren, Fräsen, 3D Fräsen, Drehen, Laser, Sim, Zeichnung importieren, Postprozessor. Die Werkzeugliste ist unter Datei erreichbar. Oberfläche und Dokumentation sind Deutsch/Englisch.
 
-**Vom Benutzer bestätigt:** verbesserte Simulation am 04.12., normales Flächenschruppen/Konturgang, erste verknüpfte Schlichtfunktion, Projektwechsel-/Speicherschutz und gesamte Setup-Simulation am 05.12. **Benutzertest weiter offen:** Taschen-/Insel- und DXF-Erweiterungen, Wirbelfräs-Erweiterungen, allgemeine Aufmaß-/Schlichtquellen-Erweiterung, Ansichtsbuttons, gespeicherte Bahnen erneut öffnen und Projekt schließen. Automatisierte Nachweise sind von diesen Benutzerbestätigungen getrennt.
+**Vom Benutzer bestätigt:** korrigierte Kacheldarstellung, Symbol und Beschriftungen am 06.12.; frühere Bestätigungen zu Simulation, normalem Flächenschruppen und getrenntem Schlichten bleiben erhalten. **Noch offen:** fachliche Benutzertests der neuen 26 Strategien und der Wirbel-Erweiterungen. Automatisierte Tests sind keine Maschinenfreigabe.
 
-Alte v1–v5-Projekte bleiben lesbar, enthalten jedoch keine gespeicherten Bahnen: einmal berechnen und neu speichern. Neue v6-Projekte benötigen diesen oder neueren Programmstand; alte Dateien für Downgrade aufbewahren. Eigene Projekte separat sichern. Persönliche Bibliotheken/Profile sind nicht im Download enthalten.
+Alle 26 neuen Strategien sind experimentelle Bahnvorschauen und von NC-Ausgabe ausgeschlossen. Der vorhandene Mach4-Testpost unterstützt die bisher freigegebenen 3-Achs-Verfahren/Setups mit einem Werkzeug; keine allgemeine Maschinenfreigabe. Wirbelfräsen benötigt offene rechteckige Rohteile mit vier freien Seiten. 3D nutzt ein oberes Rastermodell, Drehen eine eigene XZ-Vorschau. Halter-/Spannmittelkollisionsprüfung, 3+2/5 Achsen und fertige Laserbearbeitung fehlen. SpacePilot und modellabhängige STEP-Auswahl brauchen weitere Arbeit.
 
-SpacePilot-Kamerasteuerung, modellspezifische STEP-Auswahl, exaktes Restmaterial/Kollisionsprüfung, 3+2/5 Achsen, Drehen, Laser und SolidCraft-Integration bleiben offen. Keine geprüfte allgemeine NC-Ausgabe oder Maschinenfreigabe. Quellgebauter Starter mit gepinnten historischen CAM-/STEP-Komponenten; vollständiger Quell-Neuaufbau bleibt Aufgabe #24. OCCT-Quellen/Lizenzen liegen bei. Anwendung/Setup unsigniert; Microsoft-Komponente mit Originalsignatur. Kein behaupteter Clean-VM-Test oder erzwungener Test einer fehlenden WebView-Laufzeit.
+Eigene Projekte sichern. Neue Strategieprojekte benötigen diese oder eine neuere App. Keine privaten Bibliotheken, Projekte oder Profile enthalten. Der Desktopstarter wird aus Quellcode gebaut; historische CAM/STEP-Laufzeiten sind gepinnt und werden geprüft, ihr vollständiger Quell-Neuaufbau bleibt offen. OCCT-Quellen/Lizenzen liegen dem Release bei. Unsignierte Vorschau; Microsoft-Komponenten behalten ihre Signaturen. Keine Clean-VM- oder erzwungene WebView2-Neuinstallation behauptet.
+
+## English
+
+Extract **CNC-PathForge-Studio-0.3.5-Windows-x64-Full.zip**, close PathForge and run **Start-Setup.cmd**. Launch the installed application from the Start menu. CAM, STEP and DXF are included; no earlier version, separate Python installation or individual updates required. Do not open the HTML from the GitHub source-code ZIP directly in a browser.
+
+Includes previous functionality and the 6 December 2026 snapshot: 294 categorized tool templates with technical drawings and cutting-data calculator, 26 additional calculated drilling/milling/3D/turning previews, 37 strategy pictures, dedicated drilling tile and configurable trochoidal milling with exact move-budget diagnostics. Tile order: File, Settings, Setup, Drilling, Milling, 3D milling, Turning, Laser, Sim, Import drawing, Postprocessor. Tool library is under File. German/English interface and documentation.
+
+**User-confirmed:** corrected tile appearance, icon and labels on 6 December; earlier confirmations for simulation, conventional surface roughing and separate finishing remain valid. **Pending:** practical validation of the 26 new strategies and trochoidal additions. Automated checks are not machine approval.
+
+All 26 new strategies are experimental toolpath previews and excluded from NC output. The existing Mach4 test post handles previously supported 3-axis methods/same-tool setups; no general machine approval. Trochoidal clearing needs open rectangular stock with four free sides. 3D uses an upper raster envelope; turning has a separate XZ preview. No general holder/fixture collision checking, 3+2/5-axis output or completed laser machining. SpacePilot and model-specific STEP selection need further work.
+
+Back up personal projects. New-strategy projects require this or a newer app. No private libraries, projects or profiles included. The desktop host is source-built; pinned legacy CAM/STEP runtimes are validated, but their complete source rebuild remains open. OCCT sources/licenses accompany the release. Unsigned preview; Microsoft components retain their signatures. No clean-VM or forced missing-WebView2 installation claim.
