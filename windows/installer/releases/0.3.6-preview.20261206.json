@@ -9,8 +9,8 @@
   "files": [
     {
       "name": "CNC-PathForge-Studio-0.3.6-build-metadata.zip",
-      "bytes": 767892,
-      "sha256": "2abdf710cffbc06dd5f3b5c65f81c3de8b7e00d086fc813d25fb3c06c0dd8785"
+      "bytes": 767913,
+      "sha256": "eb5d1aa7080587ac2ec42be3187836efa89bc08a40b118d4f1f0ac36d2ea4a88"
     },
     {
       "name": "CNC-PathForge-Studio-0.3.6-preview-Windows-x64-Setup.exe",
@@ -30,7 +30,7 @@
     {
       "name": "SHA256SUMS.txt",
       "bytes": 440,
-      "sha256": "f114ae45b1e0311ce5ea53d2a1c9da56107f28c6ee8936f3513797b67d730a1c"
+      "sha256": "3d3a09a9d396306285272c32b770a910f6edb5b808da351397bf13139df243b2"
     }
   ],
   "verification": {
