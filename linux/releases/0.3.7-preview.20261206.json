@@ -63,7 +63,8 @@
     "windowsRuntimeParityCases": 6,
     "windowsStepGeometryParity": true,
     "stepMetadataNoteWordingDiffers": true,
-    "windowsUpdateChannelUnchanged": true
+    "windowsUpdateChannelUnchanged": true,
+    "actualPublicLinuxUpdateSelection": true
   },
   "nativeBuildRun": 47670442933
 }
