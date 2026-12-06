@@ -29,3 +29,5 @@ Technischer Bezug: [ezdxf Path](https://ezdxf.readthedocs.io/en/stable/path.html
 ## Benutzerbestätigung und Werkzeugkachel
 
 Laser-DXF-Import am 06.12.2026 vom Benutzer als funktionierend bestätigt. Danach Werkzeugliste als letzte Kachel hinter Postprozessor ergänzt. Vorhandenes Bibliothekssymbol und Dialog wiederverwendet, Dateimenüzugang erhalten. Neues kumulatives Paket CNC-PathForge-Werkzeugkachel-Testupdate.zip enthält auch den bestätigten DXF-Import samt Helfern. Kachelposition/Klick und Update von der bestätigten DXF-Fassung mit Originalbackup geprüft. Keine neue Vollinstaller-Veröffentlichung.
+
+Werkzeugkachel am Ende am 06.12.2026 ebenfalls vom Benutzer als funktionierend bestätigt. Keine Programmänderung bei diesem Statusabgleich.

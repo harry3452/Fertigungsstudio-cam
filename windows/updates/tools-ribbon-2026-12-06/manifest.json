@@ -34,6 +34,11 @@
   "canonicalModules": 47,
   "ncOutput": false,
   "scope": "restored-final-tool-library-tile-with-laser-dxf",
-  "userTestPending": true,
-  "laserDxfUserConfirmed": true
+  "userTestPending": false,
+  "laserDxfUserConfirmed": true,
+  "userConfirmedDate": "2026-12-06",
+  "userConfirmedScope": [
+    "laser-dxf-import",
+    "final-tool-library-tile"
+  ]
 }

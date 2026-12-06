@@ -29,3 +29,5 @@ Technical references: [ezdxf Path](https://ezdxf.readthedocs.io/en/stable/path.h
 ## User confirmation and tool tile
 
 User confirmed laser DXF import works on6December2026. Tool library then restored as final tile after Postprocessor, reusing existing icon/dialog and retaining File-menu access. New cumulative CNC-PathForge-Werkzeugkachel-Testupdate.zip also includes the confirmed DXF import/helpers. Tile order/click and updating from the confirmed DXF snapshot with original backups checked. No new full-installer publication.
+
+Final tool-library tile also confirmed working by the user on6December2026. No application change in this status update.

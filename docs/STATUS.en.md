@@ -32,4 +32,4 @@ Full installer 0.3.5 installed and checked in isolation: exact current UI, Engli
 
 New local user-test update: planar laser DXF import with layers and project persistence. PDF/images planned for later, not yet supported. [Details](windows-laser-dxf-2026-12-06.en.md).
 
-6 December 2026: user confirms laser DXF import works. Tool library restored as final ribbon tile after Postprocessor; File-menu access retained. Position and library opening browser-checked; user test of the tile pending. Development branch/test update; public full installer0.3.5 unchanged.
+6 December 2026: user confirms laser DXF import works. Tool library restored as final ribbon tile after Postprocessor; File-menu access retained. Tile position and library opening browser-checked and subsequently confirmed working by the user. Development branch/test update; public full installer0.3.5 unchanged.
