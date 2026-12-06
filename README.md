@@ -14,6 +14,8 @@ CAM-Entwicklungsvorschau für Windows mit deutscher und englischer Oberfläche.
 
 Keine Vorversion, separate Python-Installation oder Einzelupdates erforderlich. Die HTML aus dem GitHub-Quellcode-ZIP nicht direkt im Browser öffnen. Eigene Projekte separat sichern.
 
+Linux-Vorschau in Vorbereitung: gleiche Oberfläche und gemeinsamer CAM-Kern. [Linux-Build und Prüfplan](linux/README.md).
+
 ## Stand und Grenzen
 
 Werkzeugbibliotheken, Modell-/Rohteilsetup, bisherige Fräs-/Bohrverfahren und Mach4-Testpost; zusätzlich 26 experimentelle Bohr-/Fräs-/3D-/Drehvorschauen, einstellbares Wirbelfräsen und Strategiebilder. Die Kacheldarstellung ist vom Benutzer bestätigt.

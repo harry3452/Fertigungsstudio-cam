@@ -33,6 +33,11 @@ jobs:
           cargo +1.99.1 build --locked --offline --release --example preview_server
       - name: Linux protocol and update tests
         run: python -m unittest discover -s linux/tests -v
+      - name: Native source UI before packaging
+        env:
+          QTWEBENGINE_DISABLE_SANDBOX: '1'
+          QTWEBENGINE_CHROMIUM_FLAGS: --disable-gpu
+        run: xvfb-run -a python linux/tests/source_smoke.py "$RUNNER_TEMP/linux-source-smoke"
       - name: Build complete Linux package
         run: python linux/build.py --output "$RUNNER_TEMP/linux-build"
       - name: Frozen desktop, CAM, STEP, DXF and close protection
@@ -62,4 +67,6 @@ jobs:
             ${{ runner.temp }}/linux-smoke/*.log
             ${{ runner.temp }}/linux-smoke/*.json
             ${{ runner.temp }}/linux-build/work/CNCPathForgeStudio/warn-*.txt
+            ${{ runner.temp }}/linux-source-smoke/*.json
+            ${{ runner.temp }}/linux-source-smoke/*.png
           if-no-files-found: ignore

@@ -217,8 +217,13 @@ class Window(QMainWindow):
 
     def smoke_check(self):
         self.smoke_tries += 1
-        source = """(()=>{if(!globalThis.FertigungsstudioLifecycle||!globalThis.CPFDistribution)return null;FertigungsstudioI18n.setLanguage('en');return {title:document.title,language:document.documentElement.lang,projectFormat:FertigungsstudioProjectCodec.VERSION,toolpaths:!!globalThis.FertigungsstudioProjectToolpaths,simulation:!!globalThis.FertigungsstudioOperationSimulation,drawing:!!globalThis.FertigungsstudioDrawing,editor:!!globalThis.CamToolBodyPreview,desktopProtocol:CPFDesktopProtocol,platform:CPFDesktopPlatform,version:CPFInstalledVersion,origin:location.origin};})()"""
+        source = """(()=>{if(!globalThis.FertigungsstudioLifecycle||!globalThis.CPFDistribution)return null;FertigungsstudioI18n.setLanguage('en');return JSON.stringify({title:document.title,language:document.documentElement.lang,projectFormat:FertigungsstudioProjectCodec.VERSION,toolpaths:!!globalThis.FertigungsstudioProjectToolpaths,simulation:!!globalThis.FertigungsstudioOperationSimulation,drawing:!!globalThis.FertigungsstudioDrawing,editor:!!globalThis.CamToolBodyPreview,desktopProtocol:CPFDesktopProtocol,platform:CPFDesktopPlatform,version:CPFInstalledVersion,origin:location.origin});})()"""
         def result(data):
+            if isinstance(data, str) and data:
+                try:
+                    data = json.loads(data)
+                except ValueError:
+                    data = None
             if not data and self.smoke_tries < 30:
                 QTimer.singleShot(500, self.smoke_check)
                 return

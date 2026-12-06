@@ -14,6 +14,8 @@ CAM development preview for Windows with German and English interface languages.
 
 No earlier version, separate Python installation or individual updates required. Do not open the HTML from the GitHub source-code ZIP directly in a browser. Back up personal projects.
 
+Linux preview in preparation: same UI and shared CAM source. [Linux build and test plan](linux/README.en.md).
+
 ## Status and limitations
 
 Tool libraries, model/stock setup, existing milling/drilling methods and Mach4 test post; plus 26 experimental drilling/milling/3D/turning previews, configurable trochoidal milling and strategy pictures. Ribbon appearance is user-confirmed.
