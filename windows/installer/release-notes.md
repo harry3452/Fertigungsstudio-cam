@@ -1,21 +1,21 @@
-# CNC PathForge Studio 0.3.6 – Windows preview
+# CNC PathForge Studio0.3.7 – Windows preview
 
 ## Deutsch
 
-Vollständiges Paket für Tester: **CNC-PathForge-Studio-0.3.6-Windows-x64-Full.zip** entpacken und **Start-Setup.cmd** ausführen. Auch ohne Vorversion nutzbar; CAM, STEP und DXF enthalten. Vorversionen einmal mit diesem Paket aktualisieren.
+Vollständige Windows-Vorschau0.3.7 mit CAM-, STEP-/DXF-Laufzeit. ZIP komplett entpacken und Start-Setup.cmd ausführen, anschließend über das Startmenü starten. Keine Vorversion erforderlich. Bestehende0.3.6-Installationen können die neue Version über Updates erkennen und installieren.
 
-Neu: Updates prüfen beim Start und über die Kachel **Updates**, Herunterladen/Prüfen/Installieren per Klick mit Speicherschutz und Neustart. Zwei neue Kacheln **Fehler melden** und **Idee / Verbesserung** öffnen vorbereitete GitHub-Formulare. GitHub-Konto zum Absenden erforderlich; keine automatischen Projektuploads.
+Neu gegenüber0.3.6: Maschinenbibliothek mit Bildern und optionalen Drehzahl-/Vorschubgrenzen; Werkzeugeditor mit Live-Vorschau, Reitern und Schaft-/Halterprofilen; Maßprüfung vor NC; Taschen-Rampen-/Helix-Eintauchen und konservative Kurzschneidenprüfung wiederholter Tiefenlagen.
 
-Enthält den aktuellen Entwicklungsstand einschließlich bestätigtem Laser-DXF, grafischer Werkzeugwahl mit Bibliotheken/Kategorien/Suche/Vorschau und Werkzeugkachel am Ende. Werkzeugwahl bis echter Planbahn, Simulation und Mach4-Code ist automatisiert geprüft. Neue Update-/Meldefunktionen sind entwicklergeprüft, ein Benutzertest dieser Version steht noch aus.
+Fräser-/Bohrervorschau vom Benutzer positiv getestet. Eintauchen/Schaftprüfung mit positivem Ersttest, vollständige Abnahme aller Fälle offen. Drehwerkzeugdarstellung weiterhin unbefriedigend und vorerst zurückgestellt. Keine allgemeine Kollisionsprüfung, keine fertige5-Achs-/Laser-NC-Ausgabe.26 experimentelle Strategien bleiben von NC ausgeschlossen. Alte gespeicherte Bahnen neu berechnen; Projekte mit Maschinengrenzen brauchen Formatv8-Unterstützung. Linux ist ein weiteres Ziel, noch keine Linux-Version.
 
-**Entwicklungsvorschau, keine Maschinenfreigabe.** Die 26 experimentellen Strategien bleiben ohne NC-Ausgabe. Keine allgemeine Halter-/Spannmittelkollisionsprüfung, fertige 5-Achs- oder Laser-NC-Ausgabe. Bestehende SpacePilot-/STEP-Auswahlgrenzen gelten. Anwendung und Setup sind unsigniert. Bibliotheken und Einstellungen bleiben im bisherigen DesktopProfile; eigene Projekte separat sichern.
+Unsignierte Entwicklungsvorschau, keine Maschinenfreigabe. Avast-CyberCapture-Analyse eines0.3.6-Installers bei einem Tester noch ohne Ergebnis; kein bestätigter Schadsoftwarefund bekannt. Schutz nicht abschalten. Eigene Projekte separat sichern; Installations-/Updatetests prüfen keine echte Maschinenfahrt.
 
 ## English
 
-Complete tester package: extract **CNC-PathForge-Studio-0.3.6-Windows-x64-Full.zip** and run **Start-Setup.cmd**. No earlier version needed; CAM, STEP and DXF included. Older installations need this package once.
+Complete Windows preview0.3.7 with CAM and STEP/DXF runtimes. Extract the full ZIP and run Start-Setup.cmd, then launch from the Start menu. No earlier version needed. Existing0.3.6 installations can detect and install this version through Updates.
 
-New: automatic startup update checking and an **Updates** tile, with download/verification/installation per click, save protection and restart. **Report a bug** and **Idea / improvement** open prepared GitHub forms. A GitHub account is needed to submit; project data is never uploaded automatically.
+Changes since0.3.6: illustrated machine library with optional RPM/feed limits; live tabbed tool editor with shank/holder profiles; dimensional NC preflight; pocket ramp/helix entry and conservative repeated-layer short-flute checks.
 
-Includes current development with confirmed planar laser DXF, graphical tool selection with libraries/categories/search/preview and the final tool-library tile. Selection through actual facing calculation, simulation and Mach4 NC is automatically checked. New update/feedback features are developer-checked; user testing of this version remains pending.
+Milling/drilling preview received positive user feedback. Entry/reach checks received a positive first test; full acceptance remains pending. Turning-tool depiction remains unsatisfactory and deferred. No general collision checking or complete5-axis/laser NC.26 experimental strategies remain excluded from NC. Recalculate old saved toolpaths; machine-limit projects require v8 support. Linux is a future platform target, not available yet.
 
-**Development preview, not machine-approved.** The 26 experimental methods remain excluded from NC. No general holder/fixture collision checking or complete five-axis/laser NC. Existing SpacePilot/STEP-selection limitations remain. App and setup are unsigned. Libraries/preferences remain in the existing DesktopProfile; back up personal projects separately.
+Unsigned development preview, not machine-approved. A tester's Avast CyberCapture analysis of a0.3.6 installer remains pending, without a confirmed malware finding known. Keep protection enabled. Back up personal projects separately; installation/update checks do not verify real machining.
