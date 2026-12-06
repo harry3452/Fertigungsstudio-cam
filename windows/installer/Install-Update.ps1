@@ -13,7 +13,7 @@ try {
  $hostProcess=Get-Process -Id $HostPid -ErrorAction SilentlyContinue
  if($hostProcess){if([IO.Path]::GetFullPath($hostProcess.Path) -ne $exe){throw 'Unexpected application process'};if(!$hostProcess.WaitForExit(60000)){throw 'Application did not close; update cancelled'}}
  # Existing installer keeps browser profile and personal files; silent update never forces a process closed.
- $extra=if($IsolatedTest){@('/ISOLATEDTEST=1')}else{@()}
+ $extra=@();if($IsolatedTest){$extra=@('/ISOLATEDTEST=1')}
  $installed=Start-Process -FilePath $package -ArgumentList ($extra+@('/SILENT','/SUPPRESSMSGBOXES','/NORESTART','/NOCLOSEAPPLICATIONS',('/DIR="'+$root+'"'),('/LOG="'+$log+'"'))) -WindowStyle Hidden -Wait -PassThru
  if($installed.ExitCode -notin @(0,3010)){throw ('Installer failed: '+$installed.ExitCode)}
  $info=Get-Content -LiteralPath (Join-Path $root 'BUILD-INFO.json') -Raw | ConvertFrom-Json
