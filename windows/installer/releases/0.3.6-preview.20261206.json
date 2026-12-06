@@ -1,0 +1,72 @@
+{
+  "version": "0.3.6-preview.20261206",
+  "date": "2026-12-06",
+  "installerSourceCommit": "e81b0e48ee9f8223557d2dfc76d2f495cec894d0",
+  "verificationSourceCommit": "18ea252ac2780b0bd03cdcbab079117aabd6e9cc",
+  "uiSha256": "3d643b5887e56de7f03d868f2678c0eb5b08bed0e80df7aeee9aad0bbf5b7da7",
+  "releaseUrl": "https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.6-preview.20261206",
+  "scope": "Complete tester distribution with verified preview updates, bug/idea forms, graphical tool selection and planar laser DXF.",
+  "files": [
+    {
+      "name": "CNC-PathForge-Studio-0.3.6-build-metadata.zip",
+      "bytes": 767892,
+      "sha256": "2abdf710cffbc06dd5f3b5c65f81c3de8b7e00d086fc813d25fb3c06c0dd8785"
+    },
+    {
+      "name": "CNC-PathForge-Studio-0.3.6-preview-Windows-x64-Setup.exe",
+      "bytes": 724929217,
+      "sha256": "3b61185de4fe600df29deca6a6873769de57354573bba3b672f24e12e2c64d06"
+    },
+    {
+      "name": "CNC-PathForge-Studio-0.3.6-Windows-x64-Full.zip",
+      "bytes": 725043492,
+      "sha256": "41937877ef330f880c8df688d01ea5347e3ce0445c36e53ca18d20fd382ae3ae"
+    },
+    {
+      "name": "OCCT-7.9.3-source.tar.gz",
+      "bytes": 48586815,
+      "sha256": "5ecf094ec6b12d5413dfb851d8c3590c354058aee556e32e408bdfbf8c357d57"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 440,
+      "sha256": "f114ae45b1e0311ce5ea53d2a1c9da56107f28c6ee8936f3513797b67d730a1c"
+    }
+  ],
+  "verification": {
+    "javascriptSuites": 29,
+    "csharpUpdatePolicyChecks": 10,
+    "inlineScripts": 77,
+    "canonicalModules": 49,
+    "nativeDesktop": true,
+    "english": true,
+    "actualReleaseChannel": true,
+    "actualGitHubDownloadAndDigest": true,
+    "legacy035Upgrade": true,
+    "finalIsolatedInstall": true,
+    "allInstalledPayloadHashes": true,
+    "installedPayloadFiles": 14920,
+    "wrongDigestRejected": true,
+    "userAddedProjectRetained": true,
+    "separateProfileMarkerRetained": true,
+    "isolatedRestartSuppressed": true,
+    "saveDiscardCloseGuard": true,
+    "servicesStop": true,
+    "camFacing": true,
+    "stepImport": true,
+    "dxfImport": true,
+    "foreignOriginRejected": true,
+    "fullZipSetupHashVerified": true,
+    "userInstallationUnchanged": true,
+    "cleanWindowsVm": false
+  },
+  "userTestsPending": [
+    "new update installation workflow on a normal installation",
+    "26 experimental strategy results",
+    "general machine-specific verification"
+  ],
+  "signature": "Unsigned application/setup; original Microsoft prerequisite signature verified",
+  "publication": {
+    "status": "verified-ready"
+  }
+}
