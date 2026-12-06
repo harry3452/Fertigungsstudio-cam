@@ -225,6 +225,7 @@ class Window(QMainWindow):
             if not data or data.get('language') != 'en' or not all(data.get(k) for k in ('toolpaths', 'simulation', 'drawing')):
                 self.fail('UI smoke failed: ' + str(data))
                 return
+            self.view.grab().save(str(Path(self.smoke).with_suffix('.png')))
             Path(self.smoke).write_text(json.dumps(dict(ok=True, ui=data, backendPid=self.backend.pid)), encoding='utf-8')
             print('PATHFORGE_SMOKE ' + self.bridge.origin, flush=True)
             QTimer.singleShot(int(os.environ.get('CPF_SMOKE_MS', '30000')), self.close)

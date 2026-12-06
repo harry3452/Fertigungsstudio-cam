@@ -21,6 +21,10 @@ def main():
     args = parser.parse_args()
     if platform.system() != 'Linux' or platform.machine() != 'x86_64':
         raise SystemExit('Build natively on Linux x86_64')
+    import re
+    shared_version = re.search(r"const VERSION='([^']+)'", (ROOT / 'windows/modules/distribution.js').read_text('utf-8')).group(1)
+    if shared_version != VERSION:
+        raise ValueError('Linux/Windows version mismatch; update both release versions')
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
     work, dist = out / 'work', out / 'dist'
@@ -56,6 +60,8 @@ def main():
     (package / 'Installieren-Install.sh').chmod(0o755)
     for file in ('LICENSE', 'NOTICE'):
         shutil.copy2(ROOT / file, package / file)
+    shutil.copy2(ROOT / 'linux/README.md', package / 'LIESMICH.md')
+    shutil.copy2(ROOT / 'linux/README.en.md', package / 'README-FIRST.en.md')
     licenses = package / 'THIRD_PARTY'
     licenses.mkdir()
     lock = []

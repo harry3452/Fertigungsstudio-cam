@@ -82,6 +82,10 @@ def main():
             result = {'ok': True, 'sameUiBytesAsWindows': True, 'nativeLinuxQt': True, 'camFacing': True, 'stepTopology': True, 'dxfSolidWithHole': True, 'laserDxf': True, 'foreignOriginRejected': True, 'closeGuardCleanProject': True, 'servicesStop': True, 'payloadImmutableAfterImports': True, 'humanLinuxAcceptance': False}
             (state / 'verification.json').write_text(json.dumps(result, indent=2))
             print('PASS frozen Linux desktop, exact Windows UI, CAM, STEP topology, DXF solid/laser, close guard, immutable payload and service shutdown')
+        except BaseException:
+            log.flush()
+            print((state / 'desktop.log').read_text(errors='replace')[-16000:])
+            raise
         finally:
             if child.poll() is None:
                 child.terminate()
