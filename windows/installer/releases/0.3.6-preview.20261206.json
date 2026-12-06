@@ -67,6 +67,14 @@
   ],
   "signature": "Unsigned application/setup; original Microsoft prerequisite signature verified",
   "publication": {
-    "status": "verified-ready"
+    "status": "published",
+    "releaseId": 471036085,
+    "publishedAt": "2026-12-06T09:19:06Z",
+    "releaseTagCommit": "18ea252ac2780b0bd03cdcbab079117aabd6e9cc",
+    "userRequestDate": "2026-12-06",
+    "mainPromoted": true,
+    "remoteAssetDigestsVerified": true,
+    "publicDownloadHeadStatus": 200,
+    "publicFullZipBytes": 725043492
   }
 }

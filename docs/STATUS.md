@@ -2,7 +2,7 @@
 
 [English](STATUS.en.md)
 
-**06.12.2026 · Windows-Vorschau 0.3.6 zur Weitergabe an Tester vorbereitet.** Vollständiger Installer mit aktueller Werkzeugwahl und Laser-DXF; Update-/Meldekacheln neu. Veröffentlichung und Installationstests werden im [Releasebericht](windows-distribution-2026-12-06.md) festgehalten.
+**06.12.2026 · Windows-Vorschau 0.3.6 öffentlich für Tester verfügbar.** Vollständiger Installer mit aktueller Werkzeugwahl und Laser-DXF; Update-/Meldekacheln neu. Veröffentlichung und Installationstests werden im [Releasebericht](windows-distribution-2026-12-06.md) festgehalten.
 
 - Bestätigte Werkzeugauswahl mit Bibliotheken/Kategorien/Vorschau. Echte Planberechnung, Simulation und Mach4-Datenübernahme automatisiert geprüft.
 - Updateprüfung am Start und manuell; geprüfter Download, Speicherschutz, Installation und Neustart. Zwei GitHub-Meldeformulare; kein automatischer Projektversand.

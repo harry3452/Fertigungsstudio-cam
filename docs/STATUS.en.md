@@ -2,7 +2,7 @@
 
 [Deutsch](STATUS.md)
 
-**6 December 2026 · Windows preview 0.3.6 prepared for testers.** Complete installer with current graphical tool selection and laser DXF; new update/feedback tiles. Publication and installation checks are recorded in the [release report](windows-distribution-2026-12-06.en.md).
+**6 December 2026 · Windows preview 0.3.6 publicly available for testers.** Complete installer with current graphical tool selection and laser DXF; new update/feedback tiles. Publication and installation checks are recorded in the [release report](windows-distribution-2026-12-06.en.md).
 
 - User-confirmed library/category/preview tool selection. Actual facing calculation, simulation and Mach4 data propagation automatically checked.
 - Startup/manual update check; verified download, save protection, installation and restart. Two GitHub feedback forms; no automatic project submission.
