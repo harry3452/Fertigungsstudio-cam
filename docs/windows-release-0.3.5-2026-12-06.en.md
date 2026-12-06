@@ -10,4 +10,4 @@ The full ZIP contains Setup and Start-Setup.cmd; no previous version or individu
 
 The desktop host is rebuilt. CAM/STEP retain validated pinned binaries; their complete source rebuild remains open. DXF helpers match current project sources. Existing user installation is not modified during verification. Published as a preview.
 
-Status: all four assets uploaded to GitHub draft 470928143. Public publication and main promotion await explicit user approval; automatic approval review rejected those two actions.
+All four release assets uploaded and checked against file hashes. The user explicitly approved public publication and main promotion on 6 December 2026.

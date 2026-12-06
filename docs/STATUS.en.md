@@ -2,7 +2,7 @@
 
 [Deutsch](STATUS.md) · [English](STATUS.en.md)
 
-**6 December 2026 · Complete Windows preview 0.3.5 built and verified; publication pending.** Development branch contains the current snapshot. All four release assets are uploaded as a draft. main and public installer remain 0.3.4 until explicit approval. New strategies remain experimental and excluded from NC output.
+**6 December 2026 · Complete Windows preview 0.3.5.** The user explicitly approved main promotion and public publication. New strategies remain experimental and excluded from NC output.
 
 ## Included and confirmed
 

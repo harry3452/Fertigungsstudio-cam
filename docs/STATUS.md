@@ -2,7 +2,7 @@
 
 [Deutsch](STATUS.md) · [English](STATUS.en.md)
 
-**06.12.2026 · Vollständige Windows-Vorschau 0.3.5 gebaut und geprüft; Veröffentlichung ausstehend.** Entwicklungszweig enthält den aktuellen Stand. Alle vier Release-Dateien sind als Entwurf hochgeladen. main und öffentlicher Installer bleiben 0.3.4 bis zur ausdrücklichen Freigabe. Neue Strategien sind weiterhin experimentell und ohne NC-Ausgabe.
+**06.12.2026 · Vollständige Windows-Vorschau 0.3.5.** Der Benutzer hat Main-Übernahme und öffentliche Veröffentlichung ausdrücklich genehmigt. Neue Strategien bleiben experimentell und ohne NC-Ausgabe.
 
 ## Enthalten und bestätigt
 

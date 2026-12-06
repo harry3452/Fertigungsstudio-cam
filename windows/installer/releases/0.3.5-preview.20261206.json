@@ -65,10 +65,9 @@
   "buildNotes": "Pinned legacy CAM/STEP runtime integrity verified. Optional bounded-parallel Node manifest generation added; independently replayed hashes. Installer build source and later verification-only revisions are recorded separately.",
   "remaining": "New methods are previews only; no general holder/fixture collision checking, machine approval, 3+2/5-axis output or completed laser CAM. Legacy CAM/STEP clean-source rebuild and SpacePilot/STEP selection remain open.",
   "publication": {
-    "status": "draft-awaiting-explicit-user-approval",
+    "status": "explicitly-approved-for-publication",
     "draftId": 470928143,
-    "mainPromoted": false,
-    "published": false,
-    "approvalReview": "Public release/main promotion rejected pending explicit user confirmation."
+    "userApprovalDate": "2026-12-06",
+    "userApprovalScope": "Update main and publish the verified 0.3.5 preview release."
   }
 }

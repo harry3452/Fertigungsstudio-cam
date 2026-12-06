@@ -10,4 +10,4 @@ Das vollständige ZIP enthält Setup und Start-Setup.cmd; keine Vorversion oder 
 
 Der Desktopstarter wird neu gebaut. CAM/STEP-Laufzeiten bleiben die geprüften gepinnten Binärstände; kompletter Quell-Neuaufbau weiterhin offen. DXF-Helfer entsprechen dem aktuellen Projektquellcode. Bestehende Benutzerinstallation wird für die Prüfung nicht verändert. Release als Vorschau.
 
-Status: Alle vier Dateien im GitHub-Entwurf 470928143 hochgeladen. Öffentliche Veröffentlichung und Main-Übernahme warten auf ausdrückliche Benutzerfreigabe; automatische Freigabeprüfung hat diese beiden Aktionen abgelehnt.
+Alle vier Release-Dateien fertig hochgeladen und gegen Prüfsummen abgeglichen. Der Benutzer hat öffentliche Veröffentlichung und Main-Übernahme am 06.12.2026 ausdrücklich genehmigt.
