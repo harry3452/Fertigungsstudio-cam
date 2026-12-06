@@ -2,7 +2,7 @@
 
 [Deutsch](STATUS.md) · [English](STATUS.en.md)
 
-**6 December 2026 · Complete Windows preview 0.3.5.** The user explicitly approved main promotion and public publication. New strategies remain experimental and excluded from NC output.
+**6 December 2026 · Complete Windows preview 0.3.5.** Published publicly and promoted to main with user approval. Download checked: HTTP200, 724605766Bytes; sizes/hashes of all four release assets verified. New strategies remain experimental and excluded from NC output.
 
 ## Included and confirmed
 
