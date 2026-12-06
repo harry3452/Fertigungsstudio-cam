@@ -61,12 +61,22 @@ class Native(QObject):
             return
         try:
             m = json.loads(text)
+            if self.window.smoke:
+                print('SMOKE_NATIVE ' + str(m.get('type')), flush=True)
+            if self.window.smoke and m.get('type') == 'cpf-smoke-discarded':
+                self.window.smoke_discarded = True
+                return
             if m.get('type') in ('cpf-close-result', 'cpf-update-close-result'):
                 if self.window.close_pending and m.get('token') == self.window.close_token:
                     self.window.close_pending = False
                     if m.get('allow') is True:
                         if self.window.update_requested:
                             self.window.launch_update()
+                        if self.window.smoke:
+                            report = Path(self.window.smoke)
+                            data = json.loads(report.read_text('utf-8'))
+                            data['closeGuardDiscard'] = self.window.smoke_discarded
+                            report.write_text(json.dumps(data), encoding='utf-8')
                         self.window.close_approved = True
                         self.window.close()
                     else:
@@ -153,6 +163,7 @@ class Window(QMainWindow):
         super().__init__()
         self.smoke, self.close_approved, self.close_pending = smoke, False, False
         self.update_requested, self.close_token = False, None
+        self.smoke_discarded = False
         backend = resources() / 'cam/preview_server'
         self.backend = subprocess.Popen([str(backend), '--ephemeral'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         selector = selectors.DefaultSelector()
@@ -233,8 +244,14 @@ class Window(QMainWindow):
             self.view.grab().save(str(Path(self.smoke).with_suffix('.png')))
             Path(self.smoke).write_text(json.dumps(dict(ok=True, ui=data, backendPid=self.backend.pid)), encoding='utf-8')
             print('PATHFORGE_SMOKE ' + self.bridge.origin, flush=True)
-            QTimer.singleShot(int(os.environ.get('CPF_SMOKE_MS', '30000')), self.close)
+            QTimer.singleShot(int(os.environ.get('CPF_SMOKE_MS', '30000')), self.smoke_close)
         self.page.runJavaScript(source, result)
+
+    def smoke_close(self):
+        # Only synthetic isolated test sessions may automatically discard.
+        assert self.smoke and os.environ.get('CPF_TEST_PROFILE')
+        self.page.runJavaScript("FertigungsstudioStudio.project().name='Synthetic Linux smoke';const id=setInterval(()=>{const b=document.querySelector('#cpf-project-question [data-choice=discard]');if(b){clearInterval(id);chrome.webview.postMessage({type:'cpf-smoke-discarded'});b.click();}},100);")
+        QTimer.singleShot(100, self.close)
 
     def fail(self, message):
         if self.smoke:

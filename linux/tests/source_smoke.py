@@ -21,11 +21,15 @@ def main():
     shutil.copy2(root / 'target/release/examples/preview_server', resources / 'cam/preview_server')
     report = folder / 'desktop.json'
     env = dict(os.environ, CPF_RESOURCES=str(resources), CPF_TEST_PROFILE=str(folder / 'profile'), CPF_SMOKE_MS='1500')
-    process = subprocess.run([sys.executable, '-B', str(root / 'linux/app.py'), '--smoke', str(report)], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=60)
+    try:
+        process = subprocess.run([sys.executable, '-B', str(root / 'linux/app.py'), '--smoke', str(report)], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=60)
+    except subprocess.TimeoutExpired as error:
+        print((error.stdout or b'').decode('utf-8', errors='replace') if isinstance(error.stdout, bytes) else error.stdout)
+        raise
     print(process.stdout)
     assert process.returncode == 0, 'Source native desktop exit ' + str(process.returncode)
     data = json.loads(report.read_text())
-    assert data['ok'] and data['ui']['language'] == 'en' and data['ui']['platform'] == 'linux', data
+    assert data['ok'] and data['ui']['language'] == 'en' and data['ui']['platform'] == 'linux' and data.get('closeGuardDiscard'), data
     print('PASS native source Qt UI and close guard before freezing')
 
 if __name__ == '__main__':

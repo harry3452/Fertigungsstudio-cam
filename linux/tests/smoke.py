@@ -69,6 +69,7 @@ def main():
             assert laser['drawing']
             request('/api/facing', b'1', foreign=True)
             assert child.wait(timeout=70) == 0, 'Native close guard / shutdown failed'
+            assert json.loads(report.read_text()).get('closeGuardDiscard'), 'Discard close guard not exercised'
             try:
                 connection = http.client.HTTPConnection('127.0.0.1', port, timeout=1)
                 connection.request('GET', '/')
@@ -79,7 +80,7 @@ def main():
             verify_payload(installed)
             for folder in ('shared_step', 'shared_drawing'):
                 assert not list((installed / '_internal' / folder).rglob('__pycache__'))
-            result = {'ok': True, 'sameUiBytesAsWindows': True, 'nativeLinuxQt': True, 'camFacing': True, 'stepTopology': True, 'dxfSolidWithHole': True, 'laserDxf': True, 'foreignOriginRejected': True, 'closeGuardCleanProject': True, 'servicesStop': True, 'payloadImmutableAfterImports': True, 'humanLinuxAcceptance': False}
+            result = {'ok': True, 'sameUiBytesAsWindows': True, 'nativeLinuxQt': True, 'camFacing': True, 'stepTopology': True, 'dxfSolidWithHole': True, 'laserDxf': True, 'foreignOriginRejected': True, 'closeGuardSyntheticDiscard': True, 'servicesStop': True, 'payloadImmutableAfterImports': True, 'humanLinuxAcceptance': False}
             (state / 'verification.json').write_text(json.dumps(result, indent=2))
             print('PASS frozen Linux desktop, exact Windows UI, CAM, STEP topology, DXF solid/laser, close guard, immutable payload and service shutdown')
         except BaseException:
