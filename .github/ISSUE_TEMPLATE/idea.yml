@@ -1,0 +1,20 @@
+﻿name: Idee oder Verbesserung / Idea or improvement
+description: Vorschlag für die Weiterentwicklung / Suggest an improvement
+title: "[Idea] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Programmversion / Application version
+  - type: textarea
+    id: need
+    attributes:
+      label: Was möchtest du erreichen? / What would you like to achieve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Vorschlag und Beispiel / Suggestion and example
+    validations:
+      required: true

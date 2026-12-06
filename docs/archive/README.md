@@ -135,3 +135,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [2026-12-06: Laser-DXF-Import](../windows-laser-dxf-2026-12-06.md)
 
 [06.12.2026: Grafische Werkzeugauswahl](../windows-tool-library-picker-2026-12-06.md).
+
+[06.12.2026: Testerversion, Updates und Meldekacheln](../windows-distribution-2026-12-06.md).

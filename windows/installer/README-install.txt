@@ -19,3 +19,5 @@ Kein freigegebener NC-Export oder Maschinensicherheitsnachweis.
 Quellcode, offene Aufgaben und englische Dokumentation:
 https://github.com/harry3452/Fertigungsstudio-cam
 Build-Herkunft: BUILD-INFO.json; Lizenztexte: LICENSE, NOTICE und THIRD_PARTY.
+
+Updates: Kachel Updates verwenden. Fehler melden oder Idee / Verbesserung oeffnet ein GitHub-Formular; Anmeldung zum Absenden erforderlich. Aeltere Versionen brauchen einmal diesen Vollinstaller.

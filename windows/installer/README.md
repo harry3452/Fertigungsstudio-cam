@@ -27,3 +27,7 @@ Für den vollständigen Funktionsstand 0.3.4 zusätzlich -DrawingRuntimeDir mit 
 Der isolierte Testmodus verwendet auch eine leere Setup-Instanzsperre. Dadurch kann die echte Benutzeranwendung geöffnet bleiben; normale Installationen behalten ihre bisherige Instanzsperre.
 
 Optional beschleunigt vorhandenes Node.js die Manifestbildung mit vier parallelen Dateistreams. Ohne Node bleibt die PowerShell-Prüfung erhalten; Inhalt und SHA256-Prüfung bleiben gleich.
+
+## Vorschau-Updates ab 0.3.6
+
+Updates.cs prüft öffentliche Vorschau-Releases samt festem Setupnamen, Größe und SHA-256-Digest. Der native Starter lädt und prüft das Paket; Install-Update.ps1 wartet auf den gespeicherten/beendeten Host und aktualisiert im bestehenden Verzeichnis. Dokumentation und Prüfgrenzen: [Testerversion](../../docs/windows-distribution-2026-12-06.md). Jede neue Releaseversion muss in Updates.Current, distribution.js, Build-Installer.ps1, PathForge.iss, Pack-Distribution.ps1 und publish-release.cjs konsistent erhöht werden; HTML-Modul und DE/EN erneut einbetten. Das Setup-EXE neben dem Voll-ZIP veröffentlichen. Keine Assets veröffentlichen, bevor die Uploads vollständig sind.

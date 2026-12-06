@@ -19,3 +19,5 @@ No approved NC export or machine-safety validation is claimed.
 Sources, tasks and documentation:
 https://github.com/harry3452/Fertigungsstudio-cam
 Build provenance: BUILD-INFO.json. Licenses: LICENSE, NOTICE, THIRD_PARTY.
+
+Updates: use the Updates tile. Report a bug or Idea / improvement opens a GitHub form; sign in to submit. Existing older versions need this full installer once.

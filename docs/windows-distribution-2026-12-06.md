@@ -1,0 +1,23 @@
+# Testerversion und Updates
+
+[English](windows-distribution-2026-12-06.en.md)
+
+Version 0.3.6-preview.20261206 enthält den aktuellen Entwicklungsstand einschließlich Laser-DXF und grafischer Werkzeugauswahl. Vollständiges Windows-x64-Paket; einmal entpacken und Start-Setup.cmd ausführen. Neue Tester brauchen keine Vorversion.
+
+## Updates
+
+Die neue installierte Version prüft beim Start und über die Kachel Updates die öffentlichen GitHub-Vorschauversionen dieses Projekts. Eine neuere Version wird an der Kachel und in der Statuszeile angezeigt. Herunterladen und installieren lädt das vollständige Setup, prüft Größe und GitHubs SHA-256-Digest, fragt bei ungespeicherter Arbeit über den vorhandenen Speicherschutz nach, schließt die Anwendung und startet sie nach erfolgreicher Installation neu. Kein GitHub-Konto für Downloads nötig. Bei Netzwerkfehlern kann erneut geprüft werden. Keine Hintergrundinstallation ohne Klick.
+
+Vorversionen ohne neuen Starter benötigen dieses vollständige Paket einmal manuell. Nach Schließen des Updatefensters erfolgt kein automatischer Installationsstart; ein fertig geladenes Paket kann erneut über Jetzt installieren gestartet werden. Abgebrochene/fehlerhafte Downloads werden nicht ausgeführt. Nur feste GitHub-Releaseadressen und bekannte HTTPS-Weiterleitungsziele sind erlaubt, kein Downgrade. Der Vorschaukanal verwendet versionierte Tags mit Datum; neue Veröffentlichungen müssen das passend benannte Setup-EXE direkt als Releaseasset enthalten. Das ältere ZIP allein reicht für automatische Installation nicht.
+
+DesktopProfile mit Bibliotheken und Einstellungen bleibt außerhalb der Programmdateien. Projektdateien werden nicht gelöscht. Das Update ist kein zusätzliches Backup eigener Dateien. Die Paketprüfung vertraut dem Projekt-GitHub-Konto und ersetzt keine Signatur; Anwendung und Setup sind weiterhin unsigniert. Installationsfehler zeigen einen Hinweis samt Logpfad.
+
+## Fehler und Ideen
+
+Zwei Kacheln öffnen vorbereitete öffentliche GitHub-Formulare. Programmversion ist vorausgefüllt; Schritte, Ergebnis, Bilder und Vorschläge trägt der Tester selbst ein. GitHub-Anmeldung zum Abschicken erforderlich. Kein automatischer Versand von Projekten, Bibliotheken oder persönlichen Daten.
+
+## Grenzen
+
+Entwicklungsvorschau zum Testen, keine Maschinenfreigabe. 26 experimentelle Strategien weiterhin ohne NC-Ausgabe. Bestehende Grenzen bei Kollision, 5 Achsen, Drehen/Laser und SpacePilot gelten unverändert. Automatische Prüfungen und tatsächlicher Benutzertest bleiben getrennt.
+
+Update-Assetformat: [GitHub REST-Dokumentation](https://docs.github.com/en/rest/releases/assets).

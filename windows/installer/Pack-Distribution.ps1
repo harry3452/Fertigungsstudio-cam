@@ -1,6 +1,6 @@
 param([Parameter(Mandatory=$true)][string]$BuildRoot,[Parameter(Mandatory=$true)][string]$AssetDir)
 $ErrorActionPreference='Stop'
-$version='0.3.5'
+$version='0.3.6'
 $setupName="CNC-PathForge-Studio-$version-preview-Windows-x64-Setup.exe"
 $setupFile=Join-Path $BuildRoot $setupName
 if(!(Test-Path -LiteralPath $setupFile -PathType Leaf)){throw 'Build installer first'}
@@ -32,7 +32,7 @@ NC/machine-control software; documented feature limitations still apply.
 
 Sources and tasks: https://github.com/harry3452/Fertigungsstudio-cam
 Release, checksums and corresponding OCCT sources:
-https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.5-preview.20261206
+https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.6-preview.20261206
 "@
 $german=@"
 CNC PathForge Studio $version - vollstaendiges Windows-10/11-x64-Paket
@@ -55,7 +55,7 @@ Unsignierte Entwicklungsvorschau, keine Maschinenfreigabe.
 
 Quellen: https://github.com/harry3452/Fertigungsstudio-cam
 Release/Pruefsummen/OCCT-Quellen:
-https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.5-preview.20261206
+https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.6-preview.20261206
 "@
 [IO.File]::WriteAllText((Join-Path $stage 'README-FIRST.en.txt'),$english,[Text.UTF8Encoding]::new($false))
 [IO.File]::WriteAllText((Join-Path $stage 'LIESMICH.txt'),$german,[Text.UTF8Encoding]::new($false))

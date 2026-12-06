@@ -13,8 +13,8 @@ using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 [assembly: System.Reflection.AssemblyTitle("CNC PathForge Studio")]
 [assembly: System.Reflection.AssemblyProduct("CNC PathForge Studio")]
-[assembly: System.Reflection.AssemblyVersion("0.3.3.0")]
-[assembly: System.Reflection.AssemblyFileVersion("2026.12.4.1")]
+[assembly: System.Reflection.AssemblyVersion("0.3.6.0")]
+[assembly: System.Reflection.AssemblyFileVersion("2026.12.6.1")]
 namespace PathForge {
 internal sealed class Desktop : Form {
     private readonly WebView2 web = new WebView2();
@@ -31,6 +31,7 @@ internal sealed class Desktop : Form {
     private bool closing, readyHandled, closeApproved, closePending;
     private string closeToken;
     private int port;
+    private bool updateBusy; private UpdateCandidate updateCandidate; private string updateFile;
     private readonly JavaScriptSerializer json = new JavaScriptSerializer { MaxJsonLength=160000000 };
     private static string Arg(string[] args, string name, string fallback) {
         for (int i=0;i<args.Length-1;i++) if(args[i]==name) return args[i+1];
@@ -91,7 +92,7 @@ internal sealed class Desktop : Form {
             var environment=await CoreWebView2Environment.CreateAsync(null,data,null);
             await web.EnsureCoreWebView2Async(environment);
             web.CoreWebView2.Settings.IsStatusBarEnabled=false;
-            await web.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync("globalThis.CPFDesktopProtocol=1;");
+            await web.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync("globalThis.CPFDesktopProtocol=1;globalThis.CPFDesktopUpdates=1;globalThis.CPFInstalledVersion="+json.Serialize(Updates.Current)+";");
             web.CoreWebView2.WindowCloseRequested+=delegate { Close(); };
             web.CoreWebView2.WebMessageReceived+=OnMessage;
             web.CoreWebView2.NewWindowRequested+=delegate(object sender, CoreWebView2NewWindowRequestedEventArgs e) {
@@ -109,6 +110,7 @@ internal sealed class Desktop : Form {
     }
     private async void OnClosing(object sender,FormClosingEventArgs e) {
         if(closeApproved || web.CoreWebView2==null)return;
+        if(updateClose!=null){e.Cancel=true;return;}
         e.Cancel=true;
         if(closePending)return;
         closePending=true;closeToken=Guid.NewGuid().ToString("N");
@@ -123,13 +125,46 @@ internal sealed class Desktop : Form {
         try {
             var m=json.Deserialize<System.Collections.Generic.Dictionary<string,object>>(e.WebMessageAsJson);
             string type=Convert.ToString(m["type"]);
+            if(type=="cpf-update-close-result"){if(updateClose!=null&&Convert.ToString(m["token"])==updateToken)updateClose.TrySetResult(m.ContainsKey("allow")&&m["allow"] is bool&&(bool)m["allow"]);return;}
             if(type=="cpf-close-result") {
                 if(!closePending||Convert.ToString(m["token"])!=closeToken)return;
                 closePending=false;if(m.ContainsKey("allow")&&m["allow"] is bool&&(bool)m["allow"]) {closeApproved=true;BeginInvoke(new Action(Close));}return;
             }
+            if(type=="cpf-update-check"||type=="cpf-update-download"||type=="cpf-update-install") { HandleUpdate(type);return; }
             if(type!="cpf-save-project")return;
             BeginInvoke(new Action(delegate { SaveProjectMessage(m); }));
         } catch(Exception ex) { Debug.WriteLine(ex); }
+    }
+    private TaskCompletionSource<bool> updateClose; private string updateToken;
+    private async Task<bool> ApproveUpdateClose(){
+        updateClose=new TaskCompletionSource<bool>();updateToken=Guid.NewGuid().ToString("N");
+        await web.ExecuteScriptAsync("FertigungsstudioLifecycle.requestClose().then(allow=>chrome.webview.postMessage({type:'cpf-update-close-result',token:"+json.Serialize(updateToken)+",allow:allow===true})).catch(()=>chrome.webview.postMessage({type:'cpf-update-close-result',token:"+json.Serialize(updateToken)+",allow:false}))");
+        try{return await updateClose.Task;}finally{updateClose=null;updateToken=null;}
+    }
+    private void UpdateState(string state,int percent=0,string error=null) {
+        if(web.CoreWebView2==null||closing)return;
+        web.CoreWebView2.PostWebMessageAsJson(json.Serialize(new {type="cpf-update-state",state=state,current=Updates.Current,version=updateCandidate==null?null:updateCandidate.Version,notes=updateCandidate==null?null:updateCandidate.Notes,percent=percent,error=error}));
+    }
+    private async void HandleUpdate(string action) {
+        if(updateBusy)return;updateBusy=true;
+        try {
+            if(action=="cpf-update-check") {
+                UpdateState("checking");updateCandidate=await Task.Run(()=>Updates.Select(Updates.ReadReleases(),Updates.Current));updateFile=null;UpdateState(updateCandidate==null?"current":"available");
+            } else if(action=="cpf-update-download") {
+                if(updateCandidate==null)throw new IOException("Check for updates first / Zuerst Updates pruefen.");
+                UpdateState("downloading");var candidate=updateCandidate;
+                string cache=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"CNC PathForge Studio","Updates");
+                updateFile=await Task.Run(()=>Updates.Download(candidate,cache,pct=>{if(!IsDisposed&&!closing)BeginInvoke(new Action(()=>UpdateState("downloading",pct)));}));UpdateState("ready");
+            } else if(action=="cpf-update-install") {
+                if(smoke!=null)throw new IOException("Installation disabled in smoke mode");
+                if(updateCandidate==null||updateFile==null||!File.Exists(updateFile)||Updates.Hash(updateFile)!=updateCandidate.Sha256)throw new IOException("Update not verified / Update nicht geprueft.");
+                // Repeat save/discard protection natively, even if a stale UI sends this message.
+                if(!await ApproveUpdateClose()){UpdateState("ready");return;}
+                string helper=Path.Combine(root,"Install-Update.ps1");if(!File.Exists(helper))throw new IOException("Update helper missing");
+                var info=new ProcessStartInfo(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System),"WindowsPowerShell","v1.0","powershell.exe"),"-NoProfile -ExecutionPolicy Bypass -File "+Q(helper)+" -Installer "+Q(updateFile)+" -Hash "+Q(updateCandidate.Sha256)+" -AppRoot "+Q(root.TrimEnd(Path.DirectorySeparatorChar))+" -HostPid "+Process.GetCurrentProcess().Id+" -ExpectedVersion "+Q(updateCandidate.Version));
+                info.UseShellExecute=false;info.CreateNoWindow=true;Process.Start(info);closeApproved=true;Close();
+            }
+        } catch(Exception ex){UpdateState("error",0,ex.Message);}finally{updateBusy=false;}
     }
     private void SaveProjectMessage(System.Collections.Generic.Dictionary<string,object> m) {
             object requestId=m["requestId"];bool ok=false;string error=null;
