@@ -17,3 +17,5 @@
 User-confirmed development update: Settings machine management, illustrated Setup selection and remembered last-machine default. Not yet in the public installer. [Details](windows-machine-library-2026-12-06.en.md).
 
 Local machine selector revised with ten detailed CAD-style rendered images; included in the cumulative machine-image test update. Revised pictures and functionality confirmed by the user on6December2026.
+
+Positively reviewed by the user on 2026-12-06: optional machine RPM and feed limits, NC block on excess and project format v8. [Details](windows-machine-limits-2026-12-06.en.md). Not included in public installer 0.3.6.

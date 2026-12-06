@@ -1,0 +1,5 @@
+Programm schliessen, ZIP ganz entpacken, Update-starten.cmd ausfuehren. Vollinstallation 0.3.6 empfohlen. Dateien werden geprueft und vorher gesichert.
+
+Einstellungen > Maschinen verwalten > Maschine bearbeiten: maximale Drehzahl, Schnitt- und Eintauchvorschub optional eintragen. Leer = keine Grenze. Fuer bestehende Projekte Maschine im Setup erneut auswaehlen und Setup speichern. NC-Ausgabe wird bei Ueberschreitungen gesperrt, Werte werden nicht automatisch reduziert. Schnitt- und Eintauchvorschub werden als eingestellte Werte geprueft.
+
+Projekte mit Grenzen verwenden Format v8 und benoetigen diesen oder neueren Programmstand. Ohne Grenzen bleibt v7, ohne Maschine v6. Keine Verfahrweg- oder Kollisionspruefung. Positive Benutzerrueckmeldung am 06.12.2026. Enthalten sind auch die bisherigen Maschinenbilder.

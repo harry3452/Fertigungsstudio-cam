@@ -1581,5 +1581,16 @@
   "machine.38": "Dreh-Fräszentrum",
   "machine.39": "Drehen und angetriebene Werkzeuge",
   "machine.40": "Laserschneider",
-  "machine.41": "2D · XY"
+  "machine.41": "2D · XY",
+  "machine.limit.0": "Maschinengrenzen",
+  "machine.limit.1": "Maximale Drehzahl",
+  "machine.limit.2": "Maximaler Schnittvorschub",
+  "machine.limit.3": "Maximaler Eintauchvorschub",
+  "machine.limit.4": "Nicht festgelegt",
+  "machine.limit.5": "Leer = nicht begrenzt",
+  "machine.limit.6": "Leere Felder lassen diese Prüfung offen. Eingetragene Grenzen werden vor der NC-Ausgabe geprüft.",
+  "machine.limit.7": "Bitte eine positive Zahl eingeben.",
+  "machine.limit.8": "Für dieses Projekt die bearbeitete Maschine im Setup erneut auswählen und speichern.",
+  "machine.limit.9": "Keine Maschinengrenzen hinterlegt.",
+  "machine.limit.10": "Bahn, Maschine oder Post-Einstellungen geändert. NC-Vorschau neu erzeugen."
 }
