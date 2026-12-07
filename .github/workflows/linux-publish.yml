@@ -22,7 +22,7 @@ jobs:
           node -e "const fs=require('fs'),cp=require('child_process');for(const f of fs.readdirSync('windows/tests').filter(f=>f.endsWith('.test.cjs'))){console.log(f);cp.execFileSync(process.execPath,['windows/tests/'+f],{stdio:'inherit'});}"
       - uses: actions/download-artifact@v4
         with:
-          name: CNC-PathForge-Studio-0.3.7-Linux-x86_64
+          name: CNC-PathForge-Studio-0.3.8-Linux-x86_64
           run-id: ${{ inputs.build_run }}
           github-token: ${{ github.token }}
           path: linux-artifact

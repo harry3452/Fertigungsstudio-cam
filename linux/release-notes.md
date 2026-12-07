@@ -1,50 +1,25 @@
-# CNC PathForge Studio 0.3.7 – Linux-Vorschau / Linux preview
+# CNC PathForge Studio 0.3.8 – Linux preview
 
 ## Deutsch
 
-Erstes vollständiges Linux-Testpaket auf dem Funktions- und Oberflächenstand der
-Windows-Vorschau 0.3.7. HTML, Design, Strategien und Projektformat werden aus
-denselben Quellen gebaut. CAM, Qt/Python und STEP-/DXF-Laufzeiten sind enthalten.
+Vollpaket entpacken und CNCPathForgeStudio starten. Optional Installieren-Install.sh für eine Installation ohne Administratorrechte.
 
-Ziel: Ubuntu 24.04 oder neuer, x86_64, glibc mindestens 2.39. Archiv vollständig
-entpacken und CNCPathForgeStudio starten. Optional ./Installieren-Install.sh für
-Installation ohne Administratorrechte und Startmenüeintrag. Kein Wine nötig.
-Systembibliotheken für Grafik/Audio und unterstützte Chromium-Sandboxumgebung
-werden benötigt; andere Distributionen/ARM sind noch nicht freigegeben.
+Zylinderrohteil im Setup mit Durchmesser/Länge entlang Z, passendem Umrahmen, runder Anzeige und gerastertem Materialabtrag. Sieben 3D-Verfahren mit echten Bereichen/Aussparungen und getrenntem XY-/Z-Aufmaß. Neu sind geprüfte Rampen-/Helix-Einstiege beim 3D-Schruppen und theoretischer Rautiefenabstand beim Kugel-/Torusschlichten. Eine bestehende Blockade der Werkzeugwahl beim Berechnen wurde behoben.
 
-Automatisch auf Linux geprüft: native Oberfläche, gleicher HTML-Prüfcode wie
-Windows, CAM, STEP mit Topologie, DXF-Volumen mit Loch und Laser-DXF,
-Herkunftsschutz, Speicherrückfrage mit Verwerfen eines synthetischen Testprojekts, Dienstende und
-unveränderte Paketdateien. Menschlicher Test auf einem echten Linux-Arbeitsplatz
-steht ausdrücklich aus (Grafiktreiber, Wayland/X11, Dateidialoge, 3D-Maus,
-Speichern/Verwerfen und spätere Updateinstallation). Entwicklungsvorschau,
-keine Maschinenfreigabe/allgemeine Kollisionsprüfung; 26 experimentelle
-Strategien bleiben ohne NC. Windows-Pakete werden nicht verändert.
+Zylinderprojekte verwenden v11, 3D-Einstieg/Qualität v10, andere neue 3D-Projekte v9; ältere Projekte bleiben lesbar. Beide Betriebssysteme benötigen diesen aktuellen Stand. Alte Bahnen neu berechnen.
 
-Gemeinsame Anleitung/Prüfplan: linux/README.md und linux/TESTING.md im Repository.
-Bitte Fehler/Ideen über die vorhandenen Programm-Buttons mit Linux-Version und
-nachvollziehbaren Schritten melden. Persönliche Projekte separat sichern.
+39 numerische Suiten und isolierte Browserprüfungen bestanden. Paket- und native Plattformprüfungen werden für diese Veröffentlichung separat dokumentiert. Benutzer meldet Änderungen als vorhanden; umfassender Praxistest steht aus. Zylinder-CAM verwendet vorerst die Rechteckhülle mit möglichen zusätzlichen Luftwegen. 26 experimentelle Strategien einschließlich 3D bleiben ohne NC. Keine allgemeine Halter-/Spannmittelprüfung oder Maschinenfreigabe. Linux-Ziel: Ubuntu24.04 x86_64/glibc2.39.
+
+Unsignierte Entwicklungsvorschau. Eigene Projekte separat sichern. Bibliotheken und private Modelle sind nicht enthalten.
 
 ## English
 
-First complete Linux test package matching the feature/UI baseline of Windows
-preview 0.3.7. HTML, design, strategies and project format build from the same
-sources. CAM, Qt/Python and STEP/DXF runtimes are bundled.
+Extract the complete package and run CNCPathForgeStudio. Optionally use Installieren-Install.sh for a per-user installation without administrator privileges.
 
-Target: Ubuntu 24.04 or newer, x86_64, glibc at least 2.39. Extract the entire
-archive and launch CNCPathForgeStudio. Optionally run ./Installieren-Install.sh
-for per-user installation and an application-menu entry. No Wine required.
-System graphics/audio libraries and a supported Chromium sandbox environment
-are required. Other distributions/ARM are not yet approved.
+Cylindrical setup stock with diameter/length along Z, fit, circular display and rasterized removal. Seven 3D methods now support actual regions/exclusions and separate XY/Z allowances. Checked ramp/helix entries for 3D roughing and theoretical cusp-height spacing for ball/torus finishing are included. A pre-existing tool-picker calculation freeze was fixed.
 
-Automated Linux checks: native UI, identical HTML digest to Windows, CAM,
-STEP topology, solid DXF with a hole and laser DXF, origin restrictions,
-save/discard close protection, service shutdown and immutable payload. Human acceptance
-on a real Linux workstation remains explicitly pending (graphics drivers,
-Wayland/X11, file dialogs, 3D mouse, save/discard and later update installation).
-Development preview, no machining approval/general collision certification;
-26 experimental strategies remain excluded from NC. Windows packages unchanged.
+Cylinder projects use v11, 3D entry/quality v10, other new 3D projects v9; older projects remain readable. Both platforms need this current version. Recalculate old paths.
 
-Guide/test plan: linux/README.en.md and linux/TESTING.en.md in the repository.
-Please use the in-app bug/idea buttons and include Linux version and reproducible
-steps. Back up personal projects separately.
+39 numerical suites and isolated browser checks passed. Package and native platform checks are recorded separately for this release. The user reports changes are present; comprehensive real-world acceptance remains pending. Cylinder CAM currently uses rectangular bounds with possible extra air cuts. All 26 experimental strategies, including 3D, remain excluded from NC. No general holder/fixture clearance proof or machine certification. Linux target: Ubuntu24.04 x86_64/glibc2.39.
+
+Unsigned development preview. Back up personal projects separately. No personal libraries or models included.

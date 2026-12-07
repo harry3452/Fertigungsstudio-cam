@@ -1,21 +1,25 @@
-# CNC PathForge Studio 0.3.7 – Windows preview
+# CNC PathForge Studio 0.3.8 – Windows preview
 
 ## Deutsch
 
-Vollständige Windows-Vorschau 0.3.7 mit CAM-, STEP-/DXF-Laufzeit. ZIP komplett entpacken und Start-Setup.cmd ausführen, anschließend über das Startmenü starten. Keine Vorversion erforderlich. Bestehende 0.3.6-Installationen können die neue Version über Updates erkennen und installieren.
+Vollständigen Windows-Installer ausführen oder ZIP entpacken und Start-Setup.cmd starten. Keine Vorversion erforderlich.
 
-Neu gegenüber 0.3.6: Maschinenbibliothek mit Bildern und optionalen Drehzahl-/Vorschubgrenzen; Werkzeugeditor mit Live-Vorschau, Reitern und Schaft-/Halterprofilen; Maßprüfung vor NC; Taschen-Rampen-/Helix-Eintauchen und konservative Kurzschneidenprüfung wiederholter Tiefenlagen.
+Zylinderrohteil im Setup mit Durchmesser/Länge entlang Z, passendem Umrahmen, runder Anzeige und gerastertem Materialabtrag. Sieben 3D-Verfahren mit echten Bereichen/Aussparungen und getrenntem XY-/Z-Aufmaß. Neu sind geprüfte Rampen-/Helix-Einstiege beim 3D-Schruppen und theoretischer Rautiefenabstand beim Kugel-/Torusschlichten. Eine bestehende Blockade der Werkzeugwahl beim Berechnen wurde behoben.
 
-Fräser-/Bohrervorschau vom Benutzer positiv getestet. Eintauchen/Schaftprüfung mit positivem Ersttest, vollständige Abnahme aller Fälle offen. Drehwerkzeugdarstellung weiterhin unbefriedigend und vorerst zurückgestellt. Keine allgemeine Kollisionsprüfung, keine fertige 5-Achs-/Laser-NC-Ausgabe. 26 experimentelle Strategien bleiben von NC ausgeschlossen. Alte gespeicherte Bahnen neu berechnen; Projekte mit Maschinengrenzen brauchen Format v8-Unterstützung. Linux ist ein weiteres Ziel, noch keine Linux-Version.
+Zylinderprojekte verwenden v11, 3D-Einstieg/Qualität v10, andere neue 3D-Projekte v9; ältere Projekte bleiben lesbar. Beide Betriebssysteme benötigen diesen aktuellen Stand. Alte Bahnen neu berechnen.
 
-Unsignierte Entwicklungsvorschau, keine Maschinenfreigabe. Avast-CyberCapture-Analyse eines 0.3.6-Installers bei einem Tester noch ohne Ergebnis; kein bestätigter Schadsoftwarefund bekannt. Schutz nicht abschalten. Eigene Projekte separat sichern; Installations-/Updatetests prüfen keine echte Maschinenfahrt.
+39 numerische Suiten und isolierte Browserprüfungen bestanden. Paket- und native Plattformprüfungen werden für diese Veröffentlichung separat dokumentiert. Benutzer meldet Änderungen als vorhanden; umfassender Praxistest steht aus. Zylinder-CAM verwendet vorerst die Rechteckhülle mit möglichen zusätzlichen Luftwegen. 26 experimentelle Strategien einschließlich 3D bleiben ohne NC. Keine allgemeine Halter-/Spannmittelprüfung oder Maschinenfreigabe. Linux-Ziel: Ubuntu24.04 x86_64/glibc2.39.
+
+Unsignierte Entwicklungsvorschau. Eigene Projekte separat sichern. Bibliotheken und private Modelle sind nicht enthalten.
 
 ## English
 
-Complete Windows preview 0.3.7 with CAM and STEP/DXF runtimes. Extract the full ZIP and run Start-Setup.cmd, then launch from the Start menu. No earlier version needed. Existing 0.3.6 installations can detect and install this version through Updates.
+Run the complete Windows installer, or extract the ZIP and run Start-Setup.cmd. No earlier version required.
 
-Changes since 0.3.6: illustrated machine library with optional RPM/feed limits; live tabbed tool editor with shank/holder profiles; dimensional NC preflight; pocket ramp/helix entry and conservative repeated-layer short-flute checks.
+Cylindrical setup stock with diameter/length along Z, fit, circular display and rasterized removal. Seven 3D methods now support actual regions/exclusions and separate XY/Z allowances. Checked ramp/helix entries for 3D roughing and theoretical cusp-height spacing for ball/torus finishing are included. A pre-existing tool-picker calculation freeze was fixed.
 
-Milling/drilling preview received positive user feedback. Entry/reach checks received a positive first test; full acceptance remains pending. Turning-tool depiction remains unsatisfactory and deferred. No general collision checking or complete 5-axis/laser NC. 26 experimental strategies remain excluded from NC. Recalculate old saved toolpaths; machine-limit projects require v8 support. Linux is a future platform target, not available yet.
+Cylinder projects use v11, 3D entry/quality v10, other new 3D projects v9; older projects remain readable. Both platforms need this current version. Recalculate old paths.
 
-Unsigned development preview, not machine-approved. A tester's Avast CyberCapture analysis of a 0.3.6 installer remains pending, without a confirmed malware finding known. Keep protection enabled. Back up personal projects separately; installation/update checks do not verify real machining.
+39 numerical suites and isolated browser checks passed. Package and native platform checks are recorded separately for this release. The user reports changes are present; comprehensive real-world acceptance remains pending. Cylinder CAM currently uses rectangular bounds with possible extra air cuts. All 26 experimental strategies, including 3D, remain excluded from NC. No general holder/fixture clearance proof or machine certification. Linux target: Ubuntu24.04 x86_64/glibc2.39.
+
+Unsigned development preview. Back up personal projects separately. No personal libraries or models included.

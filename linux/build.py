@@ -84,7 +84,7 @@ def main():
         shutil.copy2(ROOT / name, source / name)
     revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     info = {'version': VERSION, 'platform': 'linux-x86_64', 'sourceRevision': revision,
-            'windowsBaseline': 'v0.3.7-preview.20261206',
+            'windowsBaseline': 'v0.3.8-preview.20261207',
             'uiSha256': digest(ROOT / 'windows/CNC-PathForge-Studio.html'),
             'backendSha256': digest(cam / 'preview_server'),
             'dependencies': sorted(lock, key=lambda x: x['name'].lower()),
@@ -93,7 +93,7 @@ def main():
     (package / 'BUILD-INFO.json').write_text(json.dumps(info, indent=2) + '\n', encoding='utf-8')
     rows = [{'path': f.relative_to(package).as_posix(), 'bytes': f.stat().st_size, 'sha256': digest(f)} for f in sorted(package.rglob('*')) if f.is_file()]
     (package / 'PAYLOAD-MANIFEST.json').write_text(json.dumps(rows, indent=2) + '\n', encoding='utf-8')
-    archive = out / 'CNC-PathForge-Studio-0.3.7-Linux-x86_64.tar.gz'
+    archive = out / 'CNC-PathForge-Studio-0.3.8-Linux-x86_64.tar.gz'
     with tarfile.open(archive, 'w:gz', compresslevel=5, dereference=True) as tar:
         tar.add(package, arcname='CNC-PathForge-Studio')
     (out / 'SHA256SUMS-Linux.txt').write_text(digest(archive) + '  ' + archive.name + '\n', encoding='utf-8')

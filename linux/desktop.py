@@ -23,7 +23,7 @@ SHIM = r'''
  const listeners=new Set(),pending=[];let transport=null;
  globalThis.chrome=globalThis.chrome||{};
  chrome.webview={postMessage(m){if(transport)transport.postMessage(JSON.stringify(m));else pending.push(m);},addEventListener(k,f){if(k==='message')listeners.add(f);},removeEventListener(k,f){if(k==='message')listeners.delete(f);}};
- globalThis.CPFDesktopProtocol=1;globalThis.CPFDesktopUpdates=1;globalThis.CPFDesktopPlatform='linux';globalThis.CPFInstalledVersion='0.3.7-preview.20261206';
+ globalThis.CPFDesktopProtocol=1;globalThis.CPFDesktopUpdates=1;globalThis.CPFDesktopPlatform='linux';globalThis.CPFInstalledVersion='0.3.8-preview.20261207';
  new QWebChannel(qt.webChannelTransport,function(channel){transport=channel.objects.pathforge;transport.message.connect(function(text){const e={data:JSON.parse(text)};for(const listener of listeners)listener(e);});for(const m of pending)transport.postMessage(JSON.stringify(m));pending.length=0;});
 })();
 '''
