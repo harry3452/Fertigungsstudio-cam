@@ -23,3 +23,5 @@ Seven 3D methods with polygon regions/exclusions, XY/Z allowances and supported 
 ## Development: cylindrical stock
 
 Setup now offers a Z cylinder with diameter/length, fit and actual-vertex containment. Circular wireframe/top view and masked removal; CAM still uses enclosing rectangular bounds. v11 cylinder projects preserve calculated paths. 39 numerical suites and four browser workflows passed; human/new native Linux acceptance pending. Public full packages remain 0.3.7. [Scope and checks](cylinder-stock-2026-12-06.en.md).
+
+7 December: the user reports the changes are present and requests completion. The development branch is being synchronized to GitHub; comprehensive functional acceptance and a new native Linux test remain pending.

@@ -23,3 +23,5 @@ Sieben 3D-Verfahren mit Polygonbereichen/Aussparungen, XY-/Z-Aufmaß und passend
 ## Entwicklung: Zylinderrohteil
 
 Setup mit Z-Zylinder, Durchmesser/Länge, passendem Umrahmen und Prüfung tatsächlicher Modellpunkte. Runder Rahmen/Draufsicht und maskierter Materialabtrag; CAM nutzt weiterhin die Rechteckhülle. Zylinderprojekte v11 mit gespeicherten Bahnen. 39 numerische Suiten und vier Browserabläufe bestanden; Benutzer-/neuer nativer Linux-Test offen. Öffentliche Vollpakete bleiben 0.3.7. [Umfang und Nachweise](cylinder-stock-2026-12-06.md).
+
+Stand 07.12.: Benutzer meldet die Änderungen als vorhanden und bittet um Abschluss. Entwicklungszweig wird mit GitHub abgeglichen; umfassende Funktionsabnahme und neuer nativer Linux-Test bleiben offen.
