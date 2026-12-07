@@ -70,6 +70,6 @@ Direkte Schlichtverbindungen vom Benutzer bestätigt. NC-Endfahrt XY0 vorbereite
 
 Werkzeuglisten vom Benutzer als vorhanden gemeldet. Unterkategorien mit Stückzahlen, Typfilter und passenden neuen Werkzeugen vorbereitet; DE/EN, eigene Daten unverändert. Kategorien-Benutzertest offen. [Details](docs/windows-tool-categories-2026-12-05.md).
 
-**3D-Fräsentwicklung** — geprüfte Rampe/Helix für Ebenen-/Restschruppen und theoretischer Rautiefenabstand für vier Schlichtverfahren vorbereitet. 38 numerische Suiten und sechs Browserabläufe bestanden; Benutzer-/neuer nativer Linux-Test offen. 3D-NC und allgemeine Kollisionsprüfung bleiben offen. [Details](docs/milling-entry-quality-2026-12-06.md).
+**3D-Fräsentwicklung** — geprüfte Rampe/Helix für Ebenen-/Restschruppen und theoretischer Rautiefenabstand für vier Schlichtverfahren vorbereitet. 38 numerische Suiten und sechs Browserabläufe bestanden; Native Linux-0.3.8-Paketprüfung bestanden; praktische Abnahme offen. 3D-NC und allgemeine Kollisionsprüfung bleiben offen. [Details](docs/milling-entry-quality-2026-12-06.md).
 
-**Zylinderrohteil** — Z-Zylinder im Setup, Anzeige/Volumenmaske/v11-Speicherung implementiert und automatisch geprüft; Benutzer-/nativer Linux-Test offen. CAM verwendet die Rechteckhülle; freie Zylinderachsen und formoptimierte Bahnen bleiben offen. [Details](docs/cylinder-stock-2026-12-06.md).
+**Zylinderrohteil** — Z-Zylinder im Setup, Anzeige/Volumenmaske/v11-Speicherung implementiert und automatisch geprüft; Native Linux-0.3.8-Paketprüfung bestanden; praktische Abnahme offen. CAM verwendet die Rechteckhülle; freie Zylinderachsen und formoptimierte Bahnen bleiben offen. [Details](docs/cylinder-stock-2026-12-06.md).

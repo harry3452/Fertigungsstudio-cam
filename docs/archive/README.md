@@ -163,3 +163,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [3D-Fräsen: Einstieg und Rautiefenabstand](../milling-entry-quality-2026-12-06.md).
 
 - [Zylinderrohteil](../cylinder-stock-2026-12-06.md).
+
+- [Windows-/Linux-Release 0.3.8 und Prüfungen](../release-0.3.8-2026-12-07.md).

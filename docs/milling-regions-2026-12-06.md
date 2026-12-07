@@ -1,5 +1,7 @@
 # 3D-Frässtrategien: Bereiche, Aufmaß und Bahnführung
 
+Historischer Entwicklungsstand; inzwischen in [Windows/Linux 0.3.8 veröffentlicht](release-0.3.8-2026-12-07.md). Aktuelle native Prüfungen und offene Praxistests stehen im Releasebericht.
+
 [English](milling-regions-2026-12-06.en.md)
 
 Der spätere Ausbau ergänzt [geprüfte Einstiege, Rautiefenabstand und v10](milling-entry-quality-2026-12-06.md); das Testupdate ist kumulativ.

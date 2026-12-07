@@ -1,5 +1,7 @@
 # 3D milling: entry and stepover
 
+Historical development snapshot; now included in [published Windows/Linux 0.3.8](release-0.3.8-2026-12-07.en.md). See the current release report for native checks and remaining human tests.
+
 [Deutsch](milling-entry-quality-2026-12-06.md)
 
 Development snapshot dated 6 December 2026, awaiting user acceptance. Extends [regions and allowances](milling-regions-2026-12-06.en.md). Public Windows/Linux full packages remain 0.3.7.

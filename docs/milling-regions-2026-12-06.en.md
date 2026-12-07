@@ -1,5 +1,7 @@
 # 3D milling: regions, allowances and pass direction
 
+Historical development snapshot; now included in [published Windows/Linux 0.3.8](release-0.3.8-2026-12-07.en.md). See the current release report for native checks and remaining human tests.
+
 [Deutsch](milling-regions-2026-12-06.md)
 
 Later development adds [checked entries, quality spacing and v10](milling-entry-quality-2026-12-06.en.md); use the cumulative test update.

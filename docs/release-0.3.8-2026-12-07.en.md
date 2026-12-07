@@ -10,4 +10,6 @@ Cylinder projects use v11, 3D entry/quality v10, other new 3D projects v9; older
 
 Unsigned development preview. Back up personal projects separately. No personal libraries or models included.
 
-Release preparation: full package/native checks and publication are pending.
+Package checks complete: staged and freshly installed Windows hosts, real CAM/STEP/DXF and close protection passed. A complete isolated 0.3.7 installation upgraded through the actual updater to 0.3.8; invalid checksum rejected and added user file and separate profile marker preserved. All 10,741 installed files match the payload manifest after imports. Ten C# update-policy checks passed. Linux native build 47858949635 and publication 47860348407 passed, including all 39 shared JS suites. Windows and Linux publication completed. Human acceptance remains pending.
+
+Published and publicly verified: [Windows 0.3.8](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.8-preview.20261207) · [Linux 0.3.8](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.8-linux-preview.20261207). Original 0.3.7 update-channel selection, exact asset hashes/sizes, checksum downloads and package HEAD 200 verified. Windows source 1cb093479a66e098d299abdae8af51d87928f88f; Linux source e01cf475586ed7e2756d288696b0f66a878056fb; shared UI SHA256 ea9095b5c2e607e0bfc7ec9ed9bee33a388acb4f6810029439776e91529189ae. Uninstall retention and unchanged user-installation hashes verified. Human testing remains separate.

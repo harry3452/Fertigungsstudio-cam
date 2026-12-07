@@ -163,3 +163,5 @@ Tool illustrations revised after user feedback: technical principle views, dimen
 - [3D milling entries and cusp-height spacing](../milling-entry-quality-2026-12-06.en.md).
 
 - [Cylindrical stock](../cylinder-stock-2026-12-06.en.md).
+
+- [Windows/Linux 0.3.8 release and verification](../release-0.3.8-2026-12-07.en.md).

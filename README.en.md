@@ -2,11 +2,11 @@
 
 [Deutsch](README.md) · [English](README.en.md)
 
-CAM development preview for Windows with German and English interface languages.
+CAM development preview for Windows and Linux with German and English UI.
 
 ## Download and start
 
-**[Complete Windows package 0.3.7](https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.7-preview.20261206/CNC-PathForge-Studio-0.3.7-Windows-x64-Full.zip)** · Windows 10/11, 64 bit · CAM, STEP and DXF included.
+**[Complete Windows package 0.3.8](https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.8-preview.20261207/CNC-PathForge-Studio-0.3.8-Windows-x64-Full.zip)** · Windows 10/11, 64 bit · CAM, STEP and DXF included.
 
 1. Extract the complete ZIP and close running PathForge.
 2. Run **Start-Setup.cmd**.
@@ -14,7 +14,7 @@ CAM development preview for Windows with German and English interface languages.
 
 No earlier version, separate Python installation or individual updates required. Do not open the HTML from the GitHub source-code ZIP directly in a browser. Back up personal projects.
 
-**[Linux preview 0.3.7](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.7-linux-preview.20261206)** · Ubuntu 24.04+, x86_64 · same UI/CAM source · [Guide](linux/README.en.md). Human Linux acceptance pending.
+**[Linux preview 0.3.8](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.8-linux-preview.20261207)** · Ubuntu 24.04+, x86_64 · same UI/CAM source · [Guide](linux/README.en.md). Human Linux acceptance pending.
 
 ## Status and limitations
 
@@ -25,7 +25,7 @@ Tool libraries, model/stock setup, existing milling/drilling methods and Mach4 t
 
 From this version, updates are indicated in the app and installed per click. **Report a bug** and **Idea / improvement** open GitHub forms. Graphical tool selection and planar laser DXF are included.
 
-Included in 0.3.7: illustrated machine management, live tool editor and dimensional preflight. Milling/drilling feedback positive; turning depiction deferred. Pocket ramp/helix entry and repeated-layer short-flute checks received a positive first test. [Current status](docs/STATUS.en.md).
+New in 0.3.8: Z-cylinder setup stock, circular display/removal, actual 3D regions/exclusions, XY/Z allowances, checked roughing entries and theoretical finishing spacing. [Verified scope and remaining tests](docs/STATUS.en.md).
 
 ## Get involved
 

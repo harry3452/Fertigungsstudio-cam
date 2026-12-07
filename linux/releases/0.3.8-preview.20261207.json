@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "releaseUrl": "https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.8-linux-preview.20261207",
+  "releaseId": 472541910,
+  "publishedAt": "2026-12-07T15:58:53Z",
+  "sourceRevision": "e01cf475586ed7e2756d288696b0f66a878056fb",
+  "uiSha256": "ea9095b5c2e607e0bfc7ec9ed9bee33a388acb4f6810029439776e91529189ae",
+  "tests": {
+    "ok": true,
+    "sameUiBytesAsWindows": true,
+    "nativeLinuxQt": true,
+    "camFacing": true,
+    "stepTopology": true,
+    "dxfSolidWithHole": true,
+    "laserDxf": true,
+    "foreignOriginRejected": true,
+    "closeGuardSyntheticDiscard": true,
+    "servicesStop": true,
+    "payloadImmutableAfterImports": true,
+    "humanLinuxAcceptance": false
+  },
+  "assets": [
+    {
+      "name": "BUILD-INFO-Linux.json",
+      "bytes": 4155,
+      "sha256": "d5c356fb0bdac4729d6aad1cc3647dcdb97926fc2c6c8499bfbf7f8187e5245c",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.8-linux-preview.20261207/BUILD-INFO-Linux.json"
+    },
+    {
+      "name": "CNC-PathForge-Studio-0.3.8-Linux-x86_64.tar.gz",
+      "bytes": 990028745,
+      "sha256": "94cd3b317553510a6cd8ec583633b24a7d8f89ac8d052ceacb0ec7710da1819b",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.8-linux-preview.20261207/CNC-PathForge-Studio-0.3.8-Linux-x86_64.tar.gz"
+    },
+    {
+      "name": "SHA256SUMS-Linux.txt",
+      "bytes": 113,
+      "sha256": "166b1f7d05241712a86d95d2d60e87ba74c9a6ff8439bb835e40ca045fd83df1",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.8-linux-preview.20261207/SHA256SUMS-Linux.txt"
+    },
+    {
+      "name": "verification.json",
+      "bytes": 334,
+      "sha256": "2d3fe5550c2655f06c0b22808734f406434e714cfc46f9f046da9a349c7c31d0",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.8-linux-preview.20261207/verification.json"
+    }
+  ],
+  "publicPackageHead200": true,
+  "publicChecksumVerified": true,
+  "humanAcceptance": false,
+  "nativeBuildRun": 47858949635,
+  "publishRun": 47860348407,
+  "minimumSystem": "Ubuntu24.04 x86_64/glibc2.39",
+  "humanLinuxAcceptance": false,
+  "original037PublicUpdateDetection": true,
+  "sharedNumericSuites": 39
+}

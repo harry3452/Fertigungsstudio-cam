@@ -1,5 +1,7 @@
 # 3D-Fräsen: Einstieg und Bahnabstand
 
+Historischer Entwicklungsstand; inzwischen in [Windows/Linux 0.3.8 veröffentlicht](release-0.3.8-2026-12-07.md). Aktuelle native Prüfungen und offene Praxistests stehen im Releasebericht.
+
 [English](milling-entry-quality-2026-12-06.en.md)
 
 Entwicklungsstand vom 06.12.2026, noch nicht vom Benutzer abgenommen. Ergänzt die [Bereiche und Aufmaße](milling-regions-2026-12-06.md). Öffentliche Windows-/Linux-Vollpakete bleiben 0.3.7.

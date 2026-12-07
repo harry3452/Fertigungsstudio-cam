@@ -1,5 +1,7 @@
 # Zylindrisches Rohteil im Setup
 
+Historischer Entwicklungsstand; inzwischen in [Windows/Linux 0.3.8 veröffentlicht](release-0.3.8-2026-12-07.md). Aktuelle native Prüfungen und offene Praxistests stehen im Releasebericht.
+
 [English](cylinder-stock-2026-12-06.en.md)
 
 Entwicklungsstand 06.12.2026, Benutzertest offen. Setup → Rohteil und Material → Rohteilform bietet Quader oder Zylinder. Zylinder: Durchmesser in XY, Länge entlang Z. Anzeige direkt am Hauptmodell, keine zusätzliche Vorschau.

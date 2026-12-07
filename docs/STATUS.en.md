@@ -2,26 +2,19 @@
 
 [Deutsch](STATUS.md)
 
-**Windows preview 0.3.7 — published Windows preview.** [Release report](windows-release-0.3.7-2026-12-06.en.md). Linux 0.3.7 with the same UI is published as an automatically verified preview; human acceptance remains pending. [Linux report](linux-release-0.3.7-2026-12-06.en.md).
+**Windows and Linux preview 0.3.8 published on 7 December 2026.** Both packages contain identical shared UI bytes. [Release and checks](release-0.3.8-2026-12-07.en.md).
 
-- Complete Windows installer with CAM, STEP/DXF, startup/manual update checks and bug/idea buttons.
-- Illustrated machine library and optional RPM/feed limits. Projects with limits use v8.
-- Tabbed shaded tool editor with editable profiles. Milling/drilling feedback positive. Turning depiction remains unsatisfactory and deferred.
-- Pocket ramp/helix entry and repeated-layer short-flute checks received a positive first user impression. Full case acceptance remains open. Recalculate older saved toolpaths.
-- 35 numerical suites and actual browser CAM/NC workflows passed. Native packaging/install/upgrade verification is recorded separately in the release report.
+- Complete Windows installer/full ZIP and native Linux package, each with a separate update channel and bug/idea forms.
+- Tool/material/holder libraries, graphical tool selection, machine profiles and dimensional preflight; DE/EN settings.
+- Z-cylinder or box stock, actual-vertex containment, circular display/removal and v11 cylinder projects. Milling still uses rectangular bounds; extra air cuts are possible.
+- Seven experimental 3D methods with polygon regions/exclusions, XY/Z allowances, supported angle/one-way passes, checked roughing ramp/helix and theoretical ball/torus finishing spacing.
+
+## Verification
+
+39 numerical JS suites, 10 C# updater checks, Windows native staged/fresh installation, STEP/DXF/CAM, close guard, real 0.3.7→0.3.8 upgrade and uninstall with a retained added file passed. All 10,741 installed files matched their manifest. Native Linux build, seven protocol/update tests, frozen Qt/CAM/STEP/DXF and shared JS checks passed. Original Windows/Linux 0.3.7 updaters select the new public files with correct hashes; download endpoints and checksums verified. The independent user installation was unchanged.
+
+The user reports the new controls are present. Comprehensive human testing of the new strategies and real Linux workstation/graphics/hardware acceptance remain pending. Earlier positive tool-preview/pocket-entry feedback does not certify every case.
 
 ## Limits
 
-Development preview, not machine-approved. No general holder/fixture/stock collision certification. 26 experimental strategies remain excluded from NC; no complete 5-axis or laser NC. Generic contour ramp/helix is not implemented. Profile details currently render in the tool editor; simulation uses simplified envelopes. SpacePilot and model-dependent STEP picking remain open. No clean Windows VM test.
-
-Application and installer are unsigned. A tester's Avast analysis of 0.3.6 remains pending; no confirmed finding known. [Tasks](../TASKS.en.md) · [Archive](archive/README.en.md).
-
-## Development: 3D milling test update
-
-Seven 3D methods with polygon regions/exclusions, XY/Z allowances and supported angle/one-way passes. Added checked ramp/helix for level/rest roughing and theoretical cusp-height spacing for ball/torus finishing. Tool-picker calculation freeze fixed. 38 numerical suites and six browser workflows passed; human/new native Linux acceptance pending. Entry/quality projects use v10, other 3D projects v9. Public full packages remain 0.3.7; 3D NC stays blocked. [Scope and checks](milling-entry-quality-2026-12-06.en.md).
-
-## Development: cylindrical stock
-
-Setup now offers a Z cylinder with diameter/length, fit and actual-vertex containment. Circular wireframe/top view and masked removal; CAM still uses enclosing rectangular bounds. v11 cylinder projects preserve calculated paths. 39 numerical suites and four browser workflows passed; human/new native Linux acceptance pending. Public full packages remain 0.3.7. [Scope and checks](cylinder-stock-2026-12-06.en.md).
-
-7 December: the user reports the changes are present and requests completion. The development branch is being synchronized to GitHub; comprehensive functional acceptance and a new native Linux test remain pending.
+Development preview, no machine certification. All 26 experimental strategies remain excluded from NC. No general holder/fixture/stock collision proof, complete 5-axis or laser NC, exact freeform/rest-stock model, or generic contour ramp/helix. Turning-tool depiction, SpacePilot navigation and model-dependent STEP picking remain open. No clean Windows VM test. Windows legacy CAM/STEP runtime provenance remains tracked separately. App/setup unsigned; earlier Avast analysis has no reported final result. [Tasks](../TASKS.en.md) · [Archive](archive/README.en.md).

@@ -1,0 +1,58 @@
+{
+  "version": "0.3.8-preview.20261207",
+  "date": "2026-12-07",
+  "installerSourceCommit": "1cb093479a66e098d299abdae8af51d87928f88f",
+  "uiSha256": "ea9095b5c2e607e0bfc7ec9ed9bee33a388acb4f6810029439776e91529189ae",
+  "releaseUrl": "https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.8-preview.20261207",
+  "releaseId": 472553953,
+  "files": [
+    {
+      "name": "CNC-PathForge-Studio-0.3.8-build-metadata.zip",
+      "bytes": 551250,
+      "sha256": "b185d2673d6696041af936a776f8b0d6f0b09ac44150ed784c903b70aa717ce9"
+    },
+    {
+      "name": "CNC-PathForge-Studio-0.3.8-preview-Windows-x64-Setup.exe",
+      "bytes": 698038135,
+      "sha256": "f3cbc5e843b26b6f56212a739730487da598feec9dfe3f22378ac89d53dfa3dd"
+    },
+    {
+      "name": "CNC-PathForge-Studio-0.3.8-Windows-x64-Full.zip",
+      "bytes": 698148305,
+      "sha256": "fd506592d8534dad1d6c1cc58ac4ea30aa52ad44497b1d8f0ef5e14e95c355b7"
+    },
+    {
+      "name": "OCCT-7.9.3-source.tar.gz",
+      "bytes": 48586815,
+      "sha256": "5ecf094ec6b12d5413dfb851d8c3590c354058aee556e32e408bdfbf8c357d57"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 440,
+      "sha256": "cea953f3c0aee1a607cadd9a05bc0d4161937e3210c337059096a24607bcc8d3"
+    }
+  ],
+  "runtimeProvenance": "Pinned legacy runtime snapshot; packaging is reproducible with these inputs, full CAM/STEP source rebuild remains tracked separately.",
+  "backendSha256": "c14ee876646fc46d017e255adca65a5ccf3cddd8157504009758cd58ddbf98e7",
+  "stepHelperSha256": "8bc8c903ab243f62fb764d82ae6ed4932ec08d3fc850b2a635f941c1b88e8430",
+  "verification": {
+    "numericJsSuites": 39,
+    "csharpUpdateTests": 10,
+    "canonicalModules": 62,
+    "inlineScripts": 89,
+    "installedFiles": 10741,
+    "nativeStagedHost": true,
+    "nativeInstalledHost": true,
+    "stepAndDxfImports": true,
+    "actualUpgrade037To038": true,
+    "wrongHashRejected": true,
+    "userAddedFileAndSeparateProfileMarkerRetained": true,
+    "isolatedUninstallRetention": true,
+    "userInstallationUnchanged": true,
+    "publicAssetDigestsVerified": true,
+    "publicPackageHead200": true,
+    "original037PublicUpdateDetection": true,
+    "humanFullAcceptance": false
+  },
+  "publishedAt": "2026-12-07T16:26:20Z"
+}

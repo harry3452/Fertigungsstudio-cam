@@ -1,5 +1,7 @@
 # Cylindrical stock in Setup
 
+Historical development snapshot; now included in [published Windows/Linux 0.3.8](release-0.3.8-2026-12-07.en.md). See the current release report for native checks and remaining human tests.
+
 [Deutsch](cylinder-stock-2026-12-06.md)
 
 Development snapshot dated 6 December 2026, awaiting human testing. Setup → Stock and material → Stock shape offers Box or Cylinder. Cylinder uses an XY diameter and length along Z. The main viewport is used directly, with no extra preview.
