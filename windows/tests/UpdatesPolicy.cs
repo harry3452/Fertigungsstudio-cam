@@ -1,9 +1,9 @@
-﻿// Run with: csc /r:System.Web.Extensions.dll Updates.cs tests/UpdatesPolicy.cs; execute resulting console test.
+// Run with: csc /r:System.Web.Extensions.dll Updates.cs tests/UpdatesPolicy.cs; execute resulting console test.
 using System;using System.Web.Script.Serialization;using System.Collections.Generic;using System.IO;using PathForge;
 class UpdatesPolicy {
  static void Check(bool ok,string msg){if(!ok)throw new Exception(msg);Console.WriteLine("PASS "+msg);}
  static string Fixture(string tag,string digest,bool draft=false,string url=null,long size=123){var v=Updates.ParseVersion(tag);string name="CNC-PathForge-Studio-"+v.Major+"."+v.Minor+"."+v.Build+"-preview-Windows-x64-Setup.exe";return new JavaScriptSerializer().Serialize(new[]{new{tag_name=tag,draft=draft,body="Test notes",assets=new[]{new{name=name,state="uploaded",size=size,digest=digest,browser_download_url=url??"https://github.com/"+Updates.Repo+"/releases/download/"+tag+"/"+name}}}});}
- static void Main(){string sha="sha256:"+new string('a',64),tag="v0.3.7-preview.20261207";
+ static void Main(){var current=Updates.ParseVersion(Updates.Current);string sha="sha256:"+new string('a',64),tag=String.Format("v{0}.{1}.{2}-preview.20990101",current.Major,current.Minor,current.Build+1);
  Check(Updates.Select(Fixture(tag,sha),Updates.Current).Version==tag.Substring(1),"newer preview selected");
  Check(Updates.Select(Fixture("v"+Updates.Current,sha),Updates.Current)==null,"same version not offered");
  Check(Updates.Select(Fixture("v0.3.5-preview.20261206",sha),Updates.Current)==null,"downgrade rejected");
