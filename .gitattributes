@@ -38,3 +38,7 @@ linux/tests/*.py text eol=lf
 windows/updates/milling-regions-2026-12-06/Update-Linux.sh text eol=lf
 
 windows/updates/cylinder-stock-2026-12-06/Update-Linux.sh text eol=lf
+
+# Canonical inline modules must use identical LF bytes on Windows and Linux.
+windows/modules/*.js text eol=lf
+windows/updates/**/Update-Linux.sh text eol=lf
