@@ -11,3 +11,7 @@ Removal uses a bounded axial radius grid with a smooth revolved display. Rapids 
 Automated checks: 40 numerical/regression suites, 90 embedded scripts and 63 shared modules; browser workflow for all seven turning methods, whole turning setup, rewind, views, DE/EN, CPU rendering without WebGL, and existing milling/3D workflows. Native Linux acceptance of this new test payload and user testing remain open. The user's installed app was unchanged.
 
 Testing: fully extract the small update ZIP. Close the Windows app and run Update-starten.cmd. On Linux run Update-Linux.sh with the complete installation directory. Checksums, known input versions and backups are checked. Then calculate a turning path and test Sim/Material removal.
+
+## Fix: original part visible behind simulation
+
+The user confirms basic operation but reports the original part remains visible. The separate model canvas is now hidden during turning simulation and restored when returning to editing. Model geometry is retained. Regression with an imported STL and both graphics paths passed; user testing of this correction remains pending. New package: turning-simulation-display-fix-2026-12-07.
