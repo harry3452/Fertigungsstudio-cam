@@ -1,4 +1,4 @@
-﻿"""Protocol and update tests that do not need Qt or CAD native libraries."""
+"""Protocol and update tests that do not need Qt or CAD native libraries."""
 import hashlib
 import http.client
 import json
@@ -57,15 +57,15 @@ class Update(unittest.TestCase):
 
     def test_selection_is_linux_only(self):
         good = self.release()
-        self.assertEqual(updates.select([good])['version'], '0.3.8-preview.20261207')
-        self.assertIsNone(updates.select([self.release('v0.3.8-preview.20261207')]))
+        self.assertEqual(updates.select([good], '0.3.7-preview.20261206')['version'], '0.3.8-preview.20261207')
+        self.assertIsNone(updates.select([self.release('v0.3.8-preview.20261207')], '0.3.7-preview.20261206'))
         self.assertIsNone(updates.select([good], '0.3.8-preview.20261207'))
         for key, value in [('digest', ''), ('browser_download_url', 'http://example.com/a'), ('size', 0), ('name', 'malicious.exe')]:
             bad = self.release()
             bad['assets'][0][key] = value
-            self.assertIsNone(updates.select([bad]))
+            self.assertIsNone(updates.select([bad], '0.3.7-preview.20261206'))
         good['draft'] = True
-        self.assertIsNone(updates.select([good]))
+        self.assertIsNone(updates.select([good], '0.3.7-preview.20261206'))
 
     def test_url_restrictions(self):
         for url in ['http://github.com/file', 'https://github.com.evil/file', 'https://user@github.com/file', 'https://github.com:444/file']:
