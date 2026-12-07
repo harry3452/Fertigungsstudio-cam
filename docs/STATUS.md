@@ -17,8 +17,12 @@ Der Benutzer meldet die neuen Bedienelemente als vorhanden. Umfangreiche menschl
 
 ## Grenzen
 
-Entwicklungsvorschau, keine Maschinenfreigabe. Alle 26 experimentellen Strategien bleiben ohne NC. Kein allgemeiner Halter-/Spannmittel-/Rohteilkollisionsnachweis, fertiges 5-Achs-/Laser-NC, exaktes Freiform-/Restmaterialmodell oder allgemeine Kontur-Rampe/Helix. Drehwerkzeugdarstellung, SpacePilot-Navigation und modellabhängige STEP-Auswahl bleiben offen. Kein sauberer Windows-VM-Test. Herkunft/Quell-Neuaufbau historischer Windows-CAM-/STEP-Laufzeit bleibt separat offen. Anwendung/Setup unsigniert; früheres Avast-Analyseergebnis nicht übermittelt. [Aufgaben](../TASKS.md) · [Archiv](archive/README.md).
+Veröffentlichtes 0.3.8: Entwicklungsvorschau, keine Maschinenfreigabe. Alle 26 experimentellen Strategien bleiben ohne NC. Kein allgemeiner Halter-/Spannmittel-/Rohteilkollisionsnachweis, fertiges 5-Achs-/Laser-NC, exaktes Freiform-/Restmaterialmodell oder allgemeine Kontur-Rampe/Helix. Drehwerkzeugdarstellung, SpacePilot-Navigation und modellabhängige STEP-Auswahl bleiben offen. Kein sauberer Windows-VM-Test. Herkunft/Quell-Neuaufbau historischer Windows-CAM-/STEP-Laufzeit bleibt separat offen. Anwendung/Setup unsigniert; früheres Avast-Analyseergebnis nicht übermittelt. [Aufgaben](../TASKS.md) · [Archiv](archive/README.md).
 
 ## Lokales Testupdate: Drehsimulation
 
 Gemeinsame Simulationsbedienung und rotationssymmetrischer Materialabtrag vorbereitet; automatisiert geprueft, Benutzertest und native Linux-Pruefung des neuen Pakets offen. Noch nicht im 0.3.8-Download. [Umfang und Grenzen](turning-simulation-2026-12-07.md).
+
+## Neuer lokaler Teststand: Werkzeug, Prüfung und NC
+
+Gemeinsame Rechengeometrie, begrenzte Kollisionsprüfung mit Abbruch, manuelle Mehrwerkzeug-Frässetups und eigener Mach4-Dreh-Testpost für sechs Verfahren eingebaut. 44 numerische Suiten und Browserabläufe bestanden. Benutzertest/native Linux-Prüfung offen; nicht im öffentlichen 0.3.8-Installer. Keine Maschinenfreigabe, kein Gewinde-NC, keine automatische M6-Folge. [Bedienung und Grenzen](tooling-collision-nc-2026-12-07.md).

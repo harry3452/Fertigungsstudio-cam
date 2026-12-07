@@ -1,0 +1,441 @@
+{
+  "format": "cpf-local-strategy-capabilities-v1",
+  "engine": "cpf-strategy-lab-20261205-1",
+  "localOnly": false,
+  "ncOutput": false,
+  "strategies": [
+    {
+      "id": "spot",
+      "label": "Zentrierbohren",
+      "en": "Spot drilling",
+      "kind": "drilling",
+      "tools": [
+        "Zentrierbohrer",
+        "Bohrer"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "drill-deep",
+      "label": "Tieflochbohren",
+      "en": "Deep-hole drilling",
+      "kind": "drilling",
+      "tools": [
+        "Bohrer"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "drill-chip",
+      "label": "Spanbrechen",
+      "en": "Chip-breaking drilling",
+      "kind": "drilling",
+      "tools": [
+        "Bohrer"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "ream",
+      "label": "Reiben",
+      "en": "Reaming",
+      "kind": "drilling",
+      "tools": [
+        "Reibahle"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "countersink",
+      "label": "Senken",
+      "en": "Countersinking",
+      "kind": "drilling",
+      "tools": [
+        "Senker",
+        "Fasenfräser"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "bore",
+      "label": "Ausspindeln",
+      "en": "Boring",
+      "kind": "drilling",
+      "tools": [
+        "Ausdrehwerkzeug"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "tap",
+      "label": "Gewindebohren",
+      "en": "Tapping",
+      "kind": "drilling",
+      "tools": [
+        "Gewindebohrer"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "bore-helix",
+      "label": "Helix-Bohrfräsen",
+      "en": "Helical bore milling",
+      "kind": "pocket",
+      "tools": [
+        "Schaftfräser"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "thread-mill",
+      "label": "Gewindefräsen",
+      "en": "Thread milling",
+      "kind": "pocket",
+      "tools": [
+        "Gewindefräser"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "slot",
+      "label": "Nutfräsen",
+      "en": "Slot milling",
+      "kind": "contour",
+      "tools": [
+        "Schaftfräser"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "chamfer",
+      "label": "Fasenfräsen",
+      "en": "Contour chamfering",
+      "kind": "contour",
+      "tools": [
+        "Fasenfräser",
+        "Senker"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "engrave",
+      "label": "Gravieren",
+      "en": "Engraving",
+      "kind": "contour",
+      "tools": [
+        "Fasenfräser",
+        "Gravierstichel"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "3d-parallel",
+      "label": "3D Parallel schlichten",
+      "en": "3D parallel finishing",
+      "kind": "surface3d",
+      "tools": [
+        "Schaftfräser",
+        "Kugelfräser",
+        "Torusfräser",
+        "Planfräser",
+        "Kegelfräser"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "3d-cross",
+      "label": "3D Kreuzschlichten",
+      "en": "3D cross finishing",
+      "kind": "surface3d",
+      "tools": [
+        "Schaftfräser",
+        "Kugelfräser",
+        "Torusfräser",
+        "Planfräser",
+        "Kegelfräser"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "3d-radial",
+      "label": "3D Radial schlichten",
+      "en": "3D radial finishing",
+      "kind": "surface3d",
+      "tools": [
+        "Kugelfräser",
+        "Torusfräser",
+        "Kegelfräser"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "3d-spiral",
+      "label": "3D Spiral schlichten",
+      "en": "3D spiral finishing",
+      "kind": "surface3d",
+      "tools": [
+        "Kugelfräser",
+        "Torusfräser",
+        "Kegelfräser"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "3d-rough",
+      "label": "3D Ebenenschruppen",
+      "en": "3D level roughing",
+      "kind": "surface3d",
+      "tools": [
+        "Schaftfräser",
+        "Torusfräser",
+        "Planfräser",
+        "Kegelfräser"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "3d-waterline",
+      "label": "3D Wasserlinie",
+      "en": "3D waterline finishing",
+      "kind": "surface3d",
+      "tools": [
+        "Schaftfräser",
+        "Kugelfräser",
+        "Torusfräser",
+        "Kegelfräser"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "3d-rest",
+      "label": "3D Restmaterial",
+      "en": "3D rest roughing",
+      "kind": "surface3d",
+      "tools": [
+        "Schaftfräser",
+        "Kugelfräser",
+        "Torusfräser",
+        "Kegelfräser"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "turn-face",
+      "label": "Plandrehen",
+      "en": "Face turning",
+      "kind": "turning",
+      "tools": [
+        "Außendrehmeißel"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "turn-rough",
+      "label": "Längsdrehen schruppen",
+      "en": "Longitudinal rough turning",
+      "kind": "turning",
+      "tools": [
+        "Außendrehmeißel"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "turn-finish",
+      "label": "Profildrehen schlichten",
+      "en": "Profile finish turning",
+      "kind": "turning",
+      "tools": [
+        "Außendrehmeißel"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "turn-bore",
+      "label": "Innendrehen",
+      "en": "Internal turning",
+      "kind": "turning",
+      "tools": [
+        "Innendrehmeißel",
+        "Bohrstange"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "turn-groove",
+      "label": "Einstechen",
+      "en": "Groove turning",
+      "kind": "turning",
+      "tools": [
+        "Stechmeißel"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "turn-part",
+      "label": "Abstechen",
+      "en": "Parting off",
+      "kind": "turning",
+      "tools": [
+        "Stechmeißel"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    },
+    {
+      "id": "turn-thread",
+      "label": "Gewindedrehen",
+      "en": "Thread turning",
+      "kind": "turning",
+      "tools": [
+        "Gewindedrehmeißel"
+      ],
+      "status": "experimental-preview",
+      "calculation": "worker",
+      "parameterPanel": "left-modeless"
+    }
+  ],
+  "additionalToolTemplates": [
+    {
+      "key": "Zentrierbohrer-3",
+      "type": "Zentrierbohrer",
+      "diameter": 3,
+      "geometryStatus": "nominal-template"
+    },
+    {
+      "key": "Zentrierbohrer-6",
+      "type": "Zentrierbohrer",
+      "diameter": 6,
+      "geometryStatus": "nominal-template"
+    },
+    {
+      "key": "Reibahle-6",
+      "type": "Reibahle",
+      "diameter": 6,
+      "geometryStatus": "nominal-template"
+    },
+    {
+      "key": "Reibahle-8",
+      "type": "Reibahle",
+      "diameter": 8,
+      "geometryStatus": "nominal-template"
+    },
+    {
+      "key": "Reibahle-10",
+      "type": "Reibahle",
+      "diameter": 10,
+      "geometryStatus": "nominal-template"
+    },
+    {
+      "key": "Reibahle-12",
+      "type": "Reibahle",
+      "diameter": 12,
+      "geometryStatus": "nominal-template"
+    },
+    {
+      "key": "Senker-12",
+      "type": "Senker",
+      "diameter": 12,
+      "geometryStatus": "nominal-template"
+    },
+    {
+      "key": "Senker-16",
+      "type": "Senker",
+      "diameter": 16,
+      "geometryStatus": "nominal-template"
+    },
+    {
+      "key": "Ausdrehwerkzeug-10",
+      "type": "Ausdrehwerkzeug",
+      "diameter": 10,
+      "geometryStatus": "nominal-template"
+    },
+    {
+      "key": "Ausdrehwerkzeug-16",
+      "type": "Ausdrehwerkzeug",
+      "diameter": 16,
+      "geometryStatus": "nominal-template"
+    },
+    {
+      "key": "Gravierstichel-6",
+      "type": "Gravierstichel",
+      "diameter": 6,
+      "geometryStatus": "nominal-template"
+    }
+  ],
+  "strategyIcons": {
+    "count": 37,
+    "locations": [
+      "menu",
+      "operation-tree",
+      "editor-title"
+    ],
+    "originalSvg": true
+  },
+  "distribution": "development-branch-preview",
+  "separateTestPosts": [
+    {
+      "profile": "mach4-turn-xz-v1",
+      "status": "local-test-user-acceptance-pending",
+      "strategies": [
+        "turn-face",
+        "turn-rough",
+        "turn-finish",
+        "turn-bore",
+        "turn-groove",
+        "turn-part"
+      ],
+      "controllerNoseCompensation": "explicit-G41-G42-with-confirmed-D-table",
+      "threadOutput": false,
+      "automaticToolChange": false
+    }
+  ]
+}

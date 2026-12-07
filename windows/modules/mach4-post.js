@@ -15,23 +15,24 @@ for(const move of d.moves){const q=transform(move.to);for(let i=0;i<3;i++){bound
 lines.push('M9','M5','M30','%');const filePart=v=>comment(v).replace(/[^A-Za-z0-9._-]+/g,'_').replace(/^\.+/,'').slice(0,60)||'project';return {profile:PROFILE,code:lines.join('\r\n')+'\r\n',filename:filePart(p.name)+'-'+filePart(op.name)+'-mach4.nc',moves:d.moves.length,lines:lines.length,bounds,options:o,toolId:tool.id,wcs:p.wcs,parts:{header:lines.slice(0,17),lengthMove:lines[17],xyMove:lines[18],machining:lines.slice(19,-2)}};}
 // Compose validated individual programs structurally. Only the first preamble and
 // length activation are used. Every XY transfer occurs at the common clearance.
-function generate(input,options){const {parts,...result}=compile(input,options),safe=Number((input.path.clearance_z-input.project.origin.z).toFixed(result.options.precision));result.code=result.code.replace('M30\r\n%\r\n','G0 Z'+safe+'\r\nG0 X0 Y0\r\nM30\r\n%\r\n');result.lines+=2;for(let axis=0;axis<2;axis++){result.bounds.min[axis]=Math.min(result.bounds.min[axis],0);result.bounds.max[axis]=Math.max(result.bounds.max[axis],0);}return result;}
+function generate(input,options){const {parts,...result}=compile(input,options),safe=Number((input.path.clearance_z-input.project.origin.z).toFixed(result.options.precision));result.code=result.code.replace('M30\r\n%\r\n','G0 Z'+safe+'\r\nG0 X0 Y0\r\nM30\r\n%\r\n');result.lines+=2;for(let axis=0;axis<2;axis++){result.bounds.min[axis]=Math.min(result.bounds.min[axis],0);result.bounds.max[axis]=Math.max(result.bounds.max[axis],0);}const audit=root.CPFNCReplay||(typeof require==='function'?require('./nc-replay.js'):null);if(!audit)throw Error('NC replay module missing');result.audit=audit.inspect(result.code);return result;}
 function generateSetup(inputs,options){
  if(!Array.isArray(inputs)||!inputs.length||inputs.length>1000)throw Error('Das Setup enthält keine ausgebbaren Bearbeitungen oder zu viele Bearbeitungen.');
  const first=inputs[0],frame=x=>JSON.stringify([x?.project?.stock,x?.project?.origin,x?.project?.wcs]),tool=x=>JSON.stringify(x?.tool);
  if(inputs.some(x=>frame(x)!==frame(first)))throw Error('Alle Setup-Bearbeitungen müssen dasselbe Rohteil und Nullpunktsystem verwenden.');
- if(inputs.some(x=>tool(x)!==tool(first)))throw Error('Für die Setup-Ausgabe müssen alle Bearbeitungen dasselbe Werkzeug verwenden.');
+ const multipleTools=inputs.some(x=>tool(x)!==tool(first));if(multipleTools&&options.toolChangeMode!=='manual')throw Error('Manuellen Werkzeugwechsel ausdrücklich auswählen. / Manual tool changes must be explicitly selected.');if(inputs.some(x=>JSON.stringify(x.project.machine??null)!==JSON.stringify(first.project.machine??null)))throw Error('Setup machine profiles differ.');
+ const definitions=new Map(),offsets=new Map(),owners=new Map();for(const x of inputs){const key=JSON.stringify([x.tool,x.holder??null]);if(definitions.has(x.tool.id)&&definitions.get(x.tool.id)!==key)throw Error('Conflicting geometry for the same tool number.');definitions.set(x.tool.id,key);if(options.lengthMode==='table'){const H=options.toolOffsets?.[x.tool.id]??options.byOperation?.[x.operation.id]?.offset??options.offset,localH=options.byOperation?.[x.operation.id]?.offset;if(localH!=null&&H!==localH)throw Error('Conflicting H offsets for the same tool.');if(offsets.has(x.tool.id)&&offsets.get(x.tool.id)!==H)throw Error('Conflicting H offsets for the same tool.');if(multipleTools&&owners.has(H)&&owners.get(H)!==x.tool.id)throw Error('Different tools require distinct H offsets.');offsets.set(x.tool.id,H);owners.set(H,x.tool.id);}}
  if(new Set(inputs.map(x=>x?.operation?.id)).size!==inputs.length)throw Error('Doppelte Bearbeitung im Setup.');
  const total=inputs.reduce((n,x)=>n+(Array.isArray(x?.path?.moves)?x.path.moves.length:MAX_MOVES+1),0);
  if(total>MAX_MOVES)throw Error('Das Setup enthält zu viele Bahnbewegungen für diesen Testpost.');
- const programs=inputs.map(x=>{try{return compile(x,options);}catch(error){error.operationName=x.operation?.name;throw error;}}),o=programs[0].options;
+ const programs=inputs.map(x=>{try{const local={...options,...(options.byOperation?.[x.operation.id]||{})};if(multipleTools&&local.lengthMode==='table'){const H=options.toolOffsets?.[x.tool.id]??options.byOperation?.[x.operation.id]?.offset;if(!Number.isInteger(H)||H<1||H>9999)throw Error('Each changed tool requires an explicit H offset.');local.offset=H;}return compile(x,local);}catch(error){error.operationName=x.operation?.name;throw error;}}),o=programs[0].options;
  const safeLocal=Math.max(...inputs.map(x=>x.path.clearance_z)),safe=Number((safeLocal-first.project.origin.z).toFixed(o.precision)),z=n=>String(Number((n-first.project.origin.z).toFixed(o.precision)));
  const lines=[...programs[0].parts.header];
  lines[2]='('+comment(first.project.name)+' / SETUP - '+inputs.length+' OPERATIONS)';
  const bounds={min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity]};
  for(let i=0;i<programs.length;i++){
   const program=programs[i],source=inputs[i];lines.push('(OP '+(i+1)+' - '+comment(source.operation.name)+')');
-  lines.push(i===0?program.parts.lengthMove.replace(/Z-?[0-9.]+$/,'Z'+safe):'G0 Z'+safe);
+  if(i>0&&source.tool.id!==inputs[i-1].tool.id){lines.push('G0 Z'+safe,'M5','M9','G49','M0 (MANUAL CHANGE TO TOOL T'+source.tool.id+' - VERIFY TOOL LENGTH AND WORK OFFSET)');lines.push(program.parts.lengthMove.replace(/Z-?[0-9.]+$/,'Z'+safe));}else lines.push(i===0?program.parts.lengthMove.replace(/Z-?[0-9.]+$/,'Z'+safe):'G0 Z'+safe);
   lines.push(program.parts.xyMove);
   if(z(source.path.clearance_z)!==String(safe))lines.push('G0 Z'+z(source.path.clearance_z));
   lines.push(...program.parts.machining);
@@ -39,7 +40,7 @@ function generateSetup(inputs,options){
  }
  // Finish above every operation's clearance, without a guessed machine-home move.
  lines.push('G0 Z'+safe,'G0 X0 Y0','M30','%');bounds.max[2]=Math.max(bounds.max[2],safe);for(let axis=0;axis<2;axis++){bounds.min[axis]=Math.min(bounds.min[axis],0);bounds.max[axis]=Math.max(bounds.max[axis],0);}
- return {profile:PROFILE,code:lines.join('\r\n')+'\r\n',filename:(comment(first.project.name).replace(/[^A-Za-z0-9._-]+/g,'_').replace(/^\.+/,'').slice(0,60)||'project')+'-setup-mach4.nc',moves:total,lines:lines.length,bounds,options:o,toolId:first.tool.id,wcs:first.project.wcs,operations:inputs.length};
+ const code=lines.join('\r\n')+'\r\n',audit=(root.CPFNCReplay||(typeof require==='function'?require('./nc-replay.js'):null)).inspect(code);return {audit,profile:PROFILE,code,filename:(comment(first.project.name).replace(/[^A-Za-z0-9._-]+/g,'_').replace(/^\.+/,'').slice(0,60)||'project')+'-setup-mach4.nc',moves:total,lines:lines.length,bounds,options:o,toolId:first.tool.id,wcs:first.project.wcs,operations:inputs.length};
 }
 const api={PROFILE,MAX_MOVES,ERR,validateOptions,generate,generateSetup};root.CNCPathForgeMach4Post=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);

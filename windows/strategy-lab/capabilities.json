@@ -420,5 +420,22 @@
     ],
     "originalSvg": true
   },
-  "distribution": "development-branch-preview"
+  "distribution": "development-branch-preview",
+  "separateTestPosts": [
+    {
+      "profile": "mach4-turn-xz-v1",
+      "status": "local-test-user-acceptance-pending",
+      "strategies": [
+        "turn-face",
+        "turn-rough",
+        "turn-finish",
+        "turn-bore",
+        "turn-groove",
+        "turn-part"
+      ],
+      "controllerNoseCompensation": "explicit-G41-G42-with-confirmed-D-table",
+      "threadOutput": false,
+      "automaticToolChange": false
+    }
+  ]
 }

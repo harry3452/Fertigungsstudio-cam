@@ -1699,5 +1699,6 @@
   "ui.turn_sim_mixed": "Dreh- und Fräsbearbeitungen getrennt simulieren.",
   "ui.turn_sim_stock": "Drehrohteil stimmt zwischen Bearbeitungen nicht überein.",
   "ui.turn_sim_count": "Zu viele Drehbewegungen.",
-  "ui.turn_sim_thread": "Gewinde: nur Bahn, kein Gewindeflankenabtrag."
+  "ui.turn_sim_thread": "Gewinde: nur Bahn, kein Gewindeflankenabtrag.",
+  "ui.turn_post_entry": "Dreh-NC über den separaten Mach4-Drehpost je Bearbeitung prüfen. Gewinde-NC bleibt gesperrt."
 }

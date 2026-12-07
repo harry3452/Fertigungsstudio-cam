@@ -1699,5 +1699,6 @@
   "ui.turn_sim_mixed": "Simulate turning and milling operations separately.",
   "ui.turn_sim_stock": "Turning stock differs between operations.",
   "ui.turn_sim_count": "Too many turning moves.",
-  "ui.turn_sim_thread": "Thread: toolpath only, no thread-flank removal."
+  "ui.turn_sim_thread": "Thread: toolpath only, no thread-flank removal.",
+  "ui.turn_post_entry": "Check turning NC per operation in the separate Mach4 lathe post. Thread NC remains blocked."
 }
