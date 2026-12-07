@@ -18,3 +18,7 @@ The user reports the new controls are present. Comprehensive human testing of th
 ## Limits
 
 Development preview, no machine certification. All 26 experimental strategies remain excluded from NC. No general holder/fixture/stock collision proof, complete 5-axis or laser NC, exact freeform/rest-stock model, or generic contour ramp/helix. Turning-tool depiction, SpacePilot navigation and model-dependent STEP picking remain open. No clean Windows VM test. Windows legacy CAM/STEP runtime provenance remains tracked separately. App/setup unsigned; earlier Avast analysis has no reported final result. [Tasks](../TASKS.en.md) · [Archive](archive/README.en.md).
+
+## Local test update: turning simulation
+
+Shared simulation controls and axisymmetric removal prepared and automatically checked; user testing and native Linux validation of this new payload remain open. Not yet in the 0.3.8 download. [Scope and limits](turning-simulation-2026-12-07.en.md).

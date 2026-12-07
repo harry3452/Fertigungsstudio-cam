@@ -1692,5 +1692,12 @@
   "ui.cylinder_stock_16": "Durchmesser in XY. Das geladene Bauteil muss einschließlich seiner tatsächlichen Modellpunkte vollständig in den Zylinder passen.",
   "ui.cylinder_stock_17": "Axiale Länge des Rohteils entlang Z. In XY zentrieren richtet das Bauteil mittig und oben bündig aus.",
   "ui.cylinder_stock_18": "Z-Richtung übernommen. Rohteil und Bauteil ausgerichtet; Bahnen neu berechnen.",
-  "ui.cylinder_stock_title": "Zylindrisches Rohteil"
+  "ui.cylinder_stock_title": "Zylindrisches Rohteil",
+  "ui.turn_sim_caption": "Rotationssymmetrische Drehvorschau · vereinfachte Schneide/Halter · keine Kollisionsprüfung",
+  "ui.turn_sim_2d": "Bahnen · XZ",
+  "ui.turn_sim_axes": "Z horizontal · X als Durchmesser, radialer Maßstab · mm · kein G-Code",
+  "ui.turn_sim_mixed": "Dreh- und Fräsbearbeitungen getrennt simulieren.",
+  "ui.turn_sim_stock": "Drehrohteil stimmt zwischen Bearbeitungen nicht überein.",
+  "ui.turn_sim_count": "Zu viele Drehbewegungen.",
+  "ui.turn_sim_thread": "Gewinde: nur Bahn, kein Gewindeflankenabtrag."
 }

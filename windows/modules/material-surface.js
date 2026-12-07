@@ -1,6 +1,7 @@
 ﻿/* Display-only contour reconstruction. The numerical removal heightfield is never changed. */
 (function(root){'use strict';
 function mesh(sim){
+ if(sim.turning)return root.CPFTurningSimulation.mesh(sim);
  const {nx,ny,levels,dx,dy,min,max,bottom}=sim,out=[];
  const zAt=(i,j)=>levels[Math.max(0,Math.min(ny-1,j))*nx+Math.max(0,Math.min(nx-1,i))];
  const node=(i,j)=>{const a=Math.max(0,Math.min(nx-1,i-1)),b=Math.max(0,Math.min(ny-1,j-1));return {x:i===0?min[0]:i===nx+1?max[0]:min[0]+(i-.5)*dx,y:j===0?min[1]:j===ny+1?max[1]:min[1]+(j-.5)*dy,z:zAt(a,b),i:a,j:b};};
@@ -32,6 +33,7 @@ function mesh(sim){
  return new Float32Array(out);
 }
 function assembly(path,position,tools=[],holderForTool=()=>null){
+ if(path.operation==='turning')return root.CPFTurningSimulation.toolMesh(path,position,tools,holderForTool);
  const end=Math.max(0,Math.min(path.moves.length,position)),index=Math.min(path.moves.length-1,Math.floor(end)),move=path.moves[index]||{},from=index?path.moves[index-1].to:path.start,to=move.to||from,f=end>=path.moves.length?1:end-index;
  const tip=from.map((v,i)=>v+(to[i]-v)*f),id=move.sim_tool_number??path.tool_number,tool=tools.find(t=>Number(t.id)===Number(id)),positive=(n,f)=>Number.isFinite(Number(n))&&Number(n)>0?Number(n):f;
  const diameter=positive(move.sim_tool_diameter??path.tool_diameter,1),cutLength=positive(move.sim_cutting_length??path.cutting_length,positive(tool?.cutLength,diameter)),length=Math.max(cutLength,positive(tool?.stickout,positive(tool?.totalLength,cutLength*1.5))),shaft=positive(tool?.shaftDiameter,diameter),holder=holderForTool(id);

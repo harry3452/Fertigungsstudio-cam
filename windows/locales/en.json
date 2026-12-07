@@ -1692,5 +1692,12 @@
   "ui.cylinder_stock_16": "Diameter in XY. The imported part, including its actual model vertices, must fit completely inside the cylinder.",
   "ui.cylinder_stock_17": "Axial stock length along Z. Center in XY positions the part centrally and flush with stock top.",
   "ui.cylinder_stock_18": "Z direction applied. Stock and part aligned; recalculate toolpaths.",
-  "ui.cylinder_stock_title": "Cylindrical stock"
+  "ui.cylinder_stock_title": "Cylindrical stock",
+  "ui.turn_sim_caption": "Axisymmetric turning preview · simplified insert/holder · no collision check",
+  "ui.turn_sim_2d": "Toolpaths · XZ",
+  "ui.turn_sim_axes": "Horizontal Z · diameter X, radial scale · mm · no G-code",
+  "ui.turn_sim_mixed": "Simulate turning and milling operations separately.",
+  "ui.turn_sim_stock": "Turning stock differs between operations.",
+  "ui.turn_sim_count": "Too many turning moves.",
+  "ui.turn_sim_thread": "Thread: toolpath only, no thread-flank removal."
 }

@@ -18,3 +18,7 @@ Der Benutzer meldet die neuen Bedienelemente als vorhanden. Umfangreiche menschl
 ## Grenzen
 
 Entwicklungsvorschau, keine Maschinenfreigabe. Alle 26 experimentellen Strategien bleiben ohne NC. Kein allgemeiner Halter-/Spannmittel-/Rohteilkollisionsnachweis, fertiges 5-Achs-/Laser-NC, exaktes Freiform-/Restmaterialmodell oder allgemeine Kontur-Rampe/Helix. Drehwerkzeugdarstellung, SpacePilot-Navigation und modellabhängige STEP-Auswahl bleiben offen. Kein sauberer Windows-VM-Test. Herkunft/Quell-Neuaufbau historischer Windows-CAM-/STEP-Laufzeit bleibt separat offen. Anwendung/Setup unsigniert; früheres Avast-Analyseergebnis nicht übermittelt. [Aufgaben](../TASKS.md) · [Archiv](archive/README.md).
+
+## Lokales Testupdate: Drehsimulation
+
+Gemeinsame Simulationsbedienung und rotationssymmetrischer Materialabtrag vorbereitet; automatisiert geprueft, Benutzertest und native Linux-Pruefung des neuen Pakets offen. Noch nicht im 0.3.8-Download. [Umfang und Grenzen](turning-simulation-2026-12-07.md).
