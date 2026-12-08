@@ -1,25 +1,21 @@
-# CNC PathForge Studio 0.3.8 – Windows preview
+# CNC PathForge Studio 0.3.9 – Windows public preview
 
 ## Deutsch
 
-Vollständigen Windows-Installer ausführen oder ZIP entpacken und Start-Setup.cmd starten. Keine Vorversion erforderlich.
+**Nur Softwaretests und Simulation – keine Tests an Maschinen.** Diese öffentliche Vorschau sperrt den NC-Export für Fräsen und Drehen dauerhaft. G-Code bleibt ausschließlich als nummerierter, nicht ausführbarer Prüftext sichtbar. Keine Einstellung oder Bestätigung hebt die Sperre auf. Berechnung, Simulation, Bibliotheken und Projekte bleiben nutzbar.
 
-Zylinderrohteil im Setup mit Durchmesser/Länge entlang Z, passendem Umrahmen, runder Anzeige und gerastertem Materialabtrag. Sieben 3D-Verfahren mit echten Bereichen/Aussparungen und getrenntem XY-/Z-Aufmaß. Neu sind geprüfte Rampen-/Helix-Einstiege beim 3D-Schruppen und theoretischer Rautiefenabstand beim Kugel-/Torusschlichten. Eine bestehende Blockade der Werkzeugwahl beim Berechnen wurde behoben.
+Enthält auch gemeinsame Drehsimulation, Werkzeug-/Halter-Rechengeometrie, begrenzte Kollisionsprüfung, manuelle Mehrwerkzeug-Postvorschau und korrigierte gespeicherte Postwerte. Keine Maschinenfreigabe. Alte gespeicherte Bahnen nach relevanten Änderungen neu berechnen. Persönliche Entwicklerpakete gehören nicht zu diesem öffentlichen Download.
 
-Zylinderprojekte verwenden v11, 3D-Einstieg/Qualität v10, andere neue 3D-Projekte v9; ältere Projekte bleiben lesbar. Beide Betriebssysteme benötigen diesen aktuellen Stand. Alte Bahnen neu berechnen.
+Vollpaket herunterladen und vollständig entpacken. Windows: Start-Setup.cmd oder Setup-EXE ausführen. Linux: CNCPathForgeStudio starten oder Installieren-Install.sh ausführen; Ubuntu24.04 x86_64/glibc2.39. Sprache unter Einstellungen. Bestehende öffentliche Installationen erkennen neue Releases über Updates. Bereits heruntergeladene alte Versionen werden nicht rückwirkend gesperrt: bitte aktualisieren und keine Maschinentests ausführen.
 
-39 numerische Suiten und isolierte Browserprüfungen bestanden. Paket- und native Plattformprüfungen werden für diese Veröffentlichung separat dokumentiert. Benutzer meldet Änderungen als vorhanden; umfassender Praxistest steht aus. Zylinder-CAM verwendet vorerst die Rechteckhülle mit möglichen zusätzlichen Luftwegen. 26 experimentelle Strategien einschließlich 3D bleiben ohne NC. Keine allgemeine Halter-/Spannmittelprüfung oder Maschinenfreigabe. Linux-Ziel: Ubuntu24.04 x86_64/glibc2.39.
-
-Unsignierte Entwicklungsvorschau. Eigene Projekte separat sichern. Bibliotheken und private Modelle sind nicht enthalten.
+Unsignierte Entwicklungsvorschau, Benutzertests/neue Hardwareabnahme offen. Eigene Projekte separat sichern.
 
 ## English
 
-Run the complete Windows installer, or extract the ZIP and run Start-Setup.cmd. No earlier version required.
+**Software testing and simulation only – no machine tests.** This public preview permanently locks milling and turning NC export. G-code is shown only as numbered, non-executable review text. No setting or acknowledgment unlocks output. Calculation, simulation, libraries and projects remain available.
 
-Cylindrical setup stock with diameter/length along Z, fit, circular display and rasterized removal. Seven 3D methods now support actual regions/exclusions and separate XY/Z allowances. Checked ramp/helix entries for 3D roughing and theoretical cusp-height spacing for ball/torus finishing are included. A pre-existing tool-picker calculation freeze was fixed.
+Also includes shared turning simulation, nominal tool/holder geometry, bounded collision checks, manual multi-tool post review and restored saved post settings. No machine certification. Recalculate saved paths after relevant changes. Personal developer packages are not part of this public download.
 
-Cylinder projects use v11, 3D entry/quality v10, other new 3D projects v9; older projects remain readable. Both platforms need this current version. Recalculate old paths.
+Download and fully extract the complete package. Windows: run Start-Setup.cmd or Setup EXE. Linux: launch CNCPathForgeStudio or run Installieren-Install.sh; Ubuntu24.04 x86_64/glibc2.39. Choose your language in Settings. Existing public installations detect new releases through Updates. Previously downloaded older builds are not retroactively locked: please update and do not run machine tests.
 
-39 numerical suites and isolated browser checks passed. Package and native platform checks are recorded separately for this release. The user reports changes are present; comprehensive real-world acceptance remains pending. Cylinder CAM currently uses rectangular bounds with possible extra air cuts. All 26 experimental strategies, including 3D, remain excluded from NC. No general holder/fixture clearance proof or machine certification. Linux target: Ubuntu24.04 x86_64/glibc2.39.
-
-Unsigned development preview. Back up personal projects separately. No personal libraries or models included.
+Unsigned development preview; user testing/new hardware acceptance remains pending. Back up personal projects separately.

@@ -1,3 +1,5 @@
+PUBLIC PREVIEW: No machine tests. Milling/turning NC export is locked. Calculation and simulation remain available.
+
 ﻿CNC PathForge Studio - Windows 10/11 x64 - development preview
 
 Run the Setup EXE and select installer language and destination.

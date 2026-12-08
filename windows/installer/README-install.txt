@@ -1,3 +1,5 @@
+OEFFENTLICHE VORSCHAU: Keine Maschinentests. Fraes-/Dreh-NC-Export gesperrt. Berechnung und Simulation bleiben nutzbar.
+
 ﻿CNC PathForge Studio - Windows 10/11 x64 - Entwicklungsfassung
 
 Installation: Setup-EXE starten, Sprache und Zielordner waehlen.

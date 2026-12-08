@@ -31,6 +31,7 @@ def main():
                 time.sleep(.5)
             assert report.is_file(), 'Native desktop did not report readiness; see desktop.log'
             data = json.loads(report.read_text())
+            assert data['ui']['previewExportLocked'], data
             assert data['ok'], data
             origin = data['ui']['origin']
             from urllib.parse import urlsplit
@@ -80,7 +81,7 @@ def main():
             verify_payload(installed)
             for folder in ('shared_step', 'shared_drawing'):
                 assert not list((installed / '_internal' / folder).rglob('__pycache__'))
-            result = {'ok': True, 'sameUiBytesAsWindows': True, 'nativeLinuxQt': True, 'camFacing': True, 'stepTopology': True, 'dxfSolidWithHole': True, 'laserDxf': True, 'foreignOriginRejected': True, 'closeGuardSyntheticDiscard': True, 'servicesStop': True, 'payloadImmutableAfterImports': True, 'humanLinuxAcceptance': False}
+            result = {'ok': True, 'sameUiBytesAsWindows': True, 'nativeLinuxQt': True, 'camFacing': True, 'stepTopology': True, 'dxfSolidWithHole': True, 'laserDxf': True, 'foreignOriginRejected': True, 'closeGuardSyntheticDiscard': True, 'servicesStop': True, 'payloadImmutableAfterImports': True, 'humanLinuxAcceptance': False, 'previewExportLocked': True}
             (state / 'verification.json').write_text(json.dumps(result, indent=2))
             print('PASS frozen Linux desktop, exact Windows UI, CAM, STEP topology, DXF solid/laser, close guard, immutable payload and service shutdown')
         except BaseException:

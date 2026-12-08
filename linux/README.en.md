@@ -1,8 +1,10 @@
+PUBLIC PREVIEW: No machine tests. Milling/turning NC export is locked. Calculation and simulation remain available.
+
 # Linux preview
 
 [Deutsch](README.md)
 
-Linux port of Windows preview **0.3.8**. UI, design, strategies, libraries,
+Linux port of Windows preview **0.3.9**. UI, design, strategies, libraries,
 simulation, project format and Mach4 output use the same source files.
 No separately maintained Linux UI.
 
@@ -12,7 +14,7 @@ tests. Windows installation and updates are unchanged.
 
 ## Start
 
-[Download Linux preview 0.3.8](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.8-linux-preview.20261207). Extract the complete tar.gz and launch
+[Download Linux preview 0.3.9](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.9-linux-preview.20261208). Extract the complete tar.gz and launch
 CNCPathForgeStudio. Optionally run ./Installieren-Install.sh once and then use
 the application-menu entry. Choose Settings → Language.
 
@@ -41,4 +43,4 @@ platforms; do not edit a separate copy of the UI.
 
 ## Verification
 
-Native Linux build and complete frozen CAM/STEP/DXF/save-discard tests passed, including immutable payload verification. Seven protocol/update tests and 35 shared JS suites passed. Human acceptance is pending. [Verification report](../docs/linux-release-0.3.8-2026-12-06.en.md) · [Test plan](TESTING.en.md). Same development-preview CAM limits as Windows apply; no machining approval or general collision certification.
+Native Linux build and complete frozen CAM/STEP/DXF/save-discard tests passed, including immutable payload verification. Seven protocol/update tests and 35 shared JS suites passed. Human acceptance is pending. [Verification report](../docs/linux-release-0.3.9-2026-12-06.en.md) · [Test plan](TESTING.en.md). Same development-preview CAM limits as Windows apply; no machining approval or general collision certification.

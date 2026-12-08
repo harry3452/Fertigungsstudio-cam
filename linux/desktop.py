@@ -228,7 +228,7 @@ class Window(QMainWindow):
 
     def smoke_check(self):
         self.smoke_tries += 1
-        source = """(()=>{if(!globalThis.FertigungsstudioLifecycle||!globalThis.CPFDistribution)return null;FertigungsstudioI18n.setLanguage('en');return JSON.stringify({title:document.title,language:document.documentElement.lang,projectFormat:FertigungsstudioProjectCodec.VERSION,toolpaths:!!globalThis.FertigungsstudioProjectToolpaths,simulation:!!globalThis.FertigungsstudioOperationSimulation,drawing:!!globalThis.FertigungsstudioDrawing,editor:!!globalThis.CamToolBodyPreview,desktopProtocol:CPFDesktopProtocol,platform:CPFDesktopPlatform,version:CPFInstalledVersion,origin:location.origin});})()"""
+        source = """(()=>{if(!globalThis.FertigungsstudioLifecycle||!globalThis.CPFDistribution)return null;FertigungsstudioI18n.setLanguage('en');return JSON.stringify({title:document.title,language:document.documentElement.lang,projectFormat:FertigungsstudioProjectCodec.VERSION,toolpaths:!!globalThis.FertigungsstudioProjectToolpaths,simulation:!!globalThis.FertigungsstudioOperationSimulation,drawing:!!globalThis.FertigungsstudioDrawing,editor:!!globalThis.CamToolBodyPreview,desktopProtocol:CPFDesktopProtocol,platform:CPFDesktopPlatform,version:CPFInstalledVersion,previewExportLocked:(()=>{const p=globalThis.CPFPreviewSafety;if(!p||p.machineUseAllowed!==false||p.exportBlocked!==true||!document.getElementById('cpfPreviewSafetyBanner'))return false;try{p.assertMachineExportAllowed()}catch(e){return e.code==='CPF_MACHINE_EXPORT_LOCKED'}return false})(),origin:location.origin});})()"""
         def result(data):
             if isinstance(data, str) and data:
                 try:
@@ -238,7 +238,7 @@ class Window(QMainWindow):
             if not data and self.smoke_tries < 30:
                 QTimer.singleShot(500, self.smoke_check)
                 return
-            if not data or data.get('language') != 'en' or not all(data.get(k) for k in ('toolpaths', 'simulation', 'drawing')):
+            if not data or not data.get('previewExportLocked') or data.get('language') != 'en' or not all(data.get(k) for k in ('toolpaths', 'simulation', 'drawing')):
                 self.fail('UI smoke failed: ' + str(data))
                 return
             self.view.grab().save(str(Path(self.smoke).with_suffix('.png')))

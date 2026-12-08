@@ -1,6 +1,6 @@
 param([Parameter(Mandatory=$true)][string]$BuildRoot,[Parameter(Mandatory=$true)][string]$AssetDir)
 $ErrorActionPreference='Stop'
-$version='0.3.8'
+$version='0.3.9'
 $setupName="CNC-PathForge-Studio-$version-preview-Windows-x64-Setup.exe"
 $setupFile=Join-Path $BuildRoot $setupName
 if(!(Test-Path -LiteralPath $setupFile -PathType Leaf)){throw 'Build installer first'}
@@ -22,7 +22,8 @@ individual update packages, Python installation or Rust toolchain is required.
 STEP import requires the installed application. Do not start the HTML in Chrome.
 Missing WebView2 Runtime is included in the installer for offline installation.
 
-Includes the 6 December 2026 development preview. See release notes for strategy
+Includes the 8 December 2026 public preview. No machine tests. Milling and turning
+NC export is locked; calculation and simulation remain available. See release notes for strategy
 scope, user confirmations and pending tests. New strategy previews do not
 generate NC output.
 
@@ -32,7 +33,7 @@ NC/machine-control software; documented feature limitations still apply.
 
 Sources and tasks: https://github.com/harry3452/Fertigungsstudio-cam
 Release, checksums and corresponding OCCT sources:
-https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.8-preview.20261207
+https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.9-preview.20261208
 "@
 $german=@"
 CNC PathForge Studio $version - vollstaendiges Windows-10/11-x64-Paket
@@ -48,14 +49,15 @@ Kein Python/Rust-Werkzeug noetig. STEP-Import im installierten Programm nutzen,
 nicht die HTML aus einem Quellcode-ZIP direkt im Browser oeffnen.
 Fehlende WebView2-Laufzeit wird vom Setup offline mitgeliefert.
 
-Entwicklungsstand vom 06.12.2026 enthalten. Umfang und offene Tests stehen in
+Oeffentliche Vorschau vom 08.12.2026: Keine Maschinentests. Fraes-/Dreh-NC-Export
+gesperrt; Berechnung und Simulation bleiben nutzbar. Umfang und offene Tests stehen in
 den Releasehinweisen. Neue Strategievorschauen erzeugen keine NC-Ausgabe. Keine privaten Projekte,
 Bibliotheken oder Browserprofile enthalten. Eigene Projekte separat sichern.
 Unsignierte Entwicklungsvorschau, keine Maschinenfreigabe.
 
 Quellen: https://github.com/harry3452/Fertigungsstudio-cam
 Release/Pruefsummen/OCCT-Quellen:
-https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.8-preview.20261207
+https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.9-preview.20261208
 "@
 [IO.File]::WriteAllText((Join-Path $stage 'README-FIRST.en.txt'),$english,[Text.UTF8Encoding]::new($false))
 [IO.File]::WriteAllText((Join-Path $stage 'LIESMICH.txt'),$german,[Text.UTF8Encoding]::new($false))

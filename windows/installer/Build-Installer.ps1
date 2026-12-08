@@ -9,6 +9,8 @@
 $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+& node (Join-Path $repo 'windows\assert-public-ui.cjs')
+if($LASTEXITCODE -ne 0){throw 'Public preview lock validation failed'}
 $runtime = (Resolve-Path -LiteralPath $RuntimeDir).Path
 $tools = (Resolve-Path -LiteralPath $ToolDir).Path
 $build = [IO.Path]::GetFullPath($BuildRoot)
@@ -72,7 +74,10 @@ $csc=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 & $csc /nologo /target:winexe /platform:x64 /optimize+ "/win32manifest:$(Join-Path $PSScriptRoot 'DesktopHost.manifest')" "/win32icon:$(Join-Path $repo 'windows\assets\CNC-PathForge-Studio.ico')" "/out:$(Join-Path $payload 'CNCPathForgeStudio.exe')" /reference:System.dll /reference:System.Core.dll /reference:System.Drawing.dll /reference:System.Windows.Forms.dll /reference:System.Web.Extensions.dll "/reference:$(Join-Path $sdk 'Microsoft.Web.WebView2.Core.dll')" "/reference:$(Join-Path $sdk 'Microsoft.Web.WebView2.WinForms.dll')" (Join-Path $PSScriptRoot 'DesktopHost.cs') (Join-Path $PSScriptRoot 'Updates.cs')
 if($LASTEXITCODE -ne 0) { throw 'Desktop host compilation failed' }
 $revision=if($SourceRevision){if($SourceRevision -notmatch '^[a-f0-9]{40}$'){throw 'Invalid source revision'};$SourceRevision}else{(& git -C $repo rev-parse HEAD).Trim()}
-$info=[ordered]@{Version='0.3.8-preview.20261207';SourceRevision=$revision;HtmlSHA256=(Get-FileHash (Join-Path $sourceDir 'fertigungsstudio-oberflaeche.html')).Hash.ToLowerInvariant();WebView2Sdk='1.0.4370.26';RuntimeProvenance='Pinned legacy runtime snapshot; packaging is reproducible with these inputs, full CAM/STEP source rebuild remains tracked separately.';BackendSHA256=$expectedBackend.ToLowerInvariant();StepHelperSHA256=$expectedStep.ToLowerInvariant();UserDataIncluded=$false}
+$info=[ordered]@{Version='0.3.9-preview.20261208';SourceRevision=$revision;HtmlSHA256=(Get-FileHash (Join-Path $sourceDir 'fertigungsstudio-oberflaeche.html')).Hash.ToLowerInvariant();WebView2Sdk='1.0.4370.26';RuntimeProvenance='Pinned legacy runtime snapshot; packaging is reproducible with these inputs, full CAM/STEP source rebuild remains tracked separately.';BackendSHA256=$expectedBackend.ToLowerInvariant();StepHelperSHA256=$expectedStep.ToLowerInvariant();UserDataIncluded=$false}
+$info.BuildVariant='public-preview'
+$info.MachineUseAllowed=$false
+$info.NcExportBlocked=$true
 $info.DrawingRuntimeBundled=[bool]$DrawingRuntimeDir
 if($DrawingRuntimeDir) { $info.DrawingRequirementsSHA256=(Get-FileHash -LiteralPath (Join-Path $repo 'windows\drawing\requirements-lock.txt')).Hash.ToLowerInvariant() }
 $info | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $payload 'BUILD-INFO.json') -Encoding UTF8
