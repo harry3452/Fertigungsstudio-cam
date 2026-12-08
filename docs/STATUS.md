@@ -26,3 +26,7 @@ Gemeinsame Simulationsbedienung und rotationssymmetrischer Materialabtrag vorber
 ## Neuer lokaler Teststand: Werkzeug, Prüfung und NC
 
 Gemeinsame Rechengeometrie, begrenzte Kollisionsprüfung mit Abbruch, manuelle Mehrwerkzeug-Frässetups und eigener Mach4-Dreh-Testpost für sechs Verfahren eingebaut. 44 numerische Suiten und Browserabläufe bestanden. Benutzertest/native Linux-Prüfung offen; nicht im öffentlichen 0.3.8-Installer. Keine Maschinenfreigabe, kein Gewinde-NC, keine automatische M6-Folge. [Bedienung und Grenzen](tooling-collision-nc-2026-12-07.md).
+
+## Zwei-Werkzeug-Prüffall, 08.12.2026
+
+Echte Rust-Berechnung von Planen und Außenkontur mit zwei Werkzeugen geprüft. Wechselmodus/RPM/H beim Wiederöffnen des Posts korrigiert. Testprojekt mit gespeicherten Bahnen und identischem NC nach Datei-Rundlauf vorbereitet; Benutzertest offen. [Anleitung und Ergebnis](two-tool-acceptance-2026-12-08.md).

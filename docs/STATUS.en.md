@@ -26,3 +26,7 @@ Shared simulation controls and axisymmetric removal prepared and automatically c
 ## New local test build: tooling, checks and NC
 
 Shared computational geometry, bounded cancellable collision checks, manual multi-tool milling setups and a separate Mach4 lathe test post for six methods added. 44 numerical suites and browser workflows passed. User testing/native Linux validation pending; not in the public 0.3.8 installer. No machine approval, thread NC or automatic M6 sequence. [Usage and limits](tooling-collision-nc-2026-12-07.en.md).
+
+## Two-tool test case, 2026-12-08
+
+Actual Rust facing and outside-contour paths with two tools verified. Fixed restoration of post change mode/RPM/H. Test project with cached paths and identical NC after file roundtrip prepared; user acceptance pending. [Instructions and result](two-tool-acceptance-2026-12-08.en.md).

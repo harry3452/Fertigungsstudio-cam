@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "source": "real Rust facing/contour backend",
+  "tools": [
+    9901,
+    9902
+  ],
+  "rpm": [
+    3000,
+    6000
+  ],
+  "H": [
+    11,
+    12
+  ],
+  "safeZ": 8,
+  "moves": [
+    40,
+    21
+  ],
+  "ncLines": 101,
+  "exactCuttingEndpoints": true,
+  "manualChanges": 1,
+  "noAutomaticM6": true,
+  "userTestPending": true,
+  "machineTest": false
+}
