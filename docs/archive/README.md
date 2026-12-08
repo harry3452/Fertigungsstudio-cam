@@ -165,3 +165,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [Zylinderrohteil](../cylinder-stock-2026-12-06.md).
 
 - [Windows-/Linux-Release 0.3.8 und Prüfungen](../release-0.3.8-2026-12-07.md).
+
+- [Vorschausperre für Maschinenausgabe](../preview-lock-2026-12-08.md)

@@ -2,6 +2,8 @@
 
 [Deutsch](README.md) · [English](README.en.md)
 
+**No machine tests:** The current development source locks all milling/turning NC export. Calculation, simulation and numbered review text remain available. No setting unlocks it. Existing published 0.3.8 downloads do not contain this lock yet. [Details](docs/preview-lock-2026-12-08.en.md).
+
 CAM development preview for Windows and Linux with German and English UI.
 
 ## Download and start
@@ -21,7 +23,6 @@ No earlier version, separate Python installation or individual updates required.
 Tool libraries, model/stock setup, existing milling/drilling methods and Mach4 test post; plus 26 experimental drilling/milling/3D/turning previews, configurable trochoidal milling and strategy pictures. Ribbon appearance is user-confirmed.
 
 **Development preview, not machine-approved.** All 26 new strategies are excluded from NC output and need further user tests. No general holder/fixture collision checking or complete 3+2/5-axis/laser CAM. [Current status](docs/STATUS.en.md) · [Release notes](windows/installer/release-notes.md).
-
 
 From this version, updates are indicated in the app and installed per click. **Report a bug** and **Idea / improvement** open GitHub forms. Graphical tool selection and planar laser DXF are included.
 

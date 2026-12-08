@@ -42,5 +42,6 @@ function generateSetup(inputs,options){
  lines.push('G0 Z'+safe,'G0 X0 Y0','M30','%');bounds.max[2]=Math.max(bounds.max[2],safe);for(let axis=0;axis<2;axis++){bounds.min[axis]=Math.min(bounds.min[axis],0);bounds.max[axis]=Math.max(bounds.max[axis],0);}
  const code=lines.join('\r\n')+'\r\n',audit=(root.CPFNCReplay||(typeof require==='function'?require('./nc-replay.js'):null)).inspect(code);return {audit,profile:PROFILE,code,filename:(comment(first.project.name).replace(/[^A-Za-z0-9._-]+/g,'_').replace(/^\.+/,'').slice(0,60)||'project')+'-setup-mach4.nc',moves:total,lines:lines.length,bounds,options:o,toolId:first.tool.id,wcs:first.project.wcs,operations:inputs.length};
 }
-const api={PROFILE,MAX_MOVES,ERR,validateOptions,generate,generateSetup};root.CNCPathForgeMach4Post=api;if(typeof module==='object'&&module.exports)module.exports=api;
+const policy=()=>root.CPFPreviewSafety||(typeof require==='function'?require('./preview-safety.js'):null),protect=result=>{const p=policy();if(!p)throw Error('Machine output locked: preview policy missing');return p.protect(result);};
+const api={PROFILE,MAX_MOVES,ERR,validateOptions,generate:(...args)=>protect(generate(...args)),generateSetup:(...args)=>protect(generateSetup(...args))};root.CNCPathForgeMach4Post=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);

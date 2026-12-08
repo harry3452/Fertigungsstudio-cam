@@ -2,6 +2,8 @@
 
 [Deutsch](STATUS.md)
 
+**No machine tests:** The current development source locks all milling/turning NC export. Calculation, simulation and numbered review text remain available. No setting unlocks it. Existing published 0.3.8 downloads do not contain this lock yet. [Details](preview-lock-2026-12-08.en.md).
+
 **Windows and Linux preview 0.3.8 published on 7 December 2026.** Both packages contain identical shared UI bytes. [Release and checks](release-0.3.8-2026-12-07.en.md).
 
 - Complete Windows installer/full ZIP and native Linux package, each with a separate update channel and bug/idea forms.

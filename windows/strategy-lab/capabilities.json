@@ -424,7 +424,7 @@
   "separateTestPosts": [
     {
       "profile": "mach4-turn-xz-v1",
-      "status": "local-test-user-acceptance-pending",
+      "status": "review-only-export-locked",
       "strategies": [
         "turn-face",
         "turn-rough",
@@ -437,5 +437,7 @@
       "threadOutput": false,
       "automaticToolChange": false
     }
-  ]
+  ],
+  "machineUseAllowed": false,
+  "ncExportBlocked": true
 }
