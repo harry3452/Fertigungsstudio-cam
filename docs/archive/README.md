@@ -169,3 +169,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [Vorschausperre für Maschinenausgabe](../preview-lock-2026-12-08.md)
 
 - [Öffentliche/persönliche Build-Varianten](../ui-build-variants-2026-12-08.md)
+
+- [Öffentliche Windows-/Linux-0.3.9](../release-0.3.9-2026-12-08.md)

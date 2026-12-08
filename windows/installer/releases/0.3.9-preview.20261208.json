@@ -1,0 +1,64 @@
+{
+  "version": "0.3.9-preview.20261208",
+  "date": "2026-12-08",
+  "sourceRevision": "209c5f994d28c324f8fe2dad4275a0fefa1f457c",
+  "uiSha256": "74306f6540aef227cac06c04dca476721b49182bfad6063bfde2f00c32f40538",
+  "buildVariant": "public-preview",
+  "machineUseAllowed": false,
+  "ncExportBlocked": true,
+  "releaseUrl": "https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.9-preview.20261208",
+  "releaseId": 474131587,
+  "files": [
+    {
+      "name": "CNC-PathForge-Studio-0.3.9-build-metadata.zip",
+      "bytes": 551051,
+      "sha256": "d982bb18229c2995ea5dad8edd3683c72bfec5db92c7ed7247348732b88ef707",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.9-preview.20261208/CNC-PathForge-Studio-0.3.9-build-metadata.zip"
+    },
+    {
+      "name": "CNC-PathForge-Studio-0.3.9-preview-Windows-x64-Setup.exe",
+      "bytes": 698059598,
+      "sha256": "e704966e6fa3ce7185d7404c6cc0ff613090202efd6dfe04ac7698e125f79701",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.9-preview.20261208/CNC-PathForge-Studio-0.3.9-preview-Windows-x64-Setup.exe"
+    },
+    {
+      "name": "CNC-PathForge-Studio-0.3.9-Windows-x64-Full.zip",
+      "bytes": 698169963,
+      "sha256": "6212d945d1f854cf77f4142af9b9054171495ef7e6927a07832f36c9c7d43b96",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.9-preview.20261208/CNC-PathForge-Studio-0.3.9-Windows-x64-Full.zip"
+    },
+    {
+      "name": "OCCT-7.9.3-source.tar.gz",
+      "bytes": 48586815,
+      "sha256": "5ecf094ec6b12d5413dfb851d8c3590c354058aee556e32e408bdfbf8c357d57",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.9-preview.20261208/OCCT-7.9.3-source.tar.gz"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 440,
+      "sha256": "22998639f507849d6f1fd8180dd7521d30607126099534e215bb2021114d9914",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.9-preview.20261208/SHA256SUMS.txt"
+    }
+  ],
+  "verification": {
+    "ok": true,
+    "nativeStage": true,
+    "nativeFreshInstall": true,
+    "publicExportLocked": true,
+    "stepDxfCam": true,
+    "upgrade038To039": true,
+    "userFilesRetained": true,
+    "wrongHashRejected": true,
+    "uninstallRetainsAddedFile": true,
+    "userInstallationUnchanged": true,
+    "machineAcceptance": false,
+    "fullZipContainsVerifiedInstaller": true,
+    "metadataZipPublicLockAndSourceVerified": true,
+    "numericJsSuites": 47,
+    "csharpUpdateTests": 10,
+    "installedFiles": 10741,
+    "publicAssetDigestsVerified": true,
+    "packageHead200": true,
+    "humanFullAcceptance": false
+  }
+}

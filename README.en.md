@@ -2,36 +2,24 @@
 
 [Deutsch](README.md) · [English](README.en.md)
 
-**No machine tests:** The current development source locks all milling/turning NC export. Calculation, simulation and numbered review text remain available. No setting unlocks it. Existing published 0.3.8 downloads do not contain this lock yet. [Details](docs/preview-lock-2026-12-08.en.md).
+CAM development preview for Windows and Linux with German/English UI.
 
-Personal developer builds keep NC export for software/postprocessor testing; they are separate from the locked public build. [Build variants](docs/ui-build-variants-2026-12-08.en.md).
-
-CAM development preview for Windows and Linux with German and English UI.
+**No machine tests.** Public 0.3.9 permanently locks NC export; calculation, simulation and numbered review text remain available. No setting unlocks it.
 
 ## Download and start
 
-**[Complete Windows package 0.3.8](https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.8-preview.20261207/CNC-PathForge-Studio-0.3.8-Windows-x64-Full.zip)** · Windows 10/11, 64 bit · CAM, STEP and DXF included.
+**[Complete Windows 0.3.9 package](https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.9-preview.20261208/CNC-PathForge-Studio-0.3.9-Windows-x64-Full.zip)** · Windows 10/11 x64
 
-1. Extract the complete ZIP and close running PathForge.
-2. Run **Start-Setup.cmd**.
-3. Open the installed app from the Windows Start menu. Choose **Settings → Language**.
+[Linux 0.3.9](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.9-linux-preview.20261208) · Ubuntu 24.04 x86_64/glibc 2.39
 
-No earlier version, separate Python installation or individual updates required. Do not open the HTML from the GitHub source-code ZIP directly in a browser. Back up personal projects.
+Extract the full package. Windows: close PathForge and run **Start-Setup.cmd**; launch from the Start menu. Linux: launch **CNCPathForgeStudio**, optionally run **Installieren-Install.sh**. No earlier version or separate Python/Rust installation required. STEP uses the installed launcher, not a directly opened HTML. Language: **Settings → Language**.
 
-**[Linux preview 0.3.8](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.8-linux-preview.20261207)** · Ubuntu 24.04+, x86_64 · same UI/CAM source · [Guide](linux/README.en.md). Human Linux acceptance pending.
+Existing public installations: **Updates → Check**. Previously downloaded older builds are not retroactively locked; update them and do not use them for machine tests. Personal developer packages remain separate and are not public downloads.
 
-## Status and limitations
+Unsigned preview. Back up personal projects. New native Windows/Linux packages, installation/update and export lock passed automated checks; human machine/hardware acceptance remains open. [Release evidence](docs/release-0.3.9-2026-12-08.en.md).
 
-Tool libraries, model/stock setup, existing milling/drilling methods and Mach4 test post; plus 26 experimental drilling/milling/3D/turning previews, configurable trochoidal milling and strategy pictures. Ribbon appearance is user-confirmed.
+## Contribute
 
-**Development preview, not machine-approved.** All 26 new strategies are excluded from NC output and need further user tests. No general holder/fixture collision checking or complete 3+2/5-axis/laser CAM. [Current status](docs/STATUS.en.md) · [Release notes](windows/installer/release-notes.md).
+Software testing, bug reports, ideas, documentation, translations, Rust/geometry/UI development and support are welcome. Coding is optional.
 
-From this version, updates are indicated in the app and installed per click. **Report a bug** and **Idea / improvement** open GitHub forms. Graphical tool selection and planar laser DXF are included.
-
-New in 0.3.8: Z-cylinder setup stock, circular display/removal, actual 3D regions/exclusions, XY/Z allowances, checked roughing entries and theoretical finishing spacing. [Verified scope and remaining tests](docs/STATUS.en.md).
-
-## Get involved
-
-[Tasks](TASKS.en.md) · [Contributing](CONTRIBUTING.md) · [Bugs and ideas](https://github.com/harry3452/Fertigungsstudio-cam/issues) · [Support the project](https://github.com/sponsors/harry3452)
-
-[Documentation](docs/README.en.md) · [Development records](docs/archive/README.en.md) · [Apache-2.0](LICENSE)
+[Status](docs/STATUS.en.md) · [Tasks](TASKS.en.md) · [Contributing](CONTRIBUTING.md) · [Sponsor](https://github.com/sponsors/harry3452)

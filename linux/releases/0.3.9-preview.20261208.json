@@ -1,0 +1,50 @@
+{
+  "version": "0.3.9-preview.20261208",
+  "date": "2026-12-08",
+  "sourceRevision": "209c5f994d28c324f8fe2dad4275a0fefa1f457c",
+  "uiSha256": "74306f6540aef227cac06c04dca476721b49182bfad6063bfde2f00c32f40538",
+  "buildVariant": "public-preview",
+  "machineUseAllowed": false,
+  "ncExportBlocked": true,
+  "releaseUrl": "https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.9-linux-preview.20261208",
+  "releaseId": 474115172,
+  "buildRun": 48121278569,
+  "publishRun": 48122669125,
+  "assets": [
+    {
+      "name": "BUILD-INFO-Linux.json",
+      "bytes": 4248,
+      "sha256": "979a6f0f57de16a65d98c46ce896c1943265bdcb96f5b1f1b267f1845a8c40d2",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.9-linux-preview.20261208/BUILD-INFO-Linux.json"
+    },
+    {
+      "name": "CNC-PathForge-Studio-0.3.9-Linux-x86_64.tar.gz",
+      "bytes": 990056924,
+      "sha256": "ddcc8d56835a559feb49a90db2062b8f1b9e8e8beffedcba27e1cab5590b174f",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.9-linux-preview.20261208/CNC-PathForge-Studio-0.3.9-Linux-x86_64.tar.gz"
+    },
+    {
+      "name": "SHA256SUMS-Linux.txt",
+      "bytes": 113,
+      "sha256": "9cb8acd29d3782c098a4b4522096cdd309e6c35e802fc6de9a81bd190d169c27",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.9-linux-preview.20261208/SHA256SUMS-Linux.txt"
+    },
+    {
+      "name": "verification.json",
+      "bytes": 365,
+      "sha256": "8389e221e85fe9117797c2ec0f30c687a43ed9077130d031e7d2d168dfab46a8",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.9-linux-preview.20261208/verification.json"
+    }
+  ],
+  "verification": {
+    "nativeLinuxQt": true,
+    "camStepDxf": true,
+    "publicExportLocked": true,
+    "immutablePayload": true,
+    "sharedNumericSuites": 47,
+    "protocolUpdateTests": 7,
+    "packageHead200": true,
+    "original038UpdateDetection": true,
+    "humanHardwareAcceptance": false
+  }
+}

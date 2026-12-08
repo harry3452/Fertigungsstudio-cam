@@ -2,36 +2,24 @@
 
 [Deutsch](README.md) · [English](README.en.md)
 
-**Keine Maschinentests:** Der aktuelle Entwicklungsquellcode sperrt den NC-Export für Fräsen und Drehen. Berechnung, Simulation und nummerierte Textvorschau bleiben verfügbar. Keine Freigabe über Einstellungen. Bereits veröffentlichte 0.3.8-Downloads enthalten diese Sperre noch nicht. [Details](docs/preview-lock-2026-12-08.md).
+CAM-Entwicklungsvorschau für Windows und Linux mit deutscher/englischer Oberfläche.
 
-Persönliche Entwicklerpakete behalten den NC-Export für Software-/Postprozessortests und sind von der gesperrten Weitergabeversion getrennt. [Build-Varianten](docs/ui-build-variants-2026-12-08.md).
-
-CAM-Entwicklungsvorschau für Windows und Linux mit deutscher und englischer Oberfläche.
+**Keine Maschinentests.** Öffentliche 0.3.9 sperrt den NC-Export dauerhaft; Berechnung, Simulation und nummerierter Prüftext bleiben verfügbar. Keine Freischaltung über Einstellungen.
 
 ## Herunterladen und starten
 
-**[Vollständiges Windows-Paket 0.3.8](https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.8-preview.20261207/CNC-PathForge-Studio-0.3.8-Windows-x64-Full.zip)** · Windows 10/11, 64 Bit · CAM, STEP und DXF enthalten.
+**[Vollständiges Windows-Paket 0.3.9](https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.9-preview.20261208/CNC-PathForge-Studio-0.3.9-Windows-x64-Full.zip)** · Windows 10/11 x64
 
-1. ZIP vollständig entpacken und laufendes PathForge schließen.
-2. **Start-Setup.cmd** ausführen.
-3. Installierte Anwendung im Windows-Startmenü öffnen. Sprache unter **Einstellungen → Sprache**.
+[Linux 0.3.9](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.9-linux-preview.20261208) · Ubuntu 24.04 x86_64/glibc 2.39
 
-Keine Vorversion, separate Python-Installation oder Einzelupdates erforderlich. Die HTML aus dem GitHub-Quellcode-ZIP nicht direkt im Browser öffnen. Eigene Projekte separat sichern.
+Vollständig entpacken. Windows: PathForge schließen und **Start-Setup.cmd** ausführen; anschließend aus dem Startmenü starten. Linux: **CNCPathForgeStudio** starten, optional **Installieren-Install.sh** ausführen. Keine Vorversion oder separate Python-/Rust-Installation erforderlich. STEP über den installierten Starter nutzen, nicht über direkt geöffnete HTML. Sprache: **Einstellungen → Sprache**.
 
-**[Linux-Vorschau 0.3.8](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.8-linux-preview.20261207)** · Ubuntu 24.04+, x86_64 · gleiche Oberfläche/CAM-Quellen · [Anleitung](linux/README.md). Menschliche Linux-Abnahme offen.
+Vorhandene öffentliche Installationen: **Updates → Prüfen**. Früher heruntergeladene alte Versionen werden nicht rückwirkend gesperrt; bitte aktualisieren und keine Maschinentests durchführen. Persönliche Entwicklerpakete bleiben getrennt und sind keine öffentlichen Downloads.
 
-## Stand und Grenzen
-
-Werkzeugbibliotheken, Modell-/Rohteilsetup, bisherige Fräs-/Bohrverfahren und Mach4-Testpost; zusätzlich 26 experimentelle Bohr-/Fräs-/3D-/Drehvorschauen, einstellbares Wirbelfräsen und Strategiebilder. Die Kacheldarstellung ist vom Benutzer bestätigt.
-
-**Entwicklungsvorschau, keine Maschinenfreigabe.** Alle 26 neuen Strategien sind von NC-Ausgabe ausgeschlossen und benötigen weitere Benutzertests. Kein allgemeiner Halter-/Spannmittelkollisionsnachweis oder fertiges 3+2/5-Achs-/Laser-CAM. [Aktueller Stand](docs/STATUS.md) · [Releasehinweise](windows/installer/release-notes.md).
-
-Updates werden ab dieser Version im Programm angezeigt und per Klick installiert. **Fehler melden** und **Idee / Verbesserung** öffnen GitHub-Formulare. Grafische Werkzeugwahl und Laser-DXF sind enthalten.
-
-Neu in 0.3.8: Zylinderrohteil, runde Anzeige/Materialabtrag, echte 3D-Bereiche/Aussparungen, XY-/Z-Aufmaß, geprüfte Schrupp-Einstiege und theoretischer Schlichtabstand. [Prüfumfang und offene Praxistests](docs/STATUS.md).
+Unsignierte Vorschau. Eigene Projekte separat sichern. Neue native Windows-/Linux-Pakete, Installation/Update und Exportsperre automatisiert geprüft; menschliche Maschinen-/Hardwareabnahme bleibt offen. [Release-Nachweise](docs/release-0.3.9-2026-12-08.md).
 
 ## Mitmachen
 
-[Aufgaben](TASKS.md) · [Beitragsregeln](CONTRIBUTING.md) · [Fehler und Ideen](https://github.com/harry3452/Fertigungsstudio-cam/issues) · [Projekt unterstützen](https://github.com/sponsors/harry3452)
+Softwaretests, Fehlermeldungen, Ideen, Dokumentation, Übersetzungen, Rust-/Geometrie-/UI-Entwicklung und Unterstützung sind willkommen. Programmieren ist keine Voraussetzung.
 
-[Dokumentation](docs/README.md) · [Entwicklungsberichte](docs/archive/README.md) · [Apache-2.0](LICENSE)
+[Status](docs/STATUS.md) · [Aufgaben](TASKS.md) · [Contributing](CONTRIBUTING.md) · [Sponsor](https://github.com/sponsors/harry3452)
