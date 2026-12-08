@@ -4,6 +4,8 @@
 
 **No machine tests:** The current development source locks all milling/turning NC export. Calculation, simulation and numbered review text remain available. No setting unlocks it. Existing published 0.3.8 downloads do not contain this lock yet. [Details](docs/preview-lock-2026-12-08.en.md).
 
+Personal developer builds keep NC export for software/postprocessor testing; they are separate from the locked public build. [Build variants](docs/ui-build-variants-2026-12-08.en.md).
+
 CAM development preview for Windows and Linux with German and English UI.
 
 ## Download and start

@@ -167,3 +167,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [Windows-/Linux-Release 0.3.8 und Prüfungen](../release-0.3.8-2026-12-07.md).
 
 - [Vorschausperre für Maschinenausgabe](../preview-lock-2026-12-08.md)
+
+- [Öffentliche/persönliche Build-Varianten](../ui-build-variants-2026-12-08.md)

@@ -167,3 +167,5 @@ Tool illustrations revised after user feedback: technical principle views, dimen
 - [Windows/Linux 0.3.8 release and verification](../release-0.3.8-2026-12-07.en.md).
 
 - [Preview machine-output lock](../preview-lock-2026-12-08.en.md)
+
+- [Public/private build variants](../ui-build-variants-2026-12-08.en.md)

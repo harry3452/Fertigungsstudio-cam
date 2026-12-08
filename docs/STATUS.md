@@ -4,6 +4,8 @@
 
 **Keine Maschinentests:** Der aktuelle Entwicklungsquellcode sperrt den NC-Export für Fräsen und Drehen. Berechnung, Simulation und nummerierte Textvorschau bleiben verfügbar. Keine Freigabe über Einstellungen. Bereits veröffentlichte 0.3.8-Downloads enthalten diese Sperre noch nicht. [Details](preview-lock-2026-12-08.md).
 
+Persönliche Entwicklerpakete behalten den NC-Export für Software-/Postprozessortests und sind von der gesperrten Weitergabeversion getrennt. [Build-Varianten](ui-build-variants-2026-12-08.md).
+
 **Windows- und Linux-Vorschau 0.3.8 am 07.12.2026 veröffentlicht.** Beide Pakete enthalten dieselben gemeinsamen Oberflächenbytes. [Release und Prüfungen](release-0.3.8-2026-12-07.md).
 
 - Vollständiger Windows-Installer/Voll-ZIP und natives Linux-Paket, getrennte Updatekanäle und Fehler-/Ideenformulare.

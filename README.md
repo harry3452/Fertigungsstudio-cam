@@ -4,6 +4,8 @@
 
 **Keine Maschinentests:** Der aktuelle Entwicklungsquellcode sperrt den NC-Export für Fräsen und Drehen. Berechnung, Simulation und nummerierte Textvorschau bleiben verfügbar. Keine Freigabe über Einstellungen. Bereits veröffentlichte 0.3.8-Downloads enthalten diese Sperre noch nicht. [Details](docs/preview-lock-2026-12-08.md).
 
+Persönliche Entwicklerpakete behalten den NC-Export für Software-/Postprozessortests und sind von der gesperrten Weitergabeversion getrennt. [Build-Varianten](docs/ui-build-variants-2026-12-08.md).
+
 CAM-Entwicklungsvorschau für Windows und Linux mit deutscher und englischer Oberfläche.
 
 ## Herunterladen und starten
