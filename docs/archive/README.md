@@ -175,3 +175,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [Anbindungen: lokales Testupdate 09.12.2026](../holding-tabs-2026-12-09.md) – Benutzerabnahme offen.
 
 - [Konturrampe und Stegsimulation 09.12.2026](../contour-ramp-2026-12-09.md) – lokales Testupdate, Benutzerabnahme offen.
+
+- [Werkzeug unten halten 09.12.2026](../keep-tool-down-2026-12-09.md) – Taschen-Inselumfahrung, lokales Testupdate, noch nicht hochgeladen.

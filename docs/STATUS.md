@@ -1,6 +1,6 @@
 # Aktueller Stand
 
-Lokales Testupdate 09.12.: Konturrampe mit Winkel und Zustellung je Umlauf; Stegsimulation öffnet direkt im Materialabtrag. Benutzerbestätigung 09.12.: heutiger Stand einschließlich Konturrampe angenommen. Upload und Release auf ausdrücklichen Wunsch zurückgestellt; weitere Änderungen lokal sammeln. [Details](contour-ramp-2026-12-09.md).
+Lokales Testupdate 09.12.: Werkzeug unten halten für Taschen mit Inselumfahrung sowie gemeinsamer Schalter für Plan-/Konturfräsen vorbereitet. Noch nicht benutzergetestet und ausdrücklich nicht hochgeladen. [Details](keep-tool-down-2026-12-09.md).
 
 [English](STATUS.en.md)
 

@@ -175,3 +175,5 @@ Tool illustrations revised after user feedback: technical principle views, dimen
 - [Holding tabs: local test update, 9 December 2026](../holding-tabs-2026-12-09.en.md) – user acceptance pending.
 
 - [Contour ramp and tab simulation, 9 December 2026](../contour-ramp-2026-12-09.en.md) – local test update, user acceptance pending.
+
+- [Keep tool down, 9 December 2026](../keep-tool-down-2026-12-09.en.md) – pocket island routing, local test update, not uploaded.
