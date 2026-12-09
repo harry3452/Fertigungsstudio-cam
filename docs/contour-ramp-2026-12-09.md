@@ -13,3 +13,5 @@ Projekte mit Konturrampe verwenden Format v13; ältere Programmversionen können
 Nur persönliche Entwicklerversion mit NC-Export, nicht zur öffentlichen Weitergabe. Kein Kollisions- oder Maschinennachweis. Startbereich und Eintauchfähigkeit des Werkzeugs sind zu prüfen. Benutzerabnahme offen; native Linux-Abnahme dieses Updates offen.
 
 Nachweise: 49 numerische Suiten; Winkel und Zustellung, Endumlauf, Stege, Manipulationserkennung und v13-Rundlauf. Echter Browserlauf mit Modell, unterem Kantenklick, automatisch geöffnetem Materialabtrag, Konturrampe, unabhängiger Mach4-Prüfung, separatem Schlichten/Federschnitt, DE/EN-Hilfe und beiden wieder geöffneten Bahnen. Benutzer bestätigt Bodenaufmaß und eigene Stegpositionierung; fehlende Sichtbarkeit in der bisherigen Sim bleibt bis zum neuen Test offen.
+
+Benutzerbestätigung 09.12.2026: „das sieht gut so will ich das“. Heutiger Stand bestätigt. Ausdrücklicher Auftrag: noch nicht hochladen; weitere Änderungen für das nächste gemeinsame Update sammeln. Keine neue GitHub-Veröffentlichung.

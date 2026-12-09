@@ -1,6 +1,6 @@
 # Current status
 
-Local test update, 9 December: continuous contour ramp with angle and stepdown per lap; tab simulation opens material removal directly. New user acceptance pending; not published. [Details](contour-ramp-2026-12-09.en.md).
+Local test update, 9 December: continuous contour ramp with angle and stepdown per lap; tab simulation opens material removal directly. User confirmation, 9 December: today’s changes including contour ramps accepted. Upload and release explicitly deferred; accumulate further changes locally. [Details](contour-ramp-2026-12-09.en.md).
 
 [Deutsch](STATUS.md)
 

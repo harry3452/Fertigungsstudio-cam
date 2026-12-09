@@ -13,3 +13,5 @@ Contour-ramp projects use format v13, which older applications cannot open. Exis
 Personal developer version with NC export, not for public distribution. No collision or machine proof. Check the starting area and cutter plunge capability. User acceptance and native Linux acceptance of this update remain pending.
 
 Validation: 49 numerical suites; angle/stepdown limits, final lap, tabs, tamper detection and v13 roundtrip. Actual browser model, bottom-edge click, automatic material view, contour ramp, independent Mach4 replay, separate finishing/spring pass, DE/EN help and both restored paths passed. User confirmed floor allowance and custom tab placement; previously missing simulation visibility awaits a new user test.
+
+User acceptance, 9 December 2026: current behaviour confirmed as desired. Explicit instruction: do not upload yet; accumulate further changes for the next combined update. No new GitHub publication.
