@@ -1706,5 +1706,9 @@
   "holding_tabs.2": "Steghöhe ab Zielhöhe (mm)",
   "holding_tabs.3": "Anzahl Haltestege",
   "holding_tabs.4": "Versatz innerhalb der Teilung (%)",
-  "holding_tabs.5": "Die gelbe Skizze zeigt das stehen bleibende Material. Breite und Höhe prüfen; Stege sind keine Spannmittel- oder Maschinenfreigabe."
+  "holding_tabs.5": "Die gelbe Skizze zeigt das stehen bleibende Material. Breite und Höhe prüfen; Stege sind keine Spannmittel- oder Maschinenfreigabe.",
+  "contour_entry.0": "Eintauchart",
+  "contour_entry.1": "Die Rampe folgt der versetzten Kontur. Tiefenzustellung unter Bahnen begrenzt den Abtrag je Umlauf; der Winkel kann dadurch kleiner ausfallen. Am Ende folgt ein vollständiger Umlauf auf Endtiefe. An Haltestegen bleiben örtliche Hubbewegungen erhalten. Startbereich muss frei sein oder einen geeigneten eintauchfähigen Fräser verwenden. Keine Kollisionsprüfung.",
+  "contour_entry.2": "Maximaler Eintauchwinkel (°)",
+  "contour_entry.3": "Der Winkel ist eine Obergrenze. Tiefenzustellung unter Bahnen begrenzt den Abtrag zusätzlich pro vollständigem Umlauf."
 }

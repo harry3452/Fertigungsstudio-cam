@@ -1,6 +1,6 @@
 # Current status
 
-Local test update, 9 December: holding tabs for 2D contours and linked finishing prepared. Width defaults to cutter diameter; user acceptance pending, not published. Details: [Holding tabs](holding-tabs-2026-12-09.en.md).
+Local test update, 9 December: continuous contour ramp with angle and stepdown per lap; tab simulation opens material removal directly. New user acceptance pending; not published. [Details](contour-ramp-2026-12-09.en.md).
 
 [Deutsch](STATUS.md)
 

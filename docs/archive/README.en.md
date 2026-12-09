@@ -173,3 +173,5 @@ Tool illustrations revised after user feedback: technical principle views, dimen
 - [Public Windows/Linux 0.3.9](../release-0.3.9-2026-12-08.en.md)
 
 - [Holding tabs: local test update, 9 December 2026](../holding-tabs-2026-12-09.en.md) – user acceptance pending.
+
+- [Contour ramp and tab simulation, 9 December 2026](../contour-ramp-2026-12-09.en.md) – local test update, user acceptance pending.

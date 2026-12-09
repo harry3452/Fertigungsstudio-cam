@@ -173,3 +173,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [Öffentliche Windows-/Linux-0.3.9](../release-0.3.9-2026-12-08.md)
 
 - [Anbindungen: lokales Testupdate 09.12.2026](../holding-tabs-2026-12-09.md) – Benutzerabnahme offen.
+
+- [Konturrampe und Stegsimulation 09.12.2026](../contour-ramp-2026-12-09.md) – lokales Testupdate, Benutzerabnahme offen.

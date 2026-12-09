@@ -1,6 +1,6 @@
 # Aktueller Stand
 
-Lokales Testupdate 09.12.: Anbindungen für 2D-Konturen und verknüpftes Schlichten vorbereitet. Breite standardmäßig vom Fräser; Benutzerabnahme offen, noch nicht veröffentlicht. Details: [Anbindungen](holding-tabs-2026-12-09.md).
+Lokales Testupdate 09.12.: Konturrampe mit Winkel und Zustellung je Umlauf; Stegsimulation öffnet direkt im Materialabtrag. Neuer Benutzertest offen, noch nicht veröffentlicht. [Details](contour-ramp-2026-12-09.md).
 
 [English](STATUS.en.md)
 
