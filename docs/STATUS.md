@@ -1,6 +1,6 @@
 # Aktueller Stand
 
-Lokales Testupdate 09.12.: Werkzeug unten halten für Taschen mit Inselumfahrung sowie gemeinsamer Schalter für Plan-/Konturfräsen vorbereitet. Noch nicht benutzergetestet und ausdrücklich nicht hochgeladen. [Details](keep-tool-down-2026-12-09.md).
+Lokales Testupdate 09.12.: Kontur aus einzelnen Modellkanten mit ausdrücklich bestätigten geraden Lückenverbindungen vorbereitet; am 2,5D-Testteil mit offener Randtasche geprüft. Neuer Benutzertest offen, weiterhin kein Upload. [Details](contour-chain-2026-12-09.md).
 
 [English](STATUS.en.md)
 

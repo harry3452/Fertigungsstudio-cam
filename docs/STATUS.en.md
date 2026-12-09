@@ -1,6 +1,6 @@
 # Current status
 
-Local test update, 9 December: keep-tool-down pocket routing around islands and shared facing/contour switch prepared. User acceptance pending; explicitly not uploaded. [Details](keep-tool-down-2026-12-09.en.md).
+Local test update, 9 December: individual model-edge contour chains with explicitly confirmed straight gap bridges prepared; verified on the 2.5D part with an open edge pocket. User acceptance pending; still no upload. [Details](contour-chain-2026-12-09.en.md).
 
 [Deutsch](STATUS.md)
 

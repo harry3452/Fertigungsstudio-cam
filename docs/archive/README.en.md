@@ -177,3 +177,5 @@ Tool illustrations revised after user feedback: technical principle views, dimen
 - [Contour ramp and tab simulation, 9 December 2026](../contour-ramp-2026-12-09.en.md) – local test update, user acceptance pending.
 
 - [Keep tool down, 9 December 2026](../keep-tool-down-2026-12-09.en.md) – pocket island routing, local test update, not uploaded.
+
+- [Individual-edge contours, 9 December 2026](../contour-chain-2026-12-09.en.md) – confirmed gaps and open edge pocket, local only, not uploaded.

@@ -177,3 +177,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [Konturrampe und Stegsimulation 09.12.2026](../contour-ramp-2026-12-09.md) – lokales Testupdate, Benutzerabnahme offen.
 
 - [Werkzeug unten halten 09.12.2026](../keep-tool-down-2026-12-09.md) – Taschen-Inselumfahrung, lokales Testupdate, noch nicht hochgeladen.
+
+- [Einzelkanten-Konturen 09.12.2026](../contour-chain-2026-12-09.md) – bestätigte Lücken, offene Randtasche, lokaler Stand ohne Upload.
