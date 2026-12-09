@@ -8,7 +8,7 @@ function mesh(sim){
  const gradient=p=>{if(p.gx===undefined){p.gx=(zAt(p.i+1,p.j)-zAt(p.i-1,p.j))/(2*dx);p.gy=(zAt(p.i,p.j+1)-zAt(p.i,p.j-1))/(2*dy);}return p;};
  const mid=(aa,bb)=>{const a=gradient(aa),b=gradient(bb);return ({x:(a.x+b.x)/2,y:(a.y+b.y)/2,gx:(a.gx+b.gx)/2,gy:(a.gy+b.gy)/2});};
  function vertex(p,z,n){out.push(p.x,p.y,z,...n);}
- function top(poly,z){if(sim.stockMask&&z<=bottom+1e-6)return;for(let k=1;k<poly.length-1;k++)for(const p of [poly[0],poly[k],poly[k+1]])vertex(p,z,[0,0,1]);}
+ function top(poly,z){if(z<=bottom+1e-6)return;for(let k=1;k<poly.length-1;k++)for(const p of [poly[0],poly[k],poly[k+1]])vertex(p,z,[0,0,1]);for(let k=1;k<poly.length-1;k++)for(const p of [poly[0],poly[k+1],poly[k]])vertex(p,bottom,[0,0,-1]);}
  function wall(a,b,low,high,toward){if(high-low<1e-6)return;let n=[b.y-a.y,a.x-b.x,0],len=Math.hypot(n[0],n[1]);if(len<1e-12)return;n=n.map(v=>v/len);if(n[0]*toward[0]+n[1]*toward[1]<0)n=n.map(v=>-v);
   const normal=p=>{gradient(p);const len=Math.hypot(p.gx,p.gy);if(len<1e-9)return n;const smooth=[-p.gx/len,-p.gy/len,0];return smooth[0]*n[0]+smooth[1]*n[1]>.35?smooth:n;};
   const na=normal(a),nb=normal(b);vertex(a,low,na);vertex(b,low,nb);vertex(b,high,nb);vertex(a,low,na);vertex(b,high,nb);vertex(a,high,na);
@@ -32,6 +32,7 @@ function mesh(sim){
  for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const k=j*stride+i,z=flat[k];if(visited[k]||!Number.isFinite(z))continue;let right=i+1;while(right<=nx&&!visited[j*stride+right]&&flat[j*stride+right]===z)right++;let bottomRow=j+1;scan:while(bottomRow<=ny){for(let x=i;x<right;x++)if(visited[bottomRow*stride+x]||flat[bottomRow*stride+x]!==z)break scan;bottomRow++;}for(let y=j;y<bottomRow;y++)visited.fill(1,y*stride+i,y*stride+right);top([node(i,j),node(right,j),node(right,bottomRow),node(i,bottomRow)],z);}
  return new Float32Array(out);
 }
+function isTab(sim,point){return (sim.path?.holding_tab_regions||[sim.path?.holding_tabs]).filter(Boolean).some(s=>Math.abs(point[2]-s.topZ)<.0001&&s.centers.some(c=>Math.hypot(point[0]-c[0],point[1]-c[1])<s.radius));}
 function assembly(path,position,tools=[],holderForTool=()=>null){
  if(path.operation==='turning')return root.CPFTurningSimulation.toolMesh(path,position,tools,holderForTool);
  const end=Math.max(0,Math.min(path.moves.length,position)),index=Math.min(path.moves.length-1,Math.floor(end)),move=path.moves[index]||{},from=index?path.moves[index-1].to:path.start,to=move.to||from,f=end>=path.moves.length?1:end-index;
@@ -41,5 +42,5 @@ function assembly(path,position,tools=[],holderForTool=()=>null){
  return {assembly,tip,id,diameter,cutLength,length,shaft,holderDiameter:positive(holder?.diameter,Math.max(diameter,shaft)*1.7),holderLength:positive(holder?.length,diameter*1.35),assignedHolder:!!holder};
 }
 function cylinder(tip,z,height,radius,segments=64){const out=[],push=(p,n)=>out.push(...p,...n);if(height<=0)return new Float32Array();for(let i=0;i<segments;i++){const a=i*2*Math.PI/segments,b=(i+1)*2*Math.PI/segments,n=[Math.cos(a),Math.sin(a),0],m=[Math.cos(b),Math.sin(b),0],p=[tip[0]+radius*n[0],tip[1]+radius*n[1],z],q=[tip[0]+radius*m[0],tip[1]+radius*m[1],z],P=[p[0],p[1],z+height],Q=[q[0],q[1],z+height];for(const [v,N]of [[p,n],[q,m],[Q,m],[p,n],[Q,m],[P,n],[P,[0,0,1]],[Q,[0,0,1]],[[tip[0],tip[1],z+height],[0,0,1]],[q,[0,0,-1]],[p,[0,0,-1]],[[tip[0],tip[1],z],[0,0,-1]]])push(v,N);}return new Float32Array(out);}
-const api={mesh,assembly,cylinder};root.FertigungsstudioMaterialSurface=api;if(typeof module==='object'&&module.exports)module.exports=api;
+const api={mesh,assembly,cylinder,isTab};root.FertigungsstudioMaterialSurface=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);

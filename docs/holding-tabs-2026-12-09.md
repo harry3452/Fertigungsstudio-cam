@@ -14,4 +14,4 @@ Nachweise: 48 numerische Testsuiten; echte Modellkontur, vollständige Stegbreit
 
 Eigene Positionen: Position am Bauteil anklicken aktivieren, Kante überfahren (farbig hervorgehoben), klicken. Gelbe Stege erscheinen direkt am Modell. Mehrere Positionen nacheinander; Auswahl beenden oder Esc. Positionen löschen entfernt alle eigenen Positionen. Prozentwerte können weiterhin bearbeitet werden.
 
-Vorige Anbindungen vom Benutzer grundsätzlich bestätigt. Grafische Positionierung neu, Benutzerabnahme offen. Browserprüfung mit echtem Maus-Hover und Klick auf projizierte Modellkante bestanden; Steg sichtbar.
+Unterkanten-Auswahl und Materialabtrag: Stegpositionen an der projizierten Modellunterkante (bei manuellen Rechtecken: Zielhöhe) anklicken. Vollständig entfernte Bereiche haben keine künstliche Bodenfläche mehr, verbleibende Stegoberseiten werden gelb markiert. Tatsächliches Bodenaufmaß bleibt als Restmaterial sichtbar. Keine automatische Änderung der Frästiefe. Die Markierung hebt nur vorhandenes Material hervor und erzeugt keine simulierten Stege. Auch Setup-Simulation berücksichtigt die Stegregionen. Neue Benutzerabnahme offen.

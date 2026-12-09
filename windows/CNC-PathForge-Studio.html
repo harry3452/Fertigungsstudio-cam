@@ -1497,7 +1497,7 @@ if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof globalThis==='object'?globalThis:this);
 
 </script><script>
-/* Display-only contour reconstruction. The numerical removal heightfield is never changed. */
+﻿/* Display-only contour reconstruction. The numerical removal heightfield is never changed. */
 (function(root){'use strict';
 function mesh(sim){
  if(sim.turning)return root.CPFTurningSimulation.mesh(sim);
@@ -1507,7 +1507,7 @@ function mesh(sim){
  const gradient=p=>{if(p.gx===undefined){p.gx=(zAt(p.i+1,p.j)-zAt(p.i-1,p.j))/(2*dx);p.gy=(zAt(p.i,p.j+1)-zAt(p.i,p.j-1))/(2*dy);}return p;};
  const mid=(aa,bb)=>{const a=gradient(aa),b=gradient(bb);return ({x:(a.x+b.x)/2,y:(a.y+b.y)/2,gx:(a.gx+b.gx)/2,gy:(a.gy+b.gy)/2});};
  function vertex(p,z,n){out.push(p.x,p.y,z,...n);}
- function top(poly,z){if(sim.stockMask&&z<=bottom+1e-6)return;for(let k=1;k<poly.length-1;k++)for(const p of [poly[0],poly[k],poly[k+1]])vertex(p,z,[0,0,1]);}
+ function top(poly,z){if(z<=bottom+1e-6)return;for(let k=1;k<poly.length-1;k++)for(const p of [poly[0],poly[k],poly[k+1]])vertex(p,z,[0,0,1]);for(let k=1;k<poly.length-1;k++)for(const p of [poly[0],poly[k+1],poly[k]])vertex(p,bottom,[0,0,-1]);}
  function wall(a,b,low,high,toward){if(high-low<1e-6)return;let n=[b.y-a.y,a.x-b.x,0],len=Math.hypot(n[0],n[1]);if(len<1e-12)return;n=n.map(v=>v/len);if(n[0]*toward[0]+n[1]*toward[1]<0)n=n.map(v=>-v);
   const normal=p=>{gradient(p);const len=Math.hypot(p.gx,p.gy);if(len<1e-9)return n;const smooth=[-p.gx/len,-p.gy/len,0];return smooth[0]*n[0]+smooth[1]*n[1]>.35?smooth:n;};
   const na=normal(a),nb=normal(b);vertex(a,low,na);vertex(b,low,nb);vertex(b,high,nb);vertex(a,low,na);vertex(b,high,nb);vertex(a,high,na);
@@ -1531,6 +1531,7 @@ function mesh(sim){
  for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const k=j*stride+i,z=flat[k];if(visited[k]||!Number.isFinite(z))continue;let right=i+1;while(right<=nx&&!visited[j*stride+right]&&flat[j*stride+right]===z)right++;let bottomRow=j+1;scan:while(bottomRow<=ny){for(let x=i;x<right;x++)if(visited[bottomRow*stride+x]||flat[bottomRow*stride+x]!==z)break scan;bottomRow++;}for(let y=j;y<bottomRow;y++)visited.fill(1,y*stride+i,y*stride+right);top([node(i,j),node(right,j),node(right,bottomRow),node(i,bottomRow)],z);}
  return new Float32Array(out);
 }
+function isTab(sim,point){return (sim.path?.holding_tab_regions||[sim.path?.holding_tabs]).filter(Boolean).some(s=>Math.abs(point[2]-s.topZ)<.0001&&s.centers.some(c=>Math.hypot(point[0]-c[0],point[1]-c[1])<s.radius));}
 function assembly(path,position,tools=[],holderForTool=()=>null){
  if(path.operation==='turning')return root.CPFTurningSimulation.toolMesh(path,position,tools,holderForTool);
  const end=Math.max(0,Math.min(path.moves.length,position)),index=Math.min(path.moves.length-1,Math.floor(end)),move=path.moves[index]||{},from=index?path.moves[index-1].to:path.start,to=move.to||from,f=end>=path.moves.length?1:end-index;
@@ -1540,7 +1541,7 @@ function assembly(path,position,tools=[],holderForTool=()=>null){
  return {assembly,tip,id,diameter,cutLength,length,shaft,holderDiameter:positive(holder?.diameter,Math.max(diameter,shaft)*1.7),holderLength:positive(holder?.length,diameter*1.35),assignedHolder:!!holder};
 }
 function cylinder(tip,z,height,radius,segments=64){const out=[],push=(p,n)=>out.push(...p,...n);if(height<=0)return new Float32Array();for(let i=0;i<segments;i++){const a=i*2*Math.PI/segments,b=(i+1)*2*Math.PI/segments,n=[Math.cos(a),Math.sin(a),0],m=[Math.cos(b),Math.sin(b),0],p=[tip[0]+radius*n[0],tip[1]+radius*n[1],z],q=[tip[0]+radius*m[0],tip[1]+radius*m[1],z],P=[p[0],p[1],z+height],Q=[q[0],q[1],z+height];for(const [v,N]of [[p,n],[q,m],[Q,m],[p,n],[Q,m],[P,n],[P,[0,0,1]],[Q,[0,0,1]],[[tip[0],tip[1],z+height],[0,0,1]],[q,[0,0,-1]],[p,[0,0,-1]],[[tip[0],tip[1],z],[0,0,-1]]])push(v,N);}return new Float32Array(out);}
-const api={mesh,assembly,cylinder};root.FertigungsstudioMaterialSurface=api;if(typeof module==='object'&&module.exports)module.exports=api;
+const api={mesh,assembly,cylinder,isTab};root.FertigungsstudioMaterialSurface=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
 </script><script>
 </script><script>
@@ -1691,6 +1692,8 @@ function createPolishedRenderer(surface){
   in float vCut;
   uniform float uFinish;
   uniform float uObject;
+  uniform int uTabCount;
+  uniform vec4 uTabs[64];
   uniform vec2 uViewport;
   out vec4 fragColor;
   void main(){
@@ -1720,6 +1723,7 @@ function createPolishedRenderer(surface){
    float brushed=0.985+0.015*sin(vPosition.x*0.27+vPosition.y*0.065);
    float specular=(uFinish>1.5)?0.035:0.095;
    vec3 color=base*illumination*brushed+vec3(specular*gloss+edgeLight);
+   if(uObject<0.5&&n.z>0.5)for(int i=0;i<64;i++){if(i>=uTabCount)break;vec4 tab=uTabs[i];if(abs(vPosition.z-tab.w)<0.0001&&distance(vPosition.xy,tab.xy)<tab.z){color=vec3(0.94,0.64,0.16)*(0.65+0.35*kd);break;}}
    if(uObject>0.5){vec3 objectColor=uObject<1.5?vec3(0.20,0.74,0.55):uObject<2.5?vec3(0.73,0.79,0.84):vec3(0.27,0.36,0.43);color=objectColor*(0.50+0.45*kd+0.16*fd)+vec3(0.16*gloss);}
    // Filmic shoulder: prevent harsh overbright metal on light surfaces.
    color=color/(vec3(1.0)+0.14*color);
@@ -1738,7 +1742,7 @@ function createPolishedRenderer(surface){
  gl.bindVertexArray(null);
  const toolVao=gl.createVertexArray(),toolBuffer=gl.createBuffer();gl.bindVertexArray(toolVao);gl.bindBuffer(gl.ARRAY_BUFFER,toolBuffer);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);gl.bindVertexArray(null);
  let cachedSim=null,cachedPosition=-1,cachedVertices=null;
- const objectLoc=gl.getUniformLocation(program,'uObject');
+ const objectLoc=gl.getUniformLocation(program,'uObject'),tabCountLoc=gl.getUniformLocation(program,'uTabCount'),tabsLoc=gl.getUniformLocation(program,'uTabs[0]');
  const boundsLoc=gl.getUniformLocation(program,'uBounds'),depthLoc=gl.getUniformLocation(program,'uDepth');
   const rightLoc=gl.getUniformLocation(program,'uRight'),downLoc=gl.getUniformLocation(program,'uDown'),forwardLoc=gl.getUniformLocation(program,'uForward'),topLoc=gl.getUniformLocation(program,'uTop'),bottomLoc=gl.getUniformLocation(program,'uBottom');
   const finishLoc=gl.getUniformLocation(program,'uFinish'),viewportLoc=gl.getUniformLocation(program,'uViewport');
@@ -1756,6 +1760,7 @@ function createPolishedRenderer(surface){
    const finish=$('studioMaterialFinish')?.value||'aluminium';
    gl.uniform1f(finishLoc,finish==='graphit'?1:finish==='technisch'?2:0);
    gl.uniform2f(viewportLoc,surface.width,surface.height);
+  const regions=(sim.path.holding_tab_regions||[sim.path.holding_tabs]).filter(Boolean),tabItems=regions.flatMap(s=>s.centers.map(c=>[...c,s.radius,s.topZ])).slice(0,64),tabData=new Float32Array(64*4),tabCount=tabItems.length;for(let i=0;i<tabCount;i++)tabData.set(tabItems[i],i*4);gl.uniform1i(tabCountLoc,tabCount);gl.uniform4fv(tabsLoc,tabData);
   gl.uniform1f(objectLoc,0);gl.bindVertexArray(vao);gl.drawArrays(gl.TRIANGLES,0,vertices.length/6);
   function part(z,height,radius,material){const data=root.FertigungsstudioMaterialSurface.cylinder(tool.tip,z,height,radius);if(!data.length)return;gl.bindVertexArray(toolVao);gl.bindBuffer(gl.ARRAY_BUFFER,toolBuffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);gl.uniform1f(objectLoc,material);gl.drawArrays(gl.TRIANGLES,0,data.length/6);}
   const object=(data,material)=>{gl.bindVertexArray(toolVao);gl.bindBuffer(gl.ARRAY_BUFFER,toolBuffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);gl.uniform1f(objectLoc,material);gl.drawArrays(gl.TRIANGLES,0,data.length/6);};
@@ -1790,7 +1795,7 @@ function showTop(w,h){
 function showIso(w,h){if(sim.turning){const tool=root.CPFTurningSimulation.toolMesh(path,progressPosition(),root.FertigungsstudioStudio.project().tools);root.CPFTurningSimulation.fallback(ctx,sim,materialCamera.frame(sim,w,h,sim.top),tool,$('studioMaterialTool').checked,$('studioMaterialHolder').checked);return;}
  const studio=root.FertigungsstudioStudio,tool=root.FertigungsstudioMaterialSurface.assembly(path,progressPosition(),studio?.project?.().tools||[],id=>studio?.holderForTool?.(id));
  const view=materialCamera.frame(sim,w,h,Math.max(sim.top,path.clearance_z+tool.length+tool.holderLength));
- const triangles=[],add=(data,fill)=>{for(let k=0;k<data.length;k+=18){const points=[],depths=[];for(let v=0;v<3;v++){const p=Array.from(data.slice(k+v*6,k+v*6+3)),q=view.project(p);points.push([q.x,q.y]);depths.push(q.depth);}triangles.push({points,depth:depths.reduce((a,b)=>a+b)/3,fill:fill|| (Math.abs(data[k+5])>.5?'#b8cbd3':'#6d8793')});}};
+ const triangles=[],add=(data,fill)=>{for(let k=0;k<data.length;k+=18){const points=[],depths=[];for(let v=0;v<3;v++){const p=Array.from(data.slice(k+v*6,k+v*6+3)),q=view.project(p);points.push([q.x,q.y]);depths.push(q.depth);}triangles.push({points,depth:depths.reduce((a,b)=>a+b)/3,fill:fill|| (data[k+5]>.5&&root.FertigungsstudioMaterialSurface.isTab(sim,[0,1,2].map(j=>(data[k+j]+data[k+6+j]+data[k+12+j])/3))?'#e4ad36':Math.abs(data[k+5])>.5?'#b8cbd3':'#6d8793')});}};
  add(root.FertigungsstudioMaterialSurface.mesh(sim));
  const part=(z,height,radius,fill)=>add(root.FertigungsstudioMaterialSurface.cylinder(tool.tip,z,height,radius,32),fill);
  if($('studioMaterialTool').checked){part(tool.tip[2],tool.cutLength,tool.diameter/2,'#44b494');part(tool.tip[2]+tool.cutLength,tool.length-tool.cutLength,tool.shaft/2,'#bbcbd3');}
@@ -4710,6 +4715,7 @@ body.studio-ready .studio-scene {min-width:0}
   const includesAdaptive=entries.some(e=>e.data.geometry_source==='adaptive-open-stock-trochoidal'||e.data.adaptive_preview===true);if(moves.length>(includesAdaptive?500000:100000))throw Error('Zu viele Bewegungen für die Setup-Simulation.');
   // The original validator expects a known interchange identifier.
   const combined={...first,adaptive_preview:includesAdaptive,preview_only:entries.some(e=>e.data.preview_only===true),operation:'facing',format:'fertigungsstudio-facing-v1',units:'mm',stock,start:[first.start[0],first.start[1],clearance],clearance_z:clearance,bottom_z:bottom,moves};
+  combined.holding_tab_regions=entries.flatMap(e=>e.data.holding_tabs?[e.data.holding_tabs]:[]);
   if(first.work_coordinates){
    const w=first.work_coordinates;
    const angle=w.rotation_degrees*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle),sign=w.reverse_z?-1:1;
@@ -6563,12 +6569,12 @@ const $=id=>document.getElementById(id),tr=(a,b)=>root.FertigungsstudioI18n?.get
 function stop(){if(picking)root.FertigungsstudioPickingView?.exit();picking=false;hover=null;scene.style.cursor='';if($('cpf-tabs-pick'))$('cpf-tabs-pick').setAttribute('aria-pressed','false');}
 function state(){const op=studio.currentOperation(),p=studio.project();if(!op)return null;let cfg=op.kind==='contour'?{...(op.contour||{}),...($('contour-tool')?root.CPFContourHoldingDraft?.()||{}:{})}:null,options=cfg?.holdingTabs;if(op.kind==='finishing'){cfg=op.finishing?.sourceSnapshot;options=cfg?.holdingTabs;}if($('cpf-holding-pane')&&!$('cpf-holding-pane').hidden){const ids=['width','height','count','offset'];options={enabled:$('contour-tabs-enabled').checked,...Object.fromEntries(ids.map(k=>[k,Number($('contour-tabs-'+k).value)])),mode:$('contour-tabs-mode').value,positions:$('contour-tabs-positions').value.split(/[;\s]+/).filter(Boolean).map(Number)};cfg={...cfg,startZ:Number($('contour-start-z')?.value??cfg?.startZ??p.stock.z),targetZ:Number(cfg?.startZ??cfg?.modelSelection?.z??p.stock.z)-Number($('contour-depth')?.value??cfg?.depth??0),sideAllowance:Number($('contour-side-allowance')?.value??cfg?.sideAllowance??0)};}else if(picking)stop();if(!cfg||!options?.enabled)return null;const t=p.tools.find(t=>t.id===Number($('contour-tool')?.value??cfg.toolId));if(!t)return null;const empty=options.mode==='manual'&&!options.positions?.length;const context=root.CPFHoldingTabs.context(p,cfg,t),spec=root.CPFHoldingTabs.describe(empty?{...options,positions:[0]}:options,context);if(empty){spec.anchors=[];spec.directions=[];}return {p,cfg,options,spec,context};}
 function project(v,p){const path=root.FertigungsstudioToolpath?.get(),stock=path?.stock,min=stock?.min??[0,0,0],max=stock?.max??[p.stock.x,p.stock.y,p.stock.z],scale=100/Math.max(...max.map((x,i)=>x-min[i]),path?path.clearance_z-min[2]:1,1);return root.FertigungsstudioNavigation.project(v.map((x,i)=>(x-(min[i]+max[i])/2)*scale));}
-function candidates(s){const points=s.context.points,z=Number(s.cfg.modelSelection?.z??s.cfg.startZ??s.p.stock.z);let total=0;const lengths=points.map((a,i)=>Math.hypot(a[0]-points[(i+1)%points.length][0],a[1]-points[(i+1)%points.length][1]));const perimeter=lengths.reduce((a,b)=>a+b,0);return points.map((a,i)=>{const b=points[(i+1)%points.length],r={a:project([...a,z],s.p),b:project([...b,z],s.p),start:total,length:lengths[i],perimeter};total+=lengths[i];return r;});}
+function candidates(s){const points=s.context.points,z=s.cfg.source==='model'?Number(s.p.partPlacement?.z??0):s.spec.targetZ;let total=0;const lengths=points.map((a,i)=>Math.hypot(a[0]-points[(i+1)%points.length][0],a[1]-points[(i+1)%points.length][1]));const perimeter=lengths.reduce((a,b)=>a+b,0);return points.map((a,i)=>{const b=points[(i+1)%points.length],r={a:project([...a,z],s.p),b:project([...b,z],s.p),start:total,length:lengths[i],perimeter};total+=lengths[i];return r;});}
 function hit(x,y,s){let best=null;for(const e of candidates(s)){const dx=e.b.x-e.a.x,dy=e.b.y-e.a.y,len=dx*dx+dy*dy,t=len?Math.max(0,Math.min(1,((x-e.a.x)*dx+(y-e.a.y)*dy)/len)):0,d=Math.hypot(x-e.a.x-t*dx,y-e.a.y-t*dy);if(d<=13&&(!best||d<best.distance))best={...e,t,distance:d,percentage:Math.min(99.999999,(e.start+t*e.length)/e.perimeter*100)};}return best;}
 function install(){if(!$('cpf-holding-positions-label')||$('cpf-tabs-pick'))return;const b=document.createElement('button');b.id='cpf-tabs-pick';b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{if(picking){stop();return;}root.FertigungsstudioSTLPicker?.end();picking=true;root.FertigungsstudioPickingView?.enter('holding-tabs');scene.style.cursor='crosshair';b.setAttribute('aria-pressed','true');};$('cpf-holding-positions-label').append(b);const clear=document.createElement('button');clear.id='cpf-tabs-clear';clear.type='button';clear.onclick=()=>{$('contour-tabs-positions').value='';$('contour-tabs-positions').dispatchEvent(new Event('input',{bubbles:true}));};$('cpf-holding-positions-label').append(clear);}
 scene.addEventListener('pointermove',e=>{if(!picking)return;try{const r=scene.getBoundingClientRect();hover=hit(e.clientX-r.left,e.clientY-r.top,state());}catch{hover=null;}});
 scene.addEventListener('pointerleave',()=>{hover=null;});scene.addEventListener('pointerdown',e=>{if(picking&&e.button===0){down={x:e.clientX,y:e.clientY};e.stopImmediatePropagation();}},true);scene.addEventListener('pointerup',e=>{if(!picking||e.button!==0||!down)return;const d=down;down=null;e.stopImmediatePropagation();if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>5)return;try{const r=scene.getBoundingClientRect(),h=hit(e.clientX-r.left,e.clientY-r.top,state());if(!h)return;const input=$('contour-tabs-positions'),values=input.value.split(/[;\s]+/).filter(Boolean).map(Number);if(values.some(x=>Math.abs(x-h.percentage)<.1))return;input.value=[...values,Number(h.percentage.toFixed(5))].join('; ');input.dispatchEvent(new Event('input',{bubbles:true}));}catch(e){studio.status(e.message);}},true);document.addEventListener('keydown',e=>{if(picking&&e.key==='Escape'){stop();e.preventDefault();e.stopImmediatePropagation();}},true);scene.addEventListener('pointercancel',()=>{down=null;});
-function frame(){requestAnimationFrame(frame);install();if($('cpf-tabs-pick')){$('cpf-tabs-pick').textContent=picking?tr('Auswahl beenden (Esc)','Finish picking (Esc)'):tr('Position am Bauteil anklicken','Pick position on model');$('cpf-tabs-clear').textContent=tr('Positionen löschen','Clear positions');$('cpf-tabs-pick').disabled=!$('contour-tabs-enabled').checked;}let markup='';try{const s=state();if(!s){overlay.innerHTML='';return;}const r=scene.getBoundingClientRect();Object.assign(overlay.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});overlay.setAttribute('viewBox','0 0 '+r.width+' '+r.height);const line=(a,b,color,width)=>'<path d="M'+a.x+' '+a.y+'L'+b.x+' '+b.y+'" fill="none" stroke="'+color+'" stroke-width="'+width+'"/>';if(picking)for(const e of candidates(s))markup+=line(e.a,e.b,'#42d7ef',2);if(picking&&hover)markup+=line(hover.a,hover.b,'#ffb326',6);for(let i=0;i<s.spec.anchors.length;i++){const a=s.spec.anchors[i],n=s.spec.directions[i],t=[-n[1],n[0]],w=s.spec.options.width/2,depth=s.spec.toolDiameter+s.spec.sideAllowance;const corners=[];for(const z of [s.spec.targetZ,s.spec.topZ])for(const [u,v]of [[-w,0],[w,0],[w,depth],[-w,depth]])corners.push(project([a[0]+t[0]*u+n[0]*v,a[1]+t[1]*u+n[1]*v,z],s.p));for(const face of [[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6]])markup+='<polygon data-holding-tab="'+i+'" points="'+face.map(j=>corners[j].x+','+corners[j].y).join(' ')+'" fill="#ffb326" fill-opacity=".6" stroke="#805100" stroke-width="1.5"/>';const q=project([...a,s.spec.topZ],s.p);markup+='<text x="'+(q.x+5)+'" y="'+(q.y-5)+'" font-size="12" fill="#603b00">'+(i+1)+'</text>';}}catch{if(picking)hover=null;}if(overlay.innerHTML!==markup)overlay.innerHTML=markup;}
+function frame(){requestAnimationFrame(frame);install();if($('cpf-tabs-pick')){$('cpf-tabs-pick').textContent=picking?tr('Auswahl beenden (Esc)','Finish picking (Esc)'):tr('Position an der Unterkante anklicken','Pick position on bottom edge');$('cpf-tabs-clear').textContent=tr('Positionen löschen','Clear positions');$('cpf-tabs-pick').disabled=!$('contour-tabs-enabled').checked;}let markup='';try{const s=state();if(!s){overlay.innerHTML='';return;}const r=scene.getBoundingClientRect();Object.assign(overlay.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});overlay.setAttribute('viewBox','0 0 '+r.width+' '+r.height);const line=(a,b,color,width)=>'<path d="M'+a.x+' '+a.y+'L'+b.x+' '+b.y+'" fill="none" stroke="'+color+'" stroke-width="'+width+'"/>';if(picking)for(const e of candidates(s))markup+=line(e.a,e.b,'#42d7ef',2);if(picking&&hover)markup+=line(hover.a,hover.b,'#ffb326',6);for(let i=0;i<s.spec.anchors.length;i++){const a=s.spec.anchors[i],n=s.spec.directions[i],t=[-n[1],n[0]],w=s.spec.options.width/2,depth=s.spec.toolDiameter+s.spec.sideAllowance;const corners=[];for(const z of [s.spec.targetZ,s.spec.topZ])for(const [u,v]of [[-w,0],[w,0],[w,depth],[-w,depth]])corners.push(project([a[0]+t[0]*u+n[0]*v,a[1]+t[1]*u+n[1]*v,z],s.p));for(const face of [[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6]])markup+='<polygon data-holding-tab="'+i+'" points="'+face.map(j=>corners[j].x+','+corners[j].y).join(' ')+'" fill="#ffb326" fill-opacity=".6" stroke="#805100" stroke-width="1.5"/>';const q=project([...a,s.spec.topZ],s.p);markup+='<text x="'+(q.x+5)+'" y="'+(q.y-5)+'" font-size="12" fill="#603b00">'+(i+1)+'</text>';}}catch{if(picking)hover=null;}if(overlay.innerHTML!==markup)overlay.innerHTML=markup;}
 root.CPFHoldingTabPlacement={stop,hit,project,state,isPicking:()=>picking};frame();
 })(globalThis);
 </script>

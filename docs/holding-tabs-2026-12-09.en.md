@@ -14,4 +14,4 @@ Validation: 48 numerical suites; real model contour, full bridge width across cu
 
 Custom positions: activate Pick position on model, hover a highlighted edge and click. Yellow tabs appear directly on the model. Add multiple positions, then Finish picking or Escape. Clear positions removes all custom positions. Perimeter percentages remain editable.
 
-User confirmed basic operation of the previous tabs update. Graphical placement is new and awaits user acceptance. Browser tests passed actual mouse hover and click on a projected model edge, with a visible tab.
+Bottom-edge placement and material removal: click the projected model bottom edge (target Z for manual rectangles). Fully removed regions no longer have an artificial bottom cap; retained tab tops are highlighted yellow. Actual floor allowance remains visible; cutting depths are not changed automatically. Highlighting applies only to actual retained material, without adding simulated bridges. Setup simulation retains the tab regions as well. New user acceptance pending.
