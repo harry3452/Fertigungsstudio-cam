@@ -11,3 +11,7 @@ Testprojekt/holding-tabs.fscam enthält ein synthetisches Modell samt berechnete
 Nur persönliche Entwicklerversion mit NC-Export, nicht öffentlich verteilen. Keine Maschinenfreigabe. Andere Taschen-/Schruppoperationen übernehmen diese Stege nicht automatisch. Benutzerabnahme offen. Linux-Skript unter Git Bash geprüft; native Linux-Abnahme dieses Updates offen.
 
 Nachweise: 48 numerische Testsuiten; echte Modellkontur, vollständige Stegbreite über den Frässchnitt, kleinerer Schlichtfräser, Federschnitt, unabhängige NC-Prüfung, manipulierte Bahn abgewiesen, v12 mit beiden Bahnen wieder geöffnet, DE/EN-Seitenhilfe. Öffentliche Exportsperre unverändert. Kein Abschluss des gesamten 2D-Umfangs: allgemeine Kontur-Rampen/Helix, echtes adaptives Fräsen und vollständige Kollisions-/Maschinenprüfung bleiben offen.
+
+Eigene Positionen: Position am Bauteil anklicken aktivieren, Kante überfahren (farbig hervorgehoben), klicken. Gelbe Stege erscheinen direkt am Modell. Mehrere Positionen nacheinander; Auswahl beenden oder Esc. Positionen löschen entfernt alle eigenen Positionen. Prozentwerte können weiterhin bearbeitet werden.
+
+Vorige Anbindungen vom Benutzer grundsätzlich bestätigt. Grafische Positionierung neu, Benutzerabnahme offen. Browserprüfung mit echtem Maus-Hover und Klick auf projizierte Modellkante bestanden; Steg sichtbar.

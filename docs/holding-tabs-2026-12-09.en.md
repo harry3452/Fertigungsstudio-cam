@@ -11,3 +11,7 @@ Testprojekt/holding-tabs.fscam contains a synthetic model and calculated contour
 Private developer version with NC export; do not redistribute publicly. No machine approval. Other pocket/roughing operations do not inherit these tabs automatically. User acceptance pending. Linux script checked under Git Bash; native Linux acceptance of this update pending.
 
 Validation: 48 numerical suites; real model contour, full bridge width across cutter kerf, smaller finishing tool, spring pass, independent NC replay, tampered path rejection, v12 cached-path roundtrip and DE/EN side help. Public export lock unchanged. General contour ramp/helix, true adaptive machining and full collision/machine proof remain open.
+
+Custom positions: activate Pick position on model, hover a highlighted edge and click. Yellow tabs appear directly on the model. Add multiple positions, then Finish picking or Escape. Clear positions removes all custom positions. Perimeter percentages remain editable.
+
+User confirmed basic operation of the previous tabs update. Graphical placement is new and awaits user acceptance. Browser tests passed actual mouse hover and click on a projected model edge, with a visible tab.
