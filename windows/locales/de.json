@@ -1700,5 +1700,11 @@
   "ui.turn_sim_stock": "Drehrohteil stimmt zwischen Bearbeitungen nicht überein.",
   "ui.turn_sim_count": "Zu viele Drehbewegungen.",
   "ui.turn_sim_thread": "Gewinde: nur Bahn, kein Gewindeflankenabtrag.",
-  "ui.turn_post_entry": "Dreh-NC über den separaten Mach4-Drehpost je Bearbeitung prüfen. Gewinde-NC bleibt gesperrt."
+  "ui.turn_post_entry": "Dreh-NC über den separaten Mach4-Drehpost je Bearbeitung prüfen. Gewinde-NC bleibt gesperrt.",
+  "holding_tabs.0": "Anbindungen",
+  "holding_tabs.1": "Stegbreite (mm)",
+  "holding_tabs.2": "Steghöhe ab Zielhöhe (mm)",
+  "holding_tabs.3": "Anzahl Haltestege",
+  "holding_tabs.4": "Versatz innerhalb der Teilung (%)",
+  "holding_tabs.5": "Die gelbe Skizze zeigt das stehen bleibende Material. Breite und Höhe prüfen; Stege sind keine Spannmittel- oder Maschinenfreigabe."
 }

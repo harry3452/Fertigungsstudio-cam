@@ -1700,5 +1700,11 @@
   "ui.turn_sim_stock": "Turning stock differs between operations.",
   "ui.turn_sim_count": "Too many turning moves.",
   "ui.turn_sim_thread": "Thread: toolpath only, no thread-flank removal.",
-  "ui.turn_post_entry": "Check turning NC per operation in the separate Mach4 lathe post. Thread NC remains blocked."
+  "ui.turn_post_entry": "Check turning NC per operation in the separate Mach4 lathe post. Thread NC remains blocked.",
+  "holding_tabs.0": "Holding tabs",
+  "holding_tabs.1": "Tab width (mm)",
+  "holding_tabs.2": "Tab height above target Z (mm)",
+  "holding_tabs.3": "Number of tabs",
+  "holding_tabs.4": "Offset within spacing (%)",
+  "holding_tabs.5": "The yellow sketch shows retained material. Check width and height; tabs do not certify workholding or machine safety."
 }

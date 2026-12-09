@@ -34,6 +34,7 @@ function verify(input){const {operation:op,path:d,tool,project:p}=input,c=config
  }else{
   if(d.finishing||d.roughing||d.adaptive||(d.operation!==c.type&&!(c.type==='facing'&&d.format==='fertigungsstudio-facing-v1'&&d.operation===undefined)))error();
  }
+ if(c.type==='contour'||c.type==='finishing'&&c.sourceKind==='contour'){const tabs=root.CPFHoldingTabs||(typeof require==='function'?require('./holding-tabs.js'):null);if(!tabs)throw Error('Holding-tab verification missing');const source=c.type==='contour'?c:{...c.sourceSnapshot,sideAllowance:c.radialRemaining||0};tabs.verify(d,source.holdingTabs,tabs.context(p,source,tool));}else if(d.holding_tabs)error();
  return c;
 }
 const api={config,verify};root.CNCPathForgeMach4Strategies=api;if(typeof module==='object'&&module.exports)module.exports=api;

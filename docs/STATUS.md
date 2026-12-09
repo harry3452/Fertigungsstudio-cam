@@ -1,5 +1,7 @@
 # Aktueller Stand
 
+Lokales Testupdate 09.12.: Anbindungen für 2D-Konturen und verknüpftes Schlichten vorbereitet. Breite standardmäßig vom Fräser; Benutzerabnahme offen, noch nicht veröffentlicht. Details: [Anbindungen](holding-tabs-2026-12-09.md).
+
 [English](STATUS.en.md)
 
 **Öffentliche Windows- und Linux-Vorschau 0.3.9 am 08.12.2026 veröffentlicht.** Beide Pakete enthalten dieselben gesperrten Oberflächenbytes. [Windows](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.9-preview.20261208) · [Linux](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.9-linux-preview.20261208).

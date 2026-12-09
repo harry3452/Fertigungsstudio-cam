@@ -1,5 +1,7 @@
 # Current status
 
+Local test update, 9 December: holding tabs for 2D contours and linked finishing prepared. Width defaults to cutter diameter; user acceptance pending, not published. Details: [Holding tabs](holding-tabs-2026-12-09.en.md).
+
 [Deutsch](STATUS.md)
 
 **Public Windows and Linux preview 0.3.9 published on 8 December 2026.** Both packages contain the same locked UI bytes. [Windows](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.9-preview.20261208) · [Linux](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.9-linux-preview.20261208).
