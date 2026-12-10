@@ -1,6 +1,6 @@
 # Aktueller Stand
 
-Lokales Testupdate 09.12.: Kontur aus einzelnen Modellkanten mit ausdrücklich bestätigten geraden Lückenverbindungen vorbereitet; am 2,5D-Testteil mit offener Randtasche geprüft. Neuer Benutzertest offen, weiterhin kein Upload. [Details](contour-chain-2026-12-09.md).
+Lokales Testupdate 10.12.: Taschenraster erhält alle freien Abschnitte an Inseln; vollständige geprüfte Wand-/Inselumläufe mit gewählter Eintauchart. Reales Drei-Inseln-STEP und Materialabtrag automatisiert geprüft, Benutzerabnahme offen. Alle gesammelten Änderungen weiterhin lokal, kein Upload. [Details](pocket-islands-2026-12-10.md).
 
 [English](STATUS.en.md)
 

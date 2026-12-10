@@ -1,6 +1,6 @@
 # Current status
 
-Local test update, 9 December: individual model-edge contour chains with explicitly confirmed straight gap bridges prepared; verified on the 2.5D part with an open edge pocket. User acceptance pending; still no upload. [Details](contour-chain-2026-12-09.en.md).
+Local test update 10 December: pocket raster retains all free spans around islands; complete checked wall/island perimeter passes and selected entries. Real three-island STEP and material removal verified automatically; user acceptance pending. All accumulated changes remain local, no upload. [Details](pocket-islands-2026-12-10.en.md).
 
 [Deutsch](STATUS.md)
 
