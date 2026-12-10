@@ -189,3 +189,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [10. Dezember: gemeinsamer Strategieablauf](../editor-workflow-2026-12-10.md)
 
 - [10. Dezember: Fehler führen zum Eingabefeld](../field-errors-2026-12-10.md)
+
+- [10. Dezember: materialgeprüfte Taschen-/Schruppverbindungen](../material-links-2026-12-10.md)

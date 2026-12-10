@@ -189,3 +189,5 @@ Tool illustrations revised after user feedback: technical principle views, dimen
 - [10 December: shared strategy editor workflow](../editor-workflow-2026-12-10.en.md)
 
 - [10 December: validation errors focus their fields](../field-errors-2026-12-10.en.md)
+
+- [10 December: material-aware pocket/roughing links](../material-links-2026-12-10.en.md)

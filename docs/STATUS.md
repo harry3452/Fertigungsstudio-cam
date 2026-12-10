@@ -1,6 +1,6 @@
 # Aktueller Stand
 
-Lokale Änderungen bleiben unveröffentlicht. Gemeinsames Setup und Strategiebedienung sind bestätigt. Neu: zugeordnete Eingabefehler öffnen den richtigen Reiter und markieren/fokussieren das Feld bei sichtbarem Seitenhinweis; Browser geprüft, Benutzerabnahme offen. [Fehlerfelder](field-errors-2026-12-10.md) · [Strategieablauf](editor-workflow-2026-12-10.md).
+Lokale Änderungen bleiben unveröffentlicht. Neu: Taschen-/Flächenschruppverbindungen prüfen bisherigen ausreichend tiefen Abtrag und Zustellung; sonst Rückzug. Betroffene alte Bahnen neu berechnen. Automatisiert geprüft, Benutzertest offen. Gemeinsame Setup-/Strategiebedienung zuvor bestätigt. [Materialverbindungen](material-links-2026-12-10.md) · [Fehlerfelder](field-errors-2026-12-10.md).
 
 [English](STATUS.en.md)
 

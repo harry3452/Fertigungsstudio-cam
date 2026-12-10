@@ -1,6 +1,6 @@
 # Current status
 
-Local updates remain unpublished. Shared setup and strategy workflows are user-confirmed. New: mapped validation errors open the relevant tab, focus/highlight the field and retain the side notice; browser checked, user acceptance pending. [Field errors](field-errors-2026-12-10.en.md) · [Editor workflow](editor-workflow-2026-12-10.en.md).
+Local updates remain unpublished. New: pocket/open-stock roughing links use prior sufficient-depth cuts and bounded stepover, otherwise retract. Recalculate affected old paths. Automated checks passed; user test pending. Shared setup/editor usability previously confirmed. [Material links](material-links-2026-12-10.en.md) · [Field errors](field-errors-2026-12-10.en.md).
 
 [Deutsch](STATUS.md)
 
