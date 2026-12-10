@@ -1,6 +1,6 @@
 # Current status
 
-Local updates remain unpublished: complete island-pocket clearing, independent stock-Z allowances and user-confirmed shared setup. The same Next/Back/final Apply pattern now extends to strategy editors; new user test pending. [Editor workflow](editor-workflow-2026-12-10.en.md) · [Setup](setup-workflow-2026-12-10.en.md).
+Local updates remain unpublished: complete island-pocket clearing, independent stock-Z allowances and user-confirmed shared setup. The same Next/Back/final Apply pattern extends to strategy editors; user confirmed usability on 10 December. [Editor workflow](editor-workflow-2026-12-10.en.md) · [Setup](setup-workflow-2026-12-10.en.md).
 
 [Deutsch](STATUS.md)
 

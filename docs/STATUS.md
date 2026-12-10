@@ -1,6 +1,6 @@
 # Aktueller Stand
 
-Lokale Änderungen bleiben unveröffentlicht: vollständige Insel-Taschenräumung, getrennte Rohteil-Z-Aufmaße und bestätigtes gemeinsames Setup. Weiter/Zurück/einmaliger Abschluss jetzt auch in Strategieeditoren, neuer Benutzertest offen. [Strategieablauf](editor-workflow-2026-12-10.md) · [Setup](setup-workflow-2026-12-10.md).
+Lokale Änderungen bleiben unveröffentlicht: vollständige Insel-Taschenräumung, getrennte Rohteil-Z-Aufmaße und bestätigtes gemeinsames Setup. Weiter/Zurück/einmaliger Abschluss auch in Strategieeditoren; Benutzer bestätigt die Bedienung am 10.12. [Strategieablauf](editor-workflow-2026-12-10.md) · [Setup](setup-workflow-2026-12-10.md).
 
 [English](STATUS.en.md)
 
