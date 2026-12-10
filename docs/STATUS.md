@@ -1,6 +1,6 @@
 # Aktueller Stand
 
-Lokales Setup-Update: gemeinsamer Entwurf über die Reiter, Weiter durch Aufspannung/Rohteil/Nullpunkt und einmal Setup übernehmen am Ende. Abbrechen stellt den ursprünglichen Stand einschließlich Ausrichtung wieder her. Automatisiert geprüft, Benutzertest offen. Kein Upload. [Details](setup-workflow-2026-12-10.md).
+Lokales Setup-Update: gemeinsamer Entwurf über die Reiter, Weiter durch Aufspannung/Rohteil/Nullpunkt und einmal Setup übernehmen am Ende. Abbrechen stellt den ursprünglichen Stand einschließlich Ausrichtung wieder her. Automatisiert geprüft; Benutzer bestätigt die Bedienung als „viel besser“. Kein Upload. [Details](setup-workflow-2026-12-10.md).
 
 Lokales Z-Aufmaß-Update: oben/unten unabhängig einstellen; Maßänderungen erhalten Bauteil-Z. Automatisches Planfräsen nutzt nur das obere Aufmaß. Automatisiert geprüft, Benutzertest offen. Kein Upload. [Details](stock-z-allowance-2026-12-10.md).
 

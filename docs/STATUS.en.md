@@ -1,6 +1,6 @@
 # Current status
 
-Local setup update: shared draft across tabs, Next through setup/stock/origin and one final Apply setup. Cancel restores original setup/orientation. Automated checks passed; user test pending. No upload. [Details](setup-workflow-2026-12-10.en.md).
+Local setup update: shared draft across tabs, Next through setup/stock/origin and one final Apply setup. Cancel restores original setup/orientation. Automated checks passed; user confirmed usability as “much better”. No upload. [Details](setup-workflow-2026-12-10.en.md).
 
 Local stock-Z update: independent top/bottom allowances; dimension edits retain part Z. Automatic facing uses the upper allowance only. Automated checks passed; user test pending. No upload. [Details](stock-z-allowance-2026-12-10.en.md).
 
