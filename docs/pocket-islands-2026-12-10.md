@@ -2,7 +2,7 @@
 
 [English](pocket-islands-2026-12-10.en.md)
 
-Fehlerbild vom Benutzer: fehlende/zerstückelte Taschenbahnen und Reststreifen an drei Inseln. Noch nicht vom Benutzer abgenommen, kein Upload.
+Fehlerbild vom Benutzer: fehlende/zerstückelte Taschenbahnen und Reststreifen an drei Inseln. Benutzerrückmeldung am 10.12.: „ok so ist besser“ – Verbesserung bestätigt, keine vollständige Strategie-/Maschinenabnahme. Kein Upload.
 
 Korrigiert: genaue horizontale Schnitte mit der vollständigen Fräserhülle statt punktweise Rasterabtastung. Alle freien Abschnitte einer Zeile bleiben erhalten und laufen in gleicher Richtung; die nächste Zeile wechselt die Richtung. Der bisherige Übergang am rechten Ende konnte gültige Abschnitte verwerfen.
 

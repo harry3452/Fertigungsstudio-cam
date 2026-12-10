@@ -1,6 +1,6 @@
 # Current status
 
-Local test update 10 December: pocket raster retains all free spans around islands; complete checked wall/island perimeter passes and selected entries. Real three-island STEP and material removal verified automatically; user acceptance pending. All accumulated changes remain local, no upload. [Details](pocket-islands-2026-12-10.en.md).
+Local test update 10 December: pocket raster retains all free spans around islands; complete checked wall/island perimeter passes and selected entries. Real three-island STEP and material removal verified automatically; user confirms the improvement; full strategy acceptance pending. All accumulated changes remain local, no upload. [Details](pocket-islands-2026-12-10.en.md).
 
 [Deutsch](STATUS.md)
 

@@ -2,7 +2,7 @@
 
 [Deutsch](pocket-islands-2026-12-10.md)
 
-User-reported failure: incomplete/fragmented pocket paths and residual strips around three islands. User acceptance pending; no upload.
+User-reported failure: incomplete/fragmented pocket paths and residual strips around three islands. User feedback on 10 December: “ok, this is better” – improvement confirmed, not full strategy or machine acceptance. No upload.
 
 Fixed: exact horizontal intersections with the full cutter envelope replace pointwise raster sampling. All free spans on a row are retained and run in the same direction; the next row reverses. The previous right-end transition could discard valid spans.
 
