@@ -183,3 +183,5 @@ Tool illustrations revised after user feedback: technical principle views, dimen
 - [10 December: pocket-island coverage and complete boundary passes](../pocket-islands-2026-12-10.en.md)
 
 - [10 December: independent top/bottom stock allowance](../stock-z-allowance-2026-12-10.en.md)
+
+- [10 December: shared setup draft and final application](../setup-workflow-2026-12-10.en.md)

@@ -3,7 +3,7 @@
 const dialog=document.getElementById('studioDialog'),scene=document.getElementById('scene');let picking=false,down=null;
 const input=id=>document.getElementById(id),number=id=>Number(input(id)?.value);
 function isOpen(){return !!(dialog?.open&&dialog.dataset.cpfSetupDock==='true');}
-function draft(){if(!isOpen())return null;const p=root.FertigungsstudioStudio.project();let stock=p.stock,partPlacement=p.partPlacement,origin=p.origin,wcs=p.wcs;
+function draft(){if(!isOpen())return null;const p=root.CPFSetupWorkflow?.project()||root.FertigungsstudioStudio.project();let stock=p.stock,partPlacement=p.partPlacement,origin=p.origin,wcs=p.wcs;
  if(input('st-x')){const v=['x','y','z'].map(a=>number('st-'+a));if(v.every(n=>Number.isFinite(n)&&n>0&&n<=100000)){const candidate=root.CPFStockShapeUI&&input('st-shape')?(()=>{try{return root.CPFStockShapeUI.read();}catch{return stock;}})():{...stock,x:v[0],y:v[1],z:v[2]},pos=input('st-pos-x')?Object.fromEntries(['x','y','z'].map(a=>[a,number('st-pos-'+a)])):partPlacement;try{if(root.FertigungsstudioSTLPicker?.hasModel())root.FertigungsstudioMeshGeometry.validatePlacement(root.FertigungsstudioSTLPicker.modelSize(),candidate,pos);if(candidate.shape==='cylinder'&&root.FertigungsstudioSTLPicker?.hasModel())root.CPFStockShape.validateModel(candidate,root.FertigungsstudioSTLPicker.stockTriangles(),pos);stock=candidate;partPlacement=pos;}catch{}}}
  if(input('origin-x')){const values=['x','y','z'].map(a=>number('origin-'+a));if(values.every((n,i)=>Number.isFinite(n)&&n>=0&&n<=[stock.x,stock.y,stock.z][i]))origin={x:values[0],y:values[1],z:values[2],rotation:number('origin-angle'),reverseZ:input('origin-reverse').value==='yes'};wcs=input('origin-wcs').value;}
  return {...p,stock,partPlacement,origin,wcs};}

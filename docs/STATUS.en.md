@@ -1,5 +1,7 @@
 # Current status
 
+Local setup update: shared draft across tabs, Next through setup/stock/origin and one final Apply setup. Cancel restores original setup/orientation. Automated checks passed; user test pending. No upload. [Details](setup-workflow-2026-12-10.en.md).
+
 Local stock-Z update: independent top/bottom allowances; dimension edits retain part Z. Automatic facing uses the upper allowance only. Automated checks passed; user test pending. No upload. [Details](stock-z-allowance-2026-12-10.en.md).
 
 Local test update 10 December: pocket raster retains all free spans around islands; complete checked wall/island perimeter passes and selected entries. Real three-island STEP and material removal verified automatically; user confirms the improvement; full strategy acceptance pending. All accumulated changes remain local, no upload. [Details](pocket-islands-2026-12-10.en.md).
