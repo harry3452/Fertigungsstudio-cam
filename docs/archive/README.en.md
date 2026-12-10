@@ -181,3 +181,5 @@ Tool illustrations revised after user feedback: technical principle views, dimen
 - [Individual-edge contours, 9 December 2026](../contour-chain-2026-12-09.en.md) – confirmed gaps and open edge pocket, local only, not uploaded.
 
 - [10 December: pocket-island coverage and complete boundary passes](../pocket-islands-2026-12-10.en.md)
+
+- [10 December: independent top/bottom stock allowance](../stock-z-allowance-2026-12-10.en.md)

@@ -1,5 +1,7 @@
 # Aktueller Stand
 
+Lokales Z-Aufmaß-Update: oben/unten unabhängig einstellen; Maßänderungen erhalten Bauteil-Z. Automatisches Planfräsen nutzt nur das obere Aufmaß. Automatisiert geprüft, Benutzertest offen. Kein Upload. [Details](stock-z-allowance-2026-12-10.md).
+
 Lokales Testupdate 10.12.: Taschenraster erhält alle freien Abschnitte an Inseln; vollständige geprüfte Wand-/Inselumläufe mit gewählter Eintauchart. Reales Drei-Inseln-STEP und Materialabtrag automatisiert geprüft, Benutzer bestätigt die Verbesserung; vollständige Strategieabnahme offen. Alle gesammelten Änderungen weiterhin lokal, kein Upload. [Details](pocket-islands-2026-12-10.md).
 
 [English](STATUS.en.md)

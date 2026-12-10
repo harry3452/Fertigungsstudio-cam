@@ -181,3 +181,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [Einzelkanten-Konturen 09.12.2026](../contour-chain-2026-12-09.md) – bestätigte Lücken, offene Randtasche, lokaler Stand ohne Upload.
 
 - [10. Dezember: vollständige Taschenräumung und Inselumläufe](../pocket-islands-2026-12-10.md)
+
+- [10. Dezember: oberes und unteres Rohteilaufmaß](../stock-z-allowance-2026-12-10.md)
