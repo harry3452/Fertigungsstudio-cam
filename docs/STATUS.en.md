@@ -1,6 +1,6 @@
 # Current status
 
-Local updates remain unpublished: complete island-pocket clearing, independent stock-Z allowances and user-confirmed shared setup. The same Next/Back/final Apply pattern extends to strategy editors; user confirmed usability on 10 December. [Editor workflow](editor-workflow-2026-12-10.en.md) · [Setup](setup-workflow-2026-12-10.en.md).
+Local updates remain unpublished. Shared setup and strategy workflows are user-confirmed. New: mapped validation errors open the relevant tab, focus/highlight the field and retain the side notice; browser checked, user acceptance pending. [Field errors](field-errors-2026-12-10.en.md) · [Editor workflow](editor-workflow-2026-12-10.en.md).
 
 [Deutsch](STATUS.md)
 
