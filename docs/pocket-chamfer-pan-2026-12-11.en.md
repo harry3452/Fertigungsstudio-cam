@@ -2,7 +2,7 @@
 
 [Deutsch](pocket-chamfer-pan-2026-12-11.md)
 
-User confirms edge display and identifies a pocket bug: the larger opening above a chamfer was extruded through the entire depth, overcutting the narrower wall below. Also requested: panning with left and right mouse buttons held together, including simulation. New build automatically verified; user acceptance pending.
+User confirms edge display and identifies a pocket bug: the larger opening above a chamfer was extruded through the entire depth, overcutting the narrower wall below. Also requested: panning with left and right mouse buttons held together, including simulation. User confirms both chamfer protection and two-button panning work on the installed version. Automated checks remain separate evidence; this is not machine approval.
 
 Model pockets now inspect triangulated sections at relevant heights and intermediate levels down to nominal target depth, including planned floor allowance. Outer wall boundaries form a conservative common inner envelope. Cutting paths, entries, links and inherited floor/wall finishing stay inside it. Automatic STEP floor recognition can follow the smaller contour below the chamfer. Saved envelopes are independently checked against the loaded model before NC output. Legacy model pockets without this proof are rejected before posting.
 

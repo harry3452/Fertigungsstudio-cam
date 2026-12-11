@@ -2,7 +2,7 @@
 
 [English](pocket-chamfer-pan-2026-12-11.en.md)
 
-Benutzer bestätigt die Kantenanzeige und erkennt dadurch einen Taschenfehler: Die größere Öffnung oberhalb einer Fase wurde über die gesamte Tiefe extrudiert, wodurch die engere Wand darunter überfräst wurde. Außerdem gewünscht: Verschieben mit linker und rechter Maustaste zusammen, auch in der Simulation. Neuer Teststand automatisiert geprüft; Benutzerabnahme offen.
+Benutzer bestätigt die Kantenanzeige und erkennt dadurch einen Taschenfehler: Die größere Öffnung oberhalb einer Fase wurde über die gesamte Tiefe extrudiert, wodurch die engere Wand darunter überfräst wurde. Außerdem gewünscht: Verschieben mit linker und rechter Maustaste zusammen, auch in der Simulation. Benutzer bestätigt Fasenschutz und Zwei-Tasten-Verschieben auf seiner installierten Version als funktionierend. Automatisierte Prüfungen bleiben davon getrennte Nachweise; keine Maschinenfreigabe.
 
 Modelltaschen prüfen nun triangulierte Querschnitte an relevanten Höhen und dazwischen bis zur nominalen Zieltiefe, einschließlich geplantem Bodenaufmaß. Aus den äußeren Wandkonturen wird eine konservative gemeinsame Innenhülle gebildet. Fräsbahnen, Einstiege, Verbindungen und geerbte Boden-/Wandschlichtbahnen bleiben innerhalb dieser Hülle. Der STEP-Boden kann auch über die kleinere Kontur unter der Fase automatisch erkannt werden. Gespeicherte Schutzhüllen werden vor NC gegen das geladene Modell erneut geprüft. Alte Modelltaschen ohne Nachweis werden vor Ausgabe abgewiesen.
 

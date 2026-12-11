@@ -1,6 +1,6 @@
 # Aktueller Stand
 
-Lokale Änderungen bleiben unveröffentlicht. Kantenanzeige vom Benutzer bestätigt. Neu im Teststand: engere Modellwand schützt Taschenfasen, auch beim Schlichten; Modelltaschen und Schlichtbahnen neu berechnen. Links+rechts ziehen verschiebt Modell und Simulation. Automatisiert geprüft; neue Benutzerabnahme offen. [Details](pocket-chamfer-pan-2026-12-11.md).
+Lokale Änderungen bleiben unveröffentlicht. Kantenanzeige vom Benutzer bestätigt. Neu im Teststand: engere Modellwand schützt Taschenfasen, auch beim Schlichten; Modelltaschen und Schlichtbahnen neu berechnen. Links+rechts ziehen verschiebt Modell und Simulation. Automatisiert geprüft; Fasenschutz und Zwei-Tasten-Verschieben vom Benutzer bestätigt. Lange Berechnung bleibt bis zur abschließenden Systemoptimierung offen. [Details](pocket-chamfer-pan-2026-12-11.md).
 
 [English](STATUS.en.md)
 
