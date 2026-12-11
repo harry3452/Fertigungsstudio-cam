@@ -1,5 +1,7 @@
 # Current status
 
+Project saving verifies complete contents, names missing current paths and shows write failures. Additional drilling/2D/3D paths now restore; all26 strategy types checked. User acceptance pending. [Details](project-save-2026-12-11.en.md).
+
 STEP floor matching corrected for clipped pocket chains; CAD/model checks remain active. Wrong selections highlight the floor picker, not depth increment. Automated STEP checks passed; user confirms floor selection and pocket → partial contour → full outside-contour preview workflow. [Details](pocket-floor-match-2026-12-11.en.md).
 
 

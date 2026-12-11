@@ -1,0 +1,35 @@
+﻿const fs=require('fs'),p=require('path');setTimeout(()=>{console.error('Standard strategy browser timeout');process.exit(1)},120000).unref();
+(async()=>{const targets=await(await fetch('http://127.0.0.1:'+(process.env.CPF_BROWSER_PORT||9400)+'/json')).json(),ws=new WebSocket(targets.find(x=>x.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);let n=0;const jobs=new Map(),errors=[];const call=(method,params={})=>new Promise((resolve,reject)=>{const id=++n;jobs.set(id,m=>m.error?reject(Error(JSON.stringify(m.error))):resolve(m.result));ws.send(JSON.stringify({id,method,params}));});ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){jobs.get(m.id)?.(m);jobs.delete(m.id);}if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);};async function run(expression){const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;}function assert(ok,msg){if(!ok)throw Error(msg);console.log('PASS '+msg);}async function wait(expr){for(let i=0;i<600;i++){if(await run(expr))return;await new Promise(r=>setTimeout(r,50));}throw Error('Timeout '+expr+' / '+await run('document.getElementById("studioInfo")?.textContent'));}
+
+await call('Runtime.enable');await call('Page.enable');await call('Page.navigate',{url:process.env.CPF_CAM_URL});await wait('!!window.CPFStrategyLabUI&&!document.documentElement.classList.contains("cpf-booting")');
+await run("FertigungsstudioI18n.setLanguage('de');FertigungsstudioStudio.closeDialog();window.__p=FertigungsstudioStudio.project();__p.stock={x:40,y:30,z:20,materialId:__p.materials[0].id};__p.origin={x:0,y:0,z:20,rotation:0,reverseZ:false};__p.operations=[];__p.tools=[];window.__planned=[];");
+await run(`{
+ const p=__p,defs=CPFStrategyLab.defs;
+ for(let i=0;i<defs.length;i++){const d=defs[i],id=i+1,tool={id,name:d.en+' tool',category:d.kind==='turning'?'turn':'mill',type:d.tools[0],diameter:d.id==='3d-rough'?8:4,shaftDiameter:d.id==='3d-rough'?8:4,cutLength:30,totalLength:60,radius:1,teeth:2,profiles:{}};p.tools.push(tool);
+ let options={stock:[40,30,20],topZ:20,bottomZ:15,clearance:3,stepdown:1,feed:400,plunge:100,tolerance:.03,pitch:1.5,rpm:1000,engagement:2,resolution:1,allowance:.2,holes:[{x:10,y:10,diameter:12}],contour:[[3,3],[30,3],[30,20],[3,20]],toolId:id};
+ if(d.kind==='surface3d')options={...options,bottomZ:2,triangles:[[[0,0,3],[40,0,11],[40,30,14]],[[0,0,3],[40,30,14],[0,30,6]]]};
+ if(d.kind==='turning')options={stockDiameter:40,length:20,clearance:1,stepdown:1,fn:.1,rpm:1000,faceDepth:1,profile:d.id==='turn-bore'?[[20,0],[24,-20]]:[[30,0],[26,-10],[20,-20]],initialBore:12,grooveZ:-10,grooveWidth:4,insertWidth:2,radialDepth:2,pitch:1.5,threadLength:10,allowance:0,toolId:id};
+ if(d.id==='3d-rest'){const src=__planned.find(x=>x.op.strategy.id==='3d-rough');options={...options,sourceId:src.op.id,sourcePath:src.path,sourceTool:p.tools.find(t=>t.id===src.op.strategy.params.toolId),allowance:0};}
+ const params=structuredClone(options);delete params.stock;delete params.triangles;delete params.sourcePath;delete params.sourceTool;const op={id,kind:d.kind,name:d.en,visible:true,strategy:{version:1,id:d.id,params}};p.operations.push(op);
+ const input={...options,id:d.id,tool},path=d.kind==='surface3d'?CPFSurface3D.plan(input):d.kind==='turning'?CPFTurningStrategies.plan(input):CPFStrategyLab.plan(input);
+ if(d.kind==='turning')op.turningPreview={context:JSON.stringify([op.strategy,p.stock,tool]),path};
+ __planned.push({op,path});
+ }FertigungsstudioStudio.render();
+}`);
+for(let id=1;id<=26;id++){if(await run('__p.operations['+(id-1)+'].kind==="turning"'))continue;await run('document.querySelector(\'[data-op-id="'+id+'"]\').click();loadCore(FertigungsstudioFacingModel.attachWorkCoordinates(__planned['+(id-1)+'].path,__p));');}
+assert(await run('FertigungsstudioOperationSimulation.available().length===19'),'All 19 calculated drill/2D/3D strategy paths enter the operation cache');
+await run('FertigungsstudioStudio.closeDialog();FertigungsstudioNotices.close();window.showSaveFilePicker=async()=>({createWritable:async()=>({write:async data=>window.__saved=data,close:async()=>{}})})');
+assert(await run('FertigungsstudioStudio.saveProject()'),'All-strategy project saves');assert(await run('JSON.parse(__saved).project.operations.length===26&&FertigungsstudioOperationSimulation.saveReport().missing.length===0'),'All 26 operations, 19 cached paths and seven turning previews accounted for');
+const saved=await run('__saved');fs.writeFileSync(require('path').join(process.env.CPF_MILLING_REPORT_DIR,'all-strategies.fscam'),saved);
+await call('Page.reload',{ignoreCache:true});await wait('!!window.CPFStrategyLabUI&&!document.documentElement.classList.contains("cpf-booting")');
+await run('window.__loadProject=text=>{const input=[...document.querySelectorAll("input")].find(x=>x.accept===".json,.fscam"),dt=new DataTransfer();dt.items.add(new File([text],"all.fscam"));input.files=dt.files;input.dispatchEvent(new Event("change"));};__loadProject('+JSON.stringify(saved)+');void 0');
+await wait('FertigungsstudioStudio.project().operations.length===26&&document.getElementById("studioInfo").textContent.startsWith("Projekt wiederhergestellt:")');
+assert(await run('FertigungsstudioOperationSimulation.available().length===19'), 'Fresh page restores all 19 calculated drill/2D/3D paths');
+assert(await run('FertigungsstudioStudio.project().operations.filter(o=>o.kind!=="turning").every(o=>FertigungsstudioOperationSimulation.isCurrent(o.id))'),'All restored strategy paths are current including source-dependent 3D rest');
+assert(await run('FertigungsstudioStudio.project().operations.filter(o=>o.kind==="turning").every(o=>CPFStrategyLabUI.isTurningCurrent(o))'),'All seven embedded turning previews remain current');
+await run('window.showSaveFilePicker=async()=>({createWritable:async()=>({write:async data=>window.__saved=data,close:async()=>{}})});window.__p=FertigungsstudioStudio.project();__p.operations.push({id:99,kind:"pocket",name:"Uncalculated pocket",visible:true});FertigungsstudioStudio.render();');
+assert(await run('FertigungsstudioStudio.saveProject()'),'Uncalculated operations still save all their settings');
+assert(await run('JSON.parse(__saved).project.operations.length===27&&FertigungsstudioNotices.isOpen()&&document.getElementById("cpfErrorNotice").textContent.includes("Uncalculated pocket")'),'Missing current paths are named visibly, never silently dropped');
+await run('FertigungsstudioNotices.close();__p.operations[0].strategy.id="invalid";window.__lastWrite=__saved;');
+assert(await run('(async()=>!(await FertigungsstudioStudio.saveProject())&&__saved===__lastWrite&&FertigungsstudioNotices.isOpen())()'),'Invalid project visibly aborts without overwriting existing save');
+assert(errors.length===0,'No uncaught errors');await call('Browser.close');})().catch(e=>{console.error(e);process.exit(1)});

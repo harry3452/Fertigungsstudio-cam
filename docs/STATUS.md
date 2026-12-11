@@ -1,5 +1,7 @@
 # Aktueller Stand
 
+Projektspeicherung prüft vollständige Inhalte, nennt fehlende aktuelle Bahnen und zeigt Schreibfehler sichtbar. Weitere Bohr-/2D-/3D-Bahnen wiederherstellbar; alle26 Strategiearten geprüft. Benutzerabnahme offen. [Details](project-save-2026-12-11.md).
+
 STEP-Bodenzuordnung für zugeschnittene Taschenketten korrigiert; CAD-/Modellprüfung bleibt aktiv. Falsche Auswahl markiert die Bodenauswahl statt Tiefenzustellung. Automatisierte STEP-Prüfungen bestanden; Benutzer bestätigt Bodenauswahl und Vorschauablauf Tasche → Teilkontur → volle Außenkontur. [Details](pocket-floor-match-2026-12-11.md).
 
 

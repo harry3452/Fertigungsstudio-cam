@@ -33,12 +33,12 @@
   if(native){const requestId=++sequence;return await new Promise(resolve=>{requests.set(requestId,resolve);native.postMessage({type:'cpf-save-project',requestId,name,content});});}
   if(typeof root.showSaveFilePicker==='function'){
    try{const handle=await root.showSaveFilePicker({suggestedName:name.replace(/[\\/:*?"<>|]/g,'_'),types:[{description:'CNC PathForge project',accept:{'application/json':['.fscam']}}]});const writer=await handle.createWritable();try{await writer.write(content);await writer.close();}catch(e){try{await writer.abort();}catch{}throw e;}return true;}
-   catch(e){if(e.name!=='AbortError')studio.status(text('Projekt nicht gespeichert: ','Project not saved: ')+e.message);return false;}
+   catch(e){if(e.name!=='AbortError'){const message=text('Projekt nicht gespeichert: ','Project not saved: ')+e.message;studio.status(message);root.FertigungsstudioNotices?.show(message);};return false;}
   }
   const url=URL.createObjectURL(new Blob([content],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name.replace(/[\\/:*?"<>|]/g,'_');a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
   return await ask(text('Die Projektdatei wurde zum Download angeboten. Erst bestätigen, wenn die Datei erfolgreich gespeichert wurde.','The project file was offered for download. Confirm only after the file was saved successfully.'),[['saved',text('Datei ist gespeichert','File is saved')],['cancel',text('Abbrechen','Cancel')]])==='saved';
  }
- if(native)native.addEventListener('message',e=>{const m=e.data;if(m?.type==='cpf-save-result'){const resolve=requests.get(m.requestId);if(resolve){requests.delete(m.requestId);if(m.error)studio.status(text('Projekt nicht gespeichert: ','Project not saved: ')+m.error);resolve(m.ok===true);}}});
+ if(native)native.addEventListener('message',e=>{const m=e.data;if(m?.type==='cpf-save-result'){const resolve=requests.get(m.requestId);if(resolve){requests.delete(m.requestId);if(m.error){const message=text('Projekt nicht gespeichert: ','Project not saved: ')+m.error;studio.status(message);root.FertigungsstudioNotices?.show(message);};resolve(m.ok===true);}}});
  async function requestClose(){if(approved)return true;const allow=await confirmReplace();if(allow)approved=true;return allow;}
  root.addEventListener('beforeunload',e=>{if(!approved&&hasChanges()){e.preventDefault();e.returnValue='';}});
  root.FertigungsstudioLifecycle={hasChanges,confirmReplace,requestClose,saveFile,committed(){draft=null;},markSaved(savedProject=studio.project(),pathRevision){baseline=JSON.stringify(savedProject);root.FertigungsstudioOperationSimulation?.markPathsSaved?.(pathRevision);draft=null;approved=false;}};
