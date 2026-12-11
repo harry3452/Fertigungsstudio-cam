@@ -2,7 +2,7 @@
 
 [English](STATUS.en.md) · Quellstand: **11.12.2026**
 
-Die öffentlichen Windows-/Linux-Downloadpakete bleiben bei **0.3.9 vom 08.12.2026**. Der aktuelle Quellcode enthält zusätzliche Änderungen; dafür wurde noch kein neues öffentliches Installationspaket veröffentlicht. Öffentlicher NC-Export bleibt gesperrt. [Windows](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.9-preview.20261208) · [Linux](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.9-linux-preview.20261208).
+Öffentliche **Windows-/Linux-Vorschau 0.3.10 vom 11.12.2026** enthält den aktuellen Entwicklungsstand. Öffentlicher NC-Export bleibt gesperrt. [Windows](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.10-preview.20261211) · [Linux](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.10-linux-preview.20261211). Native Builds, frische Windows-Installation, echtes Upgrade 0.3.9→0.3.10 und Erkennung durch die ursprünglichen Update-Clients beider Plattformen geprüft. [Release-Nachweise](release-0.3.10-2026-12-11.md).
 
 ## Bestätigter Entwicklungsstand
 
@@ -16,7 +16,7 @@ Die öffentlichen Windows-/Linux-Downloadpakete bleiben bei **0.3.9 vom 08.12.20
 
 Speichern meldet Bearbeitungs-/Bahnanzahl und fehlende aktuelle Bahnen, prüft den vollständigen Inhalt und zeigt Fehler sichtbar. Bohr-/2D-/3D-Strategiebahnen und Drehvorschauen werden wiederhergestellt. Automatisierte Rückläufe mit 26 zusätzlichen Strategiearten, Fräsquellen+Schlichten, STEP-Daten, Schreibfehlern/Abbruch bestanden. **Benutzerabnahme des vollständigen Speichern/Wiederöffnens bleibt offen**; die gelieferte Datei enthielt nur zwei Bearbeitungen. [Details](project-save-2026-12-11.md).
 
-64 numerische JavaScript-Suiten sowie Syntax und exakte Moduleinbettungen geprüft. Relevante Browser-/Updaternachweise stehen in den verlinkten Berichten. Windows-/POSIX-GitBash-Testupdates isoliert geprüft; native Linux-Abnahme der neuen Änderungen offen. Historische Installerprüfungen beziehen sich auf 0.3.9. [Release-Nachweise](release-0.3.9-2026-12-08.md).
+64 numerische JavaScript-Suiten sowie Syntax und exakte Moduleinbettungen geprüft. 10 C#-Updaterprüfungen, native Linux-Tests und isolierte Windows-Installations-/Upgradeprüfungen bestanden. Menschliche Linux-Hardwareabnahme bleibt offen. [Release-Nachweise](release-0.3.10-2026-12-11.md).
 
 ## Offen
 

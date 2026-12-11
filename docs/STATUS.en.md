@@ -2,7 +2,7 @@
 
 [Deutsch](STATUS.md) · Source snapshot: **11 December 2026**
 
-Public Windows/Linux download packages remain at **0.3.9, published 8 December 2026**. Current source includes additional changes; no new public installation package has been published for them. Public NC export stays locked. [Windows](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.9-preview.20261208) · [Linux](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.9-linux-preview.20261208).
+Public **Windows and Linux 0.3.10 previews, released 11 December 2026**, include the current development snapshot. Public NC export stays locked. [Windows](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.10-preview.20261211) · [Linux](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.10-linux-preview.20261211). Native builds, fresh Windows installation, actual0.3.9→0.3.10 upgrade and original platform-specific update-client detection verified. [Release evidence](release-0.3.10-2026-12-11.en.md).
 
 ## Confirmed development status
 
@@ -16,7 +16,7 @@ Public Windows/Linux download packages remain at **0.3.9, published 8 December 2
 
 Saving reports operation/path counts and missing current paths, verifies complete contents and exposes failures. Additional drilling/2D/3D toolpaths and turning previews restore. Automated round trips for 26 additional strategy types, milling sources+finishing, STEP data and write failure/cancellation passed. **User acceptance of complete save/reopen remains pending**; the supplied file contained only two operations. [Details](project-save-2026-12-11.en.md).
 
-64 numerical JavaScript suites plus syntax and exact module embeds checked. Relevant browser/updater evidence is in linked reports. Windows/POSIX-GitBash test updates checked in isolation; native Linux acceptance of new changes remains pending. Historical installer evidence refers to 0.3.9. [Release evidence](release-0.3.9-2026-12-08.en.md).
+64 numerical JavaScript suites plus syntax and exact module embeds checked. Ten C# updater checks, native Linux tests and isolated Windows installation/upgrade checks passed. Human Linux hardware acceptance remains pending. [Release evidence](release-0.3.10-2026-12-11.en.md).
 
 ## Open
 

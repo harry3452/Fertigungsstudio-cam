@@ -43,4 +43,4 @@ platforms; do not edit a separate copy of the UI.
 
 ## Verification
 
-Native Linux build and complete frozen CAM/STEP/DXF/save-discard tests passed, including immutable payload verification. Seven protocol/update tests and 35 shared JS suites passed. Human acceptance is pending. [Verification report](../docs/linux-release-0.3.10-2026-12-06.en.md) · [Test plan](TESTING.en.md). Same development-preview CAM limits as Windows apply; no machining approval or general collision certification.
+Native Linux build and complete frozen CAM/STEP/DXF/save-discard tests passed, including immutable payload verification. Seven protocol/update tests and 64 shared JS suites passed. Human acceptance is pending. [Verification report](../docs/release-0.3.10-2026-12-11.en.md) · [Test plan](TESTING.en.md). Same development-preview CAM limits as Windows apply; no machining approval or general collision certification.

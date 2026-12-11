@@ -1,0 +1,50 @@
+{
+  "version": "0.3.10-preview.20261211",
+  "date": "2026-12-11",
+  "sourceRevision": "652bb7101e70ef8d11f6b576362be586ec3db309",
+  "uiSha256": "7b1e68a35967c68346fafd523dd0b5878dd0c8c875d78fa69a3314cb88fb728a",
+  "buildVariant": "public-preview",
+  "machineUseAllowed": false,
+  "ncExportBlocked": true,
+  "releaseUrl": "https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.10-linux-preview.20261211",
+  "releaseId": 478804743,
+  "buildRun": 48868661632,
+  "publishRun": 48869758128,
+  "assets": [
+    {
+      "name": "BUILD-INFO-Linux.json",
+      "bytes": 4250,
+      "sha256": "9b21a226d58de6ee29c6deaf36bb2be54eac526196b71933c5ca589a95e81611",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.10-linux-preview.20261211/BUILD-INFO-Linux.json"
+    },
+    {
+      "name": "CNC-PathForge-Studio-0.3.10-Linux-x86_64.tar.gz",
+      "bytes": 990169415,
+      "sha256": "1a83fda0f32b53f01fff5ff1e5bfa380db28e881a839d34f11feda8329a0c5f2",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.10-linux-preview.20261211/CNC-PathForge-Studio-0.3.10-Linux-x86_64.tar.gz"
+    },
+    {
+      "name": "SHA256SUMS-Linux.txt",
+      "bytes": 114,
+      "sha256": "8dd6d299d829aab005cfaa47a64e7ee646343b16f15e9254f64b46ced427e82a",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.10-linux-preview.20261211/SHA256SUMS-Linux.txt"
+    },
+    {
+      "name": "verification.json",
+      "bytes": 365,
+      "sha256": "8389e221e85fe9117797c2ec0f30c687a43ed9077130d031e7d2d168dfab46a8",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.10-linux-preview.20261211/verification.json"
+    }
+  ],
+  "verification": {
+    "nativeLinuxQt": true,
+    "camStepDxf": true,
+    "publicExportLocked": true,
+    "immutablePayload": true,
+    "sharedNumericSuites": 64,
+    "protocolUpdateTests": 7,
+    "packageHead200": true,
+    "original039UpdateDetection": true,
+    "humanHardwareAcceptance": false
+  }
+}

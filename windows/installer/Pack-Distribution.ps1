@@ -22,7 +22,7 @@ individual update packages, Python installation or Rust toolchain is required.
 STEP import requires the installed application. Do not start the HTML in Chrome.
 Missing WebView2 Runtime is included in the installer for offline installation.
 
-Includes the 8 December 2026 public preview. No machine tests. Milling and turning
+Includes the 11 December 2026 public preview. No machine tests. Milling and turning
 NC export is locked; calculation and simulation remain available. See release notes for strategy
 scope, user confirmations and pending tests. New strategy previews do not
 generate NC output.
@@ -49,7 +49,7 @@ Kein Python/Rust-Werkzeug noetig. STEP-Import im installierten Programm nutzen,
 nicht die HTML aus einem Quellcode-ZIP direkt im Browser oeffnen.
 Fehlende WebView2-Laufzeit wird vom Setup offline mitgeliefert.
 
-Oeffentliche Vorschau vom 08.12.2026: Keine Maschinentests. Fraes-/Dreh-NC-Export
+Oeffentliche Vorschau vom 11.12.2026: Keine Maschinentests. Fraes-/Dreh-NC-Export
 gesperrt; Berechnung und Simulation bleiben nutzbar. Umfang und offene Tests stehen in
 den Releasehinweisen. Neue Strategievorschauen erzeugen keine NC-Ausgabe. Keine privaten Projekte,
 Bibliotheken oder Browserprofile enthalten. Eigene Projekte separat sichern.

@@ -44,4 +44,4 @@ für beide Plattformen gebaut; keine zweite Kopie der Oberfläche bearbeiten.
 
 ## Teststand
 
-Nativer Linux-Build und vollständige Pakettests mit CAM/STEP/DXF/Speichern-Verwerfen bestanden, einschließlich unveränderter Paket-Prüfsummen. Sieben Protokoll-/Updateprüfungen und 35 gemeinsame JS-Suiten bestanden. Menschliche Abnahme offen. [Prüfbericht](../docs/linux-release-0.3.10-2026-12-06.md) · [Testplan](TESTING.md). Gleiche CAM-Grenzen wie die Windows-Entwicklungsvorschau; keine Maschinenfreigabe oder allgemeine Kollisionsprüfung.
+Nativer Linux-Build und vollständige Pakettests mit CAM/STEP/DXF/Speichern-Verwerfen bestanden, einschließlich unveränderter Paket-Prüfsummen. Sieben Protokoll-/Updateprüfungen und 64 gemeinsame JS-Suiten bestanden. Menschliche Abnahme offen. [Prüfbericht](../docs/release-0.3.10-2026-12-11.md) · [Testplan](TESTING.md). Gleiche CAM-Grenzen wie die Windows-Entwicklungsvorschau; keine Maschinenfreigabe oder allgemeine Kollisionsprüfung.

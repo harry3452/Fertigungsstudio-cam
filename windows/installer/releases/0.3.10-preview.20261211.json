@@ -1,0 +1,63 @@
+{
+  "version": "0.3.10-preview.20261211",
+  "date": "2026-12-11",
+  "sourceRevision": "652bb7101e70ef8d11f6b576362be586ec3db309",
+  "uiSha256": "7b1e68a35967c68346fafd523dd0b5878dd0c8c875d78fa69a3314cb88fb728a",
+  "buildVariant": "public-preview",
+  "machineUseAllowed": false,
+  "ncExportBlocked": true,
+  "releaseUrl": "https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.10-preview.20261211",
+  "releaseId": 478818032,
+  "files": [
+    {
+      "name": "CNC-PathForge-Studio-0.3.10-build-metadata.zip",
+      "bytes": 550308,
+      "sha256": "c5929846be285d13f3565ffe57bc394879d20814d7eef200638bc71f62037091",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.10-preview.20261211/CNC-PathForge-Studio-0.3.10-build-metadata.zip"
+    },
+    {
+      "name": "CNC-PathForge-Studio-0.3.10-preview-Windows-x64-Setup.exe",
+      "bytes": 698116519,
+      "sha256": "f972249fcf0a9f501425069c52a02df65506c5df1cc019b836d3a83383c1d37f",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.10-preview.20261211/CNC-PathForge-Studio-0.3.10-preview-Windows-x64-Setup.exe"
+    },
+    {
+      "name": "CNC-PathForge-Studio-0.3.10-Windows-x64-Full.zip",
+      "bytes": 698226905,
+      "sha256": "3a01d77d1862c2a40a1298d6206c876439c1b37c05dca936ae5079bee6f05e63",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.10-preview.20261211/CNC-PathForge-Studio-0.3.10-Windows-x64-Full.zip"
+    },
+    {
+      "name": "OCCT-7.9.3-source.tar.gz",
+      "bytes": 48586815,
+      "sha256": "5ecf094ec6b12d5413dfb851d8c3590c354058aee556e32e408bdfbf8c357d57",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.10-preview.20261211/OCCT-7.9.3-source.tar.gz"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 443,
+      "sha256": "e5a45afe0df9613d50596aef22053380ac6ea22e1aa5df5915c1413d52131238",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.10-preview.20261211/SHA256SUMS.txt"
+    }
+  ],
+  "verification": {
+    "ok": true,
+    "nativeStage": true,
+    "nativeFreshInstall": true,
+    "publicExportLocked": true,
+    "stepDxfCam": true,
+    "upgrade039To0310": true,
+    "userFilesRetained": true,
+    "wrongHashRejected": true,
+    "uninstallRetainsAddedFile": true,
+    "userInstallationUnchanged": true,
+    "machineAcceptance": false,
+    "numericJsSuites": 64,
+    "csharpUpdateTests": 10,
+    "installedFiles": 10741,
+    "publicAssetDigestsVerified": true,
+    "packageHead200": true,
+    "original039UpdateDetection": true,
+    "humanFullAcceptance": false
+  }
+}

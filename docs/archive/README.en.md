@@ -222,3 +222,5 @@ Tool illustrations revised after user feedback: technical principle views, dimen
 
 - [Status before source sync / Stand vor Quellcode-Synchronisierung](STATUS-before-sync-2026-12-11.en.md)
 - [Tasks before source sync / Aufgaben vor Quellcode-Synchronisierung](TASKS-before-sync-2026-12-11.en.md)
+
+- [Public Windows/Linux0.3.10](../release-0.3.10-2026-12-11.en.md)
