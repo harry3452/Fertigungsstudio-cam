@@ -1,6 +1,6 @@
 # Aktueller Stand
 
-Lokale Änderungen bleiben unveröffentlicht. Neu: Taschen-/Flächenschruppverbindungen prüfen bisherigen ausreichend tiefen Abtrag und Zustellung; sonst Rückzug. Betroffene alte Bahnen neu berechnen. Automatisiert geprüft, Benutzertest offen. Gemeinsame Setup-/Strategiebedienung zuvor bestätigt. [Materialverbindungen](material-links-2026-12-10.md) · [Fehlerfelder](field-errors-2026-12-10.md).
+Lokale Änderungen bleiben unveröffentlicht. Neu: zusammenhängende Taschenbereiche und materialgeprüfte Bogenwenden mit Werkzeug unten halten. Taschenbahnen neu berechnen. Automatisiert geprüft; Benutzerabnahme offen. [Bogenwenden](pocket-arcs-2026-12-11.md).
 
 [English](STATUS.en.md)
 

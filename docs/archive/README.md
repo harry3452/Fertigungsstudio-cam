@@ -191,3 +191,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [10. Dezember: Fehler führen zum Eingabefeld](../field-errors-2026-12-10.md)
 
 - [10. Dezember: materialgeprüfte Taschen-/Schruppverbindungen](../material-links-2026-12-10.md)
+
+- [11. Dezember: Taschen-Bogenwenden](../pocket-arcs-2026-12-11.md)

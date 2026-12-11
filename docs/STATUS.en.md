@@ -1,6 +1,6 @@
 # Current status
 
-Local updates remain unpublished. New: pocket/open-stock roughing links use prior sufficient-depth cuts and bounded stepover, otherwise retract. Recalculate affected old paths. Automated checks passed; user test pending. Shared setup/editor usability previously confirmed. [Material links](material-links-2026-12-10.en.md) · [Field errors](field-errors-2026-12-10.en.md).
+Local updates remain unpublished. New: connected pocket channels and material-checked rounded turns with Keep tool down. Recalculate pocket paths. Automated tests passed; user acceptance pending. [Rounded turns](pocket-arcs-2026-12-11.en.md).
 
 [Deutsch](STATUS.md)
 
