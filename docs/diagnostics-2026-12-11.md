@@ -1,0 +1,3 @@
+# Lokale Diagnose
+
+Einstellungen → Diagnose öffnen. Fehler, UTC-Zeitpunkt, aktuelle Eingabewerte und Strategieübersicht bleiben lokal im Browserprofil gespeichert (letzte 150 Einträge). Zur Auswertung JSON exportieren; kein automatischer Versand. Browserdaten löschen entfernt auch das Protokoll. JavaScript-Fehler, abgelehnte Promises, Konsolenfehler und Strategiefehlermeldungen werden erfasst; native Abstürze und nicht an JavaScript gemeldete Fehler sind nicht abgedeckt. Kein automatisches Dateiprotokoll oder Fernzugriff. Keine CAD-Körper, Netze oder vollständigen Bahnen gespeichert. Programm schließen, ZIP entpacken und Update-starten.cmd ausführen. Bisherige private Änderungen enthalten; kein öffentlicher Upload. Native Linux-Abnahme offen.

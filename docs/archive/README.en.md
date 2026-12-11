@@ -201,3 +201,5 @@ Tool illustrations revised after user feedback: technical principle views, dimen
 - [11 December: exposed material/CAD edges](../material-edges-2026-12-11.en.md)
 
 - [11 December: pocket chamfer protection and two-button pan](../pocket-chamfer-pan-2026-12-11.en.md)
+
+- [Local diagnostics / Lokale Diagnose](../diagnostics-2026-12-11.en.md)

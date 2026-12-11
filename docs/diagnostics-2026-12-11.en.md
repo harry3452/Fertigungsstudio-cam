@@ -1,0 +1,3 @@
+# Local diagnostics
+
+Settings → Diagnose / Open diagnostics. Errors, UTC timestamps, current form values and operation overview are retained locally (last 150 entries) in this browser profile. Export JSON for investigation; no automatic transmission. Clearing browser data removes the log. JavaScript errors, rejected promises, console errors and UI strategy errors are captured; native crashes and errors never exposed to JavaScript are not covered. No automatic disk log or remote access. No CAD bodies, meshes or complete toolpaths stored. Close app, extract ZIP and run Update-starten.cmd. Includes accumulated private changes; no public upload. Native Linux acceptance pending.
