@@ -13,3 +13,5 @@ Messung am gleichen rechteckigen Ein-Insel-Test mit D8, ae3 und einer Tiefenlage
 57 numerische Suiten einschließlich Reihenfolge-/Leerwegregression; alle drei Einstiege mit/ohne Inseln, Manipulationsabwehr und bisherige Bodenstichproben. Reales Drei-Inseln-STEP, Hintergrundabbruch, M3/M4-Prüfung, gespeicherte Projekte und Materialabtrag im Browser geprüft. Gemeinsame Setup-/Schlichtprüfung ebenfalls durchgeführt. Benutzer bestätigt den Zwischenstand vorläufig; daraus folgt keine Maschinenfreigabe.
 
 Privates Update: Programm schließen, entpacken, Update-starten.cmd ausführen und Taschenbahnen NEU BERECHNEN. Alle bisherigen lokalen Änderungen enthalten. Keine automatische Installation, kein GitHub-Upload. Öffentliche Vorschau unverändert 0.3.9. Gemeinsame Linux-UI; neue native Linux-Abnahme offen. Geometrie-/Raster-/Kollisionsgrenzen des [vorherigen Standes](pocket-fronts-2026-12-11.md) gelten weiter; keine Maschinenfreigabe.
+
+Spätere Rückmeldung: Benutzer bestätigt Taschenfräsen ausdrücklich als gut. Lange Berechnung bleibt offen und ist für die abschließende Systemoptimierung vorgemerkt.

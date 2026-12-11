@@ -1712,5 +1712,6 @@
   "contour_entry.2": "Maximum ramp angle (degrees)",
   "contour_entry.3": "The angle is an upper limit. Stepdown under Passes additionally limits the descent per complete lap.",
   "pocketFrontHelix": "Spiral (helix)",
-  "pocketFrontEntry": "Ramp with an adjustable angle; short ramps use back-and-forth motion. Helix at a suitable free location, with or without islands. Cutter and entry path are checked against the pocket boundary. No holder or fixture collision certification."
+  "pocketFrontEntry": "Ramp with an adjustable angle; short ramps use back-and-forth motion. Helix at a suitable free location, with or without islands. Cutter and entry path are checked against the pocket boundary. No holder or fixture collision certification.",
+  "materialEdges": "Edges"
 }

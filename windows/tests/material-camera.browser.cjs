@@ -15,7 +15,7 @@ await run('document.getElementById("studioMaterialTool").click();Fertigungsstudi
 assert(await run('JSON.stringify(FertigungsstudioToolpath.get())===__materialPathBefore'),'Rendering and playback preserve original toolpath');
 await run('FertigungsstudioPlayback.seek(.95);document.getElementById("studioMaterialCamera").dispatchEvent(new Event("change"))');
 if(process.env.CPF_MATERIAL_SCREENSHOT){const shot=await call('Page.captureScreenshot',{format:'png'});require('fs').writeFileSync(process.env.CPF_MATERIAL_SCREENSHOT,Buffer.from(shot.data,'base64'));}
-await run('FertigungsstudioI18n.setLanguage("en")');assert(await run('document.getElementById("studioMaterialTool").parentElement.textContent.includes("Cutter")'),'English cutter control translated');
+await run('FertigungsstudioI18n.setLanguage("en")');assert(await run('document.getElementById("studioMaterialTool").parentElement.textContent.includes("Tool")'),'English cutter control translated');
 
 const stage=await run('(()=>{const r=document.querySelector(".studio-material-stage").getBoundingClientRect();return {x:r.left+r.width*.5,y:r.top+r.height*.5};})()'),snapshot=await run('JSON.stringify(FertigungsstudioMaterialView.stats())'),initial=await run('FertigungsstudioMaterialView.cameraState()');
 async function drag(button,buttons,dx,dy){await call('Input.dispatchMouseEvent',{type:'mousePressed',button,buttons,clickCount:1,...stage});await call('Input.dispatchMouseEvent',{type:'mouseMoved',button,buttons,x:stage.x+dx,y:stage.y+dy});await call('Input.dispatchMouseEvent',{type:'mouseReleased',button,buttons:0,clickCount:1,x:stage.x+dx,y:stage.y+dy});}

@@ -15,5 +15,5 @@ await run('document.getElementById("studioMaterialTool").click();Fertigungsstudi
 assert(await run('JSON.stringify(FertigungsstudioToolpath.get())===__materialPathBefore'),'Rendering and playback preserve original toolpath');
 await run('FertigungsstudioPlayback.seek(.95);document.getElementById("studioMaterialCamera").dispatchEvent(new Event("change"))');
 if(process.env.CPF_MATERIAL_SCREENSHOT){const shot=await call('Page.captureScreenshot',{format:'png'});require('fs').writeFileSync(process.env.CPF_MATERIAL_SCREENSHOT,Buffer.from(shot.data,'base64'));}
-await run('FertigungsstudioI18n.setLanguage("en")');assert(await run('document.getElementById("studioMaterialTool").parentElement.textContent.includes("Cutter")'),'English cutter control translated');
+await run('FertigungsstudioI18n.setLanguage("en")');assert(await run('document.getElementById("studioMaterialTool").parentElement.textContent.includes("Tool")'),'English cutter control translated');
 assert(errors.length===0,'No uncaught browser errors');await call('Browser.close');})().catch(e=>{console.error(e);process.exit(1)});

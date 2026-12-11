@@ -13,3 +13,5 @@ Same rectangular single-island fixture, D8, ae3, one depth layer: retracts **31 
 57 numerical suites including ordering/travel regression; all three entries with/without islands, tamper rejection and existing floor samples. Real three-island STEP, worker cancellation, M3/M4 checks, saved projects and material removal checked in browser. Shared setup/finishing checks also performed. User provisionally accepts this intermediate state; this does not establish machine approval.
 
 Private update: close app, extract, run Update-starten.cmd and RECALCULATE pocket paths. Includes accumulated local changes. No automatic installation or GitHub upload. Public preview remains 0.3.9. Shared Linux UI; new native Linux acceptance pending. Geometry/grid/collision limits from the [previous build](pocket-fronts-2026-12-11.en.md) still apply; no machine approval.
+
+Later user feedback: pocket machining is now explicitly confirmed as good. Slow calculation remains open, deferred to final system optimization.

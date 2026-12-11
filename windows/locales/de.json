@@ -1712,5 +1712,6 @@
   "contour_entry.2": "Maximaler Eintauchwinkel (°)",
   "contour_entry.3": "Der Winkel ist eine Obergrenze. Tiefenzustellung unter Bahnen begrenzt den Abtrag zusätzlich pro vollständigem Umlauf.",
   "pocketFrontHelix": "Spiralförmig (Helix)",
-  "pocketFrontEntry": "Rampe mit einstellbarem Winkel; bei kurzer Strecke pendelnd. Helix an einer passenden freien Stelle, mit und ohne Inseln. Fräser und Eintauchbahn werden gegen die Taschenkontur geprüft. Kein Halter-/Spannmittel-Kollisionsnachweis."
+  "pocketFrontEntry": "Rampe mit einstellbarem Winkel; bei kurzer Strecke pendelnd. Helix an einer passenden freien Stelle, mit und ohne Inseln. Fräser und Eintauchbahn werden gegen die Taschenkontur geprüft. Kein Halter-/Spannmittel-Kollisionsnachweis.",
+  "materialEdges": "Kanten"
 }

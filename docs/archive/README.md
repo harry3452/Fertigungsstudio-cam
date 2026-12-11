@@ -197,3 +197,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [11. Dezember: wachsende Taschenfronten; bisherige Wenden verworfen](../pocket-fronts-2026-12-11.md)
 
 - [11. Dezember: Großflächen vor Zwischenräumen](../pocket-regions-2026-12-11.md)
+
+- [11. Dezember: freigelegte Material-/CAD-Kanten](../material-edges-2026-12-11.md)

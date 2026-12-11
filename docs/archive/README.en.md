@@ -197,3 +197,5 @@ Tool illustrations revised after user feedback: technical principle views, dimen
 - [11 December: expanding pocket fronts; previous turns rejected](../pocket-fronts-2026-12-11.en.md)
 
 - [11 December: broad pocket areas before gaps](../pocket-regions-2026-12-11.en.md)
+
+- [11 December: exposed material/CAD edges](../material-edges-2026-12-11.en.md)
