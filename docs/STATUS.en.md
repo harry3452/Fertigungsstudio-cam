@@ -1,6 +1,6 @@
 # Current status
 
-Local updates remain unpublished. Previous rounded-turn build rejected by user: full-slot cuts remained. New test build: expanding pocket fronts with frozen prior-cut proof, helix/ramp/plunge, optional short keep-down links. Automated validation passed; user test pending. Recalculate pockets. [Details](pocket-fronts-2026-12-11.en.md).
+Local updates remain unpublished. Expanding pockets now prioritize broad regions, then remaining gaps, with boundaries last. Fixture: 31 → 3 retracts and about 20% shorter rapid+link travel. Material checks retained. Automated checks passed; user test pending. Recalculate pockets. [Details](pocket-regions-2026-12-11.en.md).
 
 [Deutsch](STATUS.md)
 
