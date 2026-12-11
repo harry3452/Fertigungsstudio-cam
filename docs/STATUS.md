@@ -1,6 +1,6 @@
 # Aktueller Stand
 
-Kompakte Symbolreiter und DE/EN-Sprechblasen für Setup-/Strategiefenster ergänzt; Browserprüfungen bestanden, Benutzerabnahme offen. Diagnoseexport bestätigt; genauer UI-Stand bleibt von Starterversion getrennt. [Details](compact-tabs-2026-12-11.md).
+Außenform-Auswahl schließt Taschenöffnungen mit ausdrücklicher Modellvorschau und Übernahme. Echtes STEP mit Ø8, Konturrampe und v15/Mach4 geprüft; Benutzerabnahme offen. Symbolreiter und Diagnose bleiben enthalten. [Details](outside-openings-2026-12-11.md).
 
 
 Lokale Änderungen bleiben unveröffentlicht. Kantenanzeige vom Benutzer bestätigt. Neu im Teststand: engere Modellwand schützt Taschenfasen, auch beim Schlichten; Modelltaschen und Schlichtbahnen neu berechnen. Links+rechts ziehen verschiebt Modell und Simulation. Automatisiert geprüft; Fasenschutz und Zwei-Tasten-Verschieben vom Benutzer bestätigt. Lange Berechnung bleibt bis zur abschließenden Systemoptimierung offen. [Details](pocket-chamfer-pan-2026-12-11.md).

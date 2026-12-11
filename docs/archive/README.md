@@ -205,3 +205,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [Local diagnostics / Lokale Diagnose](../diagnostics-2026-12-11.md)
 
 - [Compact icon tabs / Kompakte Symbolreiter](../compact-tabs-2026-12-11.md)
+
+- [Outside contour openings / Außenkontur über Taschenöffnungen](../outside-openings-2026-12-11.md)
