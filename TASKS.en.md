@@ -2,15 +2,19 @@
 
 [Deutsch](TASKS.md) · [English](TASKS.en.md)
 
-As of 6 December 2026. Coordinate larger changes in the relevant issue first.
+As of 11 December 2026. Coordinate larger changes in the relevant issue first.
 
 ## Next
+
+**Complete project save/reopen** – repeat the full user project after the persistence update, compare operation/path counts. Automated checks passed; user acceptance pending. [Details](docs/project-save-2026-12-11.en.md).
+
+**Toolbar hover menus** – user confirmed working on 11 December 2026. [Details](docs/menu-hover-2026-12-11.en.md).
 
 **Selecting field values** – reported dialog dismissal reproduced and corrected; real mouse checks passed, user validation pending. [Evidence](docs/windows-eingabemarkierung-2026-12-05.en.md).
 
 **Separate finishing** – first version for surface/trochoidal roughing confirmed working by the user on 5 December 2026. Independent linked tree entry, copied geometry/target/source allowances, independent tool/cutting values. Separate floor/walls; changed/deleted sources and invalid ordering are rejected. [Scope and checks](docs/windows-schlichten-2026-12-05.en.md).
 
-Open: facing/contour/pocket adapters, exact residual-stock model and general 3D approval.
+Facing/contour/pocket finishing adapters are implemented and covered by automated checks; the user confirmed most finishing in the combined project. Exact residual-stock model and general 3D approval remain open.
 
 **Unify selection controls** – recorded for the next work session: remove the large selection/help banner over the model viewport. Keep selection status, brief guidance and Cancel exclusively in the open left settings sidebar, including Z-edge and contour/face picking. Both model and sidebar remain visible. Not implemented yet.
 

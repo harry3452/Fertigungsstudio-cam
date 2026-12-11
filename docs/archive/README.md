@@ -219,3 +219,6 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [Project saving / Projekte speichern](../project-save-2026-12-11.md)
 
 - [Hover menus / Kachelmenüs](../menu-hover-2026-12-11.md)
+
+- [Status before source sync / Stand vor Quellcode-Synchronisierung](STATUS-before-sync-2026-12-11.md)
+- [Tasks before source sync / Aufgaben vor Quellcode-Synchronisierung](TASKS-before-sync-2026-12-11.md)

@@ -2,15 +2,19 @@
 
 [Deutsch](TASKS.md) · [English](TASKS.en.md)
 
-Stand: 06.12.2026. Vor größeren Änderungen bitte im passenden Issue abstimmen.
+Stand: 11.12.2026. Vor größeren Änderungen bitte im passenden Issue abstimmen.
 
 ## Als Nächstes
+
+**Vollständiges Projekt speichern/wieder öffnen** – Gesamtprojekt nach Speicherupdate erneut prüfen, Bearbeitungs-/Bahnanzahl vergleichen. Automatisierte Prüfungen bestanden; Benutzerabnahme offen. [Details](docs/project-save-2026-12-11.md).
+
+**Kachelmenüs beim Überfahren** – am 11.12.2026 vom Benutzer bestätigt. [Details](docs/menu-hover-2026-12-11.md).
 
 **Eingabewerte markieren** – gemeldeten Dialogverlust reproduziert und korrigiert, echte Mauspruefung bestanden; Benutzertest offen. [Nachweis](docs/windows-eingabemarkierung-2026-12-05.md).
 
 **Separate Schlichtbearbeitung** – erste Version fuer Flaechen-/Wirbelschruppen am 05.12.2026 vom Benutzer als funktionierend bestaetigt. Eigener verknuepfter Baumeintrag, kopierte Geometrie/Zielhoehe/Quellaufmasse und unabhaengige Werkzeug-/Schnittwerte. Boden und Waende getrennt; Quellenaenderung, Loeschung und falsche Reihenfolge werden abgefangen. [Umfang und Nachweise](docs/windows-schlichten-2026-12-05.md).
 
-Offen: Adapter fuer Planen/Konturen/Taschen, exaktes Restmaterialmodell und allgemeine 3D-Freigaben.
+Schlichtadapter für Planen/Konturen/Taschen sind umgesetzt und automatisiert geprüft; überwiegendes Schlichten im Gesamtprojekt vom Benutzer bestätigt. Exaktes Restmaterialmodell und allgemeine 3D-Freigaben bleiben offen.
 
 **Auswahlbedienung vereinheitlichen** – für den nächsten Arbeitstag vorgemerkt: Den großen Auswahl-/Hinweisbalken über der Modellansicht entfernen. Auswahlstatus, kurze Anleitung und Abbrechen ausschließlich in der offenen linken Einstellleiste anzeigen, auch bei Z-Kante sowie Kontur-/Flächenauswahl. Modellansicht und Leiste bleiben sichtbar. Noch nicht umgesetzt.
 

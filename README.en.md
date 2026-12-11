@@ -4,6 +4,10 @@
 
 CAM development preview for Windows and Linux with German/English UI.
 
+![Current development UI with milling choices and a STEP model](docs/images/cnc-pathforge-studio-2026-12-11.jpg)
+
+*Development snapshot, 11 December 2026. Image shows the private developer UI; public downloads keep NC export locked. [Current source status](docs/STATUS.en.md). New source changes are not yet included in the 0.3.9 download packages.*
+
 **No machine tests.** Public 0.3.9 permanently locks NC export; calculation, simulation and numbered review text remain available. No setting unlocks it.
 
 ## Download and start

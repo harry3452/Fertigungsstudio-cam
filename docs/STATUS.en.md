@@ -1,35 +1,25 @@
 # Current status
 
-Toolbar choices now open on hover with a closing grace period; direct commands remain click-only. Isolated browser checks passed; user acceptance pending. [Details](menu-hover-2026-12-11.en.md).
+[Deutsch](STATUS.md) · Source snapshot: **11 December 2026**
 
-Project saving verifies complete contents, names missing current paths and shows write failures. Additional drilling/2D/3D paths now restore; all26 strategy types checked. User acceptance pending. [Details](project-save-2026-12-11.en.md).
+Public Windows/Linux download packages remain at **0.3.9, published 8 December 2026**. Current source includes additional changes; no new public installation package has been published for them. Public NC export stays locked. [Windows](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.9-preview.20261208) · [Linux](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.9-linux-preview.20261208).
 
-STEP floor matching corrected for clipped pocket chains; CAD/model checks remain active. Wrong selections highlight the floor picker, not depth increment. Automated STEP checks passed; user confirms floor selection and pocket → partial contour → full outside-contour preview workflow. [Details](pocket-floor-match-2026-12-11.en.md).
+## Confirmed development status
 
+- Toolbar dropdowns open on hover; user confirmed working on 11 December 2026. Direct commands remain click-only. [Details](menu-hover-2026-12-11.en.md).
+- Facing, outside contours, pockets with/without islands and most finishing operations run in the combined project according to the user. Code display was still unresolved in that test.
+- Pocket paths clear large regions before narrow gaps; checked links, helix/ramp/vertical entry and keep-tool-down option available. [Pocket paths](pocket-fronts-2026-12-11.en.md).
+- Model edge chains, bridges across open pockets, model-based heights, STEP floor matching and chamfer protection corrected. User confirmed floor selection, pocket→partial contour→full outside-contour workflow and two-button panning. [Geometry](pocket-floor-match-2026-12-11.en.md) · [Chamfers/navigation](pocket-chamfer-pan-2026-12-11.en.md).
+- Unified setup/strategy completion, compact icon tabs, side help, error-field navigation and local diagnostics.
 
-Local updates remain unpublished. Edge display confirmed by user. New test build protects pocket chamfers using the narrower model wall envelope, inherited by finishing; recalculate model pockets and finishing. Left+right drag pans model and simulation. Automated checks passed; user confirms chamfer protection and two-button panning work. Slow calculation remains deferred to final system optimization. [Details](pocket-chamfer-pan-2026-12-11.en.md).
+## Persistence and validation
 
-[Deutsch](STATUS.md)
+Saving reports operation/path counts and missing current paths, verifies complete contents and exposes failures. Additional drilling/2D/3D toolpaths and turning previews restore. Automated round trips for 26 additional strategy types, milling sources+finishing, STEP data and write failure/cancellation passed. **User acceptance of complete save/reopen remains pending**; the supplied file contained only two operations. [Details](project-save-2026-12-11.en.md).
 
-**Public Windows and Linux preview 0.3.9 published on 8 December 2026.** Both packages contain the same locked UI bytes. [Windows](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.9-preview.20261208) · [Linux](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.9-linux-preview.20261208).
+64 numerical JavaScript suites plus syntax and exact module embeds checked. Relevant browser/updater evidence is in linked reports. Windows/POSIX-GitBash test updates checked in isolation; native Linux acceptance of new changes remains pending. Historical installer evidence refers to 0.3.9. [Release evidence](release-0.3.9-2026-12-08.en.md).
 
-**No machine tests. All public NC export is locked**, including milling and turning. Numbered text review, calculation, simulation and projects remain usable. No preference or confirmation unlocks export. Previously downloaded older builds require updating. Personal developer builds are separate.
+## Open
 
-## Included
+No machine approval. Collision checking remains limited; no complete 5-axis/laser/thread NC or exact general residual-stock model. Finer simulation contours and faster path generation are deferred. SpacePilot navigation, turning-tool illustrations, further model/geometry checks and full CAM/STEP source rebuild remain open.
 
-- Complete installers/runtimes and separate Windows/Linux update channels; bug/idea forms.
-- DE/EN UI, tool/material/holder libraries, live tool editor, machine profiles, cylindrical/block stock, STEP/DXF import and cached projects.
-- Milling/drilling/experimental 3D/turning/laser previews, shared turning simulation and axisymmetric removal.
-- Nominal assembly geometry, bounded worker collision checks, multi-tool post review and restored saved post settings.
-
-## Automated checks
-
-47 numerical JS suites, 10 C# updater checks, public/private build gates and browser workflows passed. Native Windows staged/fresh UI and export lock, CAM/STEP/DXF, real 0.3.8→0.3.9 update, checksum rejection, retained project/profile markers, full installed manifest and uninstall retention passed. User installation unchanged. Native Linux Qt/CAM/STEP/DXF, lock, seven protocol/update tests, frozen payload and public artifact digests verified. [Details](release-0.3.9-2026-12-08.en.md).
-
-## Limits
-
-Software preview, no machine certification. Collision checks are bounded/conservative and do not prove machine, arbitrary fixture or complete holder clearance. Cylinder milling uses rectangular bounds; turning removal is axisymmetric. No complete 5-axis/laser/thread NC, exact freeform/rest material model or general contour ramp/helix. Turning-tool graphics, SpacePilot navigation and model-dependent STEP picking remain open. No clean Windows-VM or broad human Linux hardware acceptance. Unsigned binaries; historic Windows CAM/STEP source rebuild remains tracked.
-
-[Tasks](../TASKS.en.md) · [Archive](archive/README.en.md) · [Build variants](ui-build-variants-2026-12-08.en.md)
-
-User test 11 December 2026: facing, outside contour, pockets with/without islands and most finishing operations run in the combined project according to the user. Code display remains open. However, the supplied fast komplett.fscam contains only two operations (facing/outside contour) and one saved contour toolpath; it does not yet demonstrate the complete tested project. Finer simulation display is deferred to later optimisation as requested. No upload.
+[Current image](images/cnc-pathforge-studio-2026-12-11.jpg) · [Tasks](../TASKS.en.md) · [Detailed reports](archive/README.en.md)

@@ -219,3 +219,6 @@ Tool illustrations revised after user feedback: technical principle views, dimen
 - [Project saving / Projekte speichern](../project-save-2026-12-11.en.md)
 
 - [Hover menus / Kachelmenüs](../menu-hover-2026-12-11.en.md)
+
+- [Status before source sync / Stand vor Quellcode-Synchronisierung](STATUS-before-sync-2026-12-11.en.md)
+- [Tasks before source sync / Aufgaben vor Quellcode-Synchronisierung](TASKS-before-sync-2026-12-11.en.md)

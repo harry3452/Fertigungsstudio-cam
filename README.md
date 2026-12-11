@@ -4,6 +4,10 @@
 
 CAM-Entwicklungsvorschau für Windows und Linux mit deutscher/englischer Oberfläche.
 
+![Aktuelle Oberfläche mit Fräsauswahl und STEP-Modell](docs/images/cnc-pathforge-studio-2026-12-11.jpg)
+
+*Entwicklungsstand vom 11.12.2026. Bild zeigt die private Entwickleroberfläche; öffentliche Downloads behalten die NC-Exportsperre. [Aktueller Quellstand](docs/STATUS.md). Neue Quellcodeänderungen sind noch nicht in den Downloadpaketen 0.3.9 enthalten.*
+
 **Keine Maschinentests.** Öffentliche 0.3.9 sperrt den NC-Export dauerhaft; Berechnung, Simulation und nummerierter Prüftext bleiben verfügbar. Keine Freischaltung über Einstellungen.
 
 ## Herunterladen und starten
