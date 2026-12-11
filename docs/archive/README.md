@@ -209,3 +209,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [Outside contour openings / Außenkontur über Taschenöffnungen](../outside-openings-2026-12-11.md)
 
 - [Individual edge openings / Taschenöffnungen bei Einzelkanten](../manual-openings-2026-12-11.md)
+
+- [Pockets from individual edges / Taschen aus Einzelkanten](../pocket-edge-chain-2026-12-11.md)
