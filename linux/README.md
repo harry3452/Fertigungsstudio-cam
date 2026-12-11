@@ -4,7 +4,7 @@ OEFFENTLICHE VORSCHAU: Keine Maschinentests. Fraes-/Dreh-NC-Export gesperrt. Ber
 
 [English](README.en.md)
 
-Linux-Port der Windows-Vorschau **0.3.9**. Oberfläche, Design, Strategien,
+Linux-Port der Windows-Vorschau **0.3.10**. Oberfläche, Design, Strategien,
 Bibliotheken, Simulation, Projektformat und Mach4-Ausgabe verwenden dieselben
 Quelldateien. Keine separat gepflegte Linux-Oberfläche.
 
@@ -14,7 +14,7 @@ Windows-Installation und Windows-Updates bleiben unverändert.
 
 ## Starten
 
-[Linux-Vorschau 0.3.9 herunterladen](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.9-linux-preview.20261208). Vollständiges tar.gz entpacken und
+[Linux-Vorschau 0.3.10 herunterladen](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.10-linux-preview.20261211). Vollständiges tar.gz entpacken und
 CNCPathForgeStudio starten. Optional einmal ./Installieren-Install.sh ausführen;
 danach über das Startmenü öffnen. Sprache unter Einstellungen → Sprache.
 
@@ -44,4 +44,4 @@ für beide Plattformen gebaut; keine zweite Kopie der Oberfläche bearbeiten.
 
 ## Teststand
 
-Nativer Linux-Build und vollständige Pakettests mit CAM/STEP/DXF/Speichern-Verwerfen bestanden, einschließlich unveränderter Paket-Prüfsummen. Sieben Protokoll-/Updateprüfungen und 35 gemeinsame JS-Suiten bestanden. Menschliche Abnahme offen. [Prüfbericht](../docs/linux-release-0.3.9-2026-12-06.md) · [Testplan](TESTING.md). Gleiche CAM-Grenzen wie die Windows-Entwicklungsvorschau; keine Maschinenfreigabe oder allgemeine Kollisionsprüfung.
+Nativer Linux-Build und vollständige Pakettests mit CAM/STEP/DXF/Speichern-Verwerfen bestanden, einschließlich unveränderter Paket-Prüfsummen. Sieben Protokoll-/Updateprüfungen und 35 gemeinsame JS-Suiten bestanden. Menschliche Abnahme offen. [Prüfbericht](../docs/linux-release-0.3.10-2026-12-06.md) · [Testplan](TESTING.md). Gleiche CAM-Grenzen wie die Windows-Entwicklungsvorschau; keine Maschinenfreigabe oder allgemeine Kollisionsprüfung.

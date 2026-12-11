@@ -10,8 +10,8 @@
 [Setup]
 AppId={code:GetInstallerId}
 AppName=CNC PathForge Studio
-AppVersion=0.3.9-preview.20261208
-AppVerName=CNC PathForge Studio 0.3.9 Preview
+AppVersion=0.3.10-preview.20261211
+AppVerName=CNC PathForge Studio 0.3.10 Preview
 AppPublisher=CNC PathForge Studio contributors
 AppPublisherURL=https://github.com/harry3452/Fertigungsstudio-cam
 AppSupportURL=https://github.com/harry3452/Fertigungsstudio-cam/issues
@@ -29,7 +29,7 @@ UninstallDisplayIcon={app}\CNCPathForgeStudio.exe
 AppMutex={code:GetSetupMutex}
 SetupIconFile=..\assets\CNC-PathForge-Studio.ico
 OutputDir={#OutputDir}
-OutputBaseFilename=CNC-PathForge-Studio-0.3.9-preview-Windows-x64-Setup
+OutputBaseFilename=CNC-PathForge-Studio-0.3.10-preview-Windows-x64-Setup
 Compression=lzma2/fast
 SolidCompression=yes
 WizardStyle=modern
@@ -37,7 +37,7 @@ LicenseFile={#PayloadDir}\LICENSE
 CloseApplications=yes
 RestartApplications=no
 SetupLogging=yes
-VersionInfoVersion=0.3.9.1
+VersionInfoVersion=0.3.10.1
 VersionInfoDescription=CNC PathForge Studio Windows Setup
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"

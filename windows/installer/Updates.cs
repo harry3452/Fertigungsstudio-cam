@@ -12,7 +12,7 @@ internal sealed class UpdateCandidate {
  public string Version,Url,Sha256,Notes; public long Size;
 }
 internal static class Updates {
- public const string Current="0.3.9-preview.20261208";
+ public const string Current="0.3.10-preview.20261211";
  public const string Repo="harry3452/Fertigungsstudio-cam";
  public const string Api="https://api.github.com/repos/"+Repo+"/releases?per_page=50";
  static readonly Regex Tag=new Regex(@"^v?(\d+)\.(\d+)\.(\d+)-preview\.(\d{8})$");
