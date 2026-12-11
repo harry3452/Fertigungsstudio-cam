@@ -207,3 +207,5 @@ Tool illustrations revised after user feedback: technical principle views, dimen
 - [Compact icon tabs / Kompakte Symbolreiter](../compact-tabs-2026-12-11.en.md)
 
 - [Outside contour openings / Außenkontur über Taschenöffnungen](../outside-openings-2026-12-11.en.md)
+
+- [Individual edge openings / Taschenöffnungen bei Einzelkanten](../manual-openings-2026-12-11.en.md)

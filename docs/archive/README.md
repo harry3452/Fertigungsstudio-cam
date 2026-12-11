@@ -207,3 +207,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [Compact icon tabs / Kompakte Symbolreiter](../compact-tabs-2026-12-11.md)
 
 - [Outside contour openings / Außenkontur über Taschenöffnungen](../outside-openings-2026-12-11.md)
+
+- [Individual edge openings / Taschenöffnungen bei Einzelkanten](../manual-openings-2026-12-11.md)

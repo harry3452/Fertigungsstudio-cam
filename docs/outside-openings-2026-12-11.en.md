@@ -15,3 +15,5 @@ Validation: CW/CCW, cyclic starts, multiple openings, immutable source data, wro
 Cumulative private update **CNC-PathForge-Aussenform-Update.zip**, UI build 2026.12.11-outer-openings.1. Close app, extract, run Update-starten.cmd. No GitHub push/release, automatic installation or machine approval.
 
 Final checks: all 62 numerical suites passed. Windows updater backup/idempotence/unknown-base/tamper checks passed; POSIX updater passed under Git Bash (native Linux execution pending).
+
+User subsequently confirms this outside-shape selection works. [Einzelkanten / Individual edges](manual-openings-2026-12-11.en.md).

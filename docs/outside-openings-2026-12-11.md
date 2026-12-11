@@ -15,3 +15,5 @@ Prüfung: CW/CCW, zyklische Startpunkte, mehrere Öffnungen, unveränderte Quell
 Kumulatives privates Update **CNC-PathForge-Aussenform-Update.zip**, UI-Build 2026.12.11-outer-openings.1. Programm schließen, entpacken, Update-starten.cmd. Kein GitHub-Push/Release, keine automatische Installation und keine Maschinenfreigabe.
 
 Abschlussprüfung: alle 62 numerischen Suiten bestanden. Windows-Updater mit Sicherung/Idempotenz/Ausgangsstand-/Manipulationsprüfung bestanden; POSIX-Updater unter Git Bash bestanden (native Linux-Ausführung offen).
+
+Benutzer bestätigt diese Außenform-Auswahl anschließend als funktionierend. [Einzelkanten / Individual edges](manual-openings-2026-12-11.md).

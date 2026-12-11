@@ -1,6 +1,6 @@
 # Current status
 
-Outside-contour opening bridges added with explicit model preview and confirmation. Real STEP D8, contour ramp and v15/Mach4 checks passed; user acceptance pending. Compact tabs and diagnostics remain included. [Details](outside-openings-2026-12-11.en.md).
+User confirms outside-shape opening bridges work. Added equivalent preview/Undo for manually selected closed outside edge chains. Real STEP D8, project restore and Mach4 checks passed; new user acceptance pending. [Details](manual-openings-2026-12-11.en.md).
 
 
 Local updates remain unpublished. Edge display confirmed by user. New test build protects pocket chamfers using the narrower model wall envelope, inherited by finishing; recalculate model pockets and finishing. Left+right drag pans model and simulation. Automated checks passed; user confirms chamfer protection and two-button panning work. Slow calculation remains deferred to final system optimization. [Details](pocket-chamfer-pan-2026-12-11.en.md).
