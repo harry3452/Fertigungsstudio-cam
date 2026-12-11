@@ -1,6 +1,6 @@
 /* Local bounded diagnostics. No automatic transmission. Apache-2.0. */
 (function(root){'use strict';
-const BUILD='2026.12.11-diagnostics.2',KEY='cpf-diagnostics-v1',LIMIT=150;let events=[],busy=false;
+const BUILD='2026.12.11-compact-tabs.1',KEY='cpf-diagnostics-v1',LIMIT=150;let events=[],busy=false;
 const clean=x=>String(x??'').replace(/([A-Z]:\\Users\\)[^\\]+/gi,'$1<user>').replace(/(token|password|authorization)\s*[:=]\s*\S+/gi,'$1=<redacted>').slice(0,4000);
 try{const saved=JSON.parse(root.localStorage?.getItem(KEY)||'[]');if(Array.isArray(saved))events=saved.filter(e=>e&&typeof e.message==='string').slice(-LIMIT);}catch{}
 function context(){const result={};try{const p=root.FertigungsstudioStudio?.project?.();if(p){result.project=clean(p.name);result.operations=(p.operations||[]).slice(0,40).map(o=>({id:o.id,kind:o.kind,name:clean(o.name)}));}const body=root.document?.getElementById('studioDialogBody');result.fields={};for(const el of body?.querySelectorAll('input[id],select[id]')||[]){if(['password','file','hidden'].includes(el.type)||Object.keys(result.fields).length>=60)continue;result.fields[el.id]=el.type==='checkbox'?el.checked:clean(el.value).slice(0,160);}result.version=root.CPFDistribution?.version||'local';result.uiBuild=BUILD;result.installedRuntimeVersion=root.CPFInstalledVersion||'unknown';}catch{}return result;}

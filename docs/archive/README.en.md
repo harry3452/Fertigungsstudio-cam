@@ -203,3 +203,5 @@ Tool illustrations revised after user feedback: technical principle views, dimen
 - [11 December: pocket chamfer protection and two-button pan](../pocket-chamfer-pan-2026-12-11.en.md)
 
 - [Local diagnostics / Lokale Diagnose](../diagnostics-2026-12-11.en.md)
+
+- [Compact icon tabs / Kompakte Symbolreiter](../compact-tabs-2026-12-11.en.md)

@@ -1,6 +1,6 @@
 # Current status
 
-Diagnostics export confirmed by user. UI build identity now separated from native runtime version; new acceptance pending. [Details](diagnostics-2026-12-11.en.md).
+Compact icon tabs and localized hover/focus bubbles added to setup/strategy editors; automated browser checks passed, user acceptance pending. Diagnostics export confirmed; exact UI build remains separate from native runtime. [Details](compact-tabs-2026-12-11.en.md).
 
 
 Local updates remain unpublished. Edge display confirmed by user. New test build protects pocket chamfers using the narrower model wall envelope, inherited by finishing; recalculate model pockets and finishing. Left+right drag pans model and simulation. Automated checks passed; user confirms chamfer protection and two-button panning work. Slow calculation remains deferred to final system optimization. [Details](pocket-chamfer-pan-2026-12-11.en.md).

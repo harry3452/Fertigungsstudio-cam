@@ -203,3 +203,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [11. Dezember: Taschenfase schützen und Zwei-Tasten-Verschieben](../pocket-chamfer-pan-2026-12-11.md)
 
 - [Local diagnostics / Lokale Diagnose](../diagnostics-2026-12-11.md)
+
+- [Compact icon tabs / Kompakte Symbolreiter](../compact-tabs-2026-12-11.md)
