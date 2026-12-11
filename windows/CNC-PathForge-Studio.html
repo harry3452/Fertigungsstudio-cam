@@ -5,7 +5,7 @@
 <script>
 /* Local bounded diagnostics. No automatic transmission. Apache-2.0. */
 (function(root){'use strict';
-const BUILD='2026.12.11-model-height.1',KEY='cpf-diagnostics-v1',LIMIT=150;let events=[],busy=false;
+const BUILD='2026.12.11-pocket-floor.1',KEY='cpf-diagnostics-v1',LIMIT=150;let events=[],busy=false;
 const clean=x=>String(x??'').replace(/([A-Z]:\\Users\\)[^\\]+/gi,'$1<user>').replace(/(token|password|authorization)\s*[:=]\s*\S+/gi,'$1=<redacted>').slice(0,4000);
 try{const saved=JSON.parse(root.localStorage?.getItem(KEY)||'[]');if(Array.isArray(saved))events=saved.filter(e=>e&&typeof e.message==='string').slice(-LIMIT);}catch{}
 function context(){const result={};try{const p=root.FertigungsstudioStudio?.project?.();if(p){result.project=clean(p.name);result.operations=(p.operations||[]).slice(0,40).map(o=>({id:o.id,kind:o.kind,name:clean(o.name)}));}const body=root.document?.getElementById('studioDialogBody');result.fields={};for(const el of body?.querySelectorAll('input[id],select[id]')||[]){if(['password','file','hidden'].includes(el.type)||Object.keys(result.fields).length>=60)continue;result.fields[el.id]=el.type==='checkbox'?el.checked:clean(el.value).slice(0,160);}result.version=root.CPFDistribution?.version||'local';result.uiBuild=BUILD;result.installedRuntimeVersion=root.CPFInstalledVersion||'unknown';}catch{}return result;}
@@ -3365,7 +3365,8 @@ function reuseFace(){
  }
  // STEP: read the true selectable CAD wire Z instead of relying on mesh triangles.
  // Only accept an edge that follows the selected pocket footprint (boundary included).
- function pocketEdgeOverlap(points){
+ function pocketEdgeOverlap(edge){
+  const points=Array.isArray(edge)?edge:edge?.points;
   if(!Array.isArray(points)||points.length<3||!selectedPocket)return false;
   const outer=selectedPocket.points,geo=globalThis.FertigungsstudioMeshGeometry;
   const tolerance=0.08; // mm; intended only for tessellation/round-off at identical boundaries
@@ -3375,8 +3376,9 @@ function reuseFace(){
    return Math.hypot(p[0]-a[0]-dx*t,p[1]-a[1]-dy*t);
   };
   const onBoundary=p=>outer.some((a,i)=>segmentDistance(p,a,outer[(i+1)%outer.length])<=tolerance);
-  return points.every(p=>geo.contains(outer,p)||onBoundary(p));
+  return points.every(p=>geo.contains(outer,p)||onBoundary(p))||(!Array.isArray(edge)&&chainFloorMatch(edge));
  }
+ function chainFloorMatch(edge){try{if(!selectedPocket?.chain||!edge||!Number.isFinite(edge.z)||edge.z>=selectedPocket.z-.00001)return false;const xy=pocketInteriorPoint();if(!globalThis.CPFPocketFloorMatch.matches(selectedPocket,edge,xy))return false;const floor=picker().findBlindFloor({center:xy,z:selectedPocket.z});if(!floor||Math.abs(floor.z-edge.z)>.0001)return false;globalThis.CPFPocketModelEnvelope.derive({points:selectedPocket.points,islands:selectedIslands.map(r=>r.points),triangles:picker().planningTriangles(),topZ:selectedPocket.z,bottomZ:edge.z,allowChainRegion:true});return true;}catch{return false;}}
  function pocketInteriorPoint(){
   const geo=globalThis.FertigungsstudioMeshGeometry,r=selectedPocket.rect;
   const allowed=p=>geo.contains(selectedPocket.points,p)&&!selectedIslands.some(i=>geo.contains(i.points,p));
@@ -3415,6 +3417,7 @@ function reuseFace(){
    if(a.some((v,i)=>Math.abs(v-b[i])>eps))return false;
    return boundaryMatches(top,w.points)&&boundaryMatches(w.points,top);
   }).sort((x,y)=>y.z-x.z);
+  if(!matches.length&&selectedPocket.chain)matches=loops.filter(chainFloorMatch).sort((a,b)=>b.z-a.z);
   if(!matches.length&&globalThis.CPFPocketModelEnvelope){const area=p=>Math.abs(p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-b[0]*a[1]},0)/2),candidates=loops.filter(w=>{const b=bounds(w.points);return b[0]>=a[0]-eps&&b[1]<=a[1]+eps&&b[2]>=a[2]-eps&&b[3]<=a[3]+eps&&area(w.points)>=area(top)*.6;}).sort((x,y)=>y.z-x.z);for(const candidate of candidates){try{const envelope=globalThis.CPFPocketModelEnvelope.derive({points:top,islands:selectedIslands.map(r=>r.points),triangles:picker().planningTriangles(),topZ:selectedPocket.z,bottomZ:candidate.z});if(boundaryMatches(candidate.points,envelope.points)&&boundaryMatches(envelope.points,candidate.points)){matches=[candidate];break;}}catch{}}}
   if(!matches.length)throw Error('Unter dieser STEP-Kontur gibt es keinen geometrisch passenden geschlossenen Taschenboden. Bitte Bodenfläche wählen oder Frästiefe manuell eingeben.');
   const highest=matches[0].z;
@@ -3450,17 +3453,17 @@ function reuseFace(){
       throw Error('Taschenkontur wurde geändert. Bitte erneut auswählen.');
      if(!Number.isFinite(edge.z)||edge.z>=selectedPocket.z-0.00001)
       throw Error('Eine geschlossene untere STEP-Kante unterhalb der Taschenoberkante wählen.');
-     if(!pocketEdgeOverlap(edge.points))
-      throw Error('Diese untere STEP-Kante gehört nicht zur ausgewählten Tasche.');
+     if(!pocketEdgeOverlap(edge))
+      throw globalThis.CPFFieldErrors.fail('Diese untere STEP-Kante gehört nicht zur ausgewählten Tasche.',['pocket-pick-floor']);
      const xy=pocketInteriorPoint(),stockTop=studio.project().stock.z;
      if(edge.z< -0.00001||edge.z>=stockTop)
       throw Error('Taschenboden liegt außerhalb des Rohteils.');
      const depth=stockTop-edge.z;
-     selectedFloor={cadFaceId:null,z:edge.z,depth,meshVersion:edge.meshVersion,positionKey:positionKey(),point:[...xy,edge.z]};
+     const proof=picker().findBlindFloor({center:xy,z:selectedPocket.z});selectedFloor={cadFaceId:proof&&Math.abs(proof.z-edge.z)<.0001?proof.cadFaceId:null,z:edge.z,depth,meshVersion:edge.meshVersion,positionKey:positionKey(),point:[...xy,edge.z]};
      pendingFields={...pendingFields,depth:String(round(selectedPocket.z-edge.z)),source:'model'};
      saveSelection();pendingError='';
     }catch(error){pendingError=error.message;}
-    open();if(pendingError){notice(pendingError,true);pendingError='';}
+    open();requestAnimationFrame(()=>document.querySelector('#studioDialogBody [data-cam-v3-heights]')?.click());if(pendingError){notice(pendingError,true);pendingError='';}
    },{maxZ:selectedPocket.z-0.00001});
    pickingPocket=true;
    const overlay=$('studioModelPickHint');
@@ -4137,7 +4140,7 @@ root.CPFEditorWorkflow={begin,discard,reopen(action){reopening=true;try{return a
 /* Resolve validation errors to controls and reveal their tab without changing values. */
 (function(root){'use strict';const fold=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),idsFor=(fields,ids)=>ids.flatMap(id=>fields.filter(f=>f.id===id||id[0]==='*'&&f.id.endsWith(id.slice(1))).map(f=>f.id));
 function infer(text,fields){const t=fold(text),available=ids=>[...new Set(idsFor(fields,ids))],bad=fields.filter(f=>f.invalid).map(f=>f.id);const explicit=fields.filter(f=>t.includes(fold(f.id))).map(f=>f.id);if(explicit.length)return explicit;
-const rules=[[/nullpunkt.*au[sß]erhalb|origin.*outside/,['origin-x','origin-y','origin-z']], [/rohteilaufma[sß]e|stock allowances/,['st-top-allowance','st-pos-z']], [/rohteilabmessungen|stock dimensions/,['st-x','st-y','st-z','st-diameter','st-length']], [/aufma[sß].*kleiner|allowance.*less/,['*-floor-allowance','adaptive-floorAllowance','finish-floorRemaining','lab-allowance','face-depth','contour-depth','pocket-depth']], [/bodenaufma[sß]|floor allowance/,['*-floor-allowance','adaptive-floorAllowance','finish-floorRemaining','lab-allowance']], [/seitliches aufma[sß]|radial allowance|side allowance/,['*-side-allowance','adaptive-sideAllowance','finish-radialRemaining','lab-sideAllowance']], [/eintauchvorschub|plunge feed|\bplunge\b/,['face-plunge','contour-plunge','pocket-plunge','drill-plunge','adaptive-plunge','finish-plunge','lab-plunge']], [/schnittvorschub|cutting feed|vorschub|\bfeed\b/,['face-cutfeed','contour-feed','pocket-feed','drill-feed','adaptive-feed','finish-feed','lab-feed','lab-fn']], [/tiefenzustellung|stepdown|depth increment|depth per pass|\bstep\b/,['face-stepdown','contour-stepdown','pocket-step','drill-step','adaptive-stepdown','lab-stepdown']], [/seitliche zustellung|seitenzustellung|stepover|bahnabstand|\bae\b|\bengagement\b/,['face-stepover','pocket-ae','adaptive-engagement','lab-engagement']], [/eintauchwinkel|entry angle|rampenwinkel/,['contour-entry-angle','pocket-entry-angle','lab-entryAngle']], [/helix.*radius|helixradius/,['pocket-helix-radius','lab-entryRadius']], [/sicherheit|clearance/,['face-clearance','contour-clearance','pocket-clear','drill-clearance','adaptive-clearance','finish-clearance','lab-clearance']], [/abtragstiefe|bearbeitungstiefe|taschentiefe|bohrtiefe|\bdepth\b|tiefe.*uberschreitet/,['face-depth','contour-depth','pocket-depth','drill-depth','adaptive-targetZ','lab-bottomZ']], [/zielhohe|target z|bottomz|ziel.*hohe/,['adaptive-targetZ','lab-bottomZ','finish-targetZ','pocket-depth','contour-depth']], [/drehzahl|\brpm\b|spindle speed/,['lab-rpm','tool-rpm','post-rpm']], [/schlichtgange|wallpasses|finishing passes/,['finish-wallPasses']], [/schneidenlange|cutting length/,['tool-cutlength','face-tool','contour-tool','pocket-tool','drill-tool','adaptive-tool','finish-tool','lab-tool']], [/werkzeugdurchmesser|fra[sß]er.*gro[sß]|tool diameter|durchmesser/,['tool-diameter','st-diameter','face-tool','contour-tool','pocket-tool','drill-tool','adaptive-tool','finish-tool','lab-tool']], [/werkzeug|\btool\b|fraser|bohrer/,['face-tool','contour-tool','pocket-tool','drill-tool','adaptive-tool','finish-tool','lab-tool']], [/parameter fehlt|parameter.*number|invalid number|ungultige zahl/,[]]];
+const rules=[[/nullpunkt.*au[sß]erhalb|origin.*outside/,['origin-x','origin-y','origin-z']], [/rohteilaufma[sß]e|stock allowances/,['st-top-allowance','st-pos-z']], [/rohteilabmessungen|stock dimensions/,['st-x','st-y','st-z','st-diameter','st-length']], [/aufma[sß].*kleiner|allowance.*less/,['*-floor-allowance','adaptive-floorAllowance','finish-floorRemaining','lab-allowance','face-depth','contour-depth','pocket-depth']], [/bodenaufma[sß]|floor allowance/,['*-floor-allowance','adaptive-floorAllowance','finish-floorRemaining','lab-allowance']], [/seitliches aufma[sß]|radial allowance|side allowance/,['*-side-allowance','adaptive-sideAllowance','finish-radialRemaining','lab-sideAllowance']], [/eintauchvorschub|plunge feed|\bplunge\b/,['face-plunge','contour-plunge','pocket-plunge','drill-plunge','adaptive-plunge','finish-plunge','lab-plunge']], [/schnittvorschub|cutting feed|vorschub|\bfeed\b/,['face-cutfeed','contour-feed','pocket-feed','drill-feed','adaptive-feed','finish-feed','lab-feed','lab-fn']], [/tiefenzustellung|stepdown|depth increment|depth per pass/,['face-stepdown','contour-stepdown','pocket-step','drill-step','adaptive-stepdown','lab-stepdown']], [/seitliche zustellung|seitenzustellung|stepover|bahnabstand|\bae\b|\bengagement\b/,['face-stepover','pocket-ae','adaptive-engagement','lab-engagement']], [/eintauchwinkel|entry angle|rampenwinkel/,['contour-entry-angle','pocket-entry-angle','lab-entryAngle']], [/helix.*radius|helixradius/,['pocket-helix-radius','lab-entryRadius']], [/sicherheit|clearance/,['face-clearance','contour-clearance','pocket-clear','drill-clearance','adaptive-clearance','finish-clearance','lab-clearance']], [/abtragstiefe|bearbeitungstiefe|taschentiefe|bohrtiefe|\bdepth\b|tiefe.*uberschreitet/,['face-depth','contour-depth','pocket-depth','drill-depth','adaptive-targetZ','lab-bottomZ']], [/zielhohe|target z|bottomz|ziel.*hohe/,['adaptive-targetZ','lab-bottomZ','finish-targetZ','pocket-depth','contour-depth']], [/drehzahl|\brpm\b|spindle speed/,['lab-rpm','tool-rpm','post-rpm']], [/schlichtgange|wallpasses|finishing passes/,['finish-wallPasses']], [/schneidenlange|cutting length/,['tool-cutlength','face-tool','contour-tool','pocket-tool','drill-tool','adaptive-tool','finish-tool','lab-tool']], [/werkzeugdurchmesser|fra[sß]er.*gro[sß]|tool diameter|durchmesser/,['tool-diameter','st-diameter','face-tool','contour-tool','pocket-tool','drill-tool','adaptive-tool','finish-tool','lab-tool']], [/werkzeug|\btool\b|fraser|bohrer/,['face-tool','contour-tool','pocket-tool','drill-tool','adaptive-tool','finish-tool','lab-tool']], [/parameter fehlt|parameter.*number|invalid number|ungultige zahl/,[]]];
 for(const [pattern,candidates]of rules)if(pattern.test(t)){const found=available(candidates);if(found.length){const invalid=found.filter(id=>bad.includes(id));return invalid.length?invalid:found;}if(!candidates.length)return fields.filter(f=>f.numeric&&String(f.value).trim()==='').slice(0,1).map(f=>f.id);return [];}
 return [];}
 let pending=null;function fail(text,ids){pending={text:fold(text),ids:[].concat(ids),time:Date.now()};const e=Error(text);e.fieldIds=[].concat(ids);return e;}const api={infer,fail};root.CPFFieldErrors=api;if(typeof module==='object'&&module.exports)module.exports=api;if(!root.document)return;
@@ -4224,6 +4227,13 @@ function show(button){const d=classify(button.textContent.trim());if(!d||button.
 function scan(){for(const b of document.querySelectorAll(selector)){const label=b.textContent.trim(),d=classify(label);if(!d)continue;const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="'+d[2]+'" fill="none" stroke="black" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';const url='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';if(b.style.getPropertyValue('--cpf-tab-symbol')!==url)b.style.setProperty('--cpf-tab-symbol',url);b.classList.add('cpf-compact-tab');b.removeAttribute('title');b.parentElement.classList.add('cpf-compact-tab-row');if(b.getAttribute('aria-label')!==label)b.setAttribute('aria-label',label);}if(target&&!target.isConnected)close();}
 new MutationObserver(scan).observe(body,{subtree:true,childList:true,characterData:true});
 document.addEventListener('pointerover',e=>{const b=e.target.closest?.(selector);if(b&&b!==target)show(b);});document.addEventListener('pointerout',e=>{if(target&&e.target.closest?.(selector)===target&&!target.contains(e.relatedTarget))close();});document.addEventListener('focusin',e=>{const b=e.target.closest?.(selector);if(b)show(b);else close();});document.addEventListener('focusout',e=>{if(e.target===target)close();});document.addEventListener('pointerdown',close,true);document.addEventListener('click',close,true);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&target){close();e.preventDefault();e.stopImmediatePropagation();}},true);document.addEventListener('scroll',close,true);window.addEventListener('resize',close);window.addEventListener('cpf-language-change',()=>{scan();close();});window.addEventListener('cpf-field-help-change',close);document.getElementById('studioDialog')?.addEventListener('close',close);scan();root.CPFCompactTabs={scan,close};
+})(globalThis);
+</script>
+<script>
+/* Match a true STEP floor wire to deliberately clipped pocket edge chains. Apache-2.0. */
+(function(root){'use strict';const finite=ps=>Array.isArray(ps)&&ps.length>=3&&ps.length<=2048&&ps.every(p=>Array.isArray(p)&&p.length>=2&&p.slice(0,2).every(Number.isFinite));const area=ps=>Math.abs(ps.reduce((s,p,i)=>{const q=ps[(i+1)%ps.length];return s+p[0]*q[1]-q[0]*p[1]},0))/2;function distance(p,a,b){const x=b[0]-a[0],y=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*x+(p[1]-a[1])*y)/(x*x+y*y||1)));return Math.hypot(p[0]-a[0]-t*x,p[1]-a[1]-t*y);}function on(p,ps,tol){return ps.some((a,i)=>distance(p,a,ps[(i+1)%ps.length])<=tol);}function contains(p,ps){let hit=false;for(let i=0,j=ps.length-1;i<ps.length;j=i++){const a=ps[i],b=ps[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])hit=!hit;}return hit;}
+function matches(outer,edge,point){const a=outer?.points,b=edge?.points,tol=.08;if(!outer?.chain||!finite(a)||!finite(b)||!Array.isArray(point)||!point.every(Number.isFinite)||point.length<2)return false;const ratio=area(b)/area(a);if(!Number.isFinite(ratio)||ratio<.6||ratio>2||!contains(point,b)&&!on(point,b,tol))return false;let total=0,covered=0;for(const s of outer.chain.segments||[]){if(s.kind!=='edge')continue;for(let i=1;i<s.points.length;i++){const p=s.points[i-1],q=s.points[i],len=Math.hypot(q[0]-p[0],q[1]-p[1]),n=Math.min(32,Math.max(3,Math.ceil(len)));total+=len;for(let k=0;k<n;k++){const t=(k+.5)/n;if(on([p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])],b,tol))covered+=len/n;}}}return total>tol&&covered/total>=.8;}
+const api={matches};root.CPFPocketFloorMatch=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
 </script>
 </html>

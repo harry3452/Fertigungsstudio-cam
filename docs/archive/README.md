@@ -213,3 +213,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [Pockets from individual edges / Taschen aus Einzelkanten](../pocket-edge-chain-2026-12-11.md)
 
 - [Model-edge heights / Höhenbezug über Modellkanten](../model-edge-height-2026-12-11.md)
+
+- [STEP floor matching / STEP-Taschenboden zuordnen](../pocket-floor-match-2026-12-11.md)
