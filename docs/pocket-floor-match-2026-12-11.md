@@ -10,8 +10,10 @@ Untere STEP-Kante anklicken und automatische STEP-Bodenerkennung verwenden diese
 
 Nach Installation **Bodenkante erneut wählen und Bahn neu berechnen**. Alle bisherigen privaten Änderungen, einschließlich Modellhöhenkorrektur, bleiben enthalten. UI-Build2026.12.11-pocket-floor.1. Programm schließen, ZIP entpacken und Update-starten.cmd ausführen. Kein automatisches Installieren/Push/Release.
 
-Prüfung: Geometriezuordnung und Fehlermarkierung numerisch. Echtes STEP im isolierten Edge: Nachbartasche abgewiesen und Auswahlbutton statt Tiefenzustellung markiert; korrekte BodenkanteF10-W1 akzeptiert und als CAD-FlächeF10/Z16 gespeichert; automatische Erkennung, Ø8/Helix, Mach4, v15 Save/Restore mit Quelle/Bahn und DE/EN bestanden. Bestehende Feldfehlernavigation sowie gefaste Tasche mit Materialabtrag und geerbtem Schlichten erneut geprüft. Benutzerabnahme offen; native Linux-Abnahme offen.
+Prüfung: Geometriezuordnung und Fehlermarkierung numerisch. Echtes STEP im isolierten Edge: Nachbartasche abgewiesen und Auswahlbutton statt Tiefenzustellung markiert; korrekte BodenkanteF10-W1 akzeptiert und als CAD-FlächeF10/Z16 gespeichert; automatische Erkennung, Ø8/Helix, Mach4, v15 Save/Restore mit Quelle/Bahn und DE/EN bestanden. Bestehende Feldfehlernavigation sowie gefaste Tasche mit Materialabtrag und geerbtem Schlichten erneut geprüft. Bodenauswahl vom Benutzer bestätigt; native Linux-Abnahme offen.
 
 Numerische Abschlussprüfung: alle64 Suiten bestanden.
 
 Windows-Updater mit Sicherung/Idempotenz/Ausgangsstand-/Manipulationsprüfung und POSIX-Updater unter Git Bash bestanden; native Linux-Ausführung offen.
+
+Benutzer bestätigt die korrigierte Bodenauswahl. Außerdem in der Vorschau bestätigt: zuerst Tasche, danach Außenkontur einschließlich offener Taschenform bis Taschenbodenhöhe, abschließend reine Außenkontur über volle Tiefe. So werden die verbleibenden äußeren Ecken entfernt. Keine weitere Geometrieänderung gewünscht; Bestätigung der Vorschau, keine reale Maschinenvalidierung.

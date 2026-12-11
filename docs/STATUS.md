@@ -1,6 +1,6 @@
 # Aktueller Stand
 
-STEP-Bodenzuordnung für zugeschnittene Taschenketten korrigiert; CAD-/Modellprüfung bleibt aktiv. Falsche Auswahl markiert die Bodenauswahl statt Tiefenzustellung. Echtes STEP manuell/automatisch, Ø8/Helix und Restore/Post geprüft; Benutzerabnahme offen. [Details](pocket-floor-match-2026-12-11.md).
+STEP-Bodenzuordnung für zugeschnittene Taschenketten korrigiert; CAD-/Modellprüfung bleibt aktiv. Falsche Auswahl markiert die Bodenauswahl statt Tiefenzustellung. Automatisierte STEP-Prüfungen bestanden; Benutzer bestätigt Bodenauswahl und Vorschauablauf Tasche → Teilkontur → volle Außenkontur. [Details](pocket-floor-match-2026-12-11.md).
 
 
 Lokale Änderungen bleiben unveröffentlicht. Kantenanzeige vom Benutzer bestätigt. Neu im Teststand: engere Modellwand schützt Taschenfasen, auch beim Schlichten; Modelltaschen und Schlichtbahnen neu berechnen. Links+rechts ziehen verschiebt Modell und Simulation. Automatisiert geprüft; Fasenschutz und Zwei-Tasten-Verschieben vom Benutzer bestätigt. Lange Berechnung bleibt bis zur abschließenden Systemoptimierung offen. [Details](pocket-chamfer-pan-2026-12-11.md).

@@ -10,8 +10,10 @@ Manual lower-edge selection and automatic STEP floor detection use the same addi
 
 After updating, **select the floor edge again and recalculate the path**. Includes prior private changes, including the model-height correction. UI build2026.12.11-pocket-floor.1. Close app, extract ZIP and run Update-starten.cmd. No automatic installation, push or release.
 
-Validation: numerical geometry matching and error-field mapping. Actual STEP in isolated Edge: neighboring pocket rejected and selection button highlighted instead of depth increment; correct floor wireF10-W1 accepted and stored as CAD faceF10/Z16; automatic detection, D8/helix, Mach4, v15 save/restore with model/path and DE/EN passed. Existing field-error navigation and chamfered pocket with material removal/inherited finishing rechecked. User acceptance pending; native Linux acceptance pending.
+Validation: numerical geometry matching and error-field mapping. Actual STEP in isolated Edge: neighboring pocket rejected and selection button highlighted instead of depth increment; correct floor wireF10-W1 accepted and stored as CAD faceF10/Z16; automatic detection, D8/helix, Mach4, v15 save/restore with model/path and DE/EN passed. Existing field-error navigation and chamfered pocket with material removal/inherited finishing rechecked. Floor selection confirmed by user; native Linux acceptance pending.
 
 Final numerical verification: all64 suites passed.
 
 Windows updater backup/idempotence/unknown-base/tamper rejection and POSIX updater under Git Bash passed; native Linux execution pending.
+
+User acceptance: the corrected floor selection works. User also confirms the preview workflow: pocket first, then the outside contour including the pocket opening down to pocket-floor height, then the pure outside contour through full depth. This removes the remaining outside corners. No further geometry change requested; this is user preview acceptance, not real-machine validation.
