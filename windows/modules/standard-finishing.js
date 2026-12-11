@@ -14,6 +14,7 @@ async function plan(o,context={}){
  const d=positive(tool?.diameter,'Werkzeugdurchmesser'),fl=positive(tool?.cutLength,'Schneidenlänge'),step=positive(o.stepdown,'Tiefenzustellung'),ae=positive(o.engagement,'Seitliche Zustellung'),clear=positive(o.clearance,'Sicherheitshöhe'),feed=positive(o.feed,'Schnittvorschub'),plunge=positive(o.plunge,'Eintauchvorschub');
  if(tool.category!=='mill'||!(k==='facing'?['Schaftfräser','Planfräser']:['Schaftfräser']).includes(tool.type))throw Error('Geeignetes Fräswerkzeug für die Quellstrategie wählen.');
  if(ae>d/2)throw Error('Seitliche Zustellung höchstens halber Fräserdurchmesser.');
+ const ref=k==='pocket'?s.modelSelection?.outer:s.modelSelection;if(ref?.chain){const chain=root.CPFContourChain||(typeof require==='function'?require('./contour-chain.js'):null);if(!chain)throw Error('Kantenkettenprüfung fehlt / Edge-chain validation missing');chain.assertHeight(ref,Number(s.startZ));}
  const nominal=Number(s.targetZ),top=Number(s.startZ??stock[2]),side=nonnegative(s.sideAllowance,'Seitliches Aufmaß'),floor=nonnegative(s.floorAllowance,'Bodenaufmaß'),target=Number(o.targetZ);
  if(!Number.isFinite(nominal)||!Number.isFinite(target)||target<nominal-1e-7||target>nominal+floor+1e-7)throw Error('Zielhöhe außerhalb des vorhandenen Aufmaßes.');
  const radial=nonnegative(o.radialRemaining,'Restaufmaß seitlich',side),floorLeft=nonnegative(o.floorRemaining,'Restaufmaß Boden',floor),doFloor=k==='contour'?false:!!o.finishFloor,doWalls=k==='facing'?false:!!o.finishWalls;

@@ -1,6 +1,6 @@
 # Aktueller Stand
 
-Taschenfräsen unterstützt jetzt Modell-Einzelkantenketten mit ausdrücklichen Öffnungsbrücken und konservativer Modellraumprüfung. Echtes STEP mit Ø8/Helix, falsche Tiefe abgewiesen, Projektwiederherstellung und Mach4 geprüft; Benutzerabnahme offen. [Details](pocket-edge-chain-2026-12-11.md).
+Starthöhe von Kantenketten auf tatsächliche Modellkante korrigiert. 20mm Modell mit1mm Rohteilaufmaß ergibt20mm Bearbeitungstiefe; G54 bleibt unverändert. Betroffene Ketten neu übernehmen und berechnen. Browserprüfungen bestanden; Benutzerabnahme offen. [Details](model-edge-height-2026-12-11.md).
 
 
 Lokale Änderungen bleiben unveröffentlicht. Kantenanzeige vom Benutzer bestätigt. Neu im Teststand: engere Modellwand schützt Taschenfasen, auch beim Schlichten; Modelltaschen und Schlichtbahnen neu berechnen. Links+rechts ziehen verschiebt Modell und Simulation. Automatisiert geprüft; Fasenschutz und Zwei-Tasten-Verschieben vom Benutzer bestätigt. Lange Berechnung bleibt bis zur abschließenden Systemoptimierung offen. [Details](pocket-chamfer-pan-2026-12-11.md).

@@ -1,6 +1,6 @@
 # Current status
 
-Pocket milling now supports individual model-edge chains with explicit opening bridges and conservative model-region checks. Actual STEP D8/helix, wrong-depth rejection, project restore and Mach4 checks passed; new user acceptance pending. [Details](pocket-edge-chain-2026-12-11.en.md).
+Edge-chain start height corrected to model plane instead of stock top. 20mm model under1mm stock allowance now gives20mm machining depth; G54 remains unchanged. Reapply affected chains and recalculate. Browser checks passed; user acceptance pending. [Details](model-edge-height-2026-12-11.en.md).
 
 
 Local updates remain unpublished. Edge display confirmed by user. New test build protects pocket chamfers using the narrower model wall envelope, inherited by finishing; recalculate model pockets and finishing. Left+right drag pans model and simulation. Automated checks passed; user confirms chamfer protection and two-button panning work. Slow calculation remains deferred to final system optimization. [Details](pocket-chamfer-pan-2026-12-11.en.md).

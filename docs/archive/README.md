@@ -211,3 +211,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [Individual edge openings / Taschenöffnungen bei Einzelkanten](../manual-openings-2026-12-11.md)
 
 - [Pockets from individual edges / Taschen aus Einzelkanten](../pocket-edge-chain-2026-12-11.md)
+
+- [Model-edge heights / Höhenbezug über Modellkanten](../model-edge-height-2026-12-11.md)
