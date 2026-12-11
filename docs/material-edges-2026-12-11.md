@@ -13,3 +13,5 @@ Darstellungsdaten werden bei Fortschritt/Qualitätswechsel aktualisiert und für
 Prüfung: 58 numerische Suiten; anfänglich verdeckte, durch Planen freigelegte und tiefere Kanten, Teilverdeckung langer Kanten, entfernte Kanten, Rückspulen, Tiefen-/Werkzeugverdeckung, unveränderte Daten und keine Flächentriangulation als Linien. Browser: echte Framebufferprüfung (7 dunkle Kantenpixel statt 0 ohne Anzeige), oberer Rand nach Planen sichtbar/unterer zunächst verborgen, später unterer sichtbar, Schalter ohne Abtragsänderung, DE/EN. Echtes Drei-Inseln-STEP mit transformierten Kanten, Kamera sowie WebGL-/Canvas-Fallback geprüft. Benutzerabnahme und neue native Linux-Abnahme offen.
 
 Privates Update: Programm schließen, entpacken, Update-starten.cmd ausführen, danach Materialabtrag öffnen. Kanten sind standardmäßig eingeschaltet. Für diese Anzeigeänderung ist keine neue Bahnberechnung nötig. Alle bisherigen lokalen Änderungen enthalten; persönlicher NC-Export erhalten. Nicht öffentlich weitergeben. Kein GitHub-Upload, öffentlicher Stand unverändert 0.3.9.
+
+Spätere Benutzerrückmeldung bestätigt die Kantenanzeige als funktionierend.

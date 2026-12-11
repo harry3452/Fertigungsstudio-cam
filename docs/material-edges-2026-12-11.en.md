@@ -13,3 +13,5 @@ Display data updates with progress/quality and is cached for camera motion. Nume
 Validation: 58 numerical suites; stock-hidden, facing-exposed and lower edges, partial occlusion of long edges, removed edges, rewind, depth/tool occlusion, unchanged data and no triangulation wireframe. Browser: actual framebuffer check (7 dark edge pixels versus 0 when disabled), upper rim revealed by facing/lower rim initially hidden, subsequent lower-rim reveal, toggle preserves removal and DE/EN. Real three-island STEP with transformed edges, camera and WebGL/Canvas fallback checked. User acceptance and new native Linux acceptance pending.
 
 Private update: close app, extract, run Update-starten.cmd, then open Material removal. Edges are enabled by default. This display change needs no toolpath recalculation. Includes accumulated local changes and retains personal NC export. Not for public distribution. No GitHub upload; public release remains 0.3.9.
+
+Later user feedback confirms the edge display works.

@@ -705,7 +705,7 @@
   "ui.material_cutter": "Cutter",
   "ui.contour_smoothed_surface": "Contour-smoothed surface",
   "ui.material_sim_caption": "2.5D remaining stock · simplified tool/holder shape · no collision checking",
-  "ui.material_navigation_hint": "Right drag: orbit · Wheel: zoom · Middle button or Shift + right drag: pan",
+  "ui.material_navigation_hint": "Right drag: orbit · Wheel: zoom · Left + right, middle button or Shift + right: pan",
   "drawing.text.0": "Create from DXF",
   "drawing.text.1": "One closed view with constant thickness. Inner contours become through cut-outs.",
   "drawing.text.2": "Open DXF",

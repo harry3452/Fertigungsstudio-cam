@@ -1,6 +1,6 @@
 # Current status
 
-Local updates remain unpublished. User confirms pocket machining; slow calculation remains open until final system optimization. New test build: depth-tested material contours and CAD edges appearing as stock is removed; optional Edges toggle. Automated checks passed; display acceptance pending. [Details](material-edges-2026-12-11.en.md).
+Local updates remain unpublished. Edge display confirmed by user. New test build protects pocket chamfers using the narrower model wall envelope, inherited by finishing; recalculate model pockets and finishing. Left+right drag pans model and simulation. Automated checks passed; new user acceptance pending. [Details](pocket-chamfer-pan-2026-12-11.en.md).
 
 [Deutsch](STATUS.md)
 

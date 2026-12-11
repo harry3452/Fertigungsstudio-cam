@@ -705,7 +705,7 @@
   "ui.material_cutter": "Fräser",
   "ui.contour_smoothed_surface": "Konturgeglättete Oberfläche",
   "ui.material_sim_caption": "2,5D-Restmaterial · vereinfachte Werkzeug-/Halterform · keine Kollisionsprüfung",
-  "ui.material_navigation_hint": "Rechts ziehen: drehen · Mausrad: zoomen · Mittlere Taste oder Umschalt + rechts: verschieben",
+  "ui.material_navigation_hint": "Rechts ziehen: drehen · Mausrad: zoomen · Links + rechts, mittlere Taste oder Umschalt + rechts: verschieben",
   "drawing.text.0": "Aus DXF erstellen",
   "drawing.text.1": "Eine geschlossene Ansicht mit konstanter Dicke. Innenkonturen werden Durchbrüche.",
   "drawing.text.2": "DXF öffnen",
