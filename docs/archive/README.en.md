@@ -217,3 +217,5 @@ Tool illustrations revised after user feedback: technical principle views, dimen
 - [STEP floor matching / STEP-Taschenboden zuordnen](../pocket-floor-match-2026-12-11.en.md)
 
 - [Project saving / Projekte speichern](../project-save-2026-12-11.en.md)
+
+- [Hover menus / Kachelmenüs](../menu-hover-2026-12-11.en.md)
