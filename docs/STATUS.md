@@ -1,6 +1,6 @@
 # Aktueller Stand
 
-Lokale Änderungen bleiben unveröffentlicht. Wachsende Taschenbahnen: Großflächen zuerst, danach übrige Zwischenräume, Randgänge zuletzt. Im Vergleichstest 31 → 3 Rückzüge und rund 20 % weniger Eilgang-/Verbindungsweg. Materialprüfung erhalten. Automatisiert geprüft; Benutzerabnahme offen. Taschen neu berechnen. [Details](pocket-regions-2026-12-11.md).
+Lokale Änderungen bleiben unveröffentlicht. Wachsende Taschenbahnen: Großflächen zuerst, danach übrige Zwischenräume, Randgänge zuletzt. Im Vergleichstest 31 → 3 Rückzüge und rund 20 % weniger Eilgang-/Verbindungsweg. Materialprüfung erhalten. Automatisiert geprüft und vom Benutzer vorläufig akzeptiert. Lange Bahnberechnung bleibt offen; systemweite Optimierung erst zum Projektende. Taschen neu berechnen. [Details](pocket-regions-2026-12-11.md).
 
 [English](STATUS.en.md)
 

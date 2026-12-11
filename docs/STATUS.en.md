@@ -1,6 +1,6 @@
 # Current status
 
-Local updates remain unpublished. Expanding pockets now prioritize broad regions, then remaining gaps, with boundaries last. Fixture: 31 → 3 retracts and about 20% shorter rapid+link travel. Material checks retained. Automated checks passed; user test pending. Recalculate pockets. [Details](pocket-regions-2026-12-11.en.md).
+Local updates remain unpublished. Expanding pockets now prioritize broad regions, then remaining gaps, with boundaries last. Fixture: 31 → 3 retracts and about 20% shorter rapid+link travel. Material checks retained. Automated checks passed; user provisionally accepts the result. Slow calculation remains open; system-wide optimization is deferred to the final phase. Recalculate pockets. [Details](pocket-regions-2026-12-11.en.md).
 
 [Deutsch](STATUS.md)
 
