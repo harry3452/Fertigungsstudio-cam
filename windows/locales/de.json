@@ -1710,5 +1710,7 @@
   "contour_entry.0": "Eintauchart",
   "contour_entry.1": "Die Rampe folgt der versetzten Kontur. Tiefenzustellung unter Bahnen begrenzt den Abtrag je Umlauf; der Winkel kann dadurch kleiner ausfallen. Am Ende folgt ein vollständiger Umlauf auf Endtiefe. An Haltestegen bleiben örtliche Hubbewegungen erhalten. Startbereich muss frei sein oder einen geeigneten eintauchfähigen Fräser verwenden. Keine Kollisionsprüfung.",
   "contour_entry.2": "Maximaler Eintauchwinkel (°)",
-  "contour_entry.3": "Der Winkel ist eine Obergrenze. Tiefenzustellung unter Bahnen begrenzt den Abtrag zusätzlich pro vollständigem Umlauf."
+  "contour_entry.3": "Der Winkel ist eine Obergrenze. Tiefenzustellung unter Bahnen begrenzt den Abtrag zusätzlich pro vollständigem Umlauf.",
+  "pocketFrontHelix": "Spiralförmig (Helix)",
+  "pocketFrontEntry": "Rampe mit einstellbarem Winkel; bei kurzer Strecke pendelnd. Helix an einer passenden freien Stelle, mit und ohne Inseln. Fräser und Eintauchbahn werden gegen die Taschenkontur geprüft. Kein Halter-/Spannmittel-Kollisionsnachweis."
 }

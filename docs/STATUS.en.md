@@ -1,6 +1,6 @@
 # Current status
 
-Local updates remain unpublished. New: connected pocket channels and material-checked rounded turns with Keep tool down. Recalculate pocket paths. Automated tests passed; user acceptance pending. [Rounded turns](pocket-arcs-2026-12-11.en.md).
+Local updates remain unpublished. Previous rounded-turn build rejected by user: full-slot cuts remained. New test build: expanding pocket fronts with frozen prior-cut proof, helix/ramp/plunge, optional short keep-down links. Automated validation passed; user test pending. Recalculate pockets. [Details](pocket-fronts-2026-12-11.en.md).
 
 [Deutsch](STATUS.md)
 

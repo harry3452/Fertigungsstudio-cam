@@ -193,3 +193,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [10. Dezember: materialgeprüfte Taschen-/Schruppverbindungen](../material-links-2026-12-10.md)
 
 - [11. Dezember: Taschen-Bogenwenden](../pocket-arcs-2026-12-11.md)
+
+- [11. Dezember: wachsende Taschenfronten; bisherige Wenden verworfen](../pocket-fronts-2026-12-11.md)

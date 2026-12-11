@@ -1,6 +1,6 @@
 # Aktueller Stand
 
-Lokale Änderungen bleiben unveröffentlicht. Neu: zusammenhängende Taschenbereiche und materialgeprüfte Bogenwenden mit Werkzeug unten halten. Taschenbahnen neu berechnen. Automatisiert geprüft; Benutzerabnahme offen. [Bogenwenden](pocket-arcs-2026-12-11.md).
+Lokale Änderungen bleiben unveröffentlicht. Bisherige Bogenwenden vom Benutzer verworfen: weiterhin Vollnut. Neuer Teststand: wachsende Taschenfronten mit Prüfung gegen vorherigen Abtrag, Helix/Rampe/senkrecht und optional kurzen Verbindungen unten. Automatisiert geprüft; Benutzerabnahme offen. Taschen neu berechnen. [Details](pocket-fronts-2026-12-11.md).
 
 [English](STATUS.en.md)
 

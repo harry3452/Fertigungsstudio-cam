@@ -193,3 +193,5 @@ Tool illustrations revised after user feedback: technical principle views, dimen
 - [10 December: material-aware pocket/roughing links](../material-links-2026-12-10.en.md)
 
 - [11 December: rounded pocket turns](../pocket-arcs-2026-12-11.en.md)
+
+- [11 December: expanding pocket fronts; previous turns rejected](../pocket-fronts-2026-12-11.en.md)

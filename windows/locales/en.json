@@ -1710,5 +1710,7 @@
   "contour_entry.0": "Entry type",
   "contour_entry.1": "The ramp follows the compensated contour. Stepdown under Passes limits the drop per lap, so the actual angle may be smaller. A complete final lap reaches the target depth. Holding tabs retain local lifts. A clear start area or suitable plunge-capable cutter is required. No collision proof.",
   "contour_entry.2": "Maximum ramp angle (degrees)",
-  "contour_entry.3": "The angle is an upper limit. Stepdown under Passes additionally limits the descent per complete lap."
+  "contour_entry.3": "The angle is an upper limit. Stepdown under Passes additionally limits the descent per complete lap.",
+  "pocketFrontHelix": "Spiral (helix)",
+  "pocketFrontEntry": "Ramp with an adjustable angle; short ramps use back-and-forth motion. Helix at a suitable free location, with or without islands. Cutter and entry path are checked against the pocket boundary. No holder or fixture collision certification."
 }
