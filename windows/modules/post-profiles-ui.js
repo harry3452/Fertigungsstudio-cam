@@ -1,0 +1,118 @@
+/* Local profile library. Imported profiles are data only. */
+(function(root){'use strict';
+const api=root.CPFPostProfiles,{tr,validate,defaults,allowATC}=api;
+const el=id=>document.getElementById(id);
+function fill(select,db){
+ select.replaceChildren();
+ for(const [key,p] of Object.entries(db.list))select.add(new Option(p.name,key));
+ select.value=db.selected;
+}
+function note(p){
+ let text=tr('3 Achsen · Fräsen und Bohren · Testprofil','3 axes · milling and drilling · test profile');
+ if(p.id==='estlcam'||p.id==='winpc')text+=tr(' · mm, mm/min und Werkstücknullpunkt in der Steuerung prüfen.',' · Check mm, mm/min and work zero on the controller.');
+ if(p.id==='estlcam')text+=tr(' Drehzahl extern prüfen.',' Verify spindle speed externally.');
+ if(p.id!=='mach4')text+=tr(' · Manuelle Länge, Anlaufzeit 0 s.',' · Manual length, spin-up 0 s.');
+ if(p.change==='auto'||api.capability(p.id,'mill')==='review')text+=tr(' · Nur Textvorschau',' · Text preview only');
+ return text;
+}
+function current(){
+ const db=api.library(),k=el('cpf-post-active')?.value||db.selected;
+ if(!Object.hasOwn(db.list,k))throw Error(tr('Profil erneut wählen','Reselect profile'));
+ return validate(db.list[k]);
+}
+function attach(){
+ const select=el('cpf-post-active');
+ if(!select)return;
+ const db=api.library();
+ fill(select,db);
+ function refresh(changed){
+  const p=current(),tool=el('nc-tool-change');
+  el('cpf-post-note').textContent=note(p);
+  if(tool){
+   tool.querySelector('option[value=auto]')?.remove();
+   if(allowATC(p.id))tool.add(new Option(tr('Automatisch · nur Vorschau','Automatic · preview only'),'auto'));
+   if(changed||p.change!=='same-tool')tool.value=p.change;
+  }
+  if(p.coolant!=='inherit')el('nc-coolant').value=p.coolant;
+
+  if(changed){el('nc-code').value='';el('nc-export').disabled=true;el('nc-summary').textContent='';}
+ }
+ select.onchange=()=>{
+  const data=api.library();data.selected=select.value;
+  try{api.save(data);refresh(true);}catch(e){select.value=db.selected;root.FertigungsstudioNotices?.show(e.message);}
+ };
+ refresh(false);
+}
+function open(){
+ const db=api.library(),dialog=document.createElement('dialog');
+ dialog.id='cpf-post-library';
+ dialog.style.cssText='max-width:min(94vw,620px);width:590px;max-height:88vh;overflow:auto;background:var(--studio-bg,#fff);color:var(--studio-ink,#182635);border:1px solid var(--studio-line);border-radius:10px;padding:18px';
+ dialog.innerHTML='<style>#cpf-post-library label{display:grid;gap:4px;font-size:13px}#cpf-post-library :is(input,select,button){min-width:0;max-width:100%;padding:8px;border:1px solid var(--studio-line);border-radius:5px;background:var(--studio-card,var(--studio-bg,#fff));color:inherit}#cpf-post-library option{color:CanvasText;background:Canvas}#cpf-post-library button{cursor:pointer}#cpf-post-library .pprow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#cpf-post-library .ppgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}</style>'+
+ '<div class="studio-modal-head"><h2>'+tr('Postprozessoren','Post processors')+'</h2><button id="pp-close">✕</button></div>'+
+ '<label>'+tr('Steuerung · Fräsen und Bohren','Controller · milling and drilling')+'<select id="pp-select"></select></label>'+
+ '<div class="pprow"><button id="pp-copy">'+tr('Kopieren','Copy')+'</button><button id="pp-delete">'+tr('Kopie entfernen','Remove copy')+'</button><button id="pp-import">'+tr('Importieren','Import')+'</button><input id="pp-file" hidden type="file" accept=".json"><button id="pp-export">'+tr('Profil exportieren','Export profile')+'</button></div>'+
+ '<div class="ppgrid"><label>Name<input id="pp-name" maxlength="64"></label><label>'+tr('Dateiendung','Extension')+'<select id="pp-ext"></select></label>'+
+ '<label>'+tr('Werkzeugwechsel im Setup','Setup tool changes')+'<select id="pp-change"></select></label><label>'+tr('Kühlmittel','Coolant')+'<select id="pp-coolant"></select></label>'+
+ '<label>'+tr('Programmstart · Kommentar','Start comment')+'<input id="pp-start" maxlength="48"></label><label>'+tr('Programmende · Kommentar','End comment')+'<input id="pp-end" maxlength="48"></label>'+
+ '<label>'+tr('Programmnummer','Program number')+'<input type="number" min="1" max="9999" id="pp-number"></label><label>'+tr('Satznummern','Block numbers')+'<input type="checkbox" id="pp-blocks"></label></div>'+
+ '<p id="pp-note"></p><small>'+tr('Änderungen an Standardprofilen werden als Kopie gespeichert. Kommentare nur ASCII ohne Klammern. Drehen hat einen eigenen Mach4-Post. Laser ist vorbereitet, ohne Ausgabe.','Changes to presets are saved as copies. ASCII comments without parentheses only. Turning uses its own Mach4 post. Laser is reserved, with no output.')+'</small>'+
+ '<p id="pp-status" role="alert"></p><div class="pprow"><button id="pp-cancel">'+tr('Abbrechen','Cancel')+'</button><button id="pp-save" style="background:#08775e;color:white">'+tr('Übernehmen','Apply')+'</button></div>';
+ document.body.append(dialog);
+ dialog.onclose=()=>dialog.remove();
+ const select=el('pp-select'),status=el('pp-status'),fields=['name','ext','change','coolant','start','end','number','blocks'];
+ const field=k=>el('pp-'+k);
+ for(const ext of api.extensions)field('ext').add(new Option('.'+ext,ext));
+ for(const [v,a,b] of [['inherit','Aus Bearbeitung','From operation'],['off','Aus','Off'],['mist','Nebel','Mist'],['flood','Flut','Flood']])field('coolant').add(new Option(tr(a,b),v));
+ function show(){
+  fill(select,db);status.textContent='';
+  const p=db.list[db.selected],change=field('change');
+  change.replaceChildren(new Option(tr('Nur ein Werkzeug','Single tool only'),'same-tool'),new Option(tr('Manuell','Manual'),'manual'));
+  if(allowATC(p.id))change.add(new Option(tr('Automatisch · nur Vorschau','Automatic · preview only'),'auto'));
+  for(const k of fields)field(k)[k==='blocks'?'checked':'value']=p[k];
+  field('number').disabled=!['haas','fanuc','heidenhain'].includes(p.id);
+  field('blocks').disabled=['heidenhain','estlcam','grbl','grblhal','fluidnc'].includes(p.id);
+  el('pp-delete').disabled=!db.selected.startsWith('copy-');
+  const state=v=>v==='reserved'?tr('vorbereitet','reserved'):v==='review'?tr('nur Vorschau','preview only'):tr('Testpost','test post');
+  el('pp-note').textContent=note(p)+' · '+tr('Drehen','Turning')+' '+state(api.capability(p.id,'turn'))+' · Laser '+state(api.capability(p.id,'laser'));
+  field('change').onchange=()=>{el('pp-note').textContent=note({...p,change:change.value});};
+ }
+ function read(){
+  const p={...db.list[db.selected]};
+  for(const k of fields)p[k]=k==='blocks'?field(k).checked:k==='number'?field(k).valueAsNumber:field(k).value.trim();
+  return validate(p);
+ }
+ function copy(p){
+  db.selected='copy-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+  db.list[db.selected]=p;show();
+ }
+ const guard=fn=>async()=>{try{await fn();}catch(e){status.textContent=e.message;}};
+ select.onchange=()=>{db.selected=select.value;show();};
+ el('pp-copy').onclick=guard(()=>{const p=read();copy({...p,name:p.name.slice(0,51)+tr(' · Kopie',' · Copy')});});
+ el('pp-delete').onclick=()=>{if(db.selected.startsWith('copy-')){delete db.list[db.selected];db.selected='mach4';show();}};
+ el('pp-import').onclick=()=>el('pp-file').click();
+ el('pp-file').onchange=guard(async()=>{
+  const file=el('pp-file').files[0];if(!file)return;
+  if(file.size>8192)throw Error(tr('Profil zu groß','Profile too large'));
+  const p=validate(JSON.parse(await file.text()));
+  if(dialog.open){copy(p);status.textContent=tr('Import geprüft. Zum Speichern übernehmen.','Import checked. Apply to save.');}
+ });
+ el('pp-export').onclick=guard(()=>{
+  const p=read(),a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'}));
+  a.download='PathForge-'+p.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+ });
+ el('pp-close').onclick=el('pp-cancel').onclick=()=>dialog.close();
+ el('pp-save').onclick=guard(()=>{
+  const p=read();
+  if(!db.selected.startsWith('copy-')&&JSON.stringify(p)!==JSON.stringify(defaults(p.id))){
+   if(p.name===defaults(p.id).name)p.name+=' · '+tr('Eigene','Custom');
+   copy(p);
+  }else db.list[db.selected]=p;
+  api.save(db);dialog.close();
+  if(el('cpf-post-active')){attach();el('cpf-post-active').dispatchEvent(new Event('change',{bubbles:true}));}
+ });
+ show();dialog.showModal();
+}
+document.addEventListener('click',e=>{if(e.target.closest('#cpf-post-manage,#cpf-post-edit'))open();});
+root.CPFPostLibrary={open,attach,current};
+})(globalThis);

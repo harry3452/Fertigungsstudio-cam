@@ -1,5 +1,7 @@
 # Current status
 
+Local preview · Settings → Post processors manages 15 milling and drilling profiles. [Formats and limits](post-profiles.en.md)
+
 Local preview · Milling and drilling use swept cutter edges, continuous ramp and tip surfaces and extra samples at rectangular stock edges. Turning joins linear tapers. Normal and High refine paused previews. This remains a sampled display, not a dimensional or collision check.
 
 Local preview · The material mesh now uses tool radii to refine sampled boundaries and bore lighting. Small details remain limited by the removal grid. Toolpaths and numerical stock heights are unchanged.

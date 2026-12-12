@@ -5502,7 +5502,7 @@ body.studio-ready .studio-scene {min-width:0}
  const dialog=document.createElement('dialog');dialog.id='cpfSettingsDialog';dialog.className='studio-modal';document.body.appendChild(dialog);
  const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const select=(name,id,options,value)=>'<label>'+escape(name)+'<select id="'+id+'">'+options.map(([v,label])=>'<option value="'+v+'" '+(String(v)===String(value)?'selected':'')+'>'+escape(label)+'</option>').join('')+'</select></label>';
- function form(draft){dialog.innerHTML='<div class="studio-modal-head"><h2>Programmeinstellungen</h2><button type="button" data-cpf-setting="cancel" aria-label="Schließen">✕</button></div><p class="cpf-settings-intro">Passe die Oberfläche an deinen Arbeitsplatz an.</p><h3>Sprache</h3><div class="studio-modal-grid">'+select('Sprache','cpf-pref-language',[['de','Deutsch'],['en','English'],['system','Wie Windows']],draft.language)+'</div><h3>Darstellung</h3><div class="studio-modal-grid">'+select('Design','cpf-pref-theme',[['light','Hell'],['dark','Dunkel'],['system','Wie Windows']],draft.theme)+select('Akzentfarbe','cpf-pref-accent',[['default','Zum Design passend'],['blue','Blau'],['green','Grün'],['orange','Orange'],['purple','Violett']],draft.accent)+'</div><h3>Bedienoberfläche</h3><div class="studio-modal-grid">'+select('Größe der Oberfläche','cpf-pref-scale',scales.map(x=>[x,x+' %']),draft.scale)+select('Kachelgröße','cpf-pref-density',[['normal','Normal'],['compact','Kompakt']],draft.density)+select('Breite des Bearbeitungsbaums','cpf-pref-tree',[210,250,300,350].map(x=>[x,x+' px']),draft.treeWidth)+select('Feldhilfen anzeigen','cpf-pref-help',[['on','Ein'],['off','Aus']],draft.fieldHelp?'on':'off')+'</div><h3>Diagnose</h3><button type="button" onclick="CPFDiagnostics.open()">Diagnose öffnen / Open diagnostics</button><h3>Maschinen</h3><button type="button" id="cpf-manage-machines">Maschinen verwalten</button><div class="cpf-settings-summary">Die Auswahl wird nach dem Speichern sofort übernommen und für den nächsten Programmstart auf diesem PC behalten.</div><p role="status" id="cpf-settings-status"></p><div class="studio-modal-actions"><button type="button" class="primary" data-cpf-setting="save">Speichern</button><button type="button" data-cpf-setting="cancel">Abbrechen</button><button type="button" data-cpf-setting="reset">Standardwerte</button></div>';}
+ function form(draft){dialog.innerHTML='<div class="studio-modal-head"><h2>Programmeinstellungen</h2><button type="button" data-cpf-setting="cancel" aria-label="Schließen">✕</button></div><p class="cpf-settings-intro">Passe die Oberfläche an deinen Arbeitsplatz an.</p><h3>Sprache</h3><div class="studio-modal-grid">'+select('Sprache','cpf-pref-language',[['de','Deutsch'],['en','English'],['system','Wie Windows']],draft.language)+'</div><h3>Darstellung</h3><div class="studio-modal-grid">'+select('Design','cpf-pref-theme',[['light','Hell'],['dark','Dunkel'],['system','Wie Windows']],draft.theme)+select('Akzentfarbe','cpf-pref-accent',[['default','Zum Design passend'],['blue','Blau'],['green','Grün'],['orange','Orange'],['purple','Violett']],draft.accent)+'</div><h3>Bedienoberfläche</h3><div class="studio-modal-grid">'+select('Größe der Oberfläche','cpf-pref-scale',scales.map(x=>[x,x+' %']),draft.scale)+select('Kachelgröße','cpf-pref-density',[['normal','Normal'],['compact','Kompakt']],draft.density)+select('Breite des Bearbeitungsbaums','cpf-pref-tree',[210,250,300,350].map(x=>[x,x+' px']),draft.treeWidth)+select('Feldhilfen anzeigen','cpf-pref-help',[['on','Ein'],['off','Aus']],draft.fieldHelp?'on':'off')+'</div><h3>Diagnose</h3><button type="button" onclick="CPFDiagnostics.open()">Diagnose öffnen / Open diagnostics</button><h3>Maschinen</h3><button type="button" id="cpf-manage-machines">Maschinen verwalten</button><button type="button" id="cpf-post-manage">'+(globalThis.FertigungsstudioI18n?.getLanguage?.()==='en'?'Post processors':'Postprozessoren')+'</button><div class="cpf-settings-summary">Die Auswahl wird nach dem Speichern sofort übernommen und für den nächsten Programmstart auf diesem PC behalten.</div><p role="status" id="cpf-settings-status"></p><div class="studio-modal-actions"><button type="button" class="primary" data-cpf-setting="save">Speichern</button><button type="button" data-cpf-setting="cancel">Abbrechen</button><button type="button" data-cpf-setting="reset">Standardwerte</button></div>';}
  function open(){form(prefs);if(!dialog.open)dialog.showModal();}
  dialog.addEventListener('click',e=>{const action=e.target.closest('[data-cpf-setting]')?.dataset.cpfSetting;if(!action)return;
   if(action==='cancel'){dialog.close();return;}if(action==='reset'){form(defaults);document.getElementById('cpf-settings-status').textContent='Standardwerte ausgewählt. Zum Übernehmen speichern.';return;}
@@ -6391,6 +6391,137 @@ function assert(input){const result=check(input);if(result.errors.length){const 
 const api={check,assert};root.CPFToolPreflight=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
 </script><script>
+/* Controller-specific review formats for validated, linear XYZ paths. */
+(function(root){'use strict';
+const catalog=[
+ ['mach4','Mach4','nc'],['mach3','Mach3','tap'],['linuxcnc','LinuxCNC','ngc'],
+ ['eding','EdingCNC','nc'],['masso','MASSO','nc'],['estlcam','Estlcam','nc'],
+ ['grbl','GRBL 1.1','gcode'],['grblhal','grblHAL','gcode'],['fluidnc','FluidNC','gcode'],
+ ['uccnc','UCCNC','nc'],['winpc','WinPC-NC','din'],['fanuc','FANUC 0i · ISO','nc'],
+ ['siemens','SINUMERIK · ISO','mpf'],['heidenhain','HEIDENHAIN TNC 640 · DIN/ISO','i'],['haas','Haas · Mill','nc']
+];
+const extensions=['nc','tap','ngc','cnc','gcode','din','mpf','i'];
+const en=()=>root.FertigungsstudioI18n?.getLanguage?.()==='en';
+const tr=(de,eng)=>en()?eng:de;
+function check(ok,de,eng){if(!ok)throw Error(tr(de,eng));}
+const allowATC=id=>['mach3','mach4','linuxcnc','masso','uccnc','eding','fanuc','haas'].includes(id);
+function defaults(id){
+ const row=catalog.find(c=>c[0]===id);
+ check(row,'Unbekannte Steuerung','Unknown controller');
+ return {version:1,id,name:row[1],ext:row[2],start:'',end:'',change:'same-tool',coolant:'inherit',number:1000,blocks:false};
+}
+function validate(p){
+ const fail=()=>{throw Error(tr('Ungültiges Postprofil','Invalid post profile'));};
+ if(!p||typeof p!=='object'||Array.isArray(p))fail();
+ const d=defaults(p.id);
+ if(Object.keys(p).length!==Object.keys(d).length||Object.keys(d).some(k=>!Object.hasOwn(p,k)))fail();
+ if(p.version!==1||typeof p.name!=='string'||!p.name.trim()||p.name.length>64||/[\x00-\x1f<>]/.test(p.name)||
+ !extensions.includes(p.ext)||![p.start,p.end].every(v=>typeof v==='string'&&/^[a-zA-Z0-9 ._:,+/-]{0,48}$/.test(v))||
+ !['same-tool','manual','auto'].includes(p.change)||p.change==='auto'&&!allowATC(p.id)||
+ !['inherit','off','flood','mist'].includes(p.coolant)||typeof p.blocks!=='boolean'||!Number.isInteger(p.number)||p.number<1||p.number>9999)fail();
+ return {...p};
+}
+const key='cpf-post-library-v1';
+function library(){
+ const list=Object.fromEntries(catalog.map(([id])=>[id,defaults(id)]));
+ let selected='mach4';
+ const raw=root.localStorage?.getItem(key);
+ if(raw){
+  const d=JSON.parse(raw);
+  if(!Array.isArray(d.items)||d.items.length>80)throw Error('Invalid post library');
+  for(const [k,v] of d.items){
+   if(!/^copy-[a-z0-9-]{1,60}$/.test(k))throw Error('Invalid post key');
+   list[k]=validate(v);
+  }
+  if(typeof d.selected!=='string'||!Object.hasOwn(list,d.selected))throw Error('Invalid post selection');
+  selected=d.selected;
+ }
+ return {list,selected};
+}
+function save({list,selected}){
+ const items=Object.entries(list).filter(([k])=>k.startsWith('copy-')).map(([k,p])=>[k,validate(p)]);
+ check(items.length<=80&&Object.hasOwn(list,selected),'Profilverwaltung prüfen','Check post library');
+ root.localStorage.setItem(key,JSON.stringify({selected,items}));
+}
+function format(r,input){
+ const p=validate(input),id=p.id,est=id==='estlcam',win=id==='winpc',tnc=id==='heidenhain',
+ simple=est||win||tnc,grbl=['grbl','grblhal','fluidnc'].includes(id),iso=['fanuc','haas'].includes(id);
+ const auto=p.change==='auto';
+ if(id==='mach4'&&!auto&&!p.blocks&&!p.start&&!p.end)return {...r,filename:r.filename.replace(/\.nc$/,'.'+p.ext)};
+ const text=r.code.trimEnd().split(/\r?\n/);
+ check(!simple||r.wcs==='G54','Dieses Profil benötigt G54 als einzigen Bezug.','This profile requires G54 as its only work reference.');
+ check(id==='mach4'||!text.some(v=>/^G4 P/.test(v)),'Anlaufzeit für dieses Profil auf 0 setzen.','Set spin-up delay to 0 for this profile.');
+ check(id==='mach4'||!text.some(v=>/\bG43\b/.test(v)),'Werkzeuglänge manuell einmessen oder anderes Profil wählen.','Select manual tool length or a different profile.');
+ check(!est||!text.some(v=>/^S\d+ M4$|^M7$/.test(v)),'Estlcam unterstützt hier nur M3 und kein M7.','Estlcam requires M3 and does not support M7 here.');
+ check(!grbl||!text.includes('M7'),'M7 hängt von der Firmware ab. Kühlung ändern.','M7 depends on firmware. Change coolant.');
+ const lines=[],program=String(p.number).padStart(4,'0'),wrapped=id==='mach4'||id==='mach3'||iso;
+ if(wrapped)lines.push('%');
+ if(iso)lines.push('O'+program);
+ if(tnc)lines.push('%PF'+program+' G71 *');
+ let n=0;
+ function add(line){
+  if(tnc&&line.startsWith('('))line='; '+line.slice(1,-1);
+  const number=tnc||(p.blocks&&!est&&!grbl&&!line.startsWith('('));
+  lines.push((number?'N'+(++n*10)+' ':'')+line+(tnc?' *':''));
+ }
+ if(p.start)add('('+p.start+')');
+ let lastTool=0;
+ for(let line of text){
+  if(line==='%')continue;
+  if(line==='M30'){
+   if(p.end)add('('+p.end+')');
+   if(!est)add(id==='linuxcnc'?'M2':'M30');
+   continue;
+  }
+  if(line==='(CNC PATHFORGE STUDIO - MACH4 3 AXIS TEST OUTPUT)')line='(PATHFORGE '+id.toUpperCase()+' XYZ TEST)';
+  if(auto){
+   line=line.replace('NO AUTOMATIC TOOL CHANGE','ATC REVIEW ONLY');
+   const tool=/^M0 \((?:VERIFY LOADED TOOL|MANUAL CHANGE TO TOOL) T(\d+)/.exec(line);
+   if(tool){lastTool=Number(tool[1]);add('T'+lastTool+' M6');}
+  }
+  if(id!=='mach4'){
+   if(line==='G21 G90 G17 G94 G40 G80'){
+    if(win){add('G71');add('G90');add('G17');}
+    else if(!simple){for(const cmd of ['G21','G90','G17','G94','G40','G80'])add(cmd);}
+    continue;
+   }
+   if(['G50','G69','G15','G52 X0 Y0 Z0','G92.1','G97','G61'].includes(line))continue;
+   if(line==='G49'&&(simple||id==='masso'))continue;
+   if(/^G5[4-9]$/.test(line)&&simple)continue;
+   line=line.replace(' TOOL TIP ZERO WITH G49',' TOOL TIP ZERO');
+   if(simple)line=line.replace('G54 TOOL TIP','WORK TOOL TIP');
+   if(est||win||tnc||iso||id==='masso'||id==='mach3')line=line.replace(/^([GM])(\d)(?= |$)/,'$10$2');
+   if(tnc&&/^G0[01] /.test(line))line=line.replace(/([XYZ])(\d)/g,'$1+$2');
+   if(est&&/^S/.test(line))line=line.replace(/^S(\d+) M3$/,'M03 S$1');
+  }
+  add(line);
+ }
+ if(auto)check(lastTool>0,'Werkzeugwechsel fehlt','Missing tool change');
+ if(wrapped)lines.push('%');
+ const code=lines.join('\r\n')+'\r\n';
+ // Independently replay the actual output movements with explicit external
+ // unit assumptions for controllers whose import settings supply those modes.
+ const normalized=lines.map(v=>v.replace(/^N\d+ /,'').replace(/ \*$/,'').replace(/([XYZ])\+/g,'$1'))
+  .filter(v=>!/^;|^%PF|^O\d+$|^T\d+ M6$/.test(v))
+  .map(v=>v==='G71'?'G21':v==='M2'?'M30':v);
+ if(est||tnc)normalized.unshift('G21 G90 G17');
+ if(est)normalized.push('M30');
+ const audit=(root.CPFNCReplay||(typeof require==='function'?require('./nc-replay.js'):null)).inspect(normalized.join('\n'));
+ check(audit.moves.length===r.audit.moves.length&&audit.moves.every((m,i)=>{
+  const ref=r.audit.moves[i];return m.motion===ref.motion&&m.feed===ref.feed&&m.to.every((x,j)=>x===ref.to[j]);
+ }),'Abweichende NC-Bewegung','NC movement mismatch');
+ return {...r,code,lines:lines.length,profile:id,audit,filename:r.filename.replace(/-mach4\.nc$/,'-'+id+'.'+p.ext),reviewOnly:auto||capability(id,'mill')==='review'};
+}
+function capability(id,process){
+ defaults(id);
+ if(process==='mill')return ['winpc','fanuc','siemens','heidenhain','haas'].includes(id)?'review':'test';
+ if(process==='turn')return id==='mach4'?'test':'reserved';
+ if(process==='laser')return 'reserved';
+ throw Error('Unknown post process');
+}
+const api={capability,catalog,extensions,tr,validate,defaults,allowATC,library,save,format};
+root.CPFPostProfiles=api;if(typeof module==='object'&&module.exports)module.exports=api;
+})(globalThis);
 /* Mach4 3-axis test post for validated milling and drilling paths. Apache-2.0. */
 (function(root){'use strict';
 const PROFILE='mach4-mill-3-axis-v1',MAX_MOVES=100000;
@@ -6408,8 +6539,8 @@ for(const move of d.moves){const q=transform(move.to);for(let i=0;i<3;i++){bound
 lines.push('M9','M5','M30','%');const filePart=v=>comment(v).replace(/[^A-Za-z0-9._-]+/g,'_').replace(/^\.+/,'').slice(0,60)||'project';return {profile:PROFILE,code:lines.join('\r\n')+'\r\n',filename:filePart(p.name)+'-'+filePart(op.name)+'-mach4.nc',moves:d.moves.length,lines:lines.length,bounds,options:o,toolId:tool.id,wcs:p.wcs,parts:{header:lines.slice(0,17),lengthMove:lines[17],xyMove:lines[18],machining:lines.slice(19,-2)}};}
 // Compose validated individual programs structurally. Only the first preamble and
 // length activation are used. Every XY transfer occurs at the common clearance.
-function generate(input,options){const {parts,...result}=compile(input,options),safe=Number((input.path.clearance_z-input.project.origin.z).toFixed(result.options.precision));result.code=result.code.replace('M30\r\n%\r\n','G0 Z'+safe+'\r\nG0 X0 Y0\r\nM30\r\n%\r\n');result.lines+=2;for(let axis=0;axis<2;axis++){result.bounds.min[axis]=Math.min(result.bounds.min[axis],0);result.bounds.max[axis]=Math.max(result.bounds.max[axis],0);}const audit=root.CPFNCReplay||(typeof require==='function'?require('./nc-replay.js'):null);if(!audit)throw Error('NC replay module missing');result.audit=audit.inspect(result.code);return result;}
-function generateSetup(inputs,options){
+function singleProgram(input,options){const {parts,...result}=compile(input,options),safe=Number((input.path.clearance_z-input.project.origin.z).toFixed(result.options.precision));result.code=result.code.replace('M30\r\n%\r\n','G0 Z'+safe+'\r\nG0 X0 Y0\r\nM30\r\n%\r\n');result.lines+=2;for(let axis=0;axis<2;axis++){result.bounds.min[axis]=Math.min(result.bounds.min[axis],0);result.bounds.max[axis]=Math.max(result.bounds.max[axis],0);}const audit=root.CPFNCReplay||(typeof require==='function'?require('./nc-replay.js'):null);if(!audit)throw Error('NC replay module missing');result.audit=audit.inspect(result.code);return result;}
+function setupProgram(inputs,options){
  if(!Array.isArray(inputs)||!inputs.length||inputs.length>1000)throw Error('Das Setup enthält keine ausgebbaren Bearbeitungen oder zu viele Bearbeitungen.');
  const first=inputs[0],frame=x=>JSON.stringify([x?.project?.stock,x?.project?.origin,x?.project?.wcs]),tool=x=>JSON.stringify(x?.tool);
  if(inputs.some(x=>frame(x)!==frame(first)))throw Error('Alle Setup-Bearbeitungen müssen dasselbe Rohteil und Nullpunktsystem verwenden.');
@@ -6435,29 +6566,155 @@ function generateSetup(inputs,options){
  lines.push('G0 Z'+safe,'G0 X0 Y0','M30','%');bounds.max[2]=Math.max(bounds.max[2],safe);for(let axis=0;axis<2;axis++){bounds.min[axis]=Math.min(bounds.min[axis],0);bounds.max[axis]=Math.max(bounds.max[axis],0);}
  const code=lines.join('\r\n')+'\r\n',audit=(root.CPFNCReplay||(typeof require==='function'?require('./nc-replay.js'):null)).inspect(code);return {audit,profile:PROFILE,code,filename:(comment(first.project.name).replace(/[^A-Za-z0-9._-]+/g,'_').replace(/^\.+/,'').slice(0,60)||'project')+'-setup-mach4.nc',moves:total,lines:lines.length,bounds,options:o,toolId:first.tool.id,wcs:first.project.wcs,operations:inputs.length};
 }
+function emit(program,data,o){
+ const result=program(data,o);
+ if(!o?.post)return result;
+ const profiles=root.CPFPostProfiles||(typeof require==='function'?require('./post-profiles.js'):null);
+ return profiles.format(result,o.post);
+}
+function generate(data,o){return emit(singleProgram,data,o);}
+function generateSetup(data,o){return emit(setupProgram,data,o);}
 const policy=()=>root.CPFPreviewSafety||(typeof require==='function'?require('./preview-safety.js'):null),protect=result=>{const p=policy();if(!p)throw Error('Machine output locked: preview policy missing');return p.protect(result);};
 const api={PROFILE,MAX_MOVES,ERR,validateOptions,generate:(...args)=>protect(generate(...args)),generateSetup:(...args)=>protect(generateSetup(...args))};root.CNCPathForgeMach4Post=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
 </script>
 
 <script id="cpfMach4PostUI">
+/* Local profile library. Imported profiles are data only. */
+(function(root){'use strict';
+const api=root.CPFPostProfiles,{tr,validate,defaults,allowATC}=api;
+const el=id=>document.getElementById(id);
+function fill(select,db){
+ select.replaceChildren();
+ for(const [key,p] of Object.entries(db.list))select.add(new Option(p.name,key));
+ select.value=db.selected;
+}
+function note(p){
+ let text=tr('3 Achsen · Fräsen und Bohren · Testprofil','3 axes · milling and drilling · test profile');
+ if(p.id==='estlcam'||p.id==='winpc')text+=tr(' · mm, mm/min und Werkstücknullpunkt in der Steuerung prüfen.',' · Check mm, mm/min and work zero on the controller.');
+ if(p.id==='estlcam')text+=tr(' Drehzahl extern prüfen.',' Verify spindle speed externally.');
+ if(p.id!=='mach4')text+=tr(' · Manuelle Länge, Anlaufzeit 0 s.',' · Manual length, spin-up 0 s.');
+ if(p.change==='auto'||api.capability(p.id,'mill')==='review')text+=tr(' · Nur Textvorschau',' · Text preview only');
+ return text;
+}
+function current(){
+ const db=api.library(),k=el('cpf-post-active')?.value||db.selected;
+ if(!Object.hasOwn(db.list,k))throw Error(tr('Profil erneut wählen','Reselect profile'));
+ return validate(db.list[k]);
+}
+function attach(){
+ const select=el('cpf-post-active');
+ if(!select)return;
+ const db=api.library();
+ fill(select,db);
+ function refresh(changed){
+  const p=current(),tool=el('nc-tool-change');
+  el('cpf-post-note').textContent=note(p);
+  if(tool){
+   tool.querySelector('option[value=auto]')?.remove();
+   if(allowATC(p.id))tool.add(new Option(tr('Automatisch · nur Vorschau','Automatic · preview only'),'auto'));
+   if(changed||p.change!=='same-tool')tool.value=p.change;
+  }
+  if(p.coolant!=='inherit')el('nc-coolant').value=p.coolant;
+
+  if(changed){el('nc-code').value='';el('nc-export').disabled=true;el('nc-summary').textContent='';}
+ }
+ select.onchange=()=>{
+  const data=api.library();data.selected=select.value;
+  try{api.save(data);refresh(true);}catch(e){select.value=db.selected;root.FertigungsstudioNotices?.show(e.message);}
+ };
+ refresh(false);
+}
+function open(){
+ const db=api.library(),dialog=document.createElement('dialog');
+ dialog.id='cpf-post-library';
+ dialog.style.cssText='max-width:min(94vw,620px);width:590px;max-height:88vh;overflow:auto;background:var(--studio-bg,#fff);color:var(--studio-ink,#182635);border:1px solid var(--studio-line);border-radius:10px;padding:18px';
+ dialog.innerHTML='<style>#cpf-post-library label{display:grid;gap:4px;font-size:13px}#cpf-post-library :is(input,select,button){min-width:0;max-width:100%;padding:8px;border:1px solid var(--studio-line);border-radius:5px;background:var(--studio-card,var(--studio-bg,#fff));color:inherit}#cpf-post-library option{color:CanvasText;background:Canvas}#cpf-post-library button{cursor:pointer}#cpf-post-library .pprow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#cpf-post-library .ppgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}</style>'+
+ '<div class="studio-modal-head"><h2>'+tr('Postprozessoren','Post processors')+'</h2><button id="pp-close">✕</button></div>'+
+ '<label>'+tr('Steuerung · Fräsen und Bohren','Controller · milling and drilling')+'<select id="pp-select"></select></label>'+
+ '<div class="pprow"><button id="pp-copy">'+tr('Kopieren','Copy')+'</button><button id="pp-delete">'+tr('Kopie entfernen','Remove copy')+'</button><button id="pp-import">'+tr('Importieren','Import')+'</button><input id="pp-file" hidden type="file" accept=".json"><button id="pp-export">'+tr('Profil exportieren','Export profile')+'</button></div>'+
+ '<div class="ppgrid"><label>Name<input id="pp-name" maxlength="64"></label><label>'+tr('Dateiendung','Extension')+'<select id="pp-ext"></select></label>'+
+ '<label>'+tr('Werkzeugwechsel im Setup','Setup tool changes')+'<select id="pp-change"></select></label><label>'+tr('Kühlmittel','Coolant')+'<select id="pp-coolant"></select></label>'+
+ '<label>'+tr('Programmstart · Kommentar','Start comment')+'<input id="pp-start" maxlength="48"></label><label>'+tr('Programmende · Kommentar','End comment')+'<input id="pp-end" maxlength="48"></label>'+
+ '<label>'+tr('Programmnummer','Program number')+'<input type="number" min="1" max="9999" id="pp-number"></label><label>'+tr('Satznummern','Block numbers')+'<input type="checkbox" id="pp-blocks"></label></div>'+
+ '<p id="pp-note"></p><small>'+tr('Änderungen an Standardprofilen werden als Kopie gespeichert. Kommentare nur ASCII ohne Klammern. Drehen hat einen eigenen Mach4-Post. Laser ist vorbereitet, ohne Ausgabe.','Changes to presets are saved as copies. ASCII comments without parentheses only. Turning uses its own Mach4 post. Laser is reserved, with no output.')+'</small>'+
+ '<p id="pp-status" role="alert"></p><div class="pprow"><button id="pp-cancel">'+tr('Abbrechen','Cancel')+'</button><button id="pp-save" style="background:#08775e;color:white">'+tr('Übernehmen','Apply')+'</button></div>';
+ document.body.append(dialog);
+ dialog.onclose=()=>dialog.remove();
+ const select=el('pp-select'),status=el('pp-status'),fields=['name','ext','change','coolant','start','end','number','blocks'];
+ const field=k=>el('pp-'+k);
+ for(const ext of api.extensions)field('ext').add(new Option('.'+ext,ext));
+ for(const [v,a,b] of [['inherit','Aus Bearbeitung','From operation'],['off','Aus','Off'],['mist','Nebel','Mist'],['flood','Flut','Flood']])field('coolant').add(new Option(tr(a,b),v));
+ function show(){
+  fill(select,db);status.textContent='';
+  const p=db.list[db.selected],change=field('change');
+  change.replaceChildren(new Option(tr('Nur ein Werkzeug','Single tool only'),'same-tool'),new Option(tr('Manuell','Manual'),'manual'));
+  if(allowATC(p.id))change.add(new Option(tr('Automatisch · nur Vorschau','Automatic · preview only'),'auto'));
+  for(const k of fields)field(k)[k==='blocks'?'checked':'value']=p[k];
+  field('number').disabled=!['haas','fanuc','heidenhain'].includes(p.id);
+  field('blocks').disabled=['heidenhain','estlcam','grbl','grblhal','fluidnc'].includes(p.id);
+  el('pp-delete').disabled=!db.selected.startsWith('copy-');
+  const state=v=>v==='reserved'?tr('vorbereitet','reserved'):v==='review'?tr('nur Vorschau','preview only'):tr('Testpost','test post');
+  el('pp-note').textContent=note(p)+' · '+tr('Drehen','Turning')+' '+state(api.capability(p.id,'turn'))+' · Laser '+state(api.capability(p.id,'laser'));
+  field('change').onchange=()=>{el('pp-note').textContent=note({...p,change:change.value});};
+ }
+ function read(){
+  const p={...db.list[db.selected]};
+  for(const k of fields)p[k]=k==='blocks'?field(k).checked:k==='number'?field(k).valueAsNumber:field(k).value.trim();
+  return validate(p);
+ }
+ function copy(p){
+  db.selected='copy-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+  db.list[db.selected]=p;show();
+ }
+ const guard=fn=>async()=>{try{await fn();}catch(e){status.textContent=e.message;}};
+ select.onchange=()=>{db.selected=select.value;show();};
+ el('pp-copy').onclick=guard(()=>{const p=read();copy({...p,name:p.name.slice(0,51)+tr(' · Kopie',' · Copy')});});
+ el('pp-delete').onclick=()=>{if(db.selected.startsWith('copy-')){delete db.list[db.selected];db.selected='mach4';show();}};
+ el('pp-import').onclick=()=>el('pp-file').click();
+ el('pp-file').onchange=guard(async()=>{
+  const file=el('pp-file').files[0];if(!file)return;
+  if(file.size>8192)throw Error(tr('Profil zu groß','Profile too large'));
+  const p=validate(JSON.parse(await file.text()));
+  if(dialog.open){copy(p);status.textContent=tr('Import geprüft. Zum Speichern übernehmen.','Import checked. Apply to save.');}
+ });
+ el('pp-export').onclick=guard(()=>{
+  const p=read(),a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'}));
+  a.download='PathForge-'+p.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+ });
+ el('pp-close').onclick=el('pp-cancel').onclick=()=>dialog.close();
+ el('pp-save').onclick=guard(()=>{
+  const p=read();
+  if(!db.selected.startsWith('copy-')&&JSON.stringify(p)!==JSON.stringify(defaults(p.id))){
+   if(p.name===defaults(p.id).name)p.name+=' · '+tr('Eigene','Custom');
+   copy(p);
+  }else db.list[db.selected]=p;
+  api.save(db);dialog.close();
+  if(el('cpf-post-active')){attach();el('cpf-post-active').dispatchEvent(new Event('change',{bubbles:true}));}
+ });
+ show();dialog.showModal();
+}
+document.addEventListener('click',e=>{if(e.target.closest('#cpf-post-manage,#cpf-post-edit'))open();});
+root.CPFPostLibrary={open,attach,current};
+})(globalThis);
 /* Mach4 post editor, shared left sidebar. No connection to a controller. */
 (function(root){'use strict';const studio=root.FertigungsstudioStudio,core=root.CNCPathForgeMach4Post;if(!studio||!core)return;let active=null;const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function message(text,error=false){const n=$('nc-message');if(!n)return;n.textContent=text;n.classList.toggle('studio-error',error);if(error)root.FertigungsstudioNotices?.show(text,n);}
 function validSession(s){return active===s&&s.form.isConnected&&$('studioDialog').open&&studio.project()===s.project&&(s.scope==='setup'||studio.currentOperation()?.id===s.id);}
 function invalidate(s){s.generated=null;if($('nc-code'))$('nc-code').value='';if($('nc-export'))$('nc-export').disabled=true;if($('nc-summary'))$('nc-summary').textContent='';}
-function options(){const num=id=>{const text=$(id).value.trim().replace(',','.');return text===''?NaN:Number(text);};const base=core.validateOptions({rpm:document.querySelector('[data-nc-rpm]')?Number(document.querySelector('[data-nc-rpm]').value):num('nc-rpm'),lengthMode:$('nc-length-mode').value,offset:document.querySelector('[data-nc-h]')?Number(document.querySelector('[data-nc-h]').value):num('nc-offset'),coolant:$('nc-coolant').value,spinup:num('nc-spinup'),precision:num('nc-precision'),spindle:$('nc-spindle').value});if(!$('nc-tool-change'))return base;const byOperation={},toolOffsets={};for(const row of document.querySelectorAll('[data-nc-setup-op]')){const id=Number(row.dataset.ncSetupOp),rpm=Number(row.querySelector('[data-nc-rpm]').value),offset=Number(row.querySelector('[data-nc-h]').value);byOperation[id]={toolId:Number(row.dataset.ncSetupTool),rpm,...(base.lengthMode==='table'?{offset}:{})};if(base.lengthMode==='table')toolOffsets[Number(row.dataset.ncSetupTool)]=offset;}return {...base,toolChangeMode:$('nc-tool-change').value,byOperation,toolOffsets};}
+function options(){const num=id=>{const text=$(id).value.trim().replace(',','.');return text===''?NaN:Number(text);};const base=core.validateOptions({rpm:document.querySelector('[data-nc-rpm]')?Number(document.querySelector('[data-nc-rpm]').value):num('nc-rpm'),lengthMode:$('nc-length-mode').value,offset:document.querySelector('[data-nc-h]')?Number(document.querySelector('[data-nc-h]').value):num('nc-offset'),coolant:$('nc-coolant').value,spinup:num('nc-spinup'),precision:num('nc-precision'),spindle:$('nc-spindle').value});const post=root.CPFPostLibrary.current();if(!$('nc-tool-change'))return {...base,post:{...post,change:'same-tool'}};const byOperation={},toolOffsets={};for(const row of document.querySelectorAll('[data-nc-setup-op]')){const id=Number(row.dataset.ncSetupOp),rpm=Number(row.querySelector('[data-nc-rpm]').value),offset=Number(row.querySelector('[data-nc-h]').value);byOperation[id]={toolId:Number(row.dataset.ncSetupTool),rpm,...(base.lengthMode==='table'?{offset}:{})};if(base.lengthMode==='table')toolOffsets[Number(row.dataset.ncSetupTool)]=offset;}const change=$('nc-tool-change').value;return {...base,post:{...post,change},toolChangeMode:change==='auto'?'manual':change,byOperation,toolOffsets};}
 function source(s){const api=root.FertigungsstudioOperationSimulation;return s.scope==='setup'?api.getPostSetupSources():api.getPostSource(s.id);}
 function sourceStamp(data){return JSON.stringify((Array.isArray(data)?data:[data]).map(x=>[x.operation.id,x.stamp,x.project?.machine??null,x.tool,x.holder??null]));}
-function apply(s,o){if(!validSession(s))throw Error('Bearbeitung gewechselt. Postprozessor erneut öffnen.');const p=s.project,op=s.scope==='setup'?p.operations[0]:p.operations.find(x=>x.id===s.id),toolId=root.CNCPathForgeMach4Strategies.config(op)?.toolId;if(!p.nc||p.nc.version!==1||p.nc.profile!==core.PROFILE||!p.nc.byOperation||Array.isArray(p.nc.byOperation)||typeof p.nc.byOperation!=='object')p.nc={version:1,profile:core.PROFILE,byOperation:{}};if(s.scope==='setup')p.nc.setup={toolId,materialId:p.stock.materialId,...o};else p.nc.byOperation[s.id]={toolId,materialId:p.stock.materialId,...o};studio.touch();}
+function apply(s,{post,...o}){if(post.change==='auto')o.toolChangeMode='same-tool';if(!validSession(s))throw Error('Bearbeitung gewechselt. Postprozessor erneut öffnen.');const p=s.project,op=s.scope==='setup'?p.operations[0]:p.operations.find(x=>x.id===s.id),toolId=root.CNCPathForgeMach4Strategies.config(op)?.toolId;if(!p.nc||p.nc.version!==1||p.nc.profile!==core.PROFILE||!p.nc.byOperation||Array.isArray(p.nc.byOperation)||typeof p.nc.byOperation!=='object')p.nc={version:1,profile:core.PROFILE,byOperation:{}};if(s.scope==='setup')p.nc.setup={toolId,materialId:p.stock.materialId,...o};else p.nc.byOperation[s.id]={toolId,materialId:p.stock.materialId,...o};studio.touch();}
 function failure(s,e){invalidate(s);message((e.operationName?e.operationName+': ':'')+(root.FertigungsstudioI18n?.translate('NC nicht erzeugt: '+e.message)||'NC nicht erzeugt: '+e.message),true);}
-function generate(s){try{if(!validSession(s))throw Error('Bearbeitung gewechselt. Postprozessor erneut öffnen.');const o=options(),data=source(s),result=s.scope==='setup'?core.generateSetup(data,o):core.generate(data,o);apply(s,o);if(s.scope==='setup'){$('nc-source-operations').innerHTML=data.map((x,i)=>esc((i+1)+'. '+x.operation.name)).join('<br>');$('nc-source-spindles').innerHTML=data.map((x,i)=>esc((i+1)+'. '+(root.CNCPathForgeMach4Strategies.config(x.operation)?.spindle||o.spindle))).join('<br>');$('nc-source-tool').textContent='T'+data[0].tool.id+' · '+data[0].tool.name;}s.generated={result,stamp:sourceStamp(data),options:JSON.stringify(o)};$('nc-code').value=result.code;$('nc-export').disabled=true;$('nc-summary').textContent=result.lines+' Zeilen · '+result.moves+' Bahnbewegungen';message('Nur Textvorschau erzeugt. Maschinenbetrieb und NC-Export sind gesperrt.');}catch(e){failure(s,e);}}
+function generate(s){try{if(!validSession(s))throw Error('Bearbeitung gewechselt. Postprozessor erneut öffnen.');const o=options(),data=source(s),result=s.scope==='setup'?core.generateSetup(data,o):core.generate(data,o);apply(s,o);if(s.scope==='setup'){$('nc-source-operations').innerHTML=data.map((x,i)=>esc((i+1)+'. '+x.operation.name)).join('<br>');$('nc-source-spindles').innerHTML=data.map((x,i)=>esc((i+1)+'. '+(root.CNCPathForgeMach4Strategies.config(x.operation)?.spindle||o.spindle))).join('<br>');$('nc-source-tool').textContent='T'+data[0].tool.id+' · '+data[0].tool.name;}s.generated={result,stamp:sourceStamp(data),options:JSON.stringify(o)};$('nc-code').value=result.code;$('nc-export').disabled=true;$('nc-summary').textContent=result.lines+' Zeilen · '+result.moves+' Bahnbewegungen';if(result.reviewOnly){$('nc-export').disabled=true;message(root.CPFPostProfiles.tr('Entwurf · ausschließlich Textvorschau','Draft · text preview only'));return;}message('Nur Textvorschau erzeugt. Maschinenbetrieb und NC-Export sind gesperrt.');}catch(e){failure(s,e);}}
 function download(s){try{root.CPFPreviewSafety.assertMachineExportAllowed();}catch(e){failure(s,e);}}
 function machineInfo(p){const machine=p.machine,api=root.CPFMachineProfiles,tr=s=>root.FertigungsstudioI18n?.translate(s)||s;return '<div id="nc-machine-limits"><strong>'+tr('Maschine')+': '+esc(machine?.name||tr('Ohne Maschine'))+'</strong><p class="nc-note">'+(machine&&api?api.limitRows(machine).map(r=>esc(r.label)+': '+(r.value==null?tr('Nicht festgelegt'):esc(r.value)+' '+r.unit)).join('<br>'):tr('Keine Maschinengrenzen hinterlegt.'))+'</p></div>';}
-function open(scope='single'){const p=studio.project(),op=scope==='setup'?p.operations[0]:studio.currentOperation();if(!op){studio.showDialog('Postprozessor · Mach4','<p>'+esc(core.ERR.source)+'</p><div class="studio-modal-actions">'+(scope==='single'?'<button type="button" id="nc-setup-open">Gesamtes Setup</button>':'')+'<button type="button" id="nc-close">Schließen</button></div>');$('nc-close').onclick=()=>studio.closeDialog();if($('nc-setup-open'))$('nc-setup-open').onclick=()=>open('setup');return;}const stored=scope==='setup'?p.nc?.setup:p.nc?.byOperation?.[op.id];const cfg=root.CNCPathForgeMach4Strategies.config(op)||{},tool=p.tools.find(t=>t.id===cfg.toolId),saved=p.nc?.version===1&&p.nc?.profile===core.PROFILE&&stored?.toolId===cfg.toolId&&stored.materialId===p.stock.materialId?stored:{},rpm=saved.rpm??(Number.isFinite(Number(op.toolSettings?.rpm))&&Number(op.toolSettings.rpm)>0?Math.round(Number(op.toolSettings.rpm)):'');
-studio.showDialog('Postprozessor · Mach4',`<div id="nc-form"><p class="nc-scope">Mach4 · 3 Achsen</p><label>Ausgabeumfang<select id="nc-scope"><option value="single">Ausgewählte Bearbeitung</option><option value="setup">Gesamtes Setup</option></select></label>${scope==='setup'?'<p>Alle Bearbeitungen in Baumreihenfolge, auch ausgeblendete. Je Bearbeitung Drehzahl und H-Nummer prüfen. Werkzeugwechsel nur manuell mit Kontrollhalt.</p>':''}<dl class="nc-source"><dt>Bearbeitung</dt><dd id="nc-source-operations" data-cpf-no-translate>${scope==='setup'?p.operations.map((x,i)=>esc((i+1)+'. '+x.name)).join('<br>'):esc(op.name)}</dd><dt>Werkzeug</dt><dd id="nc-source-tool" data-cpf-no-translate>T${esc(tool?.id??'–')} · ${esc(tool?.name??'–')}</dd><dt>Nullpunktsystem</dt><dd>${esc(p.wcs)}</dd><dt>Spindelrichtung aus Strategie</dt><dd id="nc-source-spindles" data-cpf-no-translate>${scope==='setup'?p.operations.map((x,i)=>esc((i+1)+'. '+(root.CNCPathForgeMach4Strategies.config(x)?.spindle||'–'))).join('<br>'):esc(cfg.spindle||'–')}</dd></dl><div class="studio-modal-grid"><label id="nc-spindle-row">Spindelrichtung für Strategien ohne Richtungsangabe<select id="nc-spindle"><option value="">Bitte wählen</option><option value="M3">Rechtslauf · M3</option><option value="M4">Linkslauf · M4</option></select></label><label>Spindeldrehzahl (1/min)<input id="nc-rpm" type="number" min="1" max="1000000" step="1" value="${esc(rpm)}"></label><label>Werkzeuglängenbezug<select id="nc-length-mode"><option value="">Bitte wählen</option><option value="manual-zero">Werkzeugspitze auf Nullpunkt · G49</option><option value="table">Mach4-Längentabelle · G43 H</option></select></label><label id="nc-offset-row" hidden>H-Nummer<input id="nc-offset" type="number" min="1" max="9999" step="1" value="${esc(saved.offset??'')}"></label><label>Kühlungsausgabe<select id="nc-coolant"><option value="off">Aus · M9</option><option value="flood">Flut · M8</option><option value="mist">Nebel · M7</option></select></label><label>Spindel-Anlaufzeit (s)<input id="nc-spinup" type="number" min="0" max="600" step="0.1" value="${esc(saved.spinup??0)}"></label><label>Nachkommastellen<select id="nc-precision">${[3,4,5,6].map(n=>'<option value="'+n+'">'+n+'</option>').join('')}</select></label></div>${machineInfo(p)}<p class="nc-note">${esc((scope==='setup'?source({scope,id:op.id}):[source({scope,id:op.id})]).flatMap(x=>root.CPFToolPreflight.check(x).warnings).join(' '))}</p><p class="nc-note">Werkzeugwechsel nur nach ausdrücklicher Auswahl mit Kontrollhalt M0. Vor Maschineneinsatz prüfen.</p><div class="studio-modal-actions"><button type="button" id="nc-apply">Parameter übernehmen</button><button type="button" class="primary" id="nc-generate">NC-Vorschau erzeugen</button></div><label class="nc-code-label">NC-Vorschau<textarea id="nc-code" rows="12" readonly spellcheck="false" wrap="off" data-cpf-no-translate></textarea></label><p id="nc-summary" aria-live="polite"></p><p id="nc-message" aria-live="polite"></p><div class="studio-modal-actions"><button type="button" id="nc-export" disabled>NC-Datei exportieren</button><button type="button" id="nc-close">Schließen</button></div></div>`);
+function open(scope='single'){const p=studio.project(),op=scope==='setup'?p.operations[0]:studio.currentOperation();if(!op){studio.showDialog(root.CPFPostProfiles.tr('Postprozessor · 3 Achsen','Post processor · 3 axes'),'<p>'+esc(core.ERR.source)+'</p><div class="studio-modal-actions">'+(scope==='single'?'<button type="button" id="nc-setup-open">Gesamtes Setup</button>':'')+'<button type="button" id="nc-close">Schließen</button></div>');$('nc-close').onclick=()=>studio.closeDialog();if($('nc-setup-open'))$('nc-setup-open').onclick=()=>open('setup');return;}const stored=scope==='setup'?p.nc?.setup:p.nc?.byOperation?.[op.id];const cfg=root.CNCPathForgeMach4Strategies.config(op)||{},tool=p.tools.find(t=>t.id===cfg.toolId),saved=p.nc?.version===1&&p.nc?.profile===core.PROFILE&&stored?.toolId===cfg.toolId&&stored.materialId===p.stock.materialId?stored:{},rpm=saved.rpm??(Number.isFinite(Number(op.toolSettings?.rpm))&&Number(op.toolSettings.rpm)>0?Math.round(Number(op.toolSettings.rpm)):'');
+studio.showDialog(root.CPFPostProfiles.tr('Postprozessor · 3 Achsen','Post processor · 3 axes'),`<div id="nc-form"><label class="nc-scope">${root.CPFPostProfiles.tr('Steuerung','Controller')}<select id="cpf-post-active" data-cpf-no-translate></select></label><button id="cpf-post-edit" type="button">${root.CPFPostProfiles.tr('Profile verwalten','Manage profiles')}</button><p class="nc-note" id="cpf-post-note"></p><label>Ausgabeumfang<select id="nc-scope"><option value="single">Ausgewählte Bearbeitung</option><option value="setup">Gesamtes Setup</option></select></label>${scope==='setup'?'<p>Alle Bearbeitungen in Baumreihenfolge, auch ausgeblendete. Je Bearbeitung Drehzahl und H-Nummer prüfen. </p>':''}<dl class="nc-source"><dt>Bearbeitung</dt><dd id="nc-source-operations" data-cpf-no-translate>${scope==='setup'?p.operations.map((x,i)=>esc((i+1)+'. '+x.name)).join('<br>'):esc(op.name)}</dd><dt>Werkzeug</dt><dd id="nc-source-tool" data-cpf-no-translate>T${esc(tool?.id??'–')} · ${esc(tool?.name??'–')}</dd><dt>Nullpunktsystem</dt><dd>${esc(p.wcs)}</dd><dt>Spindelrichtung aus Strategie</dt><dd id="nc-source-spindles" data-cpf-no-translate>${scope==='setup'?p.operations.map((x,i)=>esc((i+1)+'. '+(root.CNCPathForgeMach4Strategies.config(x)?.spindle||'–'))).join('<br>'):esc(cfg.spindle||'–')}</dd></dl><div class="studio-modal-grid"><label id="nc-spindle-row">Spindelrichtung für Strategien ohne Richtungsangabe<select id="nc-spindle"><option value="">Bitte wählen</option><option value="M3">Rechtslauf · M3</option><option value="M4">Linkslauf · M4</option></select></label><label>Spindeldrehzahl (1/min)<input id="nc-rpm" type="number" min="1" max="1000000" step="1" value="${esc(rpm)}"></label><label>Werkzeuglängenbezug<select id="nc-length-mode"><option value="">Bitte wählen</option><option value="manual-zero">Werkzeugspitze auf Nullpunkt · G49</option><option value="table">Mach4-Längentabelle · G43 H</option></select></label><label id="nc-offset-row" hidden>H-Nummer<input id="nc-offset" type="number" min="1" max="9999" step="1" value="${esc(saved.offset??'')}"></label><label>Kühlungsausgabe<select id="nc-coolant"><option value="off">Aus · M9</option><option value="flood">Flut · M8</option><option value="mist">Nebel · M7</option></select></label><label>Spindel-Anlaufzeit (s)<input id="nc-spinup" type="number" min="0" max="600" step="0.1" value="${esc(saved.spinup??0)}"></label><label>Nachkommastellen<select id="nc-precision">${[3,4,5,6].map(n=>'<option value="'+n+'">'+n+'</option>').join('')}</select></label></div>${machineInfo(p)}<p class="nc-note">${esc((scope==='setup'?source({scope,id:op.id}):[source({scope,id:op.id})]).flatMap(x=>root.CPFToolPreflight.check(x).warnings).join(' '))}</p><p class="nc-note">${root.CPFPostProfiles.tr('Automatischer Wechsel nur als Textvorschau.','Automatic tool changes are preview only.')}</p><div class="studio-modal-actions"><button type="button" id="nc-apply">Parameter übernehmen</button><button type="button" class="primary" id="nc-generate">NC-Vorschau erzeugen</button></div><label class="nc-code-label">NC-Vorschau<textarea id="nc-code" rows="12" readonly spellcheck="false" wrap="off" data-cpf-no-translate></textarea></label><p id="nc-summary" aria-live="polite"></p><p id="nc-message" aria-live="polite"></p><div class="studio-modal-actions"><button type="button" id="nc-export" disabled>NC-Datei exportieren</button><button type="button" id="nc-close">Schließen</button></div></div>`);
 if(scope==='setup'){const extra=document.createElement('section');extra.id='nc-multi-tools';extra.innerHTML='<label>'+((root.FertigungsstudioI18n?.getLanguage()==='en')?'Tool changes':'Werkzeugwechsel')+'<select id="nc-tool-change"><option value="same-tool">'+((root.FertigungsstudioI18n?.getLanguage()==='en')?'Same tool only':'Nur gleiches Werkzeug')+'</option><option value="manual">'+((root.FertigungsstudioI18n?.getLanguage()==='en')?'Manual change with M0':'Manuell mit M0')+'</option></select></label>'+p.operations.map(o=>{const c=root.CNCPathForgeMach4Strategies.config(o),setupRow=saved.byOperation?.[o.id],singleRow=p.nc?.byOperation?.[o.id],stored=setupRow?.toolId===c?.toolId?setupRow:singleRow?.toolId===c?.toolId&&singleRow.materialId===p.stock.materialId?singleRow:null;return '<div data-nc-setup-op="'+o.id+'" data-nc-setup-tool="'+c?.toolId+'"><strong>'+esc(o.name)+' · T'+esc(c?.toolId)+'</strong><label>RPM<input type="number" data-nc-rpm value="'+esc(stored?.rpm??o.toolSettings?.rpm??rpm)+'"></label><label>H<input type="number" min="1" max="9999" data-nc-h value="'+esc(stored?.offset??'')+'"></label></div>';}).join('');$('nc-form').insertBefore(extra,$('nc-generate').parentElement);$('nc-tool-change').value=['manual','same-tool'].includes(saved.toolChangeMode)?saved.toolChangeMode:'same-tool';$('nc-rpm').closest('label').hidden=true;}
-const s={project:p,id:op.id,scope,form:$('nc-form'),generated:null};active=s;$('nc-spindle-row').hidden=!(scope==='setup'?p.operations.some(x=>{const c=root.CNCPathForgeMach4Strategies.config(x);return c?.allowPostSpindle&&!c.spindle;}):cfg.allowPostSpindle&&!cfg.spindle);$('nc-spindle').value=saved.spindle||'';$('nc-scope').value=scope;$('nc-scope').onchange=()=>open($('nc-scope').value);$('nc-length-mode').value=saved.lengthMode||'';$('nc-coolant').value=saved.coolant||(op.toolSettings?.coolant==='KSS'?'flood':'off');$('nc-precision').value=String(saved.precision??4);const length=()=>{$('nc-offset-row').hidden=scope==='setup'||$('nc-length-mode').value!=='table';$('nc-offset').disabled=$('nc-length-mode').value!=='table';};length();s.form.addEventListener('input',()=>{invalidate(s);message('Post-Einstellungen geändert. NC-Vorschau neu erzeugen.');});s.form.addEventListener('change',event=>{if(event.target.id==='nc-scope')return;length();root.FertigungsstudioFieldHelp?.close();invalidate(s);message('Post-Einstellungen geändert. NC-Vorschau neu erzeugen.');});$('nc-generate').onclick=()=>generate(s);$('nc-export').onclick=()=>download(s);$('nc-apply').onclick=()=>{try{apply(s,options());invalidate(s);message('Post-Einstellungen übernommen.');}catch(e){failure(s,e);}};$('nc-close').onclick=()=>studio.closeDialog();}
+const s={project:p,id:op.id,scope,form:$('nc-form'),generated:null};active=s;root.CPFPostLibrary.attach();$('nc-spindle-row').hidden=!(scope==='setup'?p.operations.some(x=>{const c=root.CNCPathForgeMach4Strategies.config(x);return c?.allowPostSpindle&&!c.spindle;}):cfg.allowPostSpindle&&!cfg.spindle);$('nc-spindle').value=saved.spindle||'';$('nc-scope').value=scope;$('nc-scope').onchange=()=>open($('nc-scope').value);$('nc-length-mode').value=saved.lengthMode||'';$('nc-coolant').value=saved.coolant||(op.toolSettings?.coolant==='KSS'?'flood':'off');$('nc-precision').value=String(saved.precision??4);const length=()=>{$('nc-offset-row').hidden=scope==='setup'||$('nc-length-mode').value!=='table';$('nc-offset').disabled=$('nc-length-mode').value!=='table';};length();if(root.CPFPostLibrary.current().coolant!=='inherit')$('nc-coolant').value=root.CPFPostLibrary.current().coolant;s.form.addEventListener('input',()=>{invalidate(s);message('Post-Einstellungen geändert. NC-Vorschau neu erzeugen.');});s.form.addEventListener('change',event=>{if(event.target.id==='nc-scope')return;length();root.FertigungsstudioFieldHelp?.close();invalidate(s);message('Post-Einstellungen geändert. NC-Vorschau neu erzeugen.');});$('nc-generate').onclick=()=>generate(s);$('nc-export').onclick=()=>download(s);$('nc-apply').onclick=()=>{try{apply(s,options());invalidate(s);message('Post-Einstellungen übernommen.');}catch(e){failure(s,e);}};$('nc-close').onclick=()=>studio.closeDialog();}
 const style=document.createElement('style');style.textContent='.nc-source{display:grid;grid-template-columns:1fr 1.3fr;gap:6px;margin:12px 0}.nc-source dt{color:var(--studio-muted)}.nc-source dd{margin:0;overflow-wrap:anywhere}.nc-scope{font-weight:600}.nc-note{font-size:11px;color:var(--studio-muted)}.nc-code-label{display:block;margin-top:12px}#nc-code{display:block;box-sizing:border-box;width:100%;margin-top:5px;border:1px solid var(--studio-line);border-radius:6px;padding:8px;background:var(--studio-bg);color:var(--studio-ink);font:12px/1.5 Consolas,monospace;white-space:pre;overflow:auto;resize:vertical}#nc-summary{font-size:11px;color:var(--studio-muted)}';document.head.appendChild(style);$('studioDialog').addEventListener('close',()=>{if(!$('studioDialog').open)active=null;});root.CNCPathForgePostUI={open};
 })(globalThis);
 </script>

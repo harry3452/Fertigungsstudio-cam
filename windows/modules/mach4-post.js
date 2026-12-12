@@ -15,8 +15,8 @@ for(const move of d.moves){const q=transform(move.to);for(let i=0;i<3;i++){bound
 lines.push('M9','M5','M30','%');const filePart=v=>comment(v).replace(/[^A-Za-z0-9._-]+/g,'_').replace(/^\.+/,'').slice(0,60)||'project';return {profile:PROFILE,code:lines.join('\r\n')+'\r\n',filename:filePart(p.name)+'-'+filePart(op.name)+'-mach4.nc',moves:d.moves.length,lines:lines.length,bounds,options:o,toolId:tool.id,wcs:p.wcs,parts:{header:lines.slice(0,17),lengthMove:lines[17],xyMove:lines[18],machining:lines.slice(19,-2)}};}
 // Compose validated individual programs structurally. Only the first preamble and
 // length activation are used. Every XY transfer occurs at the common clearance.
-function generate(input,options){const {parts,...result}=compile(input,options),safe=Number((input.path.clearance_z-input.project.origin.z).toFixed(result.options.precision));result.code=result.code.replace('M30\r\n%\r\n','G0 Z'+safe+'\r\nG0 X0 Y0\r\nM30\r\n%\r\n');result.lines+=2;for(let axis=0;axis<2;axis++){result.bounds.min[axis]=Math.min(result.bounds.min[axis],0);result.bounds.max[axis]=Math.max(result.bounds.max[axis],0);}const audit=root.CPFNCReplay||(typeof require==='function'?require('./nc-replay.js'):null);if(!audit)throw Error('NC replay module missing');result.audit=audit.inspect(result.code);return result;}
-function generateSetup(inputs,options){
+function singleProgram(input,options){const {parts,...result}=compile(input,options),safe=Number((input.path.clearance_z-input.project.origin.z).toFixed(result.options.precision));result.code=result.code.replace('M30\r\n%\r\n','G0 Z'+safe+'\r\nG0 X0 Y0\r\nM30\r\n%\r\n');result.lines+=2;for(let axis=0;axis<2;axis++){result.bounds.min[axis]=Math.min(result.bounds.min[axis],0);result.bounds.max[axis]=Math.max(result.bounds.max[axis],0);}const audit=root.CPFNCReplay||(typeof require==='function'?require('./nc-replay.js'):null);if(!audit)throw Error('NC replay module missing');result.audit=audit.inspect(result.code);return result;}
+function setupProgram(inputs,options){
  if(!Array.isArray(inputs)||!inputs.length||inputs.length>1000)throw Error('Das Setup enthält keine ausgebbaren Bearbeitungen oder zu viele Bearbeitungen.');
  const first=inputs[0],frame=x=>JSON.stringify([x?.project?.stock,x?.project?.origin,x?.project?.wcs]),tool=x=>JSON.stringify(x?.tool);
  if(inputs.some(x=>frame(x)!==frame(first)))throw Error('Alle Setup-Bearbeitungen müssen dasselbe Rohteil und Nullpunktsystem verwenden.');
@@ -42,6 +42,14 @@ function generateSetup(inputs,options){
  lines.push('G0 Z'+safe,'G0 X0 Y0','M30','%');bounds.max[2]=Math.max(bounds.max[2],safe);for(let axis=0;axis<2;axis++){bounds.min[axis]=Math.min(bounds.min[axis],0);bounds.max[axis]=Math.max(bounds.max[axis],0);}
  const code=lines.join('\r\n')+'\r\n',audit=(root.CPFNCReplay||(typeof require==='function'?require('./nc-replay.js'):null)).inspect(code);return {audit,profile:PROFILE,code,filename:(comment(first.project.name).replace(/[^A-Za-z0-9._-]+/g,'_').replace(/^\.+/,'').slice(0,60)||'project')+'-setup-mach4.nc',moves:total,lines:lines.length,bounds,options:o,toolId:first.tool.id,wcs:first.project.wcs,operations:inputs.length};
 }
+function emit(program,data,o){
+ const result=program(data,o);
+ if(!o?.post)return result;
+ const profiles=root.CPFPostProfiles||(typeof require==='function'?require('./post-profiles.js'):null);
+ return profiles.format(result,o.post);
+}
+function generate(data,o){return emit(singleProgram,data,o);}
+function generateSetup(data,o){return emit(setupProgram,data,o);}
 const policy=()=>root.CPFPreviewSafety||(typeof require==='function'?require('./preview-safety.js'):null),protect=result=>{const p=policy();if(!p)throw Error('Machine output locked: preview policy missing');return p.protect(result);};
 const api={PROFILE,MAX_MOVES,ERR,validateOptions,generate:(...args)=>protect(generate(...args)),generateSetup:(...args)=>protect(generateSetup(...args))};root.CNCPathForgeMach4Post=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
