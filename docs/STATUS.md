@@ -1,5 +1,7 @@
 # Aktueller Stand
 
+Lokale Korrektur: Neue Strategien bleiben bis zur Übernahme Entwürfe; Abbrechen/Schließen entfernt sie. Automatisch geprüft, Benutzertest offen, nicht veröffentlicht. [Details](strategy-draft-2026-12-12.md).
+
 Lokale Entwicklung 12.12.: Übernehmen von jedem Reiter, Schnittwerte/Zusatzangaben eingeklappt. Automatisch geprüft, Benutzertest offen. Noch nicht in öffentlicher 0.3.10 enthalten. [Details](editor-folds-2026-12-12.md).
 
 [English](STATUS.en.md) · Quellstand: **11.12.2026**
