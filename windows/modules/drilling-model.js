@@ -36,15 +36,17 @@ function fromLoop(loop,stockTop=null){
  }
  const z=finite(loop.z)?loop.z:stockTop;
  if(!finite(z))fail('Bohrungs-Eintrittshöhe ist unbekannt.');
- return {...geometry,z,diameter:2*geometry.radius,ref:{id:loop.id,cadWireId:loop.cadWireId||null,cadFaceId:loop.cadFaceId||null,side:loop.side||'inside',points:loop.points.map(p=>p.slice())}};
+ return {...geometry,z,diameter:2*geometry.radius,ref:{z,id:loop.id,cadWireId:loop.cadWireId||null,cadFaceId:loop.cadFaceId||null,side:loop.side||'inside',points:loop.points.map(p=>p.slice())}};
 }
 function calculate(options){
- const {holes,stock,tool,depth,step,feed,clearance,mode='simple',heightReference='stock',retract=0.5}=options||{};if(!['stock','model'].includes(heightReference))fail('Ungültiger Höhenbezug.',['drill-heightReference']);
+ const {holes,stock,tool,depth,step,feed,clearance,mode='simple',heightReference='stock',retract=0.5,through=false,extra=0.2}=options||{};if(!['stock','model'].includes(heightReference))fail('Ungültiger Höhenbezug.',['drill-heightReference']);
  if(!Array.isArray(holes)||!holes.length||holes.length>MAX_HOLES)fail('1 bis 200 Bohrungen auswählen.');
  if(!Array.isArray(stock)||stock.length!==3||!stock.every(x=>finite(x)&&x>0&&x<=100000))fail('Ungültiges Rohteil.');
  const [sx,sy,sz]=stock;
  if(!tool||!Number.isInteger(tool.id)||tool.id<1||tool.id>9999||!finite(tool.diameter)||tool.diameter<=0||!finite(tool.cutLength)||tool.cutLength<=0)fail('Gültigen Bohrer aus der Werkzeugbibliothek wählen.');
- if(!finite(depth)||depth<=0||depth>sz||depth>tool.cutLength)fail('Bohrtiefe größer als Rohteil oder Schneidenlänge.',['drill-depth']);
+ let tip=0;if(through){if(!finite(tool.pointAngle)||tool.pointAngle<=0||tool.pointAngle>=180)fail('Spitzenwinkel des Bohrers fehlt oder ist ungültig.',['drill-tool']);if(!finite(extra)||extra<0||extra>100000)fail('Ungültiger zusätzlicher Durchbruch.',['drill-extra']);tip=tool.diameter/(2*Math.tan(tool.pointAngle*Math.PI/360));}
+ const travel=depth+(through?tip+extra:0);
+ if(!finite(depth)||depth<=0||depth>sz||travel>tool.cutLength)fail('Bohrtiefe größer als Rohteil oder Schneidenlänge.',['drill-depth']);
  if(!['simple','peck','chipbreak'].includes(mode))fail('Ungültiger Bohrmodus.',['drill-mode']);if(mode!=='simple'&&(!finite(step)||step<=0||step>100000))fail('Ungültiger Bohrschritt.',['drill-step']);
  if(!finite(feed)||feed<=0||!finite(clearance)||clearance<=0||sz+clearance>1000000)fail('Ungültiger Vorschub oder Sicherheitshöhe.');
  if(mode==='chipbreak'&&(!finite(retract)||retract<=0||retract>step))fail('Kurzer Rückzug muss positiv und höchstens so groß wie der Bohrschritt sein.',['drill-retract']);
@@ -55,7 +57,7 @@ function calculate(options){
   if(!h||!Array.isArray(h.center)||h.center.length!==2||!h.center.every(finite)||!finite(h.diameter)||h.diameter<=0||!finite(h.z))fail('Ungültige Bohrungsdaten.');
   const [x,y]=h.center;
   if(x-rad<0||y-rad<0||x+rad>sx||y+rad>sy)fail('Bohrung liegt zu nah am Rohteilrand.');
-  if(h.z<0||h.z>sz+0.001)fail('Bohrungshöhe liegt außerhalb des Rohteils.',['drill-heightReference']);if(heightReference==='stock'&&Math.abs(h.z-sz)>0.001)fail('Bohrung liegt nicht auf der Rohteiloberseite. Höhenbezug auf Modelloberkante stellen.',['drill-heightReference']);const entryZ=heightReference==='model'?h.z:sz,holeBottom=entryZ-depth;if(holeBottom<-.000001)fail('Bohrtiefe reicht unter das Rohteil.',['drill-depth']);bottom=Math.min(bottom,holeBottom);targets.push({center:h.center.slice(),topZ:entryZ,bottomZ:holeBottom});
+  if(h.z<0||h.z>sz+0.001)fail('Bohrungshöhe liegt außerhalb des Rohteils.',['drill-heightReference']);if(heightReference==='stock'&&Math.abs(h.z-sz)>0.001)fail('Bohrung liegt nicht auf der Rohteiloberseite. Höhenbezug auf Modelloberkante stellen.',['drill-heightReference']);const entryZ=heightReference==='model'?h.z:sz,nominalBottom=entryZ-depth,holeBottom=nominalBottom-(through?tip+extra:0);if(nominalBottom<-.000001)fail('Bohrtiefe reicht unter das Rohteil.',['drill-depth']);bottom=Math.min(bottom,holeBottom);targets.push({center:h.center.slice(),topZ:entryZ,nominalBottomZ:nominalBottom,bottomZ:holeBottom});
   if(tool.diameter>h.diameter+0.001)fail('Bohrer ist größer als die gewählte Bohrung (Ø '+h.diameter.toFixed(3)+' mm).');
   if(positions.some(p=>Math.hypot(p[0]-x,p[1]-y)<0.001))fail('Doppelte Bohrungsmitte erkannt.');
   positions.push([x,y]);
@@ -64,7 +66,7 @@ function calculate(options){
    add([x,y,holeBottom],'feed');
    add([x,y,safe],'rapid');
   }else{
-   const stages=Math.ceil(depth/step);
+   const stages=Math.ceil(travel/step);
    if(stages>2000)fail('Bohrschritt erzeugt zu viele Rückzüge.');
    for(let k=1;k<=stages;k++){
     const z=Math.max(holeBottom,entryZ-k*step);
@@ -74,7 +76,7 @@ function calculate(options){
   }
  }
  const start=[positions[0][0],positions[0][1],safe];
- return {format:'fertigungsstudio-toolpath-v1',operation:'drilling',units:'mm',stock:{min:[0,0,0],max:stock.slice()},tool_diameter:tool.diameter,bottom_z:bottom,clearance_z:safe,start,moves,tool_number:tool.id,cutting_length:tool.cutLength,cutting_feed:feed,plunge_feed:feed,geometry_source:'selected-model-holes',drill_height_reference:heightReference,drill_depth_mm:depth,drill_targets:targets,drill_count:holes.length,drill_mode:mode,drill_step_mm:mode!=='simple'?step:null,drill_retract_mm:mode==='chipbreak'?retract:null};
+ return {format:'fertigungsstudio-toolpath-v1',operation:'drilling',units:'mm',stock:{min:[0,0,0],max:stock.slice()},tool_diameter:tool.diameter,bottom_z:bottom,clearance_z:safe,start,moves,tool_number:tool.id,cutting_length:tool.cutLength,cutting_feed:feed,plunge_feed:feed,geometry_source:'selected-model-holes',drill_breakthrough:through===true,drill_tip_compensation_mm:tip,drill_extra_mm:through?extra:0,drill_height_reference:heightReference,drill_depth_mm:depth,drill_targets:targets,drill_count:holes.length,drill_mode:mode,drill_step_mm:mode!=='simple'?step:null,drill_retract_mm:mode==='chipbreak'?retract:null};
 }
 const api={sampleCircle,fromLoop,calculate};
 root.CamDrillingModel=api;

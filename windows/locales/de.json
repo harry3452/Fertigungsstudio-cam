@@ -1738,5 +1738,14 @@
   "Gleiche Bohrungsgrößen auswählen": "Gleiche Bohrungsgrößen auswählen",
   "Spanbruch mit kurzem Rückzug": "Spanbruch mit kurzem Rückzug",
   "Kurzer Rückzug (mm)": "Kurzer Rückzug (mm)",
-  "Kurzer Rückzug muss positiv und höchstens so groß wie der Bohrschritt sein.": "Kurzer Rückzug muss positiv und höchstens so groß wie der Bohrschritt sein."
+  "Kurzer Rückzug muss positiv und höchstens so groß wie der Bohrschritt sein.": "Kurzer Rückzug muss positiv und höchstens so groß wie der Bohrschritt sein.",
+  "Untere Bohrungskante wählen": "Untere Bohrungskante wählen",
+  "Bohrerspitze durchfahren (voller Durchmesser)": "Bohrerspitze durchfahren (voller Durchmesser)",
+  "Zusätzlicher Durchbruch (mm)": "Zusätzlicher Durchbruch (mm)",
+  "Ansicht drehen oder Unten wählen, dann den unteren Bohrungskreis anklicken.": "Ansicht drehen oder Unten wählen, dann den unteren Bohrungskreis anklicken.",
+  "Untere Kante gehört nicht zu einer gewählten Bohrung.": "Untere Kante gehört nicht zu einer gewählten Bohrung.",
+  "Untere Kante muss unter der gewählten Oberkante liegen.": "Untere Kante muss unter der gewählten Oberkante liegen.",
+  "Gewählte Unterkante passt nicht mehr zum Modell. Bitte neu auswählen.": "Gewählte Unterkante passt nicht mehr zum Modell. Bitte neu auswählen.",
+  "Spitzenwinkel des Bohrers fehlt oder ist ungültig.": "Spitzenwinkel des Bohrers fehlt oder ist ungültig.",
+  "Ungültiger zusätzlicher Durchbruch.": "Ungültiger zusätzlicher Durchbruch."
 }

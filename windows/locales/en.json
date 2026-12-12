@@ -1738,5 +1738,14 @@
   "Gleiche Bohrungsgrößen auswählen": "Select matching hole sizes",
   "Spanbruch mit kurzem Rückzug": "Chip breaking with short retract",
   "Kurzer Rückzug (mm)": "Short retract (mm)",
-  "Kurzer Rückzug muss positiv und höchstens so groß wie der Bohrschritt sein.": "Short retract must be positive and no greater than the drilling step."
+  "Kurzer Rückzug muss positiv und höchstens so groß wie der Bohrschritt sein.": "Short retract must be positive and no greater than the drilling step.",
+  "Untere Bohrungskante wählen": "Select lower hole edge",
+  "Bohrerspitze durchfahren (voller Durchmesser)": "Break through with drill tip (full diameter)",
+  "Zusätzlicher Durchbruch (mm)": "Additional breakthrough (mm)",
+  "Ansicht drehen oder Unten wählen, dann den unteren Bohrungskreis anklicken.": "Rotate the view or select Bottom, then click the lower hole circle.",
+  "Untere Kante gehört nicht zu einer gewählten Bohrung.": "The lower edge does not belong to a selected hole.",
+  "Untere Kante muss unter der gewählten Oberkante liegen.": "The lower edge must be below the selected upper edge.",
+  "Gewählte Unterkante passt nicht mehr zum Modell. Bitte neu auswählen.": "The selected lower edge no longer matches the model. Select it again.",
+  "Spitzenwinkel des Bohrers fehlt oder ist ungültig.": "The drill point angle is missing or invalid.",
+  "Ungültiger zusätzlicher Durchbruch.": "Invalid additional breakthrough."
 }
