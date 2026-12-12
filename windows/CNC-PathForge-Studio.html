@@ -5,7 +5,7 @@
 <script>
 /* Local bounded diagnostics. No automatic transmission. Apache-2.0. */
 (function(root){'use strict';
-const BUILD='2026.12.12-countersink.2',KEY='cpf-diagnostics-v1',LIMIT=150;let events=[],busy=false;
+const BUILD='2026.12.12-countersink.3',KEY='cpf-diagnostics-v1',LIMIT=150;let events=[],busy=false;
 const clean=x=>String(x??'').replace(/([A-Z]:\\Users\\)[^\\]+/gi,'$1<user>').replace(/(token|password|authorization)\s*[:=]\s*\S+/gi,'$1=<redacted>').slice(0,4000);
 try{const saved=JSON.parse(root.localStorage?.getItem(KEY)||'[]');if(Array.isArray(saved))events=saved.filter(e=>e&&typeof e.message==='string').slice(-LIMIT);}catch{}
 function context(){const result={};try{const p=root.FertigungsstudioStudio?.project?.();if(p){result.project=clean(p.name);result.operations=(p.operations||[]).slice(0,40).map(o=>({id:o.id,kind:o.kind,name:clean(o.name)}));}const body=root.document?.getElementById('studioDialogBody');result.fields={};for(const el of body?.querySelectorAll('input[id],select[id]')||[]){if(['password','file','hidden'].includes(el.type)||Object.keys(result.fields).length>=60)continue;result.fields[el.id]=el.type==='checkbox'?el.checked:clean(el.value).slice(0,160);}const toolId=Number(body?.querySelector('#drill-tool')?.value),tool=root.FertigungsstudioStudio?.project?.()?.tools?.find(t=>t.id===toolId);if(tool)result.selectedDrill={id:tool.id,name:clean(tool.name),diameter:tool.diameter,cutLength:tool.cutLength,pointAngle:tool.pointAngle};result.version=root.CPFDistribution?.version||'local';result.uiBuild=BUILD;result.installedRuntimeVersion=root.CPFInstalledVersion||'unknown';}catch{}return result;}
@@ -2199,7 +2199,7 @@ root.FertigungsstudioSTLRenderer={create};if(typeof module==='object'&&module.ex
 
 
 // Render the imported STL mesh and select closed edges on all horizontal planes
-(()=>{'use strict';const geo=globalThis.FertigungsstudioMeshGeometry;const faceTools=globalThis.FertigungsstudioSurfaceGeometry;const studio=globalThis.FertigungsstudioStudio;const scene=document.getElementById('scene');const view=scene?.closest('.view');if(!geo||!studio||!scene||!view)return;const solidRenderer=globalThis.FertigungsstudioSTLRenderer?.create(scene,view)||null;const gpuSolid=!!solidRenderer?.setWires;let sourceMesh=null,orientationState=null,axisEdgesCache=null,axisHover=null;let mesh=null,meshFileBytes=null,selected=null,hover=null,onSelect=null,picking=false,located=null,stockKey='',meshVersion=0,pickingKind='edge',hoverFace=-1,faceOptions={},cadCache=null;const overlay=document.createElement('div');overlay.id='studioModelPickHint';overlay.hidden=true;overlay.className='studio-model-pick-hint';overlay.innerHTML='<strong>Kontur auswählen</strong><span>Geschlossene waagerechte Fräskontur anklicken · Ziehen dreht das Modell</span><button type="button" id="studioModelPickCancel">Abbrechen</button>';view.appendChild(overlay);const hint=overlay.querySelector('span');overlay.querySelector('button').onclick=()=>end();function current(){if(!mesh)return null;const draft=globalThis.FertigungsstudioSetupViewport?.draft();const stock=(draft||studio.project()).stock;const pos=(draft||studio.project()).partPlacement;
+(()=>{'use strict';const geo=globalThis.FertigungsstudioMeshGeometry;const faceTools=globalThis.FertigungsstudioSurfaceGeometry;const studio=globalThis.FertigungsstudioStudio;const scene=document.getElementById('scene');const view=scene?.closest('.view');if(!geo||!studio||!scene||!view)return;const solidRenderer=globalThis.FertigungsstudioSTLRenderer?.create(scene,view)||null;const gpuSolid=!!solidRenderer?.setWires;let sourceMesh=null,orientationState=null,axisEdgesCache=null,axisHover=null;let mesh=null,meshFileBytes=null,selected=null,hover=null,onSelect=null,picking=false,located=null,stockKey='',meshVersion=0,pickDrill=false,pickingKind='edge',hoverFace=-1,faceOptions={},cadCache=null;const overlay=document.createElement('div');overlay.id='studioModelPickHint';overlay.hidden=true;overlay.className='studio-model-pick-hint';overlay.innerHTML='<strong>Kontur auswählen</strong><span>Geschlossene waagerechte Fräskontur anklicken · Ziehen dreht das Modell</span><button type="button" id="studioModelPickCancel">Abbrechen</button>';view.appendChild(overlay);const hint=overlay.querySelector('span');overlay.querySelector('button').onclick=()=>end();function current(){if(!mesh)return null;const draft=globalThis.FertigungsstudioSetupViewport?.draft();const stock=(draft||studio.project()).stock;const pos=(draft||studio.project()).partPlacement;
  const isStep=studio.project().stlInfo?.format==='step';const key=[stock.x,stock.y,stock.z,pos?.x,pos?.y,pos?.z,meshVersion,isStep].join('/');
  if(key!==stockKey){
   located=geo.locate(mesh,stock,pos);located.pickLoops=located.levelLoops||located.loops;located.cad=null;
@@ -2344,7 +2344,8 @@ function drawMesh(map,useGpu=false){
  // Preserve the complete contour from the model (never its decimated preview).
  const drillMarks=new Set([...(globalThis.FertigungsstudioDrillingUI?.markedIds()||[]),...(globalThis.CPFStrategyLabUI?.markedIds(picking)||[])]);
  // Draw chosen rings last, including while picking another concentric edge.
- const rings=picking&&drillMarks.size?[...loc.pickLoops.filter(w=>!drillMarks.has(w.id)),...loc.pickLoops.filter(w=>drillMarks.has(w.id))]:loc.pickLoops;
+ const available=pickDrill||drillMarks.size?drillingLoops(loc):loc.pickLoops;
+ const rings=picking&&drillMarks.size?[...available.filter(w=>!drillMarks.has(w.id)),...available.filter(w=>drillMarks.has(w.id))]:available;
  if(pickingKind!=='axis'&&(picking||selected||drillMarks.size))for(const loop of rings){
   const isSelected=drillMarks.size?drillMarks.has(loop.id):loop.id===selected,active=picking&&loop.id===hover;if((!picking||pickingKind==='face')&&!isSelected)continue;
   const ps=loop.points.map(p=>map([p[0],p[1],(mesh.format==='dxf'?loc.partTopZ:(loop.z??loc.partTopZ))]));
@@ -2422,8 +2423,16 @@ function axisCandidate(x,y){const loc=current();if(!loc)return null;let chosen=n
 function beginAxis(callback,cancel){if(!mesh||mesh.format==='dxf')throw Error('Z-Ausrichtung benoetigt ein 3D-Modell.');end();picking=true;pickingKind='axis';onSelect=callback;axisCancel=cancel;globalThis.FertigungsstudioPickingView?.enter('axis');overlay.hidden=false;overlay.querySelector('strong').textContent='Z-Richtung waehlen';hint.textContent='Gerade Modellkante anklicken. Bauteil und Rohteil werden gemeinsam gedreht. Z umkehren wechselt die Richtung. Esc bricht ab.';requestAnimationFrame(()=>{if(!picking||pickingKind!=='axis')return;try{if(!axisEdges().length)hint.textContent='Keine gerade Z-Kante erkannt. Modell drehen oder zoomen; Abbrechen kehrt zum Setup zurueck. Rundungen sind keine eindeutige Z-Kante.';}catch(e){hint.textContent='Kanten konnten nicht gelesen werden: '+e.message+' · Abbrechen kehrt zum Setup zurueck.';}});}
 let axisCancel=null;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&picking&&pickingKind==='axis'){end();e.stopPropagation();}},true);
 function orientToZ(direction){if(!sourceMesh||sourceMesh.format==='dxf')throw Error('Z-Ausrichtung benoetigt ein 3D-Modell.');globalThis.CPFSetupWorkflow?.touch();const api=globalThis.FertigungsstudioPartOrientation,p=globalThis.CPFSetupWorkflow?.active?globalThis.CPFSetupWorkflow.project():studio.project(),base=p.partOrientation||api.identity,delta=api.align(direction),matrix=api.multiply(delta,base),next=api.transformed(sourceMesh,matrix,geo),dims=[p.stock.x,p.stock.y,p.stock.z],position=['x','y','z'].map(k=>Math.max(0,p.partPlacement?.[k]||0)),allowance=dims.map((v,i)=>Math.max(0,v-mesh.size[i]-position[i])),newDims=next.mesh.size.map((v,i)=>v+position[i]+allowance[i]);let stock={...p.stock,x:newDims[0],y:newDims[1],z:newDims[2]},placement={x:position[0],y:position[1],z:position[2]};if(p.stock.shape==='cylinder'){stock=globalThis.CPFStockShape.fit(next.mesh.triangles,next.mesh.size,p.stock.materialId,p.stock);placement=globalThis.CPFStockShape.center(stock,next.mesh.size);}geo.validatePlacement(next.mesh.size,stock,placement);p.partOrientation=matrix;p.stock=stock;p.partPlacement=placement;p.stlInfo.size=next.mesh.size.slice();p.origin={...p.origin,x:0,y:0,z:stock.z};delete p.sharedGeometry;orientationState=next;mesh=next.mesh;invalidatePlacement();if(!globalThis.CPFSetupWorkflow?.active)studio.touch();studio.render();return matrix.slice();}
+function drillingLoops(loc){
+ if(!loc.cad)return loc.pickLoops;
+ if(!loc.drillLoops){
+  const rims=globalThis.CPFCountersinkModel.boreRims(loc.cad);
+  loc.drillLoops=[...rims,...loc.pickLoops];
+ }
+ return loc.drillLoops;
+}
 function candidate(x,y){const loc=current();if(!loc)return null;let closest=null,best=11,bestDepth=-Infinity;
- for(const loop of loc.pickLoops){
+ for(const loop of (pickDrill?drillingLoops(loc):loc.pickLoops)){
   // During floor-edge selection ignore all upper wires (especially concentric STEP circles).
   if(Number.isFinite(edgePickMaxZ)&&(!Number.isFinite(loop.z)||loop.z>=edgePickMaxZ))continue;
   const ps=projectLoop(loop,loc);
@@ -2473,7 +2482,7 @@ scene.addEventListener('pointermove',e=>{
  const detail={kind:'plane-xy',z:face.z,point:face.xyz.slice(),triangleIndex:face.index,cadFaceId:face.cadFaceId||null,meshVersion,stockTop:loc.stock[2],modelTop:loc.partTopZ};
  const callback=onSelect;end();if(typeof callback==='function')callback(detail);return;
  }
- const loop=candidate(e.clientX-rect.left,e.clientY-rect.top);if(!loop){hint.textContent='Keine geschlossene Kontur getroffen. Bitte näher auf eine markierte Modellkante klicken.';return;}selected=loop.id;const detail={id:loop.id,side:loop.side,points:loop.points.map(p=>p.slice()),cadWireId:loop.cadWireId||null,cadFaceId:loop.cadFaceId||null,z:loop.z??current().partTopZ,analyticCircle:loop.analyticCircle||null,size:current().size,meshVersion};const callback=onSelect;end();if(typeof callback==='function')callback(detail);});scene.addEventListener('pointercancel',()=>{down=null});function end(){const cancel=axisCancel;axisCancel=null;axisHover=null;if(faceHoverTimer!==null){clearTimeout(faceHoverTimer);faceHoverTimer=null;}picking=false;onSelect=null;hover=null;hoverFace=-1;down=null;faceOptions={};edgePickMaxZ=null;pickingKind='edge';overlay.hidden=true;scene.style.cursor='';globalThis.FertigungsstudioPickingView?.exit();if(cancel)cancel();}function begin(callback,options={}){if(!mesh)throw Error('Zuerst ein STL- oder DXF-Modell über Datei → Bauteil laden importieren.');if(!current().pickLoops.length)throw Error('Keine geschlossenen wählbaren Konturen im Modell gefunden.');if(typeof callback!=='function')throw Error('Konturauswahl benötigt einen Empfänger.');globalThis.FertigungsstudioToolpath?.clear();onSelect=callback;picking=true;pickingKind='edge';globalThis.FertigungsstudioPickingView?.enter('edge');edgePickMaxZ=Number.isFinite(options.maxZ)?options.maxZ:null;hover=null;overlay.hidden=false;hint.textContent=current().cad?'Obere oder untere geschlossene Kontur anklicken · Hellblau: echte CAD-Kanten; Mesh-Ersatzkonturen gesondert gekennzeichnet':mesh.format==='dxf'?'Geschlossene DXF-Kontur anklicken · Ziehen dreht die Ansicht':'STL-Kanten auf allen waagerechten Ebenen anklicken · aktuelle Ansicht bleibt erhalten';}function beginFace(callback,options={}){
+ const loop=candidate(e.clientX-rect.left,e.clientY-rect.top);if(!loop){hint.textContent='Keine geschlossene Kontur getroffen. Bitte näher auf eine markierte Modellkante klicken.';return;}selected=loop.id;const detail={id:loop.id,side:loop.side,points:loop.points.map(p=>p.slice()),cadWireId:loop.cadWireId||null,cadFaceId:loop.cadFaceId||null,z:loop.z??current().partTopZ,analyticCircle:loop.analyticCircle||null,size:current().size,meshVersion};const callback=onSelect;end();if(typeof callback==='function')callback(detail);});scene.addEventListener('pointercancel',()=>{down=null});function end(){const cancel=axisCancel;axisCancel=null;axisHover=null;if(faceHoverTimer!==null){clearTimeout(faceHoverTimer);faceHoverTimer=null;}picking=false;onSelect=null;hover=null;hoverFace=-1;down=null;faceOptions={};edgePickMaxZ=null;pickDrill=false;pickingKind='edge';overlay.hidden=true;scene.style.cursor='';globalThis.FertigungsstudioPickingView?.exit();if(cancel)cancel();}function begin(callback,options={}){if(!mesh)throw Error('Zuerst ein STL- oder DXF-Modell über Datei → Bauteil laden importieren.');if(!current().pickLoops.length)throw Error('Keine geschlossenen wählbaren Konturen im Modell gefunden.');if(typeof callback!=='function')throw Error('Konturauswahl benötigt einen Empfänger.');globalThis.FertigungsstudioToolpath?.clear();onSelect=callback;picking=true;pickingKind='edge';globalThis.FertigungsstudioPickingView?.enter('edge');pickDrill=options.drilling===true;edgePickMaxZ=Number.isFinite(options.maxZ)?options.maxZ:null;hover=null;overlay.hidden=false;hint.textContent=current().cad?'Obere oder untere geschlossene Kontur anklicken · Hellblau: echte CAD-Kanten; Mesh-Ersatzkonturen gesondert gekennzeichnet':mesh.format==='dxf'?'Geschlossene DXF-Kontur anklicken · Ziehen dreht die Ansicht':'STL-Kanten auf allen waagerechten Ebenen anklicken · aktuelle Ansicht bleibt erhalten';}function beginFace(callback,options={}){
  if(mesh?.format==='dxf')throw Error('DXF-2D enthält keine Bodenhöhe: Frästiefe im Reiter einstellen.');
  if(!mesh)throw Error('Zuerst ein STL-Bauteil importieren.');
  if(typeof callback!=='function')throw Error('Flächenauswahl benötigt einen Empfänger.');
@@ -2493,7 +2502,7 @@ function resolveLoop(reference){if(reference?.chain){if(!mesh||!globalThis.CPFCo
  const ring=points=>{try{return normalize?normalize(points).points:points;}catch{return null;}};
  const target=ring(reference.points);if(!target)return null;
  const same=(a,b)=>Math.abs(a[0]-b[0])<0.00002&&Math.abs(a[1]-b[1])<0.00002;
- const loops=loc.pickLoops.filter(l=>l.side===reference.side&&(!reference.cadWireId||l.cadWireId===reference.cadWireId)&&(!Number.isFinite(reference.z)||Math.abs(l.z-reference.z)<0.0001));
+ const loops=(String(reference.id).startsWith("step-bore-rim-")?drillingLoops(loc):loc.pickLoops).filter(l=>l.side===reference.side&&(!reference.cadWireId||l.cadWireId===reference.cadWireId)&&(!Number.isFinite(reference.z)||Math.abs(l.z-reference.z)<0.0001));
  for(const loop of loops){
   const points=ring(loop.points);if(!points||points.length!==target.length)continue;
   // A contour may have a different first point after STL serialization.
@@ -2538,7 +2547,7 @@ function resolveFace(reference){
  }
  return null;
 }
-globalThis.FertigungsstudioSTLPicker={contourEdgeSource,stockTriangles:()=>mesh?.triangles||null,planningTriangles:()=>current()?.triangles||null,materialEdges:()=>{const loc=current();if(!loc)return [];if(loc.cad?.displayWires)return loc.cad.displayWires;return [...(loc.pickLoops||[]).map(w=>({points:[...w.points,w.points[0]].map(p=>[p[0],p[1],w.z??loc.partTopZ])})),...axisEdges().map(e=>({points:[e.a,e.b]}))];},pickSurfacePoint:(x,y)=>candidateFace(x,y,true)?.xyz||null,load,loadDxf,beginAxis,orientToZ,axisEdges,modelFormat:()=>!mesh?null:(studio.project().stlInfo?.format==='step'?'step':mesh.format),begin,beginFace,end,clear,invalidatePlacement,hasModel:()=>!!mesh,modelVersion:()=>meshVersion,modelBytes:()=>meshFileBytes?.slice()||null,resolveLoop,resolveFace,findBlindFloor,fitStock:()=>mesh?geo.fitStock(mesh):null,modelSize:()=>mesh?.size.slice()||null,drawPathMesh,drawMesh,drawStock,selected:()=>selected,loops:()=>{try{return current()?.pickLoops||[];}catch{return []}}};})();
+globalThis.FertigungsstudioSTLPicker={contourEdgeSource,stockTriangles:()=>mesh?.triangles||null,planningTriangles:()=>current()?.triangles||null,materialEdges:()=>{const loc=current();if(!loc)return [];if(loc.cad?.displayWires)return loc.cad.displayWires;return [...(loc.pickLoops||[]).map(w=>({points:[...w.points,w.points[0]].map(p=>[p[0],p[1],w.z??loc.partTopZ])})),...axisEdges().map(e=>({points:[e.a,e.b]}))];},pickSurfacePoint:(x,y)=>candidateFace(x,y,true)?.xyz||null,load,loadDxf,beginAxis,orientToZ,axisEdges,modelFormat:()=>!mesh?null:(studio.project().stlInfo?.format==='step'?'step':mesh.format),begin,beginFace,end,clear,invalidatePlacement,hasModel:()=>!!mesh,modelVersion:()=>meshVersion,modelBytes:()=>meshFileBytes?.slice()||null,resolveLoop,resolveFace,findBlindFloor,fitStock:()=>mesh?geo.fitStock(mesh):null,modelSize:()=>mesh?.size.slice()||null,drawPathMesh,drawMesh,drawStock,selected:()=>selected,loops:(options={})=>{try{const loc=current();return loc&&options.drilling?drillingLoops(loc):loc?.pickLoops||[];}catch{return []}}};})();
 
 
 
@@ -4013,7 +4022,7 @@ function open(){
  const cycleFields=()=>{$('drill-step').closest('label').hidden=$('drill-mode').value==='simple';$('drill-step').disabled=$('drill-mode').value==='simple';$('drill-retract').closest('label').hidden=$('drill-mode').value!=='chipbreak';$('drill-retract').disabled=$('drill-mode').value!=='chipbreak';};$('drill-mode').onchange=cycleFields;cycleFields();setTab(tab);if(pickError)message(pickError,true);
  globalThis.FertigungsstudioFieldHelp?.register({'drill-heightReference':['Höhenbezug','Modelloberkante: Die Tiefe beginnt an der ausgewählten Bohrungskante. Rohteiloberseite: bisheriger Bezug für ältere Bearbeitungen.','depth'],'drill-depth':['Bohrtiefe ab gewähltem Bezug (mm)','Die Tiefe bezieht sich auf Modell- oder Rohteiloberseite. Ein gewählter Bohrungsboden übernimmt seine gemessene Höhe.','depth'],'drill-clearance':['Sicherheitshöhe über Rohteil (mm)','Zwischen Bohrungen wird oberhalb des Rohteils verfahren. Spannmittel sind zusätzlich zu berücksichtigen.','clearance'],'drill-feed':['Bohrvorschub (mm/min)','Werte stammen aus der Werkzeugbibliothek und bleiben für diese Bearbeitung veränderbar.','tool'],'drill-mode':['Bohrablauf','Durchgehend eintauchen: ein Schnitt bis zur Tiefe. Bohrschritte: nach jedem Schritt vollständig zur Sicherheitshöhe zurückziehen.','depth']});pending=null;
 }
-function selectSame(){try{pending=capture();const hs=holeGeometry(),seed=hs[0];if(!seed)return;const refs=holeRefs().slice(),seen=hs.map(x=>x.center),floor=config().floor;for(const loop of picker().loops()){let hole;try{hole=model.fromLoop(loop,studio.project().stock.z);}catch{continue;}if(Math.abs(hole.diameter-seed.diameter)>.01||Math.abs(hole.z-seed.z)>.001||seen.some(p=>Math.hypot(p[0]-hole.center[0],p[1]-hole.center[1])<.001))continue;if(floor){const bottom=picker().findBlindFloor?.(hole);if(!bottom||Math.abs(bottom.z-floor.z)>.001)continue;}if(refs.length>=200)throw Error('Maximal 200 Bohrungen je Bearbeitung.');refs.push({ref:hole.ref});seen.push(hole.center);}changed({...pending,holes:refs});globalThis.CPFEditorWorkflow.reopen(()=>{studio.closeDialog();open();});}catch(e){message(e.message,true);}}
+function selectSame(){try{pending=capture();const hs=holeGeometry(),seed=hs[0];if(!seed)return;const refs=holeRefs().slice(),seen=hs.map(x=>x.center),floor=config().floor;for(const loop of picker().loops({drilling:true})){let hole;try{hole=model.fromLoop(loop,studio.project().stock.z);}catch{continue;}if(Math.abs(hole.diameter-seed.diameter)>.01||Math.abs(hole.z-seed.z)>.001||seen.some(p=>Math.hypot(p[0]-hole.center[0],p[1]-hole.center[1])<.001))continue;if(floor){const bottom=picker().findBlindFloor?.(hole);if(!bottom||Math.abs(bottom.z-floor.z)>.001)continue;}if(refs.length>=200)throw Error('Maximal 200 Bohrungen je Bearbeitung.');refs.push({ref:hole.ref});seen.push(hole.center);}changed({...pending,holes:refs});globalThis.CPFEditorWorkflow.reopen(()=>{studio.closeDialog();open();});}catch(e){message(e.message,true);}}
 function beginPick(kind){
  if(!picker()?.hasModel()){message('Zuerst ein STL-, DXF- oder STEP-Modell laden.',true);return;}
  pending=capture();tab=kind==='hole'?'holes':'params';picking=true;pickMode=kind;
@@ -4059,7 +4068,7 @@ function beginPick(kind){
    }catch(e){pickRestore=e.message;}
    open();if(pickRestore){message(pickRestore,true);pickRestore=null;}
   };
-  if(kind==='hole'||kind==='bottom')picker().begin(callback,kind==='bottom'?{maxZ:Math.min(...holeGeometry().map(x=>x.z))}:{});
+  if(kind==='hole'||kind==='bottom')picker().begin(callback,{drilling:true,...(kind==='bottom'?{maxZ:Math.min(...holeGeometry().map(x=>x.z))}:{})});
   else picker().beginFace(callback,{belowTop:true});
   const overlay=$('studioModelPickHint');if(overlay){overlay.querySelector('strong').textContent=kind==='hole'?'Bohrung auswählen':kind==='bottom'?'Untere Bohrungskante wählen':'Bohrungsboden auswählen';overlay.querySelector('span').textContent=kind==='hole'?'Geschlossenen Bohrungskreis anklicken (keine Außenkontur)':kind==='bottom'?'Ansicht drehen oder Unten wählen, dann den unteren Bohrungskreis anklicken.':'Waagerechte Bodenfläche innerhalb einer gewählten Bohrung anklicken';}
  }catch(e){picking=false;open();message(e.message,true);}
@@ -4068,7 +4077,7 @@ function cancelPick(){if(!picking)return;if($('drill-tool'))pending=capture();pi
 $('studioModelPickCancel')?.addEventListener('click',cancelPick);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&picking){picker()?.end();cancelPick();e.stopPropagation();}},true);
 studio.setDrillingLauncher(open);
-globalThis.FertigungsstudioDrillingUI={open,markedIds(){if(!op()||!picking&&(!$('studioDialog')?.open||!$('drill-tool')))return [];try{const hs=holeGeometry(),ids=hs.map(x=>x.ref.id),bottom=config().bottomEdge?floorGeometry():null;if(bottom)for(const loop of picker().loops()){if(Math.abs(loop.z-bottom.z)>.001)continue;let edge;try{edge=model.fromLoop(loop,studio.project().stock.z);}catch{continue;}if(hs.some(x=>Math.hypot(x.center[0]-edge.center[0],x.center[1]-edge.center[1])<.01&&Math.abs(x.diameter-edge.diameter)<.01))ids.push(edge.ref.id);}return [...new Set(ids)];}catch{return [];}}};
+globalThis.FertigungsstudioDrillingUI={open,markedIds(){if(!op()||!picking&&(!$('studioDialog')?.open||!$('drill-tool')))return [];try{const hs=holeGeometry(),ids=hs.map(x=>x.ref.id),bottom=config().bottomEdge?floorGeometry():null;if(bottom)for(const loop of picker().loops({drilling:true})){if(Math.abs(loop.z-bottom.z)>.001)continue;let edge;try{edge=model.fromLoop(loop,studio.project().stock.z);}catch{continue;}if(hs.some(x=>Math.hypot(x.center[0]-edge.center[0],x.center[1]-edge.center[1])<.01&&Math.abs(x.diameter-edge.diameter)<.01))ids.push(edge.ref.id);}return [...new Set(ids)];}catch{return [];}}};
 })();
 
 
@@ -6366,7 +6375,48 @@ const api={profile,intervals,validate,plan,fromMesh};root.CPFTurningStrategies=a
 </script>
 
 <script id="cpfCountersinkModel">/* Conical recess recognition from actual STEP face circles. */
-(function(root){'use strict';function recognize(loop,source){const drilling=root.CamDrillingModel||(typeof require==='function'?require('./drilling-model.js'):null),h=drilling.fromLoop(loop);const out={x:h.center[0],y:h.center[1],z:h.z,diameter:h.diameter,ref:{...h.ref,z:h.z},detected:false};const faces=new Map();for(const w of source?.wires||[]){if(!['cone','other'].includes(w.faceSurface))continue;if(w.faceSurface==='other'&&(!source.faces?.find(f=>f.id===w.faceId)?.triangles?.length))continue;if(!faces.has(w.faceId))faces.set(w.faceId,[]);for(const s of w.segments||[])if(s.kind==='circle'&&Array.isArray(s.center)&&s.center.length===3&&s.center.every(Number.isFinite)&&Number.isFinite(s.radius)&&s.radius>0)faces.get(w.faceId).push(s);if(w.faceSurface==='other'&&w.points?.length){const zs=w.points.map(p=>p[2]);for(const z of [Math.min(...zs),Math.max(...zs)]){const ps=w.points.filter(p=>Math.abs(p[2]-z)<.001).map(p=>p.slice(0,2));try{const circle=drilling.sampleCircle(ps);faces.get(w.faceId).push({kind:'circle',center:[...circle.center,z],radius:circle.radius});}catch{}}}}for(const [faceId,circles] of faces){if(!circles.some(c=>Math.hypot(c.center[0]-out.x,c.center[1]-out.y)<.01&&Math.abs(c.center[2]-h.z)<.001&&Math.abs(2*c.radius-h.diameter)<.01))continue;const lower=circles.filter(c=>Math.hypot(c.center[0]-out.x,c.center[1]-out.y)<.01&&c.center[2]<h.z-.001&&2*c.radius<h.diameter-.001).sort((a,b)=>b.center[2]-a.center[2])[0];if(!lower)continue;const depth=h.z-lower.center[2],angle=2*Math.atan((h.diameter/2-lower.radius)/depth)*180/Math.PI;const face=source.faces?.find(f=>f.id===faceId);if(face&&face.surface!=='cone'){const slope=(h.diameter/2-lower.radius)/depth;if(face.triangles.some(t=>t.some(p=>Math.abs(Math.hypot(p[0]-out.x,p[1]-out.y)-(h.diameter/2-(h.z-p[2])*slope))>Math.max(.03,h.diameter*.004))))continue;}if(angle>1&&angle<179)return {...out,detected:true,sinkDiameter:h.diameter,boreDiameter:2*lower.radius,sinkAngle:angle,sinkDepth:depth};}return out;}const api={recognize};root.CPFCountersinkModel=api;if(typeof module==='object'&&module.exports)module.exports=api;})(globalThis);
+(function(root){'use strict';function recognize(loop,source){const drilling=root.CamDrillingModel||(typeof require==='function'?require('./drilling-model.js'):null),h=drilling.fromLoop(loop);const out={x:h.center[0],y:h.center[1],z:h.z,diameter:h.diameter,ref:{...h.ref,z:h.z},detected:false};const faces=new Map();for(const w of source?.wires||[]){if(!['cone','other'].includes(w.faceSurface))continue;if(w.faceSurface==='other'&&(!source.faces?.find(f=>f.id===w.faceId)?.triangles?.length))continue;if(!faces.has(w.faceId))faces.set(w.faceId,[]);for(const s of w.segments||[])if(s.kind==='circle'&&Array.isArray(s.center)&&s.center.length===3&&s.center.every(Number.isFinite)&&Number.isFinite(s.radius)&&s.radius>0)faces.get(w.faceId).push(s);if(w.faceSurface==='other'&&w.points?.length){const zs=w.points.map(p=>p[2]);for(const z of [Math.min(...zs),Math.max(...zs)]){const ps=w.points.filter(p=>Math.abs(p[2]-z)<.001).map(p=>p.slice(0,2));try{const circle=drilling.sampleCircle(ps);faces.get(w.faceId).push({kind:'circle',center:[...circle.center,z],radius:circle.radius});}catch{}}}}for(const [faceId,circles] of faces){if(!circles.some(c=>Math.hypot(c.center[0]-out.x,c.center[1]-out.y)<.01&&Math.abs(c.center[2]-h.z)<.001&&Math.abs(2*c.radius-h.diameter)<.01))continue;const lower=circles.filter(c=>Math.hypot(c.center[0]-out.x,c.center[1]-out.y)<.01&&c.center[2]<h.z-.001&&2*c.radius<h.diameter-.001).sort((a,b)=>b.center[2]-a.center[2])[0];if(!lower)continue;const depth=h.z-lower.center[2],angle=2*Math.atan((h.diameter/2-lower.radius)/depth)*180/Math.PI;const face=source.faces?.find(f=>f.id===faceId);if(face&&face.surface!=='cone'){const slope=(h.diameter/2-lower.radius)/depth;if(face.triangles.some(t=>t.some(p=>Math.abs(Math.hypot(p[0]-out.x,p[1]-out.y)-(h.diameter/2-(h.z-p[2])*slope))>Math.max(.03,h.diameter*.004))))continue;}if(angle>1&&angle<179)return {...out,detected:true,sinkDiameter:h.diameter,boreDiameter:2*lower.radius,sinkAngle:angle,sinkDepth:depth};}return out;}
+// A cone-to-bore seam has no horizontal planar face. Recover the lower
+// ring only for verified recesses with a matching inner planar mouth.
+function boreRims(cad){
+ const drill=root.CamDrillingModel||(typeof require==='function'?require('./drilling-model.js'):null);
+ const mouths=new Map(),groups=new Map(),result=[];
+ for(const loop of cad.wires){
+  if(loop.side!=='inside')continue;
+  let bore;try{bore=drill.fromLoop(loop);}catch{continue;}
+  const key=Math.round(bore.z*1000);
+  if(!mouths.has(key))mouths.set(key,[]);
+  mouths.get(key).push({loop,bore});
+ }
+ for(const w of cad.displayWires){
+  if(!groups.has(w.faceId))groups.set(w.faceId,[]);
+  groups.get(w.faceId).push(w);
+ }
+ for(const face of cad.faces){
+  if(!['other','cone'].includes(face.surface)||!face.triangles?.length)continue;
+  const wires=groups.get(face.id)||[],points=wires.flatMap(w=>w.points);
+  if(points.length<16)continue;
+  let lo=Infinity,hi=-Infinity;
+  for(const p of points){lo=Math.min(lo,p[2]);hi=Math.max(hi,p[2]);}
+  if(hi-lo<.001)continue;
+  const at=z=>points.filter(p=>Math.abs(p[2]-z)<.001).map(p=>p.slice(0,2));
+  let upper,lower;
+  try{upper=drill.sampleCircle(at(hi));lower=drill.sampleCircle(at(lo));}catch{continue;}
+  if(upper.radius<=lower.radius+.0005)continue;
+  const key=Math.round(hi*1000);
+  const mouth=[key-1,key,key+1].flatMap(k=>mouths.get(k)||[]).find(({bore})=>
+   Math.abs(bore.z-hi)<.001&&Math.abs(bore.diameter-2*upper.radius)<.01&&
+   Math.hypot(bore.center[0]-upper.center[0],bore.center[1]-upper.center[1])<.01);
+  if(!mouth)continue;
+  const cone=recognize(mouth.loop,{faces:[face],wires:wires.map(w=>({...w,faceSurface:'other'}))});
+  if(!cone.detected||Math.abs(cone.z-cone.sinkDepth-lo)>.001)continue;
+  const radius=cone.boreDiameter/2;
+  const ring=Array.from({length:96},(_,i)=>[cone.x+radius*Math.cos(i*Math.PI/48),cone.y+radius*Math.sin(i*Math.PI/48)]);
+  result.push({id:'step-bore-rim-'+face.id,cadFaceId:face.id,side:'inside',z:lo,points:ring});
+ }
+ return result;
+}
+const api={recognize,boreRims};root.CPFCountersinkModel=api;if(typeof module==='object'&&module.exports)module.exports=api;})(globalThis);
 </script>
 <script id="cpfStrategyLabUI">
 /* Shared local strategy editor: left dock, in-model picks, workers and XZ preview. */
