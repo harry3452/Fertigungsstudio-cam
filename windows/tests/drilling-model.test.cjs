@@ -18,3 +18,11 @@ const drill={...base.tool,pointAngle:118},full=m.calculate({...base,tool:drill,d
 const combined={...full,operation:'facing',format:'fertigungsstudio-facing-v1',preview_only:true,simulation_drill_breakthrough:[{id:7,allowance:tip+.2}],moves:full.moves.map(v=>({...v,sim_operation:7}))};globalThis.CamPathData.validate(combined);const other=structuredClone(combined);other.moves[1].sim_operation=8;a.throws(()=>globalThis.CamPathData.validate(other));console.log('PASS combined simulation permits only assigned drilling breakthrough sections');
 
 const two=m.calculate({...base,tool:drill,depth:10,through:true,extra:.2,holes:[...base.holes,{center:[25,10],diameter:8,z:10}]});a.equal(two.moves[1].to[2],full.bottom_z);a.deepEqual(two.moves[2],{motion:'rapid',to:[10,10,17]});a.deepEqual(two.moves[3],{motion:'rapid',to:[25,10,17]});a(Math.abs(two.moves[1].to[2]+tip+.2)<1e-10);console.log('PASS full diameter exits underside, then axial retract, then transfer to next hole at clearance');
+
+{
+ const tool={...base.tool,type:'Schaftfräser',category:'mill',radius:0};
+ const path=m.calculate({...base,tool});
+ a.equal(path.bottom_z,6);a.equal(path.drill_tip_compensation_mm,0);a.equal(path.preview_only,true);
+ for(const opts of [{through:true},{depth:10},{tool:{...tool,diameter:6}},{tool:{...tool,radius:.5}},{tool:{...tool,centerCutting:false}}])a.throws(()=>m.calculate({...base,tool,...opts}));
+ console.log('PASS flat mill blind depth and incompatible selections');
+}

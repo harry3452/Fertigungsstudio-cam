@@ -33,7 +33,9 @@
     if(nativeKeys[k]&&Object.hasOwn(saved,nativeKeys[k])&&saved[nativeKeys[k]]!=null)continue;
     const metaKey=k==='fz'&&s.kind==='drilling'?'fn':k;if(meta&&meta.toolId===Number(s.select.value)&&Object.hasOwn(meta,metaKey)){write(s,k,meta[metaKey]);continue;}
    }
-   const recommended=k==='fz'&&s.kind==='drilling'?rec.fn:rec[k];if(recommended!=null&&(recommended!==''||k==='coolant'))write(s,k,recommended);else if(force&&['feed','vc','fz','rpm'].includes(k))write(s,k,'');
+   const flat=s.kind==='drilling'&&root.CamDrillingModel?.flatMill?.(tool);
+   // A lateral cutting feed must never become the axial plunge feed.
+   const recommended=flat&&k==='feed'?positive(tool.profiles?.[project.stock.materialId]?.plungeFeed):k==='fz'&&s.kind==='drilling'?rec.fn:rec[k];if(recommended!=null&&(recommended!==''||k==='coolant'))write(s,k,recommended);else if(force&&['feed','vc','fz','rpm'].includes(k))write(s,k,'');
   }
   const material=project.materials.find(m=>m.id===project.stock.materialId),missing=[];if(!rec.vc)missing.push('Vc');if(!(s.kind==='drilling'?rec.fn:rec.fz))missing.push(s.kind==='drilling'?'f':'fz');if(s.kind!=='drilling'&&!rec.teeth)missing.push('Schneidenzahl');
   s.panel.querySelector('[data-tool-profile-note]').textContent='T'+(tool?.id??'—')+' · '+(material?.name||'Material nicht gewählt')+' · '+(rec.hasProfile?'Materialprofil aus der Werkzeugbibliothek.':'Kein Materialprofil für diese Kombination hinterlegt.')+(missing.length?' Nicht hinterlegt: '+missing.join(', ')+'.':'')+' Werte sind für diese Bearbeitung änderbar; die Werkzeugbibliothek bleibt erhalten.';

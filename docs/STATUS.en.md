@@ -1,5 +1,7 @@
 # Current status
 
+Drilling now previews flat-bottom blind holes with a matching flat end mill. Verify center-cutting capability and enter plunge feed. No breakthrough or NC export. For smaller tools use helical bore milling.
+
 Projects accept legacy and current drilling data. Saving and reopening a STEP drilling project preserves the selected rims, chip breaking and calculated toolpath.
 
 Closing an untouched session skips the save prompt. Automatic tool catalog initialization is part of the initial project state.

@@ -1,5 +1,7 @@
 # Aktueller Stand
 
+Bohren bietet eine Sacklochvorschau mit flachem Schaftfräser in Bohrungsgröße. Prüfen, ob der Fräser über Mitte schneidet, und Eintauchvorschub angeben. Kein Durchbruch oder NC-Export. Für kleinere Werkzeuge Helix-Bohrfräsen verwenden.
+
 Projekte akzeptieren alte und aktuelle Bohrdaten. Beim Speichern und Wiederöffnen eines STEP-Bohrprojekts bleiben ausgewählte Kanten, Spanbruch und berechnete Bohrbahn erhalten.
 
 Ein unveränderter Programmstart lässt sich ohne Speicherabfrage schließen. Automatisch ergänzte Standardwerkzeuge gehören zum Ausgangsstand.
