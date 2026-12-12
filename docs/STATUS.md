@@ -1,5 +1,7 @@
 # Aktueller Stand
 
+Ein unveränderter Programmstart lässt sich ohne Speicherabfrage schließen. Automatisch ergänzte Standardwerkzeuge gehören zum Ausgangsstand.
+
 Bohren und Senken unterstützen die Materialvorschau. Ausgewählte Senkungen bleiben beim Auswählen weiterer Ringe markiert. [Details](countersink-2026-12-12.md)
 
 Lokales Senken: Modellwahl mit Ø/Winkel/Vorbohrung, gleiche Senkungen und automatische Spitzentiefe. An echter STEP-Testplatte geprüft, Benutzertest offen. [Details](countersink-2026-12-12.md).

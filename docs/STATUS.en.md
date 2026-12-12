@@ -1,5 +1,7 @@
 # Current status
 
+Closing an untouched session skips the save prompt. Automatic tool catalog initialization is part of the initial project state.
+
 Drilling and countersinking support material preview. Selected countersinks stay highlighted while picking further rings. [Details](countersink-2026-12-12.en.md)
 
 Local countersinking: model diameter/angle/bore, matching selection and automatic tip depth. Checked with actual STEP fixture; user acceptance pending. [Details](countersink-2026-12-12.en.md).
