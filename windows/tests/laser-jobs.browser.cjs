@@ -29,6 +29,14 @@ for(const [i,kind] of ['cut','engrave','mark'].entries()){
  await wait('document.getElementById("beam-material").textContent==="Bahnen"');
  await run('document.getElementById("beam-stop").click();document.getElementById("beam-step").click()');
  await wait('document.getElementById("beam-status").textContent.length>0');
+
+ await run('document.getElementById("beam-stop").click()');
+ const frame=()=>run('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(document.getElementById("laser-drawing-canvas").toDataURL()))))');
+ const outlined=await frame();
+ await run('document.getElementById("beam-edges").click()');
+ assert(outlined!==await frame(),kind+' material reference edges');
+ await run('document.getElementById("beam-edges").click()');
+ assert(outlined===await frame(),kind+' restore reference edges');
  await run('document.getElementById("beam-exit").click()');
 }
 await wait('document.querySelectorAll("#laser-jobs .studio-tree-row").length===3');

@@ -49,5 +49,12 @@ assert(await run('new Set(CPFTurningSimulation.active().path.moves.map(m=>m.sim_
 await run('document.getElementById("studioViewMaterial").click();FertigungsstudioPlayback.seek(1)');
 await wait('FertigungsstudioMaterialView.stats()?.progress===1');
 assert(await run('FertigungsstudioMaterialView.stats().removedMm3>0'),'setup removal');
+await wait('FertigungsstudioMaterialView.edgeStats()?.materialSegments>0');
+console.log(await run('JSON.stringify(FertigungsstudioMaterialView.edgeStats())'));
+const snapEdges=async()=> (await call('Page.captureScreenshot',{clip:{x:420,y:240,width:760,height:480,scale:1}})).data;
+const outlined=await snapEdges();
+await run('document.getElementById("studioMaterialEdges").click()');
+assert(outlined!==await snapEdges(),'edges change image');
+await run('document.getElementById("studioMaterialEdges").click()');
 assert(errors.length===0,JSON.stringify(errors));await call('Browser.close');
 })().catch(e=>{console.error(e);process.exit(1)});

@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 12.12.2026 · Simulationskanten · [English](STATUS.en.md)
+
+Kanten zeigt beim Drehen die Ränder des Restmaterials und freigelegte Modellkanten. Beim Laser bleiben sichtbare DXF-Layer auch in der Materialvorschau als Referenz verfügbar. Der Schalter wirkt nur auf die Darstellung. Am Ende wird das Materialbild mit geglätteten Konturen und ohne künstliche Bürststruktur dargestellt. Das berechnete Restmaterial bleibt unverändert.
+
 Der Benutzer bestätigt, dass die bisher erprobten Drehfunktionen im installierten Windows-Stand (52577e6) funktionieren. Die Oberfläche entspricht dem Sammelupdate Drehprofil-Aufmass. Einzelne Testfälle und der native Linux-Test bleiben offen. Die lokale Vorschau hat keine Maschinenfreigabe.
 
 ## 12.12.2026 · Axiales Aufmaß · [English](STATUS.en.md)

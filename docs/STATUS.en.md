@@ -1,5 +1,9 @@
 # Current status
 
+## 12.12.2026 · Simulation edges · [Deutsch](STATUS.md)
+
+Edges shows turned stock boundaries and exposed model edges. In laser simulation, visible DXF layers remain available as references in material view. The toggle affects display only. At completion the material display uses smoother contours without artificial brushing. Computed stock is unchanged.
+
 The user confirmed that the turning workflow tested so far works on the installed Windows build (52577e6). The installed UI matches the cumulative Drehprofil-Aufmass update. Individual cases and native Linux have not all been verified. This is a local preview without machine approval.
 
 ## 12.12.2026 · Axial stock · [Deutsch](STATUS.md)

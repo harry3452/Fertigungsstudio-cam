@@ -1,4 +1,4 @@
-﻿/* Laser vector import and persistent main-viewport drawing display. */
+/* Laser vector import and persistent main-viewport drawing display. */
 (function(root){'use strict';const studio=root.FertigungsstudioStudio,$=id=>document.getElementById(id);if(!studio)return;const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),tr=s=>root.FertigungsstudioI18n?.translate(s)||s;let run=0,controller=null,active=false;
 const style=document.createElement('style');style.textContent='#laser-import-form label{display:block;margin:10px 0}#laser-import-form input:not([type=checkbox]),#laser-import-form select{box-sizing:border-box;width:100%;padding:7px;margin-top:4px;background:var(--studio-panel);color:var(--studio-ink);border:1px solid var(--studio-line);border-radius:5px}#laser-layer-list>div{border-top:1px solid var(--studio-line);padding:7px 0}#laser-layer-list label{overflow-wrap:anywhere}#laser-layer-list small{display:block;color:var(--studio-muted)}body.cpf-laser-view .viewtitle,body.cpf-laser-view .legend{visibility:hidden}body.cpf-laser-view .viewbuttons{z-index:6}#laser-drawing-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}';document.head.appendChild(style);
 const view=$('scene').closest('.view'),canvas=document.createElement('canvas');canvas.id='laser-drawing-canvas';canvas.hidden=true;view.appendChild(canvas);let previous=null,last='';
@@ -81,8 +81,8 @@ function play(i=-1,playing=true){
   if(!jobs?.length)throw Error(lang('Zuerst eine Laserbearbeitung übernehmen.','Apply a laser operation first.'));
   const p=laser.combine(d,i<0?jobs:[jobs[i]]);
   studio.closeDialog();reset();selected=i;
-  sim={...p,d,material:false,at:playing?0:p.time,playing,stamp:performance.now(),done:0};
-  bar.innerHTML='<button id="beam-start">▶</button><button id="beam-pause">Ⅱ</button><button id="beam-stop">■</button><button id="beam-step">▷|</button><input id="beam-seek" aria-label="Simulation" type="range" min="0" max="10000" value="0"><select id="beam-rate">'+[1,2,5,10,20,50].map(n=>'<option>'+n+'×</option>').join('')+'</select><button id="beam-material">'+lang('Material','Material')+'</button><span id="beam-status"></span><button id="beam-exit">×</button>';
+  sim={...p,d,material:false,edges:true,at:playing?0:p.time,playing,stamp:performance.now(),done:0};
+  bar.innerHTML='<button id="beam-start">▶</button><button id="beam-pause">Ⅱ</button><button id="beam-stop">■</button><button id="beam-step">▷|</button><input id="beam-seek" aria-label="Simulation" type="range" min="0" max="10000" value="0"><select id="beam-rate">'+[1,2,5,10,20,50].map(n=>'<option>'+n+'×</option>').join('')+'</select><button id="beam-material">'+lang('Material','Material')+'</button><label><input id="beam-edges" type="checkbox" checked> '+lang('Kanten','Edges')+'</label><span id="beam-status"></span><button id="beam-exit">×</button>';
   bar.hidden=false;
   $('beam-start').onclick=()=>{if(sim.at>=sim.time)sim.at=0;sim.stamp=performance.now();sim.playing=true;};
   $('beam-pause').onclick=()=>sim.playing=false;
@@ -90,6 +90,7 @@ function play(i=-1,playing=true){
   $('beam-step').onclick=()=>{sim.playing=false;sim.at=sim.moves.find(m=>m.time>sim.at)?.time??sim.time;};
   $('beam-seek').oninput=e=>{sim.playing=false;sim.at=sim.time*e.target.value/10000;};
   $('beam-material').onclick=()=>{sim.material=!sim.material;$('beam-material').textContent=sim.material?lang('Bahnen','Paths'):'Material';last='';};
+  $('beam-edges').onchange=e=>{sim.edges=e.target.checked;last='';};
   $('beam-exit').onclick=reset;
  }catch(e){alertLaser(e);}
 }
@@ -121,9 +122,11 @@ function animate(){
   for(const v of [[x,y],[X,y],[X,Y],[x,Y]]){const p=projected(v);c.lineTo(p.x,p.y);}
   c.closePath();c.fill();
   c.fillStyle='#f0f5fa';c.font='12px Segoe UI';c.fillText(lang('2D-Oberfläche · optische Vorschau','2D surface · visual preview'),16,22);
- }else c.drawImage(back,0,0);c.drawImage(trace,0,0);
+ }else{c.fillStyle='#9ab9ca';c.fillRect(0,0,canvas.width,canvas.height);}
+ if(sim.edges)c.drawImage(back,0,0);
+ c.drawImage(trace,0,0);
  const m=sim.moves[sim.done]||sim.moves.at(-1),q=sim.done===sim.moves.length?projected(m.b):stroke(c,m,Math.min(1,Math.max(0,(sim.at-m.start)/(m.time-m.start))));
- c.setLineDash([]);c.fillStyle=m.on&&sim.at<sim.time?'#ff481a':'#fff';c.beginPath();c.arc(q.x,q.y,4,0,Math.PI*2);c.fill();
+ if(!sim.material||sim.at<sim.time){c.setLineDash([]);c.fillStyle=m.on&&sim.at<sim.time?'#ff481a':'#fff';c.beginPath();c.arc(q.x,q.y,4,0,Math.PI*2);c.fill();}
  $('beam-seek').value=sim.at/sim.time*10000;
  $('beam-status').textContent=(sim.at>=sim.time?lang('Ende','End'):m.on?title(m.kind)+' '+m.power+'%':lang('Leerfahrt','Travel'))+' · '+sim.at.toFixed(1)+' / '+sim.time.toFixed(1)+' s';
 }
@@ -147,10 +150,10 @@ view.addEventListener('pointerup',e=>{
 },true);
 function repaint(){const d=studio.project().laserDrawing;if(previous!==d){reset();selected=-1;treeKey='';}
 if(draft&&(!$('studioDialog').open||!$('laser-form'))){draft=null;last='';}
-tree(d);canvas.hidden=!d;document.body.classList.toggle('cpf-laser-view',!!d);if(d){const nav=root.FertigungsstudioNavigation,w=view.clientWidth,h=view.clientHeight,key=JSON.stringify([nav.state(),w,h,d.layers.map(l=>[l.visible,l.role]),document.documentElement.lang,document.body.dataset.cpfTheme]);if(d!==previous||key!==last){previous=d;last=key;canvas.width=w;canvas.height=h;const c=canvas.getContext('2d');c.fillStyle='#9ab9ca';c.fillRect(0,0,w,h);const mid=d.bounds.min.map((v,i)=>(v+d.bounds.max[i])/2),scale=100/Math.max(...d.bounds.max.map((v,i)=>v-d.bounds.min[i]),.001),colors={cut:'#144c8d',engrave:'#9b4c00',mark:'#166044',reference:'#4c6170'},layers=new Map(d.layers.map(l=>[l.name,l]));c.lineWidth=1.5;for(const path of d.paths){const layer=layers.get(path.layer);if(!layer?.visible)continue;c.strokeStyle=draft?.ids.has(path.id)?'#00ffe0':colors[layer.role];c.lineWidth=draft?.ids.has(path.id)?3:1.5;c.globalAlpha=sim?0.25:1;c.beginPath();for(let i=0;i<path.points.length;i++){const p=path.points[i],q=nav.project([(p[0]-mid[0])*scale,(p[1]-mid[1])*scale,0]);if(i)c.lineTo(q.x,q.y);else c.moveTo(q.x,q.y);}c.stroke();}c.globalAlpha=1;
+tree(d);canvas.hidden=!d;document.body.classList.toggle('cpf-laser-view',!!d);if(d){const nav=root.FertigungsstudioNavigation,w=view.clientWidth,h=view.clientHeight,key=JSON.stringify([nav.state(),w,h,d.layers.map(l=>[l.visible,l.role]),document.documentElement.lang,document.body.dataset.cpfTheme]);if(d!==previous||key!==last){previous=d;last=key;canvas.width=w;canvas.height=h;const c=canvas.getContext('2d');if(!sim){c.fillStyle='#9ab9ca';c.fillRect(0,0,w,h);}const mid=d.bounds.min.map((v,i)=>(v+d.bounds.max[i])/2),scale=100/Math.max(...d.bounds.max.map((v,i)=>v-d.bounds.min[i]),.001),colors={cut:'#144c8d',engrave:'#9b4c00',mark:'#166044',reference:'#4c6170'},layers=new Map(d.layers.map(l=>[l.name,l]));c.lineWidth=1.5;for(const path of d.paths){const layer=layers.get(path.layer);if(!layer?.visible)continue;c.strokeStyle=draft?.ids.has(path.id)?'#00ffe0':colors[layer.role];c.lineWidth=draft?.ids.has(path.id)?3:1.5;c.globalAlpha=sim ? .48 : 1;c.beginPath();for(let i=0;i<path.points.length;i++){const p=path.points[i],q=nav.project([(p[0]-mid[0])*scale,(p[1]-mid[1])*scale,0]);if(i)c.lineTo(q.x,q.y);else c.moveTo(q.x,q.y);}c.stroke();}c.globalAlpha=1;
 projected=p=>nav.project([(p[0]-mid[0])*scale,(p[1]-mid[1])*scale,0]);
 const a=projected([0,0]),b=projected([1,0]);projected.ppm=Math.hypot(a.x-b.x,a.y-b.y);
-c.fillStyle='#17354b';c.font='600 13px Segoe UI';c.fillText(tr('Laserzeichnung · 2D-Konturen'),16,26);c.font='12px Segoe UI';c.fillText(d.name+' · '+d.bounds.max.map((v,i)=>(v-d.bounds.min[i]).toFixed(3)).join(' × ')+' mm',16,h-18);
+if(!sim||!sim.material){c.fillStyle='#17354b';c.font='600 13px Segoe UI';c.fillText(tr('Laserzeichnung · 2D-Konturen'),16,26);c.font='12px Segoe UI';c.fillText(d.name+' · '+d.bounds.max.map((v,i)=>(v-d.bounds.min[i]).toFixed(3)).join(' × ')+' mm',16,h-18);}
 if(sim){back.width=trace.width=w;back.height=trace.height=h;back.getContext('2d').drawImage(canvas,0,0);sim.done=0;sim.drawn=-1;}
 }animate();}else{previous=null;last='';}root.requestAnimationFrame(repaint);}repaint();
 function stop(){active=false;run++;controller?.abort();controller=null;}

@@ -1,7 +1,7 @@
-﻿/* Display-only contour reconstruction. The numerical removal heightfield is never changed. */
+/* Display-only contour reconstruction. The numerical removal heightfield is never changed. */
 (function(root){'use strict';
 function mesh(sim,featureEdges=null,detail=true){
- if(sim.turning)return root.CPFTurningSimulation.mesh(sim,detail);
+ if(sim.turning)return root.CPFTurningSimulation.mesh(sim,detail,featureEdges);
  const {nx,ny,levels,dx,dy,min,max,bottom}=sim,out=[];
  const zAt=(i,j)=>levels[Math.max(0,Math.min(ny-1,j))*nx+Math.max(0,Math.min(nx-1,i))];
  const node=(i,j)=>{const a=Math.max(0,Math.min(nx-1,i-1)),b=Math.max(0,Math.min(ny-1,j-1));const sx=i===0?0:i===nx+1?1:-1,sy=j===0?0:j===ny+1?1:-1;

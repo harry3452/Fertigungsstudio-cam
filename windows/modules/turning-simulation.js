@@ -1,7 +1,7 @@
 /* Axisymmetric turning display and removal; X diameter is converted to radius once. */
 (function(root){'use strict';
 const turn=root.CPFTurningStrategies||(typeof require==='function'?require('./turning-strategies.js'):null);
-function display(source,tool={},params={}){turn.validate(source);const R=source.stock.diameter/2,L=source.stock.length,safe=source.clearance,map=p=>[p[1],p[0]/2,0];return {format:'cpf-turning-simulation-v1',operation:'turning',units:'mm',preview_only:true,turning_source:source,stock:{min:[-L,-R,-R],max:[0,R,R]},start:map(source.start),moves:source.moves.map(m=>({...m,to:map(m.to),sim_cutting_feed:m.feed,sim_plunge_feed:m.feed,sim_rapid_feed:1800,sim_tool_number:source.toolId,sim_turn_strategy:source.strategy,...(source.strategy==='turn-thread'?{threadPitch:source.meta.pitch,threadSign:source.meta.threadHand==='left'?-1:1}:{}),sim_insert_width:Math.max(.01,Number(params.insertWidth)||2)})),clearance_z:R+safe,bottom_z:-R,tool_number:source.toolId,tool_diameter:Math.max(.1,Number(tool.shankSize)||Number(tool.shaftDiameter)||12),cutting_length:1,cutting_feed:source.meta.feedPerRevolution*source.meta.rpm,plunge_feed:source.meta.feedPerRevolution*source.meta.rpm,rapid_feed:1800,turning_params:{insertWidth:Math.max(.01,Number(params.insertWidth)||2)},strategy_lab:{id:source.strategy,label:source.label}};}
+function display(source,tool={},params={}){turn.validate(source);const R=source.stock.diameter/2,L=source.stock.length,safe=source.clearance,map=p=>[p[1],p[0]/2,0];return {format:'cpf-turning-simulation-v1',operation:'turning',units:'mm',preview_only:true,turning_source:source,stock:{min:[-L,-R,-R],max:[0,R,R]},start:map(source.start),moves:source.moves.map(m=>({...m,to:map(m.to),sim_cutting_feed:m.feed,sim_plunge_feed:m.feed,sim_rapid_feed:1800,sim_tool_number:source.toolId,sim_turn_strategy:source.strategy,...(source.strategy==='turn-thread'?{threadPitch:source.meta.pitch,threadSign:source.meta.threadHand==='left'?-1:1}:{}),sim_insert_width:Math.max(.01,Number(params.insertWidth)||2)})),clearance_z:R+safe,bottom_z:-R,tool_number:source.toolId,tool_diameter:Math.max(.1,Number(tool.shankSize)||Number(tool.shaftDiameter)||12),cutting_length:1,cutting_feed:source.meta.feedPerRevolution*source.meta.rpm,plunge_feed:source.meta.feedPerRevolution*source.meta.rpm,rapid_feed:1800,turning_params:{axis:params.axis,centerA:params.centerA,centerB:params.centerB,insertWidth:Math.max(.01,Number(params.insertWidth)||2)},strategy_lab:{id:source.strategy,label:source.label}};}
 function create(path,{resolution=360}={}){const d=turn.validate(path.turning_source),R=d.stock.diameter/2,L=d.stock.length,n=Math.max(32,Math.min(720,Math.round(Number(resolution)||360))),dz=L/n,outer=new Float64Array(n),inner=new Float64Array(n);let position=0,partial=null;const threaded=path.moves.some(m=>m.sim_turn_strategy==='turn-thread')||d.strategy==='turn-thread';
 // Each synchronized pass deepens a single-start V groove. Store only
 // the deepest cut per axial sample so repeated passes do not add volume.
@@ -34,10 +34,31 @@ function seek(target){target=Math.max(0,Math.min(path.moves.length,Number(target
  remaining+=Math.PI*Math.max(0,area-inner[i]**2)*dz;
 }const initial=Math.PI*(R**2-((d.stock.bore||0)/2)**2)*L;let removed=Math.max(0,Math.min(initial,initial-remaining));if(removed<initial*1e-12)removed=0;remaining=initial-removed;return {progress:path.moves.length?position/path.moves.length:0,remainingMm3:remaining,removedMm3:removed,removedPercent:initial?removed/initial*100:0,cellSizeX:dz,cellSizeY:0,threaded};}
 return {turning:true,path,n,outer,inner,roots,leads,threadRadius,dz,min:[-L,-R,-R],max:[0,R,R],bottom:-R,top:R,seek,position:()=>position};}
-function mesh(sim,detail=true){const {n,outer,inner,dz,min}=sim,segments=detail?144:72,out=[],push=(p,N)=>out.push(...p,...N),tri=(a,b,c,na,nb=na,nc=na)=>{push(a,na);push(b,nb);push(c,nc);},ring=(z,r,a)=>[z,r*Math.cos(a),r*Math.sin(a)];
+function mesh(sim,detail=true,edges=null){const {n,outer,inner,dz,min}=sim,segments=detail?144:72,out=[],push=(p,N)=>out.push(...p,...N),tri=(a,b,c,na,nb=na,nc=na)=>{push(a,na);push(b,nb);push(c,nc);},ring=(z,r,a)=>[z,r*Math.cos(a),r*Math.sin(a)];
+// Match the tessellation of the stock. Only boundaries between surfaces get outlines.
+const drawn=new Set();
+function rim(z,i,r,external){
+ if(!edges||r<=1e-8)return;
+ const key=z.toFixed(7)+'/'+r.toFixed(7)+'/'+(external?sim.leads[i]:0);
+ if(drawn.has(key))return;
+ drawn.add(key);
+ const point=t=>ring(z,external?sim.threadRadius(i,r,z,t):r,t);
+ let a=point(0);
+ for(let j=1;j<=segments;j++){const b=point(j*2*Math.PI/segments);edges.push(...a,...b);a=b;}
+}
+function boundary(z,i,j){
+ const end=j==null;
+ if(end||Math.abs(outer[i]-outer[j])>1e-7||sim.leads[i]!==sim.leads[j]){
+  rim(z,i,outer[i],true);if(!end)rim(z,j,outer[j],true);
+ }
+ if(end||Math.abs(inner[i]-inner[j])>1e-7){
+  rim(z,i,inner[i],false);if(!end)rim(z,j,inner[j],false);
+ }
+}
 function wall(z,a,b,sign){if(Math.abs(a-b)<1e-10)return;const N=[sign,0,0];for(let j=0;j<segments;j++){const u=j*2*Math.PI/segments,v=(j+1)*2*Math.PI/segments,A=ring(z,a,u),B=ring(z,a,v),C=ring(z,b,v),D=ring(z,b,u);tri(A,B,C,N);tri(A,C,D,N);}}
 // Join consecutive samples along a linear taper. A single jump stays a shoulder.
 function cap(z,i,j,sign){
+ if(edges)boundary(z,i,j);
  const a=outer[i],b=j===null?inner[i]:outer[j];
  if(!sim.leads[i]&&(j===null||!sim.leads[j]))return wall(z,a,b,sign);
  const point=(k,r,t)=>ring(z,k===null?r:sim.threadRadius(k,r,z,t),t);
@@ -89,6 +110,10 @@ for(let k=0;k<n;){
     Math.abs(inner[end]-ri-di*(end-k))<1e-8)end++;
   if(end===k+2&&(Math.abs(dr)>1e-9||Math.abs(di)>1e-9))end=k+1;
   const Z=min[0]+end*dz;
+  if(edges&&end>k+1){
+   if(Math.abs(dr)>1e-8){rim(z,k,ro,true);rim(Z,end-1,outer[end-1],true);}
+   if(Math.abs(di)>1e-8){rim(z,k,ri,false);rim(Z,end-1,inner[end-1],false);}
+  }
   if(sim.leads[k]&&sim.roots[k]<ro)threadSkin(k,end,z,Z,ro,outer[end-1]);else skin(z,Z,ro,outer[end-1],1);skin(z,Z,ri,inner[end-1],-1);
   if(!k||outer[k-1]<=inner[k-1])cap(z,k,null,-1);
   else{
@@ -130,7 +155,49 @@ function drawTurnTool(ctx,tool,map,mode,holder){
  if(mode==='full'&&holder)outline([...v.head.slice(0,-1),v.shaft[1],v.shaft[2],v.shaft[3],v.shaft[0],v.head.at(-1)],-v.th,'#293948');
  if(mode!=='off'&&front>0)outline(v.plate,0,'#614a13');
 }
-function fallback(ctx,sim,view,tool,showTool,showHolder){const faces=[];for(const [data,color]of [[mesh(sim),null],...(showTool?[[tool.cuttingVertices,'#d7bb54']]:[]),...(showHolder?[[tool.holderVertices,'#647c8d']]:[])])for(let i=0;i<data.length;i+=18){const points=[0,6,12].map(k=>view.project(Array.from(data.slice(i+k,i+k+3)))),light=Math.abs(data[i+4]*.4+data[i+5]*.8),shade=Math.round(115+60*light);faces.push({points,depth:points.reduce((s,p)=>s+p.depth,0),color:color||'rgb('+shade+','+(shade+15)+','+(shade+24)+')'});}faces.sort((a,b)=>a.depth-b.depth);for(const face of faces){ctx.beginPath();face.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=face.color;ctx.fill();ctx.strokeStyle=face.color;ctx.lineWidth=.6;ctx.stroke();}}
+// Canvas fallback: test line samples against nearby projected triangles, including the tool.
+function paintOutlines(ctx,lines,project,faces){
+ if(!lines.length)return;
+ let entries=0;
+ const tile=32,bins=new Map(),W=ctx.canvas.width,H=ctx.canvas.height,cols=1+Math.ceil(W/tile);
+ for(const {points:[a,b,c]} of faces){
+  const u=b.x-a.x,v=b.y-a.y,s=c.x-a.x,t=c.y-a.y,det=u*t-v*s;
+  if(Math.abs(det)<1e-8)continue;
+  const x0=Math.max(0,Math.floor(Math.min(a.x,b.x,c.x)/tile)),x1=Math.floor(Math.min(W,Math.max(a.x,b.x,c.x))/tile);
+  const y0=Math.max(0,Math.floor(Math.min(a.y,b.y,c.y)/tile)),y1=Math.floor(Math.min(H,Math.max(a.y,b.y,c.y))/tile);
+  if(x0>x1||y0>y1)continue;
+  entries+=(x1-x0+1)*(y1-y0+1);if(entries>600000)return;
+  const tri={a,u,v,s,t,det,d:b.depth-a.depth,e:c.depth-a.depth};
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=y*cols+x;if(!bins.has(k))bins.set(k,[]);bins.get(k).push(tri);}
+ }
+ function seen(x,y,z){
+  if(x<0||x>W||y<0||y>H)return false;
+  const bin=bins.get(Math.floor(y/tile)*cols+Math.floor(x/tile));
+  if(bin)for(const {a,u,v,s,t,det,d,e} of bin){
+   const dx=x-a.x,dy=y-a.y,i=(dx*t-dy*s)/det,j=(dy*u-dx*v)/det;
+   if(i>=0&&j>=0&&i+j<=1&&a.depth+i*d+j*e>z+.002)return false;
+  }
+  return true;
+ }
+ ctx.save();ctx.strokeStyle='#203c4a';ctx.lineWidth=1.1;ctx.beginPath();
+ for(let i=0;i<lines.length;i+=6){
+  const a=project(lines.slice(i,i+3)),b=project(lines.slice(i+3,i+6)),n=Math.min(512,Math.max(1,Math.ceil(Math.hypot(a.x-b.x,a.y-b.y)/3)));
+  for(let j=0;j<n;j++){
+   const k=(j+.5)/n,dx=b.x-a.x,dy=b.y-a.y;
+   if(seen(a.x+dx*k,a.y+dy*k,a.depth+(b.depth-a.depth)*k)){
+    ctx.moveTo(a.x+dx*j/n,a.y+dy*j/n);ctx.lineTo(a.x+dx*(j+1)/n,a.y+dy*(j+1)/n);
+   }
+  }
+ }
+ ctx.stroke();ctx.restore();
+}
+function fallback(ctx,sim,view,tool,showTool,showHolder,showEdges=false,source=null){
+ const lines=[],faces=[];
+ for(const [data,color]of [[mesh(sim,true,showEdges?lines:null),null],...(showTool?[[tool.cuttingVertices,'#d7bb54']]:[]),...(showHolder?[[tool.holderVertices,'#647c8d']]:[])])for(let i=0;i<data.length;i+=18){const points=[0,6,12].map(k=>view.project(Array.from(data.slice(i+k,i+k+3)))),light=Math.abs(data[i+4]*.4+data[i+5]*.8),shade=Math.round(115+60*light);faces.push({points,depth:points.reduce((s,p)=>s+p.depth,0),color:color||'rgb('+shade+','+(shade+15)+','+(shade+24)+')'});}faces.sort((a,b)=>a.depth-b.depth);for(const face of faces){ctx.beginPath();face.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=face.color;ctx.fill();ctx.strokeStyle=face.color;ctx.lineWidth=.6;ctx.stroke();}
+ const exposed=showEdges&&source?root.CPFMaterialEdges.visible(sim,source):{lines:[],truncated:false};
+ if(showEdges)paintOutlines(ctx,lines.concat(exposed.lines),view.project,faces);
+ return {materialSegments:lines.length/6,exposedModelSegments:exposed.lines.length/6,truncated:exposed.truncated};
+}
 const api={display,create,mesh,toolMesh,fallback};root.CPFTurningSimulation=api;if(typeof module==='object'&&module.exports)module.exports=api;
 if(!root.document)return;
 const studio=root.FertigungsstudioStudio,$=id=>document.getElementById(id);let active=null,drawModel=null;
@@ -149,9 +216,11 @@ for(let i=1;i<paths.length;i++){
  const item=(index,s)=>'#'+(index+1)+' '+ops[index].name+' ('+Number((s[key]??0).toFixed(6))+' mm)';
  throw Error(label+' · '+item(0,stock)+' / '+item(i,other)+(en?'. Check Geometry and recalculate.':'. Unter Geometrie prüfen und neu berechnen.'));
 }
-const combined={...first,moves:[]};let here=first.start;for(let i=0;i<paths.length;i++){const p=paths[i],op=ops[i];if(i){const safe=Math.max(here[0],p.start[0]);for(const to of [[safe,here[1],0],[safe,p.start[1],0],p.start]){if(to.some((v,k)=>v!==here[k]))combined.moves.push({to:to.slice(),motion:'rapid',sim_rapid_feed:1800,sim_operation:op.id,sim_tool_number:p.tool_number});here=to;}}combined.moves.push(...p.moves.map(m=>({...m,sim_operation:op.id})));here=p.moves.at(-1).to;}if(combined.moves.length>100000)throw Error('Zu viele Drehbewegungen.');close();baseClear();active={path:combined,opId:null,project:studio.project()};drawModel=create(combined,{resolution:100});showTurning(true);root.FertigungsstudioPathView.onPathLoaded(combined);root.FertigungsstudioPlayback.onPathLoaded();studio.enterSimulation();studio.closeDialog();$('opTitle').textContent='Drehen · Gesamtes Setup';$('studioSimulationScope').textContent='Setup · '+ops.map(o=>o.name).join(' → ');return true;};
+const framePath=paths.find(p=>p.turning_params?.axis&&p.turning_source.profile)||first;
+const {axis,centerA,centerB}=framePath.turning_params;
+const combined={...first,turning_params:{...first.turning_params,axis,centerA,centerB},moves:[]};let here=first.start;for(let i=0;i<paths.length;i++){const p=paths[i],op=ops[i];if(i){const safe=Math.max(here[0],p.start[0]);for(const to of [[safe,here[1],0],[safe,p.start[1],0],p.start]){if(to.some((v,k)=>v!==here[k]))combined.moves.push({to:to.slice(),motion:'rapid',sim_rapid_feed:1800,sim_operation:op.id,sim_tool_number:p.tool_number});here=to;}}combined.moves.push(...p.moves.map(m=>({...m,sim_operation:op.id})));here=p.moves.at(-1).to;}if(combined.moves.length>100000)throw Error('Zu viele Drehbewegungen.');close();baseClear();active={path:combined,opId:null,project:studio.project()};drawModel=create(combined,{resolution:100});showTurning(true);root.FertigungsstudioPathView.onPathLoaded(combined);root.FertigungsstudioPlayback.onPathLoaded();studio.enterSimulation();studio.closeDialog();$('opTitle').textContent='Drehen · Gesamtes Setup';$('studioSimulationScope').textContent='Setup · '+ops.map(o=>o.name).join(' → ');return true;};
 const leaveSimulation=studio.leaveSimulation;studio.leaveSimulation=function(){close();return leaveSimulation.apply(this,arguments);};$('studioReturnEdit').addEventListener('click',close,true);
 const baseLoad=root.loadCore;root.loadCore=function(d){close();return baseLoad(d);};
-const baseDraw=root.draw;root.draw=function(){if(!active)return baseDraw();if(studio.project()!==active.project||active.opId!=null&&!studio.project().operations.some(o=>o.id===active.opId)){root.FertigungsstudioToolpath.clear();return baseDraw();}const path=active.path,canvas=$('scene'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,R=path.stock.max[1],L=-path.stock.min[0],scale=100/Math.max(L,2*R,1),map=p=>root.FertigungsstudioNavigation.project([(p[0]+L/2)*scale,p[1]*scale,p[2]*scale]);ctx.clearRect(0,0,w,h);const surface=mesh(drawModel),faces=[];for(let i=0;i<surface.length;i+=18){const points=[0,6,12].map(k=>map(Array.from(surface.slice(i+k,i+k+3)))),light=Math.abs(surface[i+4]*.4+surface[i+5]*.8);faces.push({points,depth:points.reduce((s,p)=>s+p.depth,0),shade:Math.round(115+60*light)});}faces.sort((a,b)=>a.depth-b.depth);for(const face of faces){ctx.beginPath();face.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle='rgb('+face.shade+','+(face.shade+15)+','+(face.shade+24)+')';ctx.fill();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.6;ctx.stroke();}const pb=root.FertigungsstudioPlayback.getState();if($('paths').checked&&studio.currentOperation()?.visible!==false)root.FertigungsstudioPathRendering.render(ctx,path,map,{progress:pb.progress,viewKey:JSON.stringify([root.FertigungsstudioNavigation.state(),w,h]),visibilityKey:JSON.stringify([studio.allowMove('rapid'),studio.allowMove('lead'),studio.allowMove('cut')]),visible:(_,category)=>studio.allowMove(category)});
+const baseDraw=root.draw;root.draw=function(){if(!active)return baseDraw();if(studio.project()!==active.project||active.opId!=null&&!studio.project().operations.some(o=>o.id===active.opId)){root.FertigungsstudioToolpath.clear();return baseDraw();}const path=active.path,canvas=$('scene'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,R=path.stock.max[1],L=-path.stock.min[0],scale=100/Math.max(L,2*R,1),map=p=>root.FertigungsstudioNavigation.project([(p[0]+L/2)*scale,p[1]*scale,p[2]*scale]);ctx.clearRect(0,0,w,h);const rims=[],surface=mesh(drawModel,true,rims),faces=[];for(let i=0;i<surface.length;i+=18){const points=[0,6,12].map(k=>map(Array.from(surface.slice(i+k,i+k+3)))),light=Math.abs(surface[i+4]*.4+surface[i+5]*.8);faces.push({points,depth:points.reduce((s,p)=>s+p.depth,0),shade:Math.round(115+60*light)});}faces.sort((a,b)=>a.depth-b.depth);for(const face of faces){ctx.beginPath();face.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle='rgb('+face.shade+','+(face.shade+15)+','+(face.shade+24)+')';ctx.fill();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.6;ctx.stroke();}if($('studioMaterialEdges')?.checked)paintOutlines(ctx,rims,map,faces);const pb=root.FertigungsstudioPlayback.getState();if($('paths').checked&&studio.currentOperation()?.visible!==false)root.FertigungsstudioPathRendering.render(ctx,path,map,{progress:pb.progress,viewKey:JSON.stringify([root.FertigungsstudioNavigation.state(),w,h]),visibilityKey:JSON.stringify([studio.allowMove('rapid'),studio.allowMove('lead'),studio.allowMove('cut')]),visible:(_,category)=>studio.allowMove(category)});
 const tool=toolMesh(path,pb.progress*path.moves.length,studio.project().tools),mode=studio.toolVisibility();drawTurnTool(ctx,tool,map,mode,studio.showHolder());const at=tool.tip;$('studioWcsReadout').textContent='X '+(at[1]*2).toFixed(3)+' · Z '+at[0].toFixed(3)+' mm';if($('axes').checked){const origin=map([0,0,0]);for(const [end,label,color]of [[[0,R*.8,0],'X','#ef8585'],[[Math.max(5,L*.2),0,0],'Z','#74b9ff']]){const p=map(end);ctx.beginPath();ctx.moveTo(origin.x,origin.y);ctx.lineTo(p.x,p.y);ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke();ctx.fillStyle=color;ctx.fillText(label,p.x+4,p.y);}}};
 })(globalThis);
