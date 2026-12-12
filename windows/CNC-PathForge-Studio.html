@@ -6901,7 +6901,7 @@ const style=document.createElement('style');style.textContent='.nc-source{displa
 <script id="cpfStandardToolCatalog">
 /* Editable generic tool templates, not manufacturer-specific order data. */
 (function(root){'use strict';
-const VERSION='standard-tools-20261212-v5';
+const VERSION='standard-tools-20261212-v6';
 const GROUPS=[{key:'drill',name:'Bohrer',match:/bohr|drill/i},{key:'mill',name:'Fräser',match:/fras|fraes|mill/i},{key:'turn',name:'Drehmeisel',match:/dreh|turn|lathe/i}];
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),round=n=>Math.round(n*10000)/10000;
 const sizes=Array.from({length:39},(_,i)=>1+i*.5),drillLengths=[[1,34,12],[1.5,40,18],[2,49,24],[2.5,57,30],[3,61,33],[3.5,70,39],[4,75,43],[4.5,80,47],[5,86,52],[5.5,93,57],[6,93,57],[6.5,101,63],[7,109,69],[7.5,109,69],[8,117,75],[8.5,117,75],[9,125,81],[9.5,125,81],[10,133,87],[10.5,133,87],[11,142,94],[11.5,142,94],[12,151,101],[12.5,151,101],[13,151,101],[13.5,160,108],[14,160,108],[14.5,169,114],[15,169,114],[15.5,178,120],[16,178,120],[16.5,184,125],[17,184,125],[17.5,191,130],[18,191,130],[18.5,198,135],[19,198,135],[19.5,205,140],[20,205,140]];
@@ -6943,6 +6943,7 @@ function build(materials=[]){const tools=[],add=(group,key,name,type,d,extra={})
   const radius=d<=2.5?.2:.4;
   add('mill','3d-bull-'+d,'3D · VHM Torusfräser Ø'+d+' R'+radius+' · Z4','Torusfräser',d,{radius,cutLength:d*3,totalLength:Math.max(50,d*8),catalogShape:'torus'});
  }
+ add('turn','turn-SDJCR-DCMT070204-right','Plandrehen · DCMT070204 Rechts · 12×12','Außendrehmeißel',0,{teeth:1,radius:.4,insert:'DCMT070204',turnAngle:93,shankSize:12,totalLength:100,cutLength:15,catalogShape:'turn',turnGeometry:{insertIC:6.35,insertThickness:2.38,shankHeight:12,hand:'right',insertOffset:0}});
  return tools;
 }
 function merge(state){const libraries=state.libraries.map(x=>({...x})),tools=state.tools.slice(),used=new Set(tools.map(t=>t.id)),seen=new Set(tools.map(t=>t.catalogKey).filter(Boolean));let next=Math.max(999,...used)+1;const ids={};for(const group of GROUPS){let lib=libraries.find(l=>group.match.test(fold(l.name)));if(!lib){lib={id:Math.max(0,...libraries.map(l=>l.id))+1,name:group.name};libraries.push(lib);}ids[group.key]=lib.id;}
@@ -6968,35 +6969,23 @@ function dimH(a,b,y,edge,label){return line(a,edge,a,y+7,'cpf-td-dim')+line(b,ed
 function dimV(a,b,x,edge,label){return line(edge,a,x+7,a,'cpf-td-dim')+line(edge,b,x+7,b,'cpf-td-dim')+line(x,a,x,b,'cpf-td-dim')+path('M'+P(x-3,a+7)+'L'+P(x,a)+'L'+P(x+3,a+7)+'M'+P(x-3,b-7)+'L'+P(x,b)+'L'+P(x+3,b-7),'cpf-td-dim')+(x<edge?'<text class="cpf-td-label" transform="translate('+(x-10)+' '+((a+b)/2)+') rotate(-90)" text-anchor="middle">'+esc(label)+'</text>':text(x+10,(a+b)/2+5,label,'cpf-td-label','start'));}
 function screw(x,y,r=7){let s=circle(x,y,r,'cpf-td-screw');const pts=Array.from({length:6},(_,i)=>{const a=i*Math.PI/3;return P(x+Math.cos(a)*r*.48,y+Math.sin(a)*r*.48)});return s+'<polygon class="cpf-td-socket" points="'+pts.join(' ')+'"/>';}
 function insertShape(code){const first=String(code||'').trim().toUpperCase()[0];if(['C','D','V','T','S','R','W'].includes(first))return first;return null;}
-function insert(code,x,y,size,kind='normal',corner=0){
- const shape=kind==='thread'?'thread':kind==='parting'?'parting':insertShape(code);let s='';
- if(['C','D','V'].includes(shape)){const angle={C:80,D:55,V:35}[shape],b=size*Math.tan(angle*Math.PI/360);s='<polygon class="cpf-td-insert" points="'+[P(x-size,y),P(x,y-b),P(x+size,y),P(x,y+b)].join(' ')+'"/>';}
- else if(shape==='T'||shape==='thread')s='<polygon class="cpf-td-insert" points="'+[P(x-size,y),P(x+size/2,y-size*Math.sqrt(3)/2),P(x+size/2,y+size*Math.sqrt(3)/2)].join(' ')+'"/>';
- else if(shape==='S')s=rect(x-size*.7,y-size*.7,size*1.4,size*1.4,'cpf-td-insert',2);
- else if(shape==='R')s=circle(x,y,size*.8,'cpf-td-insert');
- else if(shape==='W'){const pts=Array.from({length:6},(_,i)=>{const a=Math.PI+i*Math.PI/3,r=i%2?size*.72:size;return P(x+Math.cos(a)*r,y+Math.sin(a)*r)});s='<polygon class="cpf-td-insert" points="'+pts.join(' ')+'"/>';}
- else if(shape==='parting')s=rect(x-size*.3,y-size,size*.6,size*2,'cpf-td-insert',2);
- else s=path('M'+P(x-size,y)+'L'+P(x+size*.7,y-size*.6)+'L'+P(x+size*.7,y+size*.6)+'Z','cpf-td-insert');
- if(corner>0)s=s.replace(/<polygon class="cpf-td-insert" points="([^"]+)"\/>/,(_,raw)=>{const pts=raw.split(' ').map(p=>p.split(',').map(Number)),v=pts.map((at,i)=>{const prev=pts[(i+pts.length-1)%pts.length],next=pts[(i+1)%pts.length],a=Math.hypot(prev[0]-at[0],prev[1]-at[1]),b=Math.hypot(next[0]-at[0],next[1]-at[1]),r=Math.min(corner,a/5,b/5);return {at,in:[at[0]+(prev[0]-at[0])*r/a,at[1]+(prev[1]-at[1])*r/a],out:[at[0]+(next[0]-at[0])*r/b,at[1]+(next[1]-at[1])*r/b]};});return '<path class="cpf-td-insert" data-rounded-insert="true" d="M'+P(...v[0].in)+v.map(p=>'Q'+P(...p.at)+' '+P(...p.out)).map((q,i)=>q+'L'+P(...v[(i+1)%v.length].in)).join('')+'Z"/>';});
- return '<g data-insert-shape="'+(shape||'unspecified')+'">'+s+'</g>';
-}
-function turning(t,small){const bar=['Innendrehmeißel','Bohrstange'].includes(t.type),part=t.type==='Stechmeißel',thread=t.type==='Gewindedrehmeißel',L=n(t.totalLength,125),b=n(bar?t.shaftDiameter:t.shankSize,bar?n(t.diameter,16):16),x0=65,x1=580,th=clamp(b/L*(x1-x0),30,78),cy=196,half=th/2,neck=x0+110,size=part?18:32,shape=insertShape(t.insert),center=x0+(part?size*.3:shape==='S'?size*.7:shape==='R'?size*.8:size),insertHalf=part?size:['C','D','V'].includes(shape)?size*Math.tan({C:80,D:55,V:35}[shape]*Math.PI/360):shape==='T'||thread?size*Math.sqrt(3)/2:shape==='R'?size*.8:shape==='S'?size*.7:size*.65,en=root.FertigungsstudioI18n?.getLanguage?.()==='en',label=(de,english)=>en?english:de;let s='';
-if(!small)s+=text(46,27,label('Seitenansicht','Side view'),'cpf-td-view','start');
-const sideY=75,sh=bar?th*.75:th*.85;
-s+='<g data-turning-contour="side">'+path('M'+P(x0+5,sideY-sh/2-3)+'H'+(neck-28)+'L'+P(neck,sideY-sh/2)+'H'+x1+'V'+(sideY+sh/2)+'H'+(x0+5)+'Z')+rect(x0,sideY-sh/2-9,part?12:50,6,'cpf-td-insert')+'</g>';
-s+=line(x0-8,sideY,x1+12,sideY,'cpf-td-center');if(!small)s+=dimV(sideY-sh/2,sideY+sh/2,622,x1,(bar?'Ød = ':'h = ')+fmt(bar?t.shaftDiameter:t.shankSize));
-if(!small)s+=text(46,149,label('Draufsicht','Top view'),'cpf-td-view','start');
-// One clean holder silhouette; nose retreats behind the active insert tip.
-const lower=Math.min(half+10,insertHalf+5),front=x0+9;
-const outline=part?'M'+P(front,cy-half-7)+'H'+(neck-28)+'L'+P(neck,cy-half)+'H'+x1+'V'+(cy+half)+'H'+(neck-18)+'L'+P(front,cy+half-5)+'Z':bar?'M'+P(front,cy+5)+'L'+P(center+size*.7,cy-half)+'H'+x1+'V'+(cy+half)+'H'+(neck-18)+'L'+P(center,cy+lower)+'Z':'M'+P(front,cy+5)+'L'+P(center+size*.8,cy-half)+'H'+x1+'V'+(cy+half)+'H'+(neck-18)+'L'+P(center,cy+lower)+'Z';
-s+='<g data-turning-contour="top">'+path(outline)+insert(t.insert,center,cy,size,part?'parting':thread?'thread':'normal',Math.min(7,Math.max(0,Number(t.radius)||0)*th/b))+'</g>';
-s+=line(x0-10,cy,x1+14,cy,'cpf-td-center');
-if(!small){s+=dimH(x0,x1,292,cy+Math.max(half,insertHalf)+10,'L = '+fmt(t.totalLength)+' mm')+dimV(cy-half,cy+half,622,x1,(bar?'Ød = ':'b = ')+fmt(bar?t.shaftDiameter:t.shankSize));
-// Radius leader ends at the active nose, away from the lower holder outline.
-s+=path('M'+P(x0+3,cy+3)+'L'+P(x0-14,cy+61)+'H'+(x0+76),'cpf-td-dim')+text(x0+82,cy+66,'rε = '+fmt(t.radius),'cpf-td-label','start');
-s+=text(45,340,t.insert||label('Schneidplatte nicht angegeben','Insert not specified'),'cpf-td-title','start')+text(45,364,'κr = '+fmt(t.turnAngle)+'°','cpf-td-label','start');
-s+=text(692,274,label('Schnitt','Section'),'cpf-td-view')+(bar?circle(692,325,half,'cpf-td-body'):rect(692-half,325-half,th,th,'cpf-td-body'))+line(692-half-6,325,692+half+6,325,'cpf-td-center')+line(692,325-half-6,692,325+half+6,'cpf-td-center');}
-return '<g data-turning-style="clean-contour">'+s+'</g>';
+function turning(t,small){
+ const v=(root.CPFAssemblyGeometry||require('./assembly-geometry.js')).turnView(t),en=root.FertigungsstudioI18n?.getLanguage?.()==='en';
+ const pts=[...v.head,...v.shaft,...v.plate],lo=Math.min(...pts.map(p=>p[0])),hi=Math.max(...pts.map(p=>p[0])),k=Math.min(510/v.L,90/(hi-lo)),x=65,y=196-k*(lo+hi)/2,end=x+k*v.L;
+ function draw(x,y,k,detail){
+  const shape=(list,fill,attr='')=>'<path '+attr+' d="M'+list.map(([u,z])=>P(x+k*z,y+k*u)).join('L')+'Z" fill="'+fill+'" stroke="#253746" stroke-width="1.25" stroke-linejoin="round"/>';
+  return shape(detail?v.shaft.map(([x,y])=>[x,Math.min(y,v.h+v.w*.32)]):v.shaft,v.roundShank?'url(#turnSteel)':'#9eacb5')+shape(v.head,'#899fae')+shape(v.plate,'url(#turnGold)','data-insert-shape="'+v.kind+'"');
+ }
+ let s='<defs><linearGradient id="turnSteel" x2="0" y2="100%"><stop stop-color="#526a7c"/><stop offset=".35" stop-color="#dce6ec"/><stop offset="1" stop-color="#718899"/></linearGradient><linearGradient id="turnGold" x2=".4" y2="1"><stop stop-color="#fff1a2"/><stop offset=".7" stop-color="#efba35"/><stop offset="1" stop-color="#bd8216"/></linearGradient></defs>'+draw(x,y,k,false);
+ if(small)return s;
+ const top=70-k*v.H/2,bottom=top+k*v.H;
+ s+=text(46,23,en?'Side view':'Seitenansicht','cpf-td-view','start')+path('M'+P(x+v.depth*k*.32,top+v.th*k)+'L'+P(x+v.h*k,top)+'H'+end+'V'+bottom+'H'+(x+v.depth*k*.32)+'Z')+rect(x,top,v.depth*k,v.th*k,'cpf-td-insert')+dimV(top,bottom,end+22,end,'h = '+fmt(v.H));
+ s+=text(46,138,en?'Top view':'Draufsicht','cpf-td-view','start')+dimH(x,end,275,246,'L = '+fmt(v.L)+' mm');
+ const a=y+k*v.shaft[2][0],b=y+k*v.shaft[3][0];
+ s+=dimV(Math.min(a,b),Math.max(a,b),end+22,end,(v.roundShank?'Ø ':'b = ')+fmt(v.w));
+ s+=text(48,316,t.insert||'—','cpf-td-title','start')+text(48,346,'rε = '+fmt(t.radius)+' mm   ·   κr = '+fmt(t.turnAngle)+'°','cpf-td-label','start');
+ const z=Math.min(175/(v.h+v.w*.32),80/(hi-lo));
+ return s+text(335,330,'Detail','cpf-td-view')+draw(380,331-z*(lo+hi)/2,z,true);
 }
 function rotating(t,small){const d=n(t.diameter,10),ds=n(t.shaftDiameter,d),L=n(t.totalLength,75),lc=n(t.cutLength,25),x0=65,x1=580,cy=112,scale=(x1-x0)/L,cutW=clamp(lc*scale,35,345),cw=clamp(d*scale,16,104),sw=clamp(ds*scale,16,104),end=x0+cutW,thread=/Gewinde/.test(t.type),drill=['Bohrer','Zentrierbohrer'].includes(t.type),face=t.type==='Planfräser';let s='';
  if(!small)s+=text(45,27,'Seitenansicht','cpf-td-view','start');
@@ -8226,20 +8215,27 @@ function validate(t){const e={};for(const key of ['shaftSegments','holderSegment
 function holder(t,h){return t.holderSegments?.length?{segments:t.holderSegments,length:t.holderSegments.reduce((a,s)=>a+s.height,0),diameter:Math.max(...t.holderSegments.flatMap(s=>[s.lowerDiameter,s.upperDiameter]))}:h;}
 function svg(t,h,active){h=holder(t,h);const turn=t.category==='turn',L=t.totalLength,d=turn?(t.shankSize||t.shaftDiameter||12):t.diameter,so=t.stickout,hl=!turn&&so!=null?(h?.length||0):0,parts=!turn&&so!=null?(h?.segments?.length?h.segments:h?.diameter>0&&hl>0?[{height:hl,lowerDiameter:h.diameter,upperDiameter:h.diameter}]:[]):[],maxD=Math.max(d,t.turnGeometry?.headWidth||d,t.turnGeometry?.insertIC? t.turnGeometry.insertIC*4:0,t.shaftDiameter||d,...(t.shaftSegments||[]).flatMap(s=>[s.lowerDiameter,s.upperDiameter]),...parts.flatMap(s=>[s.lowerDiameter,s.upperDiameter])),extent=Math.max(L,(so||0)+hl),scale=Math.min(490/extent,270/maxD),cx=250,tip=590,Y=z=>tip-z*scale,X=r=>cx+r*scale;
 const line=(x1,y1,x2,y2,cls='measure')=>'<line class="'+cls+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>',text=(x,y,value)=>'<text x="'+x+'" y="'+y+'">'+esc(value)+'</text>',body=(z,height,lower,upper,cls)=>'<path class="'+cls+'" d="M'+X(-lower/2)+','+Y(z)+'L'+X(-upper/2)+','+Y(z+height)+'H'+X(upper/2)+'L'+X(lower/2)+','+Y(z)+'Z"/>',dim=(key,x,a,b,label)=>'<g data-live-dimension="'+key+'" class="dimension '+(active===key?'active':'')+'" role="button" tabindex="0">'+line(x,Y(a),x,Y(b))+line(x-4,Y(a),x+4,Y(a))+line(x-4,Y(b),x+4,Y(b))+text(x,Y((a+b)/2)-5,label)+'</g>';
-let s='';if(turn){const g=t.turnGeometry||{},provided=['insertIC','insertThickness','headLength','headWidth','shankHeight'].every(k=>Number.isFinite(g[k])&&g[k]>0);const sh=t.shankSize||12,h=g.headLength||Math.min(L*.15,sh*1.5),hw=g.headWidth||sh,hz=g.shankHeight||sh,ic=g.insertIC||sh*.6,th=g.insertThickness||sh*.2,offset=g.insertOffset||0,hand=g.hand==='left'?-1:1,top=Y(L),headBottom=Y(L-h),bottom=Y(0),cxTurn=210,side=Math.min(45,hz*scale*.3),edgeX=cxTurn+sh*scale/2,tipX=cxTurn-hand*hw*scale/2;
-const hpoly=[[cxTurn-hw*scale/2,top+Math.min(16,h*scale*.15)],[cxTurn+hw*scale/2,top+h*scale*.25],[edgeX,headBottom],[edgeX,bottom],[cxTurn-sh*scale/2,bottom],[cxTurn-sh*scale/2,headBottom],[cxTurn-hw*scale/2,headBottom-Math.min(10,h*scale*.1)]];s+='<path data-turn-part="holder" class="metal" d="M'+hpoly.map(p=>p.join(',')).join('L')+'Z"/>';s+='<path data-turn-part="shank-side" class="side-face" d="M'+edgeX+','+headBottom+'L'+(edgeX+side)+','+(headBottom-side*.5)+'V'+(bottom-side*.5)+'L'+edgeX+','+bottom+'Z"/>';
-const kind=String(t.insert||'C')[0].toUpperCase(),rad=ic*scale/2,ang=({C:80,D:55,V:35}[kind]||80)*Math.PI/180,edge=ic*scale/Math.sin(ang),round=Math.max(0,Number(t.radius)||0)*scale;let pts;if(kind==='T'||t.type==='Gewindedrehmeißel'){const len=ic*scale*Math.sqrt(3);pts=[[0,0],[len,0],[len/2,len*Math.sqrt(3)/2]];}else if(kind==='S')pts=[[0,0],[2*rad,0],[2*rad,2*rad],[0,2*rad]];else if(kind==='W')pts=[[0,0],[rad*1.8,rad*.15],[rad*2.15,rad*.65],[rad*1.5,rad*2.2],[rad*.8,rad*2.3],[-rad*.15,rad*.65]];else if(t.type==='Stechmeißel')pts=[[0,0],[2*rad,0],[2*rad,ic*scale*1.5],[0,ic*scale*1.5]];else pts=[[0,0],[edge,0],[edge+edge*Math.cos(ang),edge*Math.sin(ang)],[edge*Math.cos(ang),edge*Math.sin(ang)]];
-const rotation=(Number(t.turnAngle||93)-90)*Math.PI/180,cs=Math.cos(rotation),sn=Math.sin(rotation),tx=tipX+offset*scale,ty=top+4;pts=pts.map(([x,y])=>[tx+hand*(x*cs-y*sn),ty+x*sn+y*cs]);const lowerIntoSeat=Math.max(0,top+4-Math.min(...pts.map(p=>p[1])));for(const p of pts)p[1]+=lowerIntoSeat;const v=pts.map((at,i)=>{const prev=pts[(i+pts.length-1)%pts.length],next=pts[(i+1)%pts.length],a=Math.hypot(prev[0]-at[0],prev[1]-at[1]),b=Math.hypot(next[0]-at[0],next[1]-at[1]),r=Math.min(round,a/3,b/3);return {at,in:[at[0]+(prev[0]-at[0])*r/a,at[1]+(prev[1]-at[1])*r/a],out:[at[0]+(next[0]-at[0])*r/b,at[1]+(next[1]-at[1])*r/b]};}),pd='M'+v[0].in.join(',')+v.map((p,i)=>'Q'+p.at.join(',')+' '+p.out.join(',')+'L'+v[(i+1)%v.length].in.join(',')).join('')+'Z';
-if(kind==='R'){s+='<ellipse data-insert-shape="R" data-turn-part="insert" class="insert" cx="'+(tx+hand*rad)+'" cy="'+(ty+rad)+'" rx="'+rad+'" ry="'+rad+'"/>';s+='<ellipse class="insert-side" cx="'+(tx+hand*rad+th*scale*.28)+'" cy="'+(ty+rad+th*scale*.3)+'" rx="'+rad+'" ry="'+rad+'"/>';}
-else{s+='<path data-turn-part="insert-thickness" class="insert-side" transform="translate('+(th*scale*.28)+','+(th*scale*.3)+')" d="'+pd+'"/><path class="insert" data-turn-part="insert" data-insert-shape="'+kind+'" d="'+pd+'"/>';}
-s+='<g data-turn-reference="active-tip">'+line(tx-5,ty,tx+5,ty)+line(tx,ty-5,tx,ty+5)+'</g>'+dim('totalLength',445,0,L,'L '+fmt(L));s+=text(250,625,(t.insert||tr('Schneidplatte','Insert'))+' · IC '+fmt(ic)+' · s '+fmt(th)+' mm');s+=text(250,648,'rε '+fmt(t.radius||0)+' · κr '+fmt(t.turnAngle||93)+'°');if(!provided)s+=text(250,675,tr('Schematisch – Platten-/Kopfmaße ergänzen','Schematic — enter insert/head dimensions'));}
-
+let s='';if(turn){
+ const v=(root.CPFAssemblyGeometry||require('./assembly-geometry.js')).turnView(t),all=[...v.head,...v.shaft,...v.plate],lo=Math.min(...all.map(p=>p[0])),hi=Math.max(...all.map(p=>p[0])),k=Math.min(490/v.L,145/(hi-lo)),mid=(lo+hi)/2;
+ const draw=(x,y,k,detail)=>{
+  const shape=(list,cls,key,attr='')=>'<path data-turn-part="'+key+'" class="'+cls+'" '+attr+' d="M'+list.map(([u,z])=>[x+(u-mid)*k,y+z*k].join(',')).join('L')+'Z"/>';
+  return shape(detail?v.shaft.map(([x,y])=>[x,Math.min(y,v.h+v.w*.32)]):v.shaft,v.roundShank?'metal':'flat-turn','shaft')+shape(v.head,'flat-turn','holder')+shape(v.plate,'insert','insert','data-insert-shape="'+v.kind+'"');
+ };
+ const z=Math.min(210/(hi-lo),245/(v.h+v.w*.32));
+ s+=text(355,53,tr('Schneide','Cutting edge'))+draw(355,70,z,true)+draw(125,100,k,false);
+ const q=Math.min(175/v.H,135/v.h),x=355-v.H*q/2;
+ s+='<rect data-turn-part="shank-side" class="'+(v.roundShank?'metal':'flat-turn')+'" x="'+x+'" y="'+(395+v.depth*q*.32)+'" width="'+v.H*q+'" height="'+v.h*q+'"/><rect data-turn-part="insert-thickness" class="insert" x="'+x+'" y="395" width="'+v.th*q+'" height="'+v.depth*q+'"/>';
+ s+=text(355,373,tr('Seitenansicht','Side view'))+text(355,584,'h '+fmt(v.H)+' · s '+fmt(v.th)+' mm');
+ s+='<g data-turn-reference="active-tip">'+line(125-mid*k-7,100,125-mid*k+7,100)+line(125-mid*k,93,125-mid*k,107)+'</g><g data-live-dimension="totalLength" class="dimension" role="button" tabindex="0">'+line(33,100,33,100+k*v.L)+text(38,80,'L '+fmt(v.L))+'</g>';
+ s+=text(250,625,(t.insert||tr('Schneidplatte','Insert'))+' · '+(v.slot?'b '+fmt(v.b):'IC '+fmt(v.ic))+' mm')+text(250,648,'rε '+fmt(t.radius||0)+' · κr '+fmt(t.turnAngle||93)+'°');
+ if(t.insert==='DCMT070204'&&v.ic===6.35&&v.th===2.38)s+=text(250,675,tr('D · 55° / Freiwinkel 7° · Kopf schematisch','D · 55° / Clearance 7° · Schematic head'));else if(!['insertIC','insertThickness','headLength','headWidth','shankHeight'].every(k=>t.turnGeometry?.[k]>0))s+=text(250,675,tr('Schematisch – Platten-/Kopfmaße ergänzen','Schematic — enter insert/head dimensions'));
+}
 else{const lc=t.cutLength,ds=t.shaftDiameter;let z=lc;for(const seg of t.shaftSegments||[]){s+=body(z,seg.height,seg.lowerDiameter,seg.upperDiameter,'metal');z+=seg.height;}if(z<L)s+=body(z,L-z,ds,ds,'metal');const r=d*scale/2,top=Y(lc),bottom=Y(0),left=cx-r,right=cx+r,drill=['Bohrer','Zentrierbohrer'].includes(t.type),ball=t.type==='Kugelfräser',cone=['Kegelfräser','Fasenfräser','Senker','Gravierstichel'].includes(t.type);let outline='M'+left+','+top+'H'+right+'V'+bottom+'H'+left+'Z';if(drill||cone){const angle=(drill?t.pointAngle:t.coneAngle)||90,lead=Math.min(lc,d/(2*Math.tan(angle*Math.PI/360)));outline='M'+left+','+top+'H'+right+'V'+Y(lead)+'L'+cx+','+bottom+'L'+left+','+Y(lead)+'Z';}else if(ball){const rr=Math.min(r,lc*scale);outline='M'+left+','+top+'H'+right+'V'+(bottom-rr)+'Q'+right+','+bottom+' '+cx+','+bottom+'Q'+left+','+bottom+' '+left+','+(bottom-rr)+'Z';}else if(t.radius>0){const cr=Math.min(t.radius,d/2,lc)*scale;outline='M'+left+','+top+'H'+right+'V'+(bottom-cr)+'Q'+right+','+bottom+' '+(right-cr)+','+bottom+'H'+(left+cr)+'Q'+left+','+bottom+' '+left+','+(bottom-cr)+'Z';}
 s+='<defs><clipPath id="cpf-body-cut"><path d="'+outline+'"/></clipPath></defs><path class="cutting" d="'+outline+'"/><g clip-path="url(#cpf-body-cut)">';for(let i=-1;i<Math.min(6,t.teeth);i++){const at=left+(i+.5)*(2*r/Math.min(6,t.teeth));s+='<path class="groove" d="M'+at+','+(top-5)+'C'+(at+r*1.2)+','+(top+(bottom-top)*.34)+' '+(at-r*.9)+','+(top+(bottom-top)*.67)+' '+(at+r*.45)+','+(bottom+4)+'"/>';}if(t.type.includes('Gewinde'))for(let zz=t.threadPitch;zz<lc;zz+=Math.max(t.threadPitch,lc/120))s+=line(left,Y(zz),right,Y(zz+(t.threadHand==='Links'?-1:1)*t.threadPitch*.45),'thread');s+='</g>';
 if(parts.length){let hz=so;for(let i=0;i<parts.length;i++){const seg=parts[i];s+='<g data-body-holder="'+i+'" class="'+(active==='holderSegments:'+i?'segment-active':'')+'">'+body(hz,seg.height,seg.lowerDiameter,seg.upperDiameter,'holder')+'</g>';hz+=seg.height;}}
 if(active?.startsWith('shaftSegments:')){const i=Number(active.split(':')[1]),seg=t.shaftSegments?.[i];if(seg){const start=lc+t.shaftSegments.slice(0,i).reduce((a,s)=>a+s.height,0);s+='<rect class="selection" x="65" y="'+Y(start+seg.height)+'" width="370" height="'+seg.height*scale+'"/>';}}
 s+=dim('totalLength',445,0,L,'L '+fmt(L))+dim('cutLength',70,0,lc,'lc '+fmt(lc));if(so!=null)s+=dim('stickout',395,0,so,tr('Auskr. ','Stickout ')+fmt(so));s+='<g data-live-dimension="diameter" class="dimension '+(active==='diameter'?'active':'')+'" role="button" tabindex="0">'+line(left,615,right,615)+text(cx,635,'Ø '+fmt(d)+' mm')+'</g>';s+=text(250,662,'z '+t.teeth+(drill?' · σ '+fmt(t.pointAngle)+'°':ball?' · R '+fmt(d/2):' · R '+fmt(t.radius||0)));}
-return '<svg xmlns="http://www.w3.org/2000/svg" data-cpf-live-tool="body-v1" viewBox="0 0 500 690" role="img" aria-label="'+esc(t.name)+'"><defs><linearGradient id="cpf-tool-metal"><stop stop-color="#263d4d"/><stop offset=".27" stop-color="#a9becb"/><stop offset=".48" stop-color="#dce7ed"/><stop offset=".7" stop-color="#8199a9"/><stop offset="1" stop-color="#304a5c"/></linearGradient><linearGradient id="cpf-tool-holder"><stop stop-color="#183b50"/><stop offset=".32" stop-color="#70b6d5"/><stop offset=".53" stop-color="#b5e3f2"/><stop offset="1" stop-color="#24485e"/></linearGradient><linearGradient id="cpf-tool-insert"><stop stop-color="#ffe79b"/><stop offset=".6" stop-color="#f2c24b"/><stop offset="1" stop-color="#ba8b24"/></linearGradient><pattern id="cpf-tool-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#cbdce5" stroke-width=".6"/></pattern></defs><style>.metal,.cutting{fill:url(#cpf-tool-metal);stroke:#304756;stroke-width:1.2}.holder{fill:url(#cpf-tool-holder);stroke:#234458;stroke-width:1.3}.side-face{fill:#314957;stroke:#263f4e;stroke-width:1}.insert-side{fill:#a6812b;stroke:#715a25;stroke-width:1}.insert{fill:url(#cpf-tool-insert);stroke:#6f5b2b;stroke-width:1.2}.groove{fill:none;stroke:#284350;stroke-width:5;opacity:.65}.thread{stroke:#314753;stroke-width:2}.measure{stroke:#748e9e;stroke-width:1}text{font:13px Segoe UI,sans-serif;fill:#3a5668;text-anchor:middle;paint-order:stroke;stroke:#f2f7fa;stroke-width:4;stroke-linejoin:round}.dimension{cursor:pointer}.dimension.active .measure{stroke:#078a74;stroke-width:2}.dimension.active text{fill:#00856f;font-weight:bold}.selection{fill:#f4cd4b44;pointer-events:none}.segment-active .holder{stroke:#d69c22;stroke-width:3}</style><rect width="500" height="690" fill="#edf4f8"/><rect width="500" height="690" fill="url(#cpf-tool-grid)"/>'+s+'</svg>';}
+return '<svg xmlns="http://www.w3.org/2000/svg" data-cpf-live-tool="body-v1" viewBox="0 0 500 690" role="img" aria-label="'+esc(t.name)+'"><defs><linearGradient id="cpf-tool-metal"><stop stop-color="#263d4d"/><stop offset=".27" stop-color="#a9becb"/><stop offset=".48" stop-color="#dce7ed"/><stop offset=".7" stop-color="#8199a9"/><stop offset="1" stop-color="#304a5c"/></linearGradient><linearGradient id="cpf-tool-holder"><stop stop-color="#183b50"/><stop offset=".32" stop-color="#70b6d5"/><stop offset=".53" stop-color="#b5e3f2"/><stop offset="1" stop-color="#24485e"/></linearGradient><linearGradient id="cpf-tool-insert"><stop stop-color="#ffe79b"/><stop offset=".6" stop-color="#f2c24b"/><stop offset="1" stop-color="#ba8b24"/></linearGradient><pattern id="cpf-tool-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#cbdce5" stroke-width=".6"/></pattern></defs><style>.metal,.cutting{fill:url(#cpf-tool-metal);stroke:#304756;stroke-width:1.2}.holder{fill:url(#cpf-tool-holder);stroke:#234458;stroke-width:1.3}.side-face{fill:#314957;stroke:#263f4e;stroke-width:1}.insert-side{fill:#a6812b;stroke:#715a25;stroke-width:1}.insert{fill:url(#cpf-tool-insert);stroke:#6f5b2b;stroke-width:1.2}.groove{fill:none;stroke:#284350;stroke-width:5;opacity:.65}.thread{stroke:#314753;stroke-width:2}.measure{stroke:#748e9e;stroke-width:1}.flat-turn{fill:#8996a0;stroke:#293b46;stroke-width:1.6}[data-cpf-live-tool] text{font:13px Segoe UI,sans-serif;fill:#3a5668;text-anchor:middle;paint-order:stroke;stroke:#f2f7fa;stroke-width:4;stroke-linejoin:round}.dimension{cursor:pointer}.dimension.active .measure{stroke:#078a74;stroke-width:2}.dimension.active text{fill:#00856f;font-weight:bold}.selection{fill:#f4cd4b44;pointer-events:none}.segment-active .holder{stroke:#d69c22;stroke-width:3}</style><rect width="500" height="690" fill="#edf4f8"/><rect width="500" height="690" fill="url(#cpf-tool-grid)"/>'+s+'</svg>';}
 const api={svg,validate,segmentsValid,holder};root.CPFToolBodyPreview=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
 
@@ -8390,10 +8386,37 @@ for(let k=0;k<n;){
  k=end;
 }
 return new Float32Array(out);}
-function toolMesh(path,position,tools=[],holderForTool=()=>null){const i=Math.min(path.moves.length-1,Math.floor(position)),m=path.moves[i],a=i?path.moves[i-1].to:path.start,f=position>=path.moves.length?1:position-i,tip=a.map((v,k)=>v+(m.to[k]-v)*f),tool=tools.find(t=>t.id===(m.sim_tool_number??path.tool_number))||{},width=Math.max(2,Number(tool.shankSize)||Number(tool.shaftDiameter)||12),length=Math.max(width*2,Math.min(300,Number(tool.totalLength)||80)),out={tip,length,holderLength:0,cutLength:0,diameter:width,shaft:width},verts=[],tri=(a,b,c,N)=>{for(const p of [a,b,c])verts.push(...p,...N);},box=(x,y,z,X,Y,Z)=>{for(const [a,b,c,d,N]of [[[x,y,z],[X,y,z],[X,Y,z],[x,Y,z],[0,0,-1]],[[x,y,Z],[x,Y,Z],[X,Y,Z],[X,y,Z],[0,0,1]],[[x,y,z],[x,y,Z],[X,y,Z],[X,y,z],[0,-1,0]],[[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z],[0,1,0]],[[x,y,z],[x,Y,z],[x,Y,Z],[x,y,Z],[-1,0,0]],[[X,y,z],[X,y,Z],[X,Y,Z],[X,Y,z],[1,0,0]]]){tri(a,b,c,N);tri(a,c,d,N);}};
-box(tip[0]-width*.5,tip[1]+width*.7,-width*.4,tip[0]+width*.5,tip[1]+length,width*.4);out.holderVertices=new Float32Array(verts);verts.length=0;const span=Math.max(.5,Math.min(width*.7,6)),nose=[tip[0],tip[1],.5],A=[tip[0]-span,tip[1]+span,.5],B=[tip[0],tip[1]+2*span,.5],C=[tip[0]+span,tip[1]+span,.5];tri(nose,A,B,[0,0,1]);tri(nose,B,C,[0,0,1]);out.cuttingVertices=new Float32Array(verts);return out;}
+function toolMesh(path,position,tools=[]){
+ const i=Math.min(path.moves.length-1,Math.floor(position)),m=path.moves[i],a=i?path.moves[i-1].to:path.start,f=Math.min(1,position-i),tip=a.map((v,k)=>v+(m.to[k]-v)*f);
+ const tool=tools.find(t=>t.id===(m.sim_tool_number??path.tool_number))||{},geometry=root.CPFAssemblyGeometry||(typeof require==='function'?require('./assembly-geometry.js'):null);
+ const profile=geometry.turnView(tool,m.sim_turn_strategy||path.strategy_lab?.id,m.sim_insert_width??path.turning_params?.insertWidth);
+ const base={tip,length:profile.L,holderLength:0,cutLength:0,diameter:profile.w,shaft:profile.w,...geometry.viewMesh(profile,tip)};
+ try{return {...base,geometry:geometry.turning(tool),geometryKnown:true};}catch(error){return {...base,geometryKnown:false,geometryWarning:error.message};}
+}
+function drawTurnTool(ctx,tool,map,mode,holder){
+ const faces=[];
+ for(const [data,gold,show] of [[tool.holderVertices,false,mode==='full'&&holder],[tool.cuttingVertices,true,mode!=='off']]){
+  if(!show)continue;
+  for(let i=0;i<data.length;i+=18){
+   const points=[0,6,12].map(k=>map(Array.from(data.slice(i+k,i+k+3)))),light=Math.max(0,data[i+5]*.8-data[i+3]*.28-data[i+4]*.32);
+   const v=Math.round(light*70),color=gold?'rgb('+(197+v)+','+(151+v)+','+(14+v*.45)+')':'rgb('+(68+v)+','+(76+v)+','+(82+v)+')';
+   faces.push({points,color,depth:points.reduce((sum,p)=>sum+p.depth,0)});
+  }
+ }
+ faces.sort((a,b)=>a.depth-b.depth);
+ for(const face of faces){
+  ctx.beginPath();face.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=ctx.strokeStyle=face.color;ctx.lineWidth=.6;ctx.fill();ctx.stroke();
+ }
+ const v=tool.profile,at=tool.tip;
+ const front=map([at[0],at[1],1]).depth-map(at).depth;
+ if(Math.abs(front)<1e-6)return;
+ function outline(P,z,color){
+  ctx.beginPath();P.forEach(([u,d],i)=>{const p=map([at[0]+(v.bar?d:u),at[1]+(v.bar?-u:d),at[2]+z]);if(i)ctx.lineTo(p.x,p.y);else ctx.moveTo(p.x,p.y);});ctx.closePath();if(P===v.plate||(!v.roundShank&&Math.hypot(map([at[0],at[1],1]).x-map(at).x,map([at[0],at[1],1]).y-map(at).y)<.001)){ctx.fillStyle=P===v.plate?'#ffda47':'#85939c';ctx.fill();}ctx.strokeStyle=color;ctx.lineWidth=1.2;ctx.stroke();
+ }
+ if(mode==='full'&&holder)outline([...v.head.slice(0,-1),v.shaft[1],v.shaft[2],v.shaft[3],v.shaft[0],v.head.at(-1)],-v.th,'#293948');
+ if(mode!=='off'&&front>0)outline(v.plate,0,'#614a13');
+}
 function fallback(ctx,sim,view,tool,showTool,showHolder){const faces=[];for(const [data,color]of [[mesh(sim),null],...(showTool?[[tool.cuttingVertices,'#d7bb54']]:[]),...(showHolder?[[tool.holderVertices,'#647c8d']]:[])])for(let i=0;i<data.length;i+=18){const points=[0,6,12].map(k=>view.project(Array.from(data.slice(i+k,i+k+3)))),light=Math.abs(data[i+4]*.4+data[i+5]*.8),shade=Math.round(115+60*light);faces.push({points,depth:points.reduce((s,p)=>s+p.depth,0),color:color||'rgb('+shade+','+(shade+15)+','+(shade+24)+')'});}faces.sort((a,b)=>a.depth-b.depth);for(const face of faces){ctx.beginPath();face.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=face.color;ctx.fill();ctx.strokeStyle=face.color;ctx.lineWidth=.6;ctx.stroke();}}
-const nominalToolMesh=toolMesh;toolMesh=function(path,position,tools=[],holderForTool=()=>null){const base=nominalToolMesh(path,position,tools,holderForTool),index=Math.min(path.moves.length-1,Math.floor(position)),id=path.moves[index].sim_tool_number??path.tool_number,tool=tools.find(t=>t.id===id);try{const geometry=root.CPFAssemblyGeometry||(typeof require==='function'?require('./assembly-geometry.js'):null);return {...base,...geometry.turningMesh(tool,base.tip),geometryKnown:true};}catch(error){return {...base,geometryKnown:false,geometryWarning:error.message};}};
 const api={display,create,mesh,toolMesh,fallback};root.CPFTurningSimulation=api;if(typeof module==='object'&&module.exports)module.exports=api;
 if(!root.document)return;
 const studio=root.FertigungsstudioStudio,$=id=>document.getElementById(id);let active=null,drawModel=null;
@@ -8408,7 +8431,7 @@ api.openSetup=function(){const ops=studio.project().operations;if(!ops.length||o
 const leaveSimulation=studio.leaveSimulation;studio.leaveSimulation=function(){close();return leaveSimulation.apply(this,arguments);};$('studioReturnEdit').addEventListener('click',close,true);
 const baseLoad=root.loadCore;root.loadCore=function(d){close();return baseLoad(d);};
 const baseDraw=root.draw;root.draw=function(){if(!active)return baseDraw();if(studio.project()!==active.project||active.opId!=null&&!studio.project().operations.some(o=>o.id===active.opId)){root.FertigungsstudioToolpath.clear();return baseDraw();}const path=active.path,canvas=$('scene'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,R=path.stock.max[1],L=-path.stock.min[0],scale=100/Math.max(L,2*R,1),map=p=>root.FertigungsstudioNavigation.project([(p[0]+L/2)*scale,p[1]*scale,p[2]*scale]);ctx.clearRect(0,0,w,h);const surface=mesh(drawModel),faces=[];for(let i=0;i<surface.length;i+=18){const points=[0,6,12].map(k=>map(Array.from(surface.slice(i+k,i+k+3)))),light=Math.abs(surface[i+4]*.4+surface[i+5]*.8);faces.push({points,depth:points.reduce((s,p)=>s+p.depth,0),shade:Math.round(115+60*light)});}faces.sort((a,b)=>a.depth-b.depth);for(const face of faces){ctx.beginPath();face.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle='rgb('+face.shade+','+(face.shade+15)+','+(face.shade+24)+')';ctx.fill();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.6;ctx.stroke();}const pb=root.FertigungsstudioPlayback.getState();if($('paths').checked&&studio.currentOperation()?.visible!==false)root.FertigungsstudioPathRendering.render(ctx,path,map,{progress:pb.progress,viewKey:JSON.stringify([root.FertigungsstudioNavigation.state(),w,h]),visibilityKey:JSON.stringify([studio.allowMove('rapid'),studio.allowMove('lead'),studio.allowMove('cut')]),visible:(_,category)=>studio.allowMove(category)});
-const tool=toolMesh(path,pb.progress*path.moves.length,studio.project().tools),mode=studio.toolVisibility();for(const [data,color,show]of [[tool.holderVertices,'#667e8d',mode==='full'&&studio.showHolder()],[tool.cuttingVertices,'#e5c354',mode!=='off']])if(show)for(let i=0;i<data.length;i+=18){ctx.beginPath();[0,6,12].map(k=>map(Array.from(data.slice(i+k,i+k+3)))).forEach((p,j)=>j?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=color;ctx.lineWidth=.5;ctx.stroke();}const at=tool.tip;$('studioWcsReadout').textContent='X '+(at[1]*2).toFixed(3)+' · Z '+at[0].toFixed(3)+' mm';if($('axes').checked){const origin=map([0,0,0]);for(const [end,label,color]of [[[0,R*.8,0],'X','#ef8585'],[[Math.max(5,L*.2),0,0],'Z','#74b9ff']]){const p=map(end);ctx.beginPath();ctx.moveTo(origin.x,origin.y);ctx.lineTo(p.x,p.y);ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke();ctx.fillStyle=color;ctx.fillText(label,p.x+4,p.y);}}};
+const tool=toolMesh(path,pb.progress*path.moves.length,studio.project().tools),mode=studio.toolVisibility();drawTurnTool(ctx,tool,map,mode,studio.showHolder());const at=tool.tip;$('studioWcsReadout').textContent='X '+(at[1]*2).toFixed(3)+' · Z '+at[0].toFixed(3)+' mm';if($('axes').checked){const origin=map([0,0,0]);for(const [end,label,color]of [[[0,R*.8,0],'X','#ef8585'],[[Math.max(5,L*.2),0,0],'Z','#74b9ff']]){const p=map(end);ctx.beginPath();ctx.moveTo(origin.x,origin.y);ctx.lineTo(p.x,p.y);ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke();ctx.fillStyle=color;ctx.fillText(label,p.x+4,p.y);}}};
 })(globalThis);
 </script>
 
@@ -8425,7 +8448,69 @@ function turning(tool){if(tool.category!=='turn')throw Error('Turning tool requi
 const theta=(tool.turnAngle-90)*Math.PI/180,hand=g.hand==='left'?-1:1;polygon=polygon.map(([x,y])=>[hand*(x*Math.cos(theta)-y*Math.sin(theta)),x*Math.sin(theta)+y*Math.cos(theta)]);return {version:1,category:'turn',toolId:tool.id,polygon,thickness:g.insertThickness,noseRadius:nose,headLength:g.headLength,headWidth:g.headWidth,height:g.shankHeight,length:L,width,offset:g.insertOffset||0,hand:g.hand,tipDirection:g.tipDirection};}
 function turningMesh(tool,tip){const g=turning(tool),internal=['Bohrstange','Innendrehmeißel'].includes(tool.type),poly=internal?g.polygon.map(([x,y])=>[y,-x]):g.polygon,cut=[],body=[],vertex=(out,p,N)=>out.push(...p,...N),tri=(out,a,b,c,N)=>{for(const p of [a,b,c])vertex(out,p,N);},point=(p,z)=>[tip[0]+p[0],tip[1]+p[1],tip[2]+z];for(let i=1;i<poly.length-1;i++){tri(cut,point(poly[0],0),point(poly[i],0),point(poly[i+1],0),[0,0,-1]);tri(cut,point(poly[0],g.thickness),point(poly[i+1],g.thickness),point(poly[i],g.thickness),[0,0,1]);}for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy),N=[dy/len,-dx/len,0];tri(cut,point(a,0),point(b,0),point(b,g.thickness),N);tri(cut,point(a,0),point(b,g.thickness),point(a,g.thickness),N);}const lead=Math.min(g.headLength,g.polygon.reduce((m,p)=>Math.max(m,p[1]),0)*.6),boxes=internal?[{kind:'head',min:[lead,-g.headWidth,-g.height],max:[g.headLength,0,0]},{kind:'shank',min:[g.headLength,-g.width,-g.height],max:[g.length,0,0]}]:[{kind:'head',min:[-g.headWidth/2+g.offset,lead,-g.height],max:[g.headWidth/2+g.offset,g.headLength,0]},{kind:'shank',min:[-g.width/2+g.offset,g.headLength,-g.height],max:[g.width/2+g.offset,g.length,0]}];for(const box of boxes){const [x,y,z]=box.min.map((v,i)=>v+tip[i]),[X,Y,Z]=box.max.map((v,i)=>v+tip[i]);for(const [a,b,c,d,N]of [[[x,y,z],[X,y,z],[X,Y,z],[x,Y,z],[0,0,-1]],[[x,y,Z],[x,Y,Z],[X,Y,Z],[X,y,Z],[0,0,1]],[[x,y,z],[x,y,Z],[X,y,Z],[X,y,z],[0,-1,0]],[[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z],[0,1,0]],[[x,y,z],[x,Y,z],[x,Y,Z],[x,y,Z],[-1,0,0]],[[X,y,z],[X,y,Z],[X,Y,Z],[X,Y,z],[1,0,0]]]){tri(body,a,b,c,N);tri(body,a,c,d,N);}}return {cuttingVertices:new Float32Array(cut),holderVertices:new Float32Array(body),boxes,geometry:g};}
 function paint(ctx,assembly,tip,project,{toolMode='full',holder=true}={}){const faces=[];for(const [kind,color]of [['cutting',[55,181,143]],['shank',[151,178,192]],['holder',[83,115,133]]]){if(toolMode==='off'||kind==='shank'&&toolMode!=='full'||kind==='holder'&&(!holder||toolMode!=='full'))continue;const data=surface(assembly,tip,kind);for(let i=0;i<data.length;i+=18){const points=[0,6,12].map(k=>project(Array.from(data.slice(i+k,i+k+3)))),light=.65+.35*Math.abs(data[i+3]*.3+data[i+4]*.4+data[i+5]*.8);faces.push({points,depth:points.reduce((s,p)=>s+p.depth,0),color:'rgb('+color.map(v=>Math.round(v*light)).join(',')+')'});}}faces.sort((a,b)=>a.depth-b.depth);for(const f of faces){ctx.beginPath();f.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=f.color;ctx.fill();ctx.strokeStyle=f.color;ctx.lineWidth=.5;ctx.stroke();}return faces.length;}
-const api={milling,previewMilling,turning,radiusAt,surface,segments,turningMesh,paint};root.CPFAssemblyGeometry=api;if(typeof module==='object'&&module.exports)module.exports=api;
+// Display only. Never feed estimated dimensions into assembly checks.
+function turnView(t={},strategy='',widthOverride){
+ const g=t.turnGeometry||{},code=String(t.insert||'').trim().toUpperCase(),pos=(v,f)=>Number.isFinite(+v)&&+v>0?+v:f;
+ const bar=strategy==='turn-bore'||['Bohrstange','Innendrehmeißel'].includes(t.type),slot=['turn-part','turn-groove'].includes(strategy)||t.type==='Stechmeißel',thread=strategy==='turn-thread'||t.type==='Gewindedrehmeißel';
+ const kind=slot?'M':thread?'T':('CDVSTRW'.includes(code[0])?code[0]:'C'),w=pos(bar?t.shaftDiameter:t.shankSize,pos(t.diameter,12)),L=pos(t.totalLength,125),H=pos(g.shankHeight,w),W=pos(g.headWidth,w),hand=g.hand==='left'?-1:1;
+ const b=pos(widthOverride,pos(t.insertWidth,pos(Number(code.match(/^MGMN(\d+)/)?.[1])/100,2))),ic=pos(g.insertIC,slot?b:thread?9.525:({DCMT07:6.35,CCMT06:6.35,DCMT11:9.525,VBMT11:6.35,CNMG12:12.7,TNMG16:9.525})[code.slice(0,6)]||w*.56),th=pos(g.insertThickness,code==='DCMT070204'?2.38:ic*.34),offset=Number(g.insertOffset)||0;
+ const deg=Math.PI/180,angle=({C:80,D:55,V:35,S:90,T:60,W:80,R:90,M:90})[kind],a=angle*deg,edge=ic/Math.sin(a),theta=(thread?60:180-pos(t.turnAngle,93)-angle)*deg;
+ let plate;
+ if(slot)plate=[[-b/2,0],[b/2,0],[b*.42,2],[b*.42,14],[-b*.42,14],[-b*.42,2]];
+ else if(kind==='R')plate=Array.from({length:48},(_,i)=>[ic*(1+Math.cos(i*Math.PI/24))/2,ic*(1+Math.sin(i*Math.PI/24))/2]);
+ else{
+  const side=kind==='T'?ic*Math.sqrt(3):edge,point=(r,k)=>[r*Math.cos(k),r*Math.sin(k)],u=point(side,theta),v=point(side,theta+a);
+  plate=kind==='T'?[[0,0],u,v]:kind==='W'?[[0,0],point(ic*.78,theta),point(ic*1.18,theta+15*deg),point(ic*1.3,theta+40*deg),point(ic*1.18,theta+65*deg),point(ic*.78,theta+a)]:[[0,0],u,[u[0]+v[0],u[1]+v[1]],v];
+ }
+ if(kind!=='R'&&t.radius>0){
+  plate=plate.flatMap(([x,y],i,P)=>{
+   const unit=([X,Y])=>{const d=Math.hypot(X-x,Y-y);return [(X-x)/d,(Y-y)/d,d]},u=unit(P[(i+P.length-1)%P.length]),v=unit(P[(i+1)%P.length]),half=Math.acos(Math.max(-1,Math.min(1,u[0]*v[0]+u[1]*v[1])))/2;
+   const trim=Math.min(t.radius/Math.tan(half),.45*u[2],.45*v[2]),r=trim*Math.tan(half),k=trim/(2*Math.cos(half)**2),cx=x+k*(u[0]+v[0]),cy=y+k*(u[1]+v[1]),start=Math.atan2(y+trim*u[1]-cy,x+trim*u[0]-cx);
+   return Array.from({length:9},(_,j)=>[cx+r*Math.cos(start+j*(Math.PI-2*half)/8),cy+r*Math.sin(start+j*(Math.PI-2*half)/8)]);
+  });
+ }
+ const minY=Math.min(...plate.map(p=>p[1])),minX=slot||thread?0:Math.min(...plate.map(p=>p[0]));
+ plate=plate.map(([x,y])=>[x-minX,y-minY]);
+ const depth=Math.max(...plate.map(p=>p[1])),h=Math.min(L,pos(g.headLength,Math.max(depth*1.25,1.55*w))),gap=Math.min(W*.06,ic*.12),left=(slot?-b*.38:thread?-ic*.42:gap)-offset,right=left+W+(g.headWidth||slot||bar?0:w*.10);
+ const x=slot?left:bar?gap*1.7-offset:left+W-w+(g.headWidth?0:w*.10),y=Math.min(depth*.32,h*.3);
+ const head=slot?[[left,y],[left+b*.76,y],[left+b*.76,h*.63],[right,h*.86],[right,h],[left,h]]:thread?[[left,Math.min(h*.7,depth*.62)],[0,y],[right,Math.min(h*.85,depth)],[right,h],[left,h]]:
+ [[left,y],[left+Math.min(W*.33,ic*.42),y*.72],[right,Math.min(h*.78,Math.max(y*1.1,W*Math.tan(Math.min(1,Math.max(.26,theta)))) )],[right,h],[left,h]];
+ const shaft=[[x,h],[x+w,h],[x+w,L],[x,L]];
+ const mirror=P=>P.map(([u,v])=>[hand*u,v]);
+ return {roundShank:t.type==='Bohrstange',plate:mirror(plate),head:mirror(head),shaft:mirror(shaft),kind,bar,slot,thread,w,H,W,L,h,th,ic,b,depth,offset,hand};
+}
+function viewMesh(profile,tip){
+ const {plate,head,shaft,bar,H,th}=profile,cut=[],holder=[];
+ function solid(out,P,z0,z1){
+  const pts=P.map(([u,v])=>bar?[v,-u]:[u,v]);
+  if(profile.hand<0)pts.reverse();
+  const vertex=(p,z,n)=>out.push(tip[0]+p[0],tip[1]+p[1],tip[2]+z,...n);
+  for(let i=1;i<pts.length-1;i++){
+   for(const p of [pts[0],pts[i],pts[i+1]])vertex(p,z1,[0,0,1]);
+   for(const p of [pts[0],pts[i+1],pts[i]])vertex(p,z0,[0,0,-1]);
+  }
+  pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length],dx=q[0]-p[0],dy=q[1]-p[1],d=Math.hypot(dx,dy);if(!d)return;
+   for(const [a,z] of [[p,z0],[q,z0],[q,z1],[p,z0],[q,z1],[p,z1]])vertex(a,z,[dy/d,-dx/d,0]);
+  });
+ }
+ solid(cut,plate,-th,0);if(profile.slot){
+  solid(holder,[head[0],head[1],head[2],[head[0][0],head[2][1]]],-H,-th);
+  solid(holder,[[head[0][0],head[2][1]],...head.slice(2)],-H,-th);
+ }else solid(holder,head,-H,-th);if(!profile.roundShank)solid(holder,shaft,-H,-.2);
+ else{
+  // Axial boring bar with a circular cross-section.
+  const r=profile.w/2,cy=tip[1]-(shaft[0][0]+shaft[1][0])/2,cz=tip[2]-r;
+  const ring=(x,i)=>[tip[0]+x,cy+r*Math.cos(i*Math.PI/16),cz+r*Math.sin(i*Math.PI/16)];
+  for(let i=0;i<32;i++){
+   const a=ring(profile.h,i),b=ring(profile.h,i+1),c=ring(profile.L,i+1),d=ring(profile.L,i);
+   for(const p of [a,b,c,a,c,d])holder.push(...p,0,(p[1]-cy)/r,(p[2]-cz)/r);
+   for(const p of [b,a,[a[0],cy,cz]])holder.push(...p,-1,0,0);
+   for(const p of [d,c,[d[0],cy,cz]])holder.push(...p,1,0,0);
+  }
+ }
+ return {cuttingVertices:new Float32Array(cut),holderVertices:new Float32Array(holder),profile};
+}
+const api={turnView,viewMesh,milling,previewMilling,turning,radiusAt,surface,segments,turningMesh,paint};root.CPFAssemblyGeometry=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
 </script>
 

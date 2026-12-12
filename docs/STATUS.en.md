@@ -1,5 +1,9 @@
 # Current status
 
+## 12.12.2026 · Turning tools · [Deutsch](STATUS.md)
+
+55 turning templates share insert outlines across the library, editor and turning preview. New DCMT070204 right-hand template. Missing head dimensions are schematic and are never inferred for collision checks. Turning paths remain unchanged. Browser spot checks and module tests passed. User testing and native Linux pending.
+
 ## 2026-12-12 · Local 3D milling preview
 
 - Parallel and cross finishing support short links checked against the upper surface and selected region. Cross angle defaults to 90°. Radial and spiral finishing offer a stock XY center, start angle, rotation and inward direction.

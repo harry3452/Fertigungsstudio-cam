@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 12.12.2026 · Drehwerkzeuge · [English](STATUS.en.md)
+
+55 Drehwerkzeugvorlagen mit gemeinsamer Schneidenkontur in Bibliothek, Editor und Drehvorschau. Neu ist DCMT070204 Rechts. Fehlende Kopfmaße sind schematisch und werden nicht für die Kollisionsprüfung ergänzt. Die Drehbahnen bleiben unverändert. Browser-Stichproben und Modultests bestanden. Benutzertest und natives Linux offen.
+
 ## 12.12.2026 · Lokale Vorschau für 3D-Fräsen
 
 - Parallel- und Kreuzschlichten erlauben kurze, gegen Modell und Bereich geprüfte Verbindungen. Der Kreuzwinkel steht zunächst auf 90°. Radial- und Spiralschlichten bieten Mittelpunkt im Rohteil, Startwinkel, Drehrichtung und Lauf nach innen.
