@@ -1,0 +1,11 @@
+# Wirbelfräsen als Bahnmethode – 12.12.2026
+
+[English](trochoidal-methods-2026-12-12.en.md)
+
+Der eigenständige Menüpunkt Wirbelfräsen entfällt. Unter Bahnen/Fräsparameter wird bei Flächenschruppen, Taschenfräsen und Nutfräsen zwischen Normal fräsen und Wirbelfräsen gewählt. Werkzeug, Geometrie, Höhen und gespeicherte Einstellungen bleiben beim Methodenwechsel erhalten. Zusätzliche Wirbelwerte erscheinen für die gewählte Methode. Vorhandene adaptive.method=trochoidal-Bearbeitungen bleiben lesbar und öffnen den Flächenschruppeditor mit ausgewählter Wirbelmethode; der alte interne Route-Einstieg bleibt kompatibel.
+
+Taschen und geschlossene Nutbegrenzungen verwenden den vorhandenen Wirbelplaner mit einer geprüften geschlossenen Außenbegrenzung und geschützten Inseln. Erreichbarkeit, Werkzeugabstand, Wirbelradius, Sehnentoleranz, Drehrichtung, Eingriffsgrenze, sichere Rückzüge und Tiefenlagen werden geprüft. Die erste Eintrittsbewegung ist von der Eingriffsgrenze zwischen Räumbahnen getrennt. Helix, Rampe oder senkrechter Einstieg sind wählbar. Bei Nuten gilt die Methode für geschlossene Nutbegrenzungen, nicht für frei skizzierte offene Mittellinien. Normal behält die bisherige Mittelpunktsbahn. Engstellen und getrennte Bereiche können Restmaterial behalten; vorhandene Schlicht-/Restbearbeitung separat planen. Kein automatischer vollständiger Randschlichtgang.
+
+Prüfung: 65 gemeinsame numerische Suiten bestanden, alle Skripte und Moduleinbettungen geprüft. Zusätzliche Wirbeltests für Taschen mit/ohne Inseln, alle drei Einstiege, Nut-Helix, Originalrohteil-Sicherheitshöhe, zu enge Bereiche und geänderten Radius. Isolierter Browser: entfernte Menüwahl, echte Taschen-/Nut-Worker, Wiederöffnen der Einstellungen, Projektformat, Abbrechen neuer Entwürfe, bisheriger Flächenwirbel-Worker mit Modellerkennung und Schlichten aus Wirbelquelle bestanden. DE/EN gepflegt. Native Linux-Abnahme und Benutzertest dieses Standes offen.
+
+Privates kumulatives CNC-PathForge-Wirbelmethode-Update.zip enthält auch die farbigen Reiter, Entwurfsverwerfung und vorherigen lokalen Änderungen. UI-Build 2026.12.12-trochoidal-methods.1. Updater auf isolierten Windows-/POSIX-Kopien prüfen. Keine Installation oder Veröffentlichung. Öffentliche 0.3.10 bleibt unverändert.

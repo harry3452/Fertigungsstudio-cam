@@ -1713,5 +1713,9 @@
   "contour_entry.3": "The angle is an upper limit. Stepdown under Passes additionally limits the descent per complete lap.",
   "pocketFrontHelix": "Spiral (helix)",
   "pocketFrontEntry": "Ramp with an adjustable angle; short ramps use back-and-forth motion. Helix at a suitable free location, with or without islands. Cutter and entry path are checked against the pocket boundary. No holder or fixture collision certification.",
-  "materialEdges": "Edges"
+  "materialEdges": "Edges",
+  "trochoidalMethods.0": "Toolpath method",
+  "trochoidalMethods.1": "Normal milling",
+  "trochoidalMethods.2": "The cutter and orbit must fit inside the region. Narrow or disconnected areas may retain material.",
+  "trochoidalMethods.3": "Select a closed slot boundary. Cutter and orbit must fit inside; machine residual material separately."
 }

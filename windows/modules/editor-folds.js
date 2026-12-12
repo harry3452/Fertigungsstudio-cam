@@ -5,7 +5,7 @@ const paneFor=n=>n.closest('[role=tabpanel],[data-lab-pane],[data-adaptive-pane]
 function fold(pane,key){let d=[...pane.querySelectorAll('details.cpf-editor-fold')].find(x=>x.dataset.cpfFold===key&&paneFor(x)===pane);if(d)return d;d=document.createElement('details');d.className='cpf-editor-fold';d.dataset.cpfFold=key;d.setAttribute('data-cpf-no-translate','');const summary=document.createElement('summary'),content=document.createElement('div');d.append(summary,content);const footer=pane===body?document.getElementById('cpfEditorFlow'):null;pane.insertBefore(d,footer);return d;}
 function move(node,key){if(node.closest('details.cpf-editor-fold'))return;const pane=paneFor(node),d=fold(pane,key);d.lastElementChild.append(node);}
 function scan(){if(!dialog.open||!document.getElementById('cpfEditorFlow'))return;
-for(const n of body.querySelectorAll('input[id],select[id]')){if(!/^(face|contour|pocket|drill|adaptive|finish|lab)-/.test(n.id))continue;const label=n.closest('label');if(!label||label.closest('details.cpf-editor-fold')||label.querySelectorAll('input,select,textarea').length>1)continue;
+for(const n of body.querySelectorAll('input[id],select[id]')){if(!/^(face|contour|pocket|drill|adaptive|finish|lab)-/.test(n.id))continue;const label=n.closest('label');if(!label||label.closest('#pocket-orbit-options,#lab-orbit-options')||label.closest('details.cpf-editor-fold')||label.querySelectorAll('input,select,textarea').length>1)continue;
  if(/-(feed|cutfeed|plunge|rpm|fn)$/.test(n.id))move(label,'cutting');
  else if(/-(tolerance|arcTolerance|floor-allowance|side-allowance|floorAllowance|sideAllowance|allowance)$/.test(n.id)&&!n.id.startsWith('finish-'))move(label,'advanced');
 }

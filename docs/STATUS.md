@@ -1,5 +1,7 @@
 # Aktueller Stand
 
+Lokale Entwicklung: Wirbelfräsen als Bahnmethode bei Flächenschruppen, Taschen und Nuten; eigener Menüpunkt entfernt. Automatisch geprüft, Benutzertest offen. Nicht veröffentlicht. [Details](trochoidal-methods-2026-12-12.md).
+
 Lokale Entwicklung: farbige Strategie- und Setup-Reiter im Stil der Strategiebilder. Browserprüfung bestanden, Benutzertest offen, nicht veröffentlicht. [Details](color-tabs-2026-12-12.md).
 
 Lokale Korrektur: Neue Strategien bleiben bis zur Übernahme Entwürfe; Abbrechen/Schließen entfernt sie. Automatisch geprüft, Benutzertest offen, nicht veröffentlicht. [Details](strategy-draft-2026-12-12.md).

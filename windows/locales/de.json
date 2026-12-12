@@ -1713,5 +1713,9 @@
   "contour_entry.3": "Der Winkel ist eine Obergrenze. Tiefenzustellung unter Bahnen begrenzt den Abtrag zusätzlich pro vollständigem Umlauf.",
   "pocketFrontHelix": "Spiralförmig (Helix)",
   "pocketFrontEntry": "Rampe mit einstellbarem Winkel; bei kurzer Strecke pendelnd. Helix an einer passenden freien Stelle, mit und ohne Inseln. Fräser und Eintauchbahn werden gegen die Taschenkontur geprüft. Kein Halter-/Spannmittel-Kollisionsnachweis.",
-  "materialEdges": "Kanten"
+  "materialEdges": "Kanten",
+  "trochoidalMethods.0": "Bahnmethode",
+  "trochoidalMethods.1": "Normal fräsen",
+  "trochoidalMethods.2": "Werkzeug und Wirbelkreis müssen in den Bereich passen. Engstellen und getrennte Bereiche können Restmaterial behalten.",
+  "trochoidalMethods.3": "Geschlossene Nutbegrenzung wählen. Werkzeug und Wirbelkreis müssen hineinpassen; verbleibendes Material nacharbeiten."
 }

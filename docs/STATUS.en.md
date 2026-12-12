@@ -1,5 +1,7 @@
 # Current status
 
+Local development: trochoidal milling is now a method within surface roughing, pockets and slots; the standalone menu entry is removed. Automated checks passed; user acceptance pending. Not published. [Details](trochoidal-methods-2026-12-12.en.md).
+
 Local development: colored strategy and setup tabs match the strategy menu pictures. Browser checks passed; user test pending, not published. [Details](color-tabs-2026-12-12.en.md).
 
 Local fix: new strategies remain drafts until applied; cancel/close removes them. Automated checks passed; user acceptance pending, not published. [Details](strategy-draft-2026-12-12.en.md).
