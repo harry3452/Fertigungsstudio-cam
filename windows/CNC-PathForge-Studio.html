@@ -1493,6 +1493,10 @@ const maximumSamples=12000000;
  // Display only. Keep the cutter footprint that reaches furthest into each
  // boundary cell. No finer sampling of the removal model is required.
  const rim=new Float32Array(nx*ny*4);
+ // Retain the winning move for geometric reconstruction, including ramps.
+ const sourceMove=new Uint32Array(nx*ny);
+ const inclined=new Uint8Array(nx*ny);
+ let activeMove=0,sloped=false;
  
  const drillIds=new Set(path.simulation_drill_ids||[]);
  let revision=0,lastMetrics=-1,removed=0,minHeight=top,modified=0;
@@ -1501,11 +1505,32 @@ const maximumSamples=12000000;
  const operations=new Map();
  let owner=0,planar=false;
  const lastPlane=new Float32Array(nx*ny);lastPlane.fill(Infinity);
+ // Extra display samples at the physical stock perimeter. Duplicating the
+ // last cell centre creates a notch where a radius meets a tangent side.
+ const perimeter=stockMask?null:new Array(2*(nx+ny)+4);
+ function boundary(index,d2,x,y,z,r,slope,finish){
+  if(d2>=r*r-1e-10)return;
+  const h=Math.fround(clamp(z+Math.sqrt(d2)*slope,bottom,top)),old=perimeter[index];
+  if(h>=top||old&&(h>old.z||h===old.z&&d2>=old.d2))return;
+  if(!old||h!==old.z)revision++;
+  perimeter[index]={z:h,d2,x,y,r,id:activeMove,sloped:!!(sloped||slope),finish};
+ }
  function dab(x,y,z,radius,slope,finish){
   if(z>=top||x+radius<min[0]||x-radius>max[0]||y+radius<min[1]||y-radius>max[1])return;
   const value=clamp(z,bottom,top),r2=radius*radius;
   const ix0=clamp(Math.ceil((x-radius-min[0])/dx-.5),0,nx-1),ix1=clamp(Math.floor((x+radius-min[0])/dx-.5),0,nx-1);
   const iy0=clamp(Math.ceil((y-radius-min[1])/dy-.5),0,ny-1),iy1=clamp(Math.floor((y+radius-min[1])/dy-.5),0,ny-1);
+  if(perimeter){
+   for(let side=0;side<2;side++){
+    const edge=side?max:min;
+    if(Math.abs(x-edge[0])<radius)for(let j=iy0;j<=iy1;j++)
+     boundary(side*ny+j,(x-edge[0])**2+(y-min[1]-(j+.5)*dy)**2,x,y,z,radius,slope,finish);
+    if(Math.abs(y-edge[1])<radius)for(let i=ix0;i<=ix1;i++)
+     boundary(2*ny+side*nx+i,(y-edge[1])**2+(x-min[0]-(i+.5)*dx)**2,x,y,z,radius,slope,finish);
+    if(Math.abs(x-edge[0])<radius)for(let end=0;end<2;end++)
+     boundary(2*(nx+ny)+side*2+end,(x-edge[0])**2+(y-(end?max:min)[1])**2,x,y,z,radius,slope,finish);
+   }
+  }
   for(let j=iy0;j<=iy1;j++){
    const yy=min[1]+(j+.5)*dy,dy2=(yy-y)*(yy-y);
    for(let i=ix0;i<=ix1;i++){
@@ -1519,7 +1544,7 @@ const maximumSamples=12000000;
       const margin=r2-dist2;
       if(sampled<levels[k]||!rim[slot+2]||margin>rim[slot+3]){
        if(sampled===levels[k]&&margin>rim[slot+3]+1e-6)revision++;
-       rim[slot]=x;rim[slot+1]=y;rim[slot+2]=radius;rim[slot+3]=margin;
+       sourceMove[k]=activeMove;inclined[k]=slope||sloped?1:0;rim[slot]=x;rim[slot+1]=y;rim[slot+2]=radius;rim[slot+3]=margin;
       }
      }
      if(level<levels[k]&&(!stockMask||stockMask[k])){
@@ -1556,7 +1581,7 @@ const maximumSamples=12000000;
   }
  }
  function interpolate(a,b,t){return a.map((v,i)=>v+(b[i]-v)*t)}
- function restart(){initialize();rim.fill(0);finishMap.fill(0);owners?.fill(0);lastPlane.fill(Infinity);revision++;cursor=0;sampleCount=0;}
+ function restart(){initialize();rim.fill(0);perimeter?.fill(undefined);sourceMove.fill(0);inclined.fill(0);finishMap.fill(0);owners?.fill(0);lastPlane.fill(Infinity);revision++;cursor=0;sampleCount=0;}
  function seek(position){
   if(!finite(position)||position<0||position>path.moves.length)fail('Ungültige Simulationsposition.');
   if(position+1e-9<cursor)restart();
@@ -1577,6 +1602,7 @@ const maximumSamples=12000000;
      owner=operations.get(id);
     }
     const move=path.moves[i],drilled=move.sim_operation==null?path.operation==='drilling':drillIds.has(move.sim_operation);
+    activeMove=i+1;sloped=start[2]!==stop[2]&&(start[0]!==stop[0]||start[1]!==stop[1]);
     planar=!drilled&&start[2]===stop[2]&&(start[0]!==stop[0]||start[1]!==stop[1]);
     cutSegment(interpolate(start,stop,clamp(cursor-i,0,1)),interpolate(start,stop,end-i),width/2,slopeFor(move),drilled?255:128);
    }
@@ -1596,7 +1622,7 @@ const maximumSamples=12000000;
   };
  }
  const threaded=['tap','thread-mill'].includes(path.strategy_lab?.id)||path.moves.some(m=>['Gewindebohrer','Gewindefräser'].includes(tools.get(Number(m.sim_tool_number??path.tool_number))?.type));
- const api={path,levels,finishMap,rim,revision:()=>revision,threaded,stockMask,nx,ny,dx,dy,top,bottom,min,max,radius:defaultRadius,seek,restart,position:()=>cursor,metrics:()=>seek(cursor)};
+ const api={path,levels,finishMap,rim,sourceMove,inclined,perimeter,revision:()=>revision,threaded,stockMask,nx,ny,dx,dy,top,bottom,min,max,radius:defaultRadius,seek,restart,position:()=>cursor,metrics:()=>seek(cursor)};
  return api;
 }
 const api={create};
@@ -1607,11 +1633,14 @@ if(typeof module==='object'&&module.exports)module.exports=api;
 </script><script>
 ﻿/* Display-only contour reconstruction. The numerical removal heightfield is never changed. */
 (function(root){'use strict';
-function mesh(sim,featureEdges=null){
- if(sim.turning)return root.CPFTurningSimulation.mesh(sim);
+function mesh(sim,featureEdges=null,detail=true){
+ if(sim.turning)return root.CPFTurningSimulation.mesh(sim,detail);
  const {nx,ny,levels,dx,dy,min,max,bottom}=sim,out=[];
  const zAt=(i,j)=>levels[Math.max(0,Math.min(ny-1,j))*nx+Math.max(0,Math.min(nx-1,i))];
- const node=(i,j)=>{const a=Math.max(0,Math.min(nx-1,i-1)),b=Math.max(0,Math.min(ny-1,j-1));return {x:i===0?min[0]:i===nx+1?max[0]:min[0]+(i-.5)*dx,y:j===0?min[1]:j===ny+1?max[1]:min[1]+(j-.5)*dy,z:zAt(a,b),i:a,j:b};};
+ const node=(i,j)=>{const a=Math.max(0,Math.min(nx-1,i-1)),b=Math.max(0,Math.min(ny-1,j-1));const sx=i===0?0:i===nx+1?1:-1,sy=j===0?0:j===ny+1?1:-1;
+  const edge=sim.perimeter&&(sx>=0||sy>=0);
+  const sample=edge?sim.perimeter[sx>=0?(sy>=0?2*(nx+ny)+2*sx+sy:sx*ny+b):2*ny+sy*nx+a]:null;
+  return {sample,x:i===0?min[0]:i===nx+1?max[0]:min[0]+(i-.5)*dx,y:j===0?min[1]:j===ny+1?max[1]:min[1]+(j-.5)*dy,z:edge?(sample?.z??sim.top):zAt(a,b),i:a,j:b};};
  // Smooth only lighting normals, without moving the sampled wall.
  const weights=[1,4,6,4,1];
  const gradient=p=>{
@@ -1624,30 +1653,80 @@ function mesh(sim,featureEdges=null){
   }
   p.gx=gx/(128*dx);p.gy=gy/(128*dy);return p;
  };
- // Intersect a changing triangle edge with the swept tool rim. Compute
- // from the low side in both adjoining triangles so they share a vertex.
+ // Intersect a grid edge with a line swept by a circular cutter. Test
+ // the two side planes and round end caps, clipped to playback progress.
+ const progress=sim.position?.()||0,moves=sim.path?.moves;
  function mid(aa,bb){
-  const a=gradient(aa.z<bb.z?aa:bb),b=gradient(a===aa?bb:aa);
-  const x=b.x-a.x,y=b.y-a.y,k=4*(a.j*nx+a.i),rim=sim.rim;
-  let t=.5,onRim=false;
-  if(rim&&rim[k+2]>0&&b.z>a.z+1e-6){
-   const u=a.x-rim[k],v=a.y-rim[k+1],r=rim[k+2];
-   const l=x*x+y*y,d=u*x+v*y,c=r*r-u*u-v*v;
-   if(l>0&&c>=-1e-6&&l+2*d>c){
-    onRim=true;t=Math.min(.9999,Math.max(.0001,(Math.sqrt(Math.max(0,d*d+l*c))-d)/l));
+  const a=aa.z<bb.z?aa:bb,b=a===aa?bb:aa;
+  const x=b.x-a.x,y=b.y-a.y,k=a.j*nx+a.i,rim=sim.rim;
+  const l=x*x+y*y;
+  let t=-1,gx=0,gy=0,contact;
+  function cap(cx,cy,r,z){
+   const u=a.x-cx,v=a.y-cy,d=u*x+v*y,c=r*r-u*u-v*v,disc=d*d+l*c;
+   if(disc<0)return;
+   const f=(Math.sqrt(disc)-d)/l;
+   if(f>=0&&f<=1.000001&&f>t){t=f;contact=z;gx=u+x*f;gy=v+y*f;}
+  }
+  function sweep(id){
+   const m=moves[id],from=id?moves[id-1].to:sim.path.start;
+   const part=Math.min(1,progress-id);
+   if(!m||m.motion!=='feed'||part<=0)return;
+   const r=(m.sim_tool_diameter??sim.path.tool_diameter)/2;
+   const vx=(m.to[0]-from[0])*part,vy=(m.to[1]-from[1])*part;
+   const len=Math.hypot(vx,vy),u=a.x-from[0],v=a.y-from[1];
+   if(!len){cap(from[0],from[1],r);return;}
+   const cx=vx/len,cy=vy/len,den=y*cx-x*cy;
+   if(Math.abs(den)>1e-12){
+    const side=den>0?r:-r;
+    const f=(side-(v*cx-u*cy))/den,along=(u+x*f)*cx+(v+y*f)*cy;
+    if(f>=0&&f<=1.000001&&along>=0&&along<=len&&f>t){
+     t=f;contact=from[2]+(m.to[2]-from[2])*part*along/len;gx=-cy*side;gy=cx*side;
+    }
    }
+   const along=u*cx+v*cy,step=x*cx+y*cy;
+   if(Math.min(along,along+step)<=0)cap(from[0],from[1],r,from[2]);
+   if(Math.max(along,along+step)>=len)cap(from[0]+vx,from[1]+vy,r,from[2]+(m.to[2]-from[2])*part);
   }
-  const px=a.x+x*t,py=a.y+y*t;
-  // Radial normals on cylindrical bores. For moving cutters, estimate
-  // the tangent from the cutter radius and neighbouring heights.
-  if(onRim){
-   if(sim.finishMap?.[k]===255)return {x:px,y:py,gx:px-rim[k],gy:py-rim[k+1]};
-   // Blend derivatives on both sides to avoid discontinuities between cells.
-   const ax=a.gx+(b.gx-a.gx)*t,ay=a.gy+(b.gy-a.gy)*t;
-   const length=Math.hypot(ax,ay),r=rim[k+2];
-   if(length>0)return {x:px,y:py,gx:.45*ax/length+.55*(px-rim[k])/r,gy:.45*ay/length+.55*(py-rim[k+1])/r};
+  const sloped=a.sample?.sloped??sim.inclined?.[k],finish=a.sample?.finish??sim.finishMap?.[4*k];
+  if(l>0&&(a.sample||rim?.[4*k+2]>0)&&b.z>a.z+1e-6){
+   const id=(a.sample?.id||sim.sourceMove?.[k]||0)-1;
+   if(id>=0&&moves){
+    sweep(id);
+    // A descending helix records the deepest contact, which trails the
+    // side contact. Recover the wall from the whole local swept envelope.
+    if(sloped&&finish!==255&&b.z-a.z>Math.max(dx,dy)){
+     const radius=a.sample?.r??rim[4*k+2],reach=radius+2*Math.max(dx,dy);
+     for(const sign of [-1,1]){
+      const limit=detail?96:32;
+      for(let offset=1;offset<=limit;offset++){
+       const q=id+offset*sign,m=moves[q];
+       if(!m||m.motion!=='feed'||q>=progress||m.sim_operation!==moves[id].sim_operation)break;
+       const start=q?moves[q-1].to:sim.path.start;
+       if(Math.min(m.to[2],start[2])>=b.z)break;
+       sweep(q);
+       const end=sign===1?m.to:start;
+       if((a.x-end[0])**2+(a.y-end[1])**2>reach*reach)break;
+      }
+     }
+    }
+    // At rest also resolve changes in the nearest segment across a join.
+    if(detail&&!sloped){
+     for(let j=Math.max(0,a.j-1);j<=Math.min(ny-1,a.j+1);j++)
+      for(let i=Math.max(0,a.i-1);i<=Math.min(nx-1,a.i+1);i++){
+       const q=j*nx+i,other=sim.sourceMove[q]-1;
+       if(other>=0&&other!==id&&!sim.inclined[q]&&levels[q]===a.z)sweep(other);
+      }
+    }
+   }
+   if(t<0&&a.sample)cap(a.sample.x,a.sample.y,a.sample.r);
+   else if(t<0)cap(rim[4*k],rim[4*k+1],rim[4*k+2]);
   }
-  return {x:px,y:py,gx:a.gx+(b.gx-a.gx)*t,gy:a.gy+(b.gy-a.gy)*t};
+  if(t<0){gradient(a);gradient(b);t=.5;gx=a.gx+b.gx;gy=a.gy+b.gy;}
+  t=Math.min(.99999,Math.max(.00001,t));
+  // Only interpolate a small local change on a ramp, never across a shoulder.
+  const floor=sloped&&a.z>bottom&&contact>=a.z&&contact<b.z&&
+   contact-a.z<Math.max(dx,dy)&&finish!==255?contact:a.z;
+  return {x:a.x+x*t,y:a.y+y*t,gx,gy,floor};
  }
  function vertex(p,z,n){out.push(p.x,p.y,z,...n);}
  function top(poly,z){if(z<=bottom+1e-6)return;for(let k=1;k<poly.length-1;k++)for(const p of [poly[0],poly[k],poly[k+1]])vertex(p,z,[0,0,1]);for(let k=1;k<poly.length-1;k++)for(const p of [poly[0],poly[k+1],poly[k]])vertex(p,bottom,[0,0,-1]);}
@@ -1658,11 +1737,68 @@ function mesh(sim,featureEdges=null){
   return m[k]===255&&(m[k+2]!==128||m[k+3]!==128);
  }
  function wall(a,b,low,high,toward){if(high-low<1e-6)return;if(featureEdges&&!isTipStep(a,b,low,high)){featureEdges.push(a.x,a.y,high,b.x,b.y,high,a.x,a.y,low,b.x,b.y,low);}let n=[b.y-a.y,a.x-b.x,0],len=Math.hypot(n[0],n[1]);if(len<1e-12)return;n=n.map(v=>v/len);if(n[0]*toward[0]+n[1]*toward[1]<0)n=n.map(v=>-v);
-  const normal=p=>{gradient(p);const len=Math.hypot(p.gx,p.gy);if(len<1e-9)return n;const smooth=[-p.gx/len,-p.gy/len,0];return smooth[0]*n[0]+smooth[1]*n[1]>-.05?smooth:n;};
+  const normal=p=>{if(p.i!==undefined)return n;gradient(p);const len=Math.hypot(p.gx,p.gy);if(len<1e-9)return n;const smooth=[-p.gx/len,-p.gy/len,0];return smooth[0]*n[0]+smooth[1]*n[1]>-.05?smooth:n;};
   const na=normal(a),nb=normal(b);vertex(a,low,na);vertex(b,low,nb);vertex(b,high,nb);vertex(a,low,na);vertex(b,high,nb);vertex(a,high,na);
  }
- function outer(a,b,direction){if(Math.abs(a.z-b.z)<1e-6)wall(a,b,bottom,a.z,direction);else{const m=mid(a,b);wall(a,m,bottom,a.z,direction);wall(m,b,bottom,b.z,direction);}}
+ // Continuous ramps and drill points are surfaces, not stacks of steps.
+ function blend(a,b){
+  if(Math.abs(a.z-b.z)<1e-6)return true;
+  if(!sim.inclined||Math.min(a.z,b.z)<=bottom||Math.max(a.z,b.z)>=sim.top)return false;
+  const i=a.j*nx+a.i,j=b.j*nx+b.i;
+  return !!(a.sample?.sloped||b.sample?.sloped||sim.inclined[i]||sim.inclined[j])&&Math.abs(a.z-b.z)<=1.5*Math.hypot(a.x-b.x,a.y-b.y);
+ }
+ function patch(poly){
+  for(let i=1;i<poly.length-1;i++){
+   const a=poly[0],b=poly[i],c=poly[i+1];
+   const u=b.x-a.x,v=b.y-a.y,w=b.z-a.z,x=c.x-a.x,y=c.y-a.y,z=c.z-a.z;
+   const N=[v*z-w*y,w*x-u*z,u*y-v*x],len=Math.hypot(...N);
+   if(!len)continue;
+   const n=N.map(t=>t/len);
+   for(const p of [a,b,c])vertex(p,p.z,n);
+   for(const p of [a,c,b])vertex(p,bottom,[0,0,-1]);
+  }
+ }
+ function curtain(a,b,lowA,lowB,highA,highB,direction,edges){
+  const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);
+  if(!len)return;
+  const scale=(dy*direction[0]-dx*direction[1]<0?-1:1)/len;
+  const n=[dy*scale,-dx*scale,0];
+  const normal=p=>{const l=Math.hypot(p.gx,p.gy);return edges&&l>0?[-p.gx/l,-p.gy/l,0]:n;};
+  const na=normal(a),nb=normal(b);
+  vertex(a,lowA,na);vertex(b,lowB,nb);vertex(b,highB,nb);
+  vertex(a,lowA,na);vertex(b,highB,nb);vertex(a,highA,na);
+  if(edges&&featureEdges)featureEdges.push(a.x,a.y,highA,b.x,b.y,highB,a.x,a.y,lowA,b.x,b.y,lowB);
+ }
+ function outer(a,b,direction){if(Math.abs(a.z-b.z)>=1e-6&&blend(a,b)){curtain(a,b,bottom,bottom,a.z,b.z,direction,false);return;}if(Math.abs(a.z-b.z)<1e-6)wall(a,b,bottom,a.z,direction);else{const m=mid(a,b);wall(a,m,bottom,a.z,direction);wall(m,b,bottom,b.z,direction);}}
  function triangle(a,b,c){if(Math.abs(a.z-b.z)<1e-6&&Math.abs(a.z-c.z)<1e-6){top([a,b,c],a.z);return;}
+  if(sim.inclined){
+   const count=+blend(a,b)+blend(b,c)+blend(c,a);
+   if(count===3){patch([a,b,c]);return;}
+   if(count===2){
+    // End a single sharp edge at the opposite continuous vertex.
+    for(const [p,q,r]of [[a,b,c],[b,c,a],[c,a,b]])if(!blend(q,r)){
+     const m=mid(q,r),up=q.z>r.z;
+     patch([p,q,{...m,z:q.z}]);patch([p,{...m,z:r.z},r]);
+     curtain(m,p,Math.min(q.z,r.z),p.z,Math.max(q.z,r.z),p.z,
+      up?[r.x-q.x,r.y-q.y]:[q.x-r.x,q.y-r.y],true);
+     return;
+    }
+   }
+   if(count===1){
+    for(const [p,q,r]of [[a,b,c],[b,c,a],[c,a,b]])if(blend(q,r)){
+     const lower=p.z<q.z?p:q;
+     if(Math.abs(q.z-r.z)<1e-6&&!lower.sample?.sloped&&!sim.inclined[lower.j*nx+lower.i])break;
+     const u=mid(p,q),v=mid(p,r);
+     const up=p.z>q.z;
+     if(up)top([p,u,v],p.z);
+     else if(p.z>bottom)patch([p,{...u,z:u.floor},{...v,z:v.floor}]);
+     if(!up||q.z>bottom)patch([{...u,z:up?u.floor:q.z},q,r,{...v,z:up?v.floor:r.z}]);
+     curtain(u,v,u.floor,v.floor,Math.max(p.z,q.z),Math.max(p.z,r.z),
+      up?[q.x-p.x,q.y-p.y]:[p.x-q.x,p.y-q.y],true);
+     return;
+    }
+   }
+  }
   // Binary marching triangle: one straight contour replaces square cell steps.
   for(const [p,q,r]of [[a,b,c],[b,c,a],[c,a,b]])if(Math.abs(q.z-r.z)<1e-6){const u=mid(p,q),v=mid(p,r);top([p,u,v],p.z);top([u,q,r,v],q.z);const direction=p.z>q.z?[q.x-p.x,q.y-p.y]:[p.x-q.x,p.y-q.y];wall(u,v,Math.min(p.z,q.z),Math.max(p.z,q.z),direction);return;}
   // Three heights meet at a shared junction; edge midpoints match neighbours.
@@ -1672,6 +1808,14 @@ function mesh(sim,featureEdges=null){
  const flat=new Float64Array((nx+1)*(ny+1));flat.fill(NaN);
  for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){
   const z=zAt(i-1,j-1),B=zAt(i,j-1),C=zAt(i,j),D=zAt(i-1,j),same=Math.abs(z-B)<1e-6&&Math.abs(z-C)<1e-6&&Math.abs(z-D)<1e-6;
+  if(sim.perimeter&&(i===0||i===nx||j===0||j===ny)){
+   const a=node(i,j),b=node(i+1,j),c=node(i+1,j+1),d=node(i,j+1);
+   if(a.z===b.z&&a.z===c.z&&a.z===d.z)flat[j*(nx+1)+i]=a.z;
+   else{triangle(a,b,c);triangle(a,c,d);}
+   if(j===0)outer(a,b,[0,-1]);if(j===ny)outer(d,c,[0,1]);
+   if(i===0)outer(a,d,[-1,0]);if(i===nx)outer(b,c,[1,0]);
+   continue;
+  }
   if(same)flat[j*(nx+1)+i]=z;
   if(!same||i===0||i===nx||j===0||j===ny){const a=node(i,j),b=node(i+1,j),c=node(i+1,j+1),d=node(i,j+1);if(!same){triangle(a,b,c);triangle(a,c,d);}if(j===0)outer(a,b,[0,-1]);if(j===ny)outer(d,c,[0,1]);if(i===0)outer(a,d,[-1,0]);if(i===nx)outer(b,c,[1,0]);}
  }
@@ -1922,7 +2066,7 @@ function createPolishedRenderer(surface){
      vec4 nearDepth=vec4(vCut);
      if(!uFast)nearDepth=vec4(texture(uSurface,uv+vec2(d.x,0)).g,texture(uSurface,uv-vec2(d.x,0)).g,
                          texture(uSurface,uv+vec2(0,d.y)).g,texture(uSurface,uv-vec2(0,d.y)).g);
-     float shadow=dot(smoothstep(vec4(0.01),vec4(0.12),(vCut-nearDepth)*(uTop-uBottom)),vec4(0.095))*cut;
+     float shadow=dot(smoothstep(vec4(0.01),vec4(0.12),(vCut-nearDepth)*(uTop-uBottom)),vec4(0.032))*cut*smoothstep(0.55,0.98,floorLight);
      vec3 R=reflect(-viewDirection,N);
      float strip=dot(R,normalize(vec3(0.58,-0.74,0.36)))+dot(uv-0.5,vec2(0.46,0.18));
      float shine=0.16*exp(-16.0*strip*strip)+0.085*exp(-140.0*(strip-0.57)*(strip-0.57));
@@ -1930,7 +2074,7 @@ function createPolishedRenderer(surface){
      light+=0.12*dot(N,viewDirection)*(1.0-floorLight);
      float grain=mix(vPosition.y*17.0+vPosition.x*0.16,vPosition.z*24.0,bore);
      float lines=uFast?0.0:sin(grain)*(1.0-smoothstep(0.5,3.0,fwidth(grain)));
-     float satin=0.045*sin(dot(uv,vec2(7.5,3.0)))+0.015*lines;
+     float satin=0.045*sin(dot(uv,vec2(7.5,3.0)))+0.012*lines*floorLight;
      if(cut>0.5&&floorLight>0.9)shine+=0.064*exp(-48.0*pow(abs(dot(uv-0.5,vec2(0.81,-0.36))),2.0));
      color=(metal*(light+satin)+vec3(shine*(0.45+cut*0.84)+0.07*pow(max(dot(N,rim),0.0),5.0)))*(1.0-shadow);
    }
@@ -1963,7 +2107,7 @@ function createPolishedRenderer(surface){
  for(const key of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,key,gl.NEAREST);
  for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.CLAMP_TO_EDGE);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
- let cachedSim=null,cachedPosition=-1,cachedVertices=null,cachedEdges=null;
+ let cachedDetail=false,cachedSim=null,cachedPosition=-1,cachedVertices=null,cachedEdges=null;
  const objectLoc=gl.getUniformLocation(program,'uObject'),tabCountLoc=gl.getUniformLocation(program,'uTabCount'),tabsLoc=gl.getUniformLocation(program,'uTabs[0]');
  const boundsLoc=gl.getUniformLocation(program,'uBounds'),depthLoc=gl.getUniformLocation(program,'uDepth');
   const rightLoc=gl.getUniformLocation(program,'uRight'),downLoc=gl.getUniformLocation(program,'uDown'),forwardLoc=gl.getUniformLocation(program,'uForward'),topLoc=gl.getUniformLocation(program,'uTop'),bottomLoc=gl.getUniformLocation(program,'uBottom');
@@ -1974,12 +2118,14 @@ function createPolishedRenderer(surface){
   gl.viewport(0,0,surface.width,surface.height);
    gl.clearColor(0.085,0.145,0.19,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   const state=sim.revision?sim.revision():sim.position();
-  if(cachedSim!==sim||cachedPosition!==state){
+  const detail=!root.FertigungsstudioPlayback?.getState?.().playing&&$('studioMaterialResolution').value!=='100';
+  if(cachedSim!==sim||cachedPosition!==state||cachedDetail!==detail){
+   cachedDetail=detail;
    if(sim.finishMap){
     if(cachedSim!==sim)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,sim.nx,sim.ny,0,gl.RGBA,gl.UNSIGNED_BYTE,sim.finishMap);
     else gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,sim.nx,sim.ny,gl.RGBA,gl.UNSIGNED_BYTE,sim.finishMap);
    }
-   const materialLines=[];cachedVertices=root.FertigungsstudioMaterialSurface.mesh(sim,materialLines);const exposed=root.CPFMaterialEdges.visible(sim,modelEdgeSource);cachedEdges=root.CPFMaterialEdges.vertices([...materialLines,...exposed.lines]);edgeStats={materialSegments:materialLines.length/6,exposedModelSegments:exposed.lines.length/6,truncated:exposed.truncated};gl.bindBuffer(gl.ARRAY_BUFFER,edgeBuffer);gl.bufferData(gl.ARRAY_BUFFER,cachedEdges,gl.DYNAMIC_DRAW);
+   const materialLines=[];cachedVertices=root.FertigungsstudioMaterialSurface.mesh(sim,materialLines,detail);const exposed=root.CPFMaterialEdges.visible(sim,modelEdgeSource);cachedEdges=root.CPFMaterialEdges.vertices([...materialLines,...exposed.lines]);edgeStats={materialSegments:materialLines.length/6,exposedModelSegments:exposed.lines.length/6,truncated:exposed.truncated};gl.bindBuffer(gl.ARRAY_BUFFER,edgeBuffer);gl.bufferData(gl.ARRAY_BUFFER,cachedEdges,gl.DYNAMIC_DRAW);
    cachedSim=sim;cachedPosition=state;gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,cachedVertices,gl.DYNAMIC_DRAW);}
   const vertices=cachedVertices;
   const view=materialCamera.frame(sim,w,h,Math.max(sim.top,path.clearance_z+tool.length+tool.holderLength));
@@ -2049,7 +2195,7 @@ function showIso(w,h){if(sim.turning){const tool=root.CPFTurningSimulation.toolM
   return (tag===176||tag===196)?'hsl(38 32% '+l+'%)':tag===255?'hsl(197 36% '+l+'%)':tag?'hsl(40 8% '+(l+9)+'%)':'hsl(204 15% '+l+'%)';
  };
  const triangles=[],add=(data,fill)=>{for(let k=0;k<data.length;k+=18){const points=[],depths=[];for(let v=0;v<3;v++){const p=Array.from(data.slice(k+v*6,k+v*6+3)),q=view.project(p);points.push([q.x,q.y]);depths.push(q.depth);}triangles.push({points,depth:depths.reduce((a,b)=>a+b)/3,fill:fill|| (data[k+5]>.5&&root.FertigungsstudioMaterialSurface.isTab(sim,[0,1,2].map(j=>(data[k+j]+data[k+6+j]+data[k+12+j])/3))?'#e4ad36':shade(data,k))});}};
- const materialLines=[];add(root.FertigungsstudioMaterialSurface.mesh(sim,materialLines));
+ const materialLines=[];add(root.FertigungsstudioMaterialSurface.mesh(sim,materialLines,!root.FertigungsstudioPlayback?.getState?.().playing&&$('studioMaterialResolution').value!=='100'));
  const part=(z,height,radius,fill)=>add(root.FertigungsstudioMaterialSurface.cylinder(tool.tip,z,height,radius,32),fill);
  if($('studioMaterialTool').checked){part(tool.tip[2],tool.cutLength,tool.diameter/2,'#44b494');part(tool.tip[2]+tool.cutLength,tool.length-tool.cutLength,tool.shaft/2,'#bbcbd3');}
  if($('studioMaterialHolder').checked)part(tool.tip[2]+tool.length,tool.holderLength,tool.holderDiameter/2,'#627e8c');
@@ -7065,9 +7211,41 @@ const reset=()=>{outer.fill(R);inner.fill((d.stock.bore||0)/2);position=0;partia
 function cut(a,b,move){const strategy=move.sim_turn_strategy||d.strategy;if(strategy==='turn-thread')return;const groove=['turn-groove','turn-part'].includes(strategy),half=groove?(move.sim_insert_width||path.turning_params.insertWidth)/2:0,zlo=Math.min(a[0],b[0])-half,zhi=strategy==='turn-face'?0:Math.max(a[0],b[0])+half;if(zlo>0||zhi<-L)return;let lo=Math.max(0,Math.floor((zlo+L)/dz)),hi=Math.min(n-1,Math.floor((zhi+L)/dz));for(let k=lo;k<=hi;k++){const left=-L+k*dz,right=left+dz;let r;if(Math.abs(b[0]-a[0])<1e-10)r=Math.min(a[1],b[1]);else{const zs=[Math.max(left,zlo),Math.min(right,zhi)],rs=zs.map(z=>{const f=Math.max(0,Math.min(1,(z-a[0])/(b[0]-a[0])));return a[1]+(b[1]-a[1])*f;});r=strategy==='turn-bore'?Math.max(...rs):Math.min(...rs);}r=Math.max(0,Math.min(R,r));if(strategy==='turn-bore')inner[k]=Math.max(inner[k],r);else outer[k]=Math.min(outer[k],r);}}
 function seek(target){target=Math.max(0,Math.min(path.moves.length,Number(target)||0));if(target<position)reset();else if(position%1&&partial){outer.set(partial.outer);inner.set(partial.inner);position=Math.floor(position);partial=null;}for(let i=Math.floor(position);i<Math.ceil(target);i++){const m=path.moves[i],a=i?path.moves[i-1].to:path.start,f=Math.min(1,target-i),b=a.map((v,k)=>v+(m.to[k]-v)*f);if(f<1)partial={outer:outer.slice(),inner:inner.slice()};if(m.motion==='feed')cut(a,b,m);}position=target;let remaining=0;for(let i=0;i<n;i++)remaining+=Math.PI*Math.max(0,outer[i]**2-inner[i]**2)*dz;const initial=Math.PI*(R**2-((d.stock.bore||0)/2)**2)*L;let removed=Math.max(0,Math.min(initial,initial-remaining));if(removed<initial*1e-12)removed=0;remaining=initial-removed;return {progress:path.moves.length?position/path.moves.length:0,remainingMm3:remaining,removedMm3:removed,removedPercent:initial?removed/initial*100:0,cellSizeX:dz,cellSizeY:0,threaded};}
 return {turning:true,path,n,outer,inner,dz,min:[-L,-R,-R],max:[0,R,R],bottom:-R,top:R,seek,position:()=>position};}
-function mesh(sim){const {n,outer,inner,dz,min}=sim,segments=72,out=[],push=(p,N)=>out.push(...p,...N),tri=(a,b,c,na,nb=na,nc=na)=>{push(a,na);push(b,nb);push(c,nc);},ring=(z,r,a)=>[z,r*Math.cos(a),r*Math.sin(a)];
+function mesh(sim,detail=true){const {n,outer,inner,dz,min}=sim,segments=detail?144:72,out=[],push=(p,N)=>out.push(...p,...N),tri=(a,b,c,na,nb=na,nc=na)=>{push(a,na);push(b,nb);push(c,nc);},ring=(z,r,a)=>[z,r*Math.cos(a),r*Math.sin(a)];
 function wall(z,a,b,sign){if(Math.abs(a-b)<1e-10)return;const N=[sign,0,0];for(let j=0;j<segments;j++){const u=j*2*Math.PI/segments,v=(j+1)*2*Math.PI/segments,A=ring(z,a,u),B=ring(z,a,v),C=ring(z,b,v),D=ring(z,b,u);tri(A,B,C,N);tri(A,C,D,N);}}
-for(let k=0;k<n;){const ro=outer[k],ri=Math.min(ro,inner[k]);let end=k+1;while(end<n&&Math.abs(outer[end]-ro)<1e-9&&Math.abs(inner[end]-inner[k])<1e-9)end++;const z=min[0]+k*dz,Z=min[0]+end*dz;if(ro>ri+1e-9){for(const [r,sign]of [[ro,1],[ri,-1]]){if(r<=1e-9)continue;for(let j=0;j<segments;j++){const a=j*2*Math.PI/segments,b=(j+1)*2*Math.PI/segments,A=ring(z,r,a),B=ring(z,r,b),C=ring(Z,r,b),D=ring(Z,r,a),N=[0,sign*Math.cos(a),sign*Math.sin(a)],M=[0,sign*Math.cos(b),sign*Math.sin(b)];tri(A,B,C,N,M,M);tri(A,C,D,N,M,N);}}if(k===0)wall(z,ri,ro,-1);else{wall(z,Math.min(outer[k-1],ro),Math.max(outer[k-1],ro),outer[k-1]>ro?1:-1);wall(z,Math.min(inner[k-1],ri),Math.max(inner[k-1],ri),inner[k-1]>ri?-1:1);}if(end===n)wall(Z,ri,ro,1);}else if(k>0&&outer[k-1]>inner[k-1])wall(z,inner[k-1],outer[k-1],1);k=end;}return new Float32Array(out);}
+// Join consecutive samples along a linear taper. A single jump stays a shoulder.
+function skin(z,Z,r,R,sign){
+ if(Math.max(r,R)<=1e-9)return;
+ const slope=(R-r)/(Z-z),scale=sign/Math.hypot(1,slope);
+ for(let j=0;j<segments;j++){
+  const a=j*2*Math.PI/segments,b=(j+1)*2*Math.PI/segments;
+  const A=ring(z,r,a),B=ring(z,r,b),C=ring(Z,R,b),D=ring(Z,R,a);
+  const N=[-slope*scale,scale*Math.cos(a),scale*Math.sin(a)];
+  const M=[N[0],scale*Math.cos(b),scale*Math.sin(b)];
+  tri(A,B,C,N,M,M);tri(A,C,D,N,M,N);
+ }
+}
+for(let k=0;k<n;){
+ const ro=outer[k],ri=Math.min(ro,inner[k]),z=min[0]+k*dz;
+ let end=k+1;
+ const dr=outer[end]-ro,di=inner[end]-inner[k];
+ if(ro>ri+1e-9){
+  while(end<n&&outer[end]>inner[end]+1e-9&&
+    Math.abs(outer[end]-ro-dr*(end-k))<1e-8&&
+    Math.abs(inner[end]-ri-di*(end-k))<1e-8)end++;
+  if(end===k+2&&(Math.abs(dr)>1e-9||Math.abs(di)>1e-9))end=k+1;
+  const Z=min[0]+end*dz;
+  skin(z,Z,ro,outer[end-1],1);skin(z,Z,ri,inner[end-1],-1);
+  if(!k||outer[k-1]<=inner[k-1])wall(z,ri,ro,-1);
+  else{
+   wall(z,Math.min(outer[k-1],ro),Math.max(outer[k-1],ro),outer[k-1]>ro?1:-1);
+   wall(z,Math.min(inner[k-1],ri),Math.max(inner[k-1],ri),inner[k-1]>ri?-1:1);
+  }
+  if(end===n)wall(Z,inner[end-1],outer[end-1],1);
+ }else if(k>0&&outer[k-1]>inner[k-1])wall(z,inner[k-1],outer[k-1],1);
+ k=end;
+}
+return new Float32Array(out);}
 function toolMesh(path,position,tools=[],holderForTool=()=>null){const i=Math.min(path.moves.length-1,Math.floor(position)),m=path.moves[i],a=i?path.moves[i-1].to:path.start,f=position>=path.moves.length?1:position-i,tip=a.map((v,k)=>v+(m.to[k]-v)*f),tool=tools.find(t=>t.id===(m.sim_tool_number??path.tool_number))||{},width=Math.max(2,Number(tool.shankSize)||Number(tool.shaftDiameter)||12),length=Math.max(width*2,Math.min(300,Number(tool.totalLength)||80)),out={tip,length,holderLength:0,cutLength:0,diameter:width,shaft:width},verts=[],tri=(a,b,c,N)=>{for(const p of [a,b,c])verts.push(...p,...N);},box=(x,y,z,X,Y,Z)=>{for(const [a,b,c,d,N]of [[[x,y,z],[X,y,z],[X,Y,z],[x,Y,z],[0,0,-1]],[[x,y,Z],[x,Y,Z],[X,Y,Z],[X,y,Z],[0,0,1]],[[x,y,z],[x,y,Z],[X,y,Z],[X,y,z],[0,-1,0]],[[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z],[0,1,0]],[[x,y,z],[x,Y,z],[x,Y,Z],[x,y,Z],[-1,0,0]],[[X,y,z],[X,y,Z],[X,Y,Z],[X,Y,z],[1,0,0]]]){tri(a,b,c,N);tri(a,c,d,N);}};
 box(tip[0]-width*.5,tip[1]+width*.7,-width*.4,tip[0]+width*.5,tip[1]+length,width*.4);out.holderVertices=new Float32Array(verts);verts.length=0;const span=Math.max(.5,Math.min(width*.7,6)),nose=[tip[0],tip[1],.5],A=[tip[0]-span,tip[1]+span,.5],B=[tip[0],tip[1]+2*span,.5],C=[tip[0]+span,tip[1]+span,.5];tri(nose,A,B,[0,0,1]);tri(nose,B,C,[0,0,1]);out.cuttingVertices=new Float32Array(verts);return out;}
 function fallback(ctx,sim,view,tool,showTool,showHolder){const faces=[];for(const [data,color]of [[mesh(sim),null],...(showTool?[[tool.cuttingVertices,'#d7bb54']]:[]),...(showHolder?[[tool.holderVertices,'#647c8d']]:[])])for(let i=0;i<data.length;i+=18){const points=[0,6,12].map(k=>view.project(Array.from(data.slice(i+k,i+k+3)))),light=Math.abs(data[i+4]*.4+data[i+5]*.8),shade=Math.round(115+60*light);faces.push({points,depth:points.reduce((s,p)=>s+p.depth,0),color:color||'rgb('+shade+','+(shade+15)+','+(shade+24)+')'});}faces.sort((a,b)=>a.depth-b.depth);for(const face of faces){ctx.beginPath();face.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=face.color;ctx.fill();ctx.strokeStyle=face.color;ctx.lineWidth=.6;ctx.stroke();}}

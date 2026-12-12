@@ -1,5 +1,7 @@
 # Current status
 
+Local preview · Milling and drilling use swept cutter edges, continuous ramp and tip surfaces and extra samples at rectangular stock edges. Turning joins linear tapers. Normal and High refine paused previews. This remains a sampled display, not a dimensional or collision check.
+
 Local preview · The material mesh now uses tool radii to refine sampled boundaries and bore lighting. Small details remain limited by the removal grid. Toolpaths and numerical stock heights are unchanged.
 
 Local preview · Material removal distinguishes stock, milling, drilling and deeper cuts by surface shading. Rewind restores earlier finishes. Unchanged stock reuses the mesh during rapid moves. Colors illustrate machining history, not dimensional accuracy.

@@ -7,9 +7,41 @@ const reset=()=>{outer.fill(R);inner.fill((d.stock.bore||0)/2);position=0;partia
 function cut(a,b,move){const strategy=move.sim_turn_strategy||d.strategy;if(strategy==='turn-thread')return;const groove=['turn-groove','turn-part'].includes(strategy),half=groove?(move.sim_insert_width||path.turning_params.insertWidth)/2:0,zlo=Math.min(a[0],b[0])-half,zhi=strategy==='turn-face'?0:Math.max(a[0],b[0])+half;if(zlo>0||zhi<-L)return;let lo=Math.max(0,Math.floor((zlo+L)/dz)),hi=Math.min(n-1,Math.floor((zhi+L)/dz));for(let k=lo;k<=hi;k++){const left=-L+k*dz,right=left+dz;let r;if(Math.abs(b[0]-a[0])<1e-10)r=Math.min(a[1],b[1]);else{const zs=[Math.max(left,zlo),Math.min(right,zhi)],rs=zs.map(z=>{const f=Math.max(0,Math.min(1,(z-a[0])/(b[0]-a[0])));return a[1]+(b[1]-a[1])*f;});r=strategy==='turn-bore'?Math.max(...rs):Math.min(...rs);}r=Math.max(0,Math.min(R,r));if(strategy==='turn-bore')inner[k]=Math.max(inner[k],r);else outer[k]=Math.min(outer[k],r);}}
 function seek(target){target=Math.max(0,Math.min(path.moves.length,Number(target)||0));if(target<position)reset();else if(position%1&&partial){outer.set(partial.outer);inner.set(partial.inner);position=Math.floor(position);partial=null;}for(let i=Math.floor(position);i<Math.ceil(target);i++){const m=path.moves[i],a=i?path.moves[i-1].to:path.start,f=Math.min(1,target-i),b=a.map((v,k)=>v+(m.to[k]-v)*f);if(f<1)partial={outer:outer.slice(),inner:inner.slice()};if(m.motion==='feed')cut(a,b,m);}position=target;let remaining=0;for(let i=0;i<n;i++)remaining+=Math.PI*Math.max(0,outer[i]**2-inner[i]**2)*dz;const initial=Math.PI*(R**2-((d.stock.bore||0)/2)**2)*L;let removed=Math.max(0,Math.min(initial,initial-remaining));if(removed<initial*1e-12)removed=0;remaining=initial-removed;return {progress:path.moves.length?position/path.moves.length:0,remainingMm3:remaining,removedMm3:removed,removedPercent:initial?removed/initial*100:0,cellSizeX:dz,cellSizeY:0,threaded};}
 return {turning:true,path,n,outer,inner,dz,min:[-L,-R,-R],max:[0,R,R],bottom:-R,top:R,seek,position:()=>position};}
-function mesh(sim){const {n,outer,inner,dz,min}=sim,segments=72,out=[],push=(p,N)=>out.push(...p,...N),tri=(a,b,c,na,nb=na,nc=na)=>{push(a,na);push(b,nb);push(c,nc);},ring=(z,r,a)=>[z,r*Math.cos(a),r*Math.sin(a)];
+function mesh(sim,detail=true){const {n,outer,inner,dz,min}=sim,segments=detail?144:72,out=[],push=(p,N)=>out.push(...p,...N),tri=(a,b,c,na,nb=na,nc=na)=>{push(a,na);push(b,nb);push(c,nc);},ring=(z,r,a)=>[z,r*Math.cos(a),r*Math.sin(a)];
 function wall(z,a,b,sign){if(Math.abs(a-b)<1e-10)return;const N=[sign,0,0];for(let j=0;j<segments;j++){const u=j*2*Math.PI/segments,v=(j+1)*2*Math.PI/segments,A=ring(z,a,u),B=ring(z,a,v),C=ring(z,b,v),D=ring(z,b,u);tri(A,B,C,N);tri(A,C,D,N);}}
-for(let k=0;k<n;){const ro=outer[k],ri=Math.min(ro,inner[k]);let end=k+1;while(end<n&&Math.abs(outer[end]-ro)<1e-9&&Math.abs(inner[end]-inner[k])<1e-9)end++;const z=min[0]+k*dz,Z=min[0]+end*dz;if(ro>ri+1e-9){for(const [r,sign]of [[ro,1],[ri,-1]]){if(r<=1e-9)continue;for(let j=0;j<segments;j++){const a=j*2*Math.PI/segments,b=(j+1)*2*Math.PI/segments,A=ring(z,r,a),B=ring(z,r,b),C=ring(Z,r,b),D=ring(Z,r,a),N=[0,sign*Math.cos(a),sign*Math.sin(a)],M=[0,sign*Math.cos(b),sign*Math.sin(b)];tri(A,B,C,N,M,M);tri(A,C,D,N,M,N);}}if(k===0)wall(z,ri,ro,-1);else{wall(z,Math.min(outer[k-1],ro),Math.max(outer[k-1],ro),outer[k-1]>ro?1:-1);wall(z,Math.min(inner[k-1],ri),Math.max(inner[k-1],ri),inner[k-1]>ri?-1:1);}if(end===n)wall(Z,ri,ro,1);}else if(k>0&&outer[k-1]>inner[k-1])wall(z,inner[k-1],outer[k-1],1);k=end;}return new Float32Array(out);}
+// Join consecutive samples along a linear taper. A single jump stays a shoulder.
+function skin(z,Z,r,R,sign){
+ if(Math.max(r,R)<=1e-9)return;
+ const slope=(R-r)/(Z-z),scale=sign/Math.hypot(1,slope);
+ for(let j=0;j<segments;j++){
+  const a=j*2*Math.PI/segments,b=(j+1)*2*Math.PI/segments;
+  const A=ring(z,r,a),B=ring(z,r,b),C=ring(Z,R,b),D=ring(Z,R,a);
+  const N=[-slope*scale,scale*Math.cos(a),scale*Math.sin(a)];
+  const M=[N[0],scale*Math.cos(b),scale*Math.sin(b)];
+  tri(A,B,C,N,M,M);tri(A,C,D,N,M,N);
+ }
+}
+for(let k=0;k<n;){
+ const ro=outer[k],ri=Math.min(ro,inner[k]),z=min[0]+k*dz;
+ let end=k+1;
+ const dr=outer[end]-ro,di=inner[end]-inner[k];
+ if(ro>ri+1e-9){
+  while(end<n&&outer[end]>inner[end]+1e-9&&
+    Math.abs(outer[end]-ro-dr*(end-k))<1e-8&&
+    Math.abs(inner[end]-ri-di*(end-k))<1e-8)end++;
+  if(end===k+2&&(Math.abs(dr)>1e-9||Math.abs(di)>1e-9))end=k+1;
+  const Z=min[0]+end*dz;
+  skin(z,Z,ro,outer[end-1],1);skin(z,Z,ri,inner[end-1],-1);
+  if(!k||outer[k-1]<=inner[k-1])wall(z,ri,ro,-1);
+  else{
+   wall(z,Math.min(outer[k-1],ro),Math.max(outer[k-1],ro),outer[k-1]>ro?1:-1);
+   wall(z,Math.min(inner[k-1],ri),Math.max(inner[k-1],ri),inner[k-1]>ri?-1:1);
+  }
+  if(end===n)wall(Z,inner[end-1],outer[end-1],1);
+ }else if(k>0&&outer[k-1]>inner[k-1])wall(z,inner[k-1],outer[k-1],1);
+ k=end;
+}
+return new Float32Array(out);}
 function toolMesh(path,position,tools=[],holderForTool=()=>null){const i=Math.min(path.moves.length-1,Math.floor(position)),m=path.moves[i],a=i?path.moves[i-1].to:path.start,f=position>=path.moves.length?1:position-i,tip=a.map((v,k)=>v+(m.to[k]-v)*f),tool=tools.find(t=>t.id===(m.sim_tool_number??path.tool_number))||{},width=Math.max(2,Number(tool.shankSize)||Number(tool.shaftDiameter)||12),length=Math.max(width*2,Math.min(300,Number(tool.totalLength)||80)),out={tip,length,holderLength:0,cutLength:0,diameter:width,shaft:width},verts=[],tri=(a,b,c,N)=>{for(const p of [a,b,c])verts.push(...p,...N);},box=(x,y,z,X,Y,Z)=>{for(const [a,b,c,d,N]of [[[x,y,z],[X,y,z],[X,Y,z],[x,Y,z],[0,0,-1]],[[x,y,Z],[x,Y,Z],[X,Y,Z],[X,y,Z],[0,0,1]],[[x,y,z],[x,y,Z],[X,y,Z],[X,y,z],[0,-1,0]],[[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z],[0,1,0]],[[x,y,z],[x,Y,z],[x,Y,Z],[x,y,Z],[-1,0,0]],[[X,y,z],[X,y,Z],[X,Y,Z],[X,Y,z],[1,0,0]]]){tri(a,b,c,N);tri(a,c,d,N);}};
 box(tip[0]-width*.5,tip[1]+width*.7,-width*.4,tip[0]+width*.5,tip[1]+length,width*.4);out.holderVertices=new Float32Array(verts);verts.length=0;const span=Math.max(.5,Math.min(width*.7,6)),nose=[tip[0],tip[1],.5],A=[tip[0]-span,tip[1]+span,.5],B=[tip[0],tip[1]+2*span,.5],C=[tip[0]+span,tip[1]+span,.5];tri(nose,A,B,[0,0,1]);tri(nose,B,C,[0,0,1]);out.cuttingVertices=new Float32Array(verts);return out;}
 function fallback(ctx,sim,view,tool,showTool,showHolder){const faces=[];for(const [data,color]of [[mesh(sim),null],...(showTool?[[tool.cuttingVertices,'#d7bb54']]:[]),...(showHolder?[[tool.holderVertices,'#647c8d']]:[])])for(let i=0;i<data.length;i+=18){const points=[0,6,12].map(k=>view.project(Array.from(data.slice(i+k,i+k+3)))),light=Math.abs(data[i+4]*.4+data[i+5]*.8),shade=Math.round(115+60*light);faces.push({points,depth:points.reduce((s,p)=>s+p.depth,0),color:color||'rgb('+shade+','+(shade+15)+','+(shade+24)+')'});}faces.sort((a,b)=>a.depth-b.depth);for(const face of faces){ctx.beginPath();face.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=face.color;ctx.fill();ctx.strokeStyle=face.color;ctx.lineWidth=.6;ctx.stroke();}}
