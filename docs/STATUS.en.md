@@ -2,6 +2,8 @@
 
 ## 12.12.2026 · Shared view · [Deutsch](STATUS.md)
 
+The user confirmed the view changes on Windows build `731c4fe`. Separate browser tests checked the screen positions of reference points. Native Linux testing is pending.
+
 Editing, 3D workpiece and material removal share rotation, zoom and pan. The 2D path view uses its own projection. Returning from it preserves the 3D pose. Isometric and Fit remain available manually.
 
 ## 12.12.2026 · Turning edge selection · [Deutsch](STATUS.md)

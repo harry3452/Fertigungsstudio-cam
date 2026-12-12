@@ -24,7 +24,7 @@ Existing public installations: **Updates → Check**. Previously downloaded olde
 
 Unsigned preview. Back up personal projects. New native Windows/Linux packages, installation/update and export lock passed automated checks; human machine/hardware acceptance remains open. [Release evidence](docs/release-0.3.10-2026-12-11.en.md).
 
-On 12 December 2026 the user confirmed that start and end edge selection works for grooving and parting in the [local Windows preview](docs/STATUS.en.md). The public download remains unchanged.
+On 12 December 2026 the user confirmed that start and end edge selection works for grooving and parting in the [local Windows preview](docs/STATUS.en.md). The user also confirmed that switching between editing and simulation preserves the view. The public download remains unchanged.
 
 ## Contribute
 

@@ -2,6 +2,8 @@
 
 ## 12.12.2026 · Gemeinsame Ansicht · [English](STATUS.en.md)
 
+Der Benutzer hat die Ansichtswechsel unter Windows mit Stand `731c4fe` bestätigt. Separate Browsertests prüften die Bildschirmpositionen der Referenzpunkte. Der native Linux-Test steht aus.
+
 Bearbeitung, 3D-Werkstück und Materialabtrag teilen Drehung, Zoom und Verschiebung. Die 2D-Bahnansicht hat eine eigene Projektion. Beim Zurückwechseln bleibt die 3D-Ausrichtung erhalten. Isometrisch und Einpassen bleiben manuell verfügbar.
 
 ## 12.12.2026 · Stechkanten · [English](STATUS.en.md)
