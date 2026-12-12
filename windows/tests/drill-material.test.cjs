@@ -22,3 +22,22 @@ sim.seek(path.moves.length);
 const z=x=>sim.levels[50*sim.nx+x*10];
 assert(z(17)>z(7)&&z(7)>z(27)&&z(27)===7);
 console.log('PASS mixed setup uses the current tool shape');
+
+// Face a strip, deepen part of it and drill through the second surface.
+const layered={...path,simulation_drill_ids:[3],moves:[],start:[5,5,12]};
+for(const [id,x,z] of [[1,25,9],[2,15,7],[3,5,3]]){
+ for(const [xx,zz] of [[5,12],[5,z],[x,z],[x,12]])layered.moves.push({motion:zz===12?'rapid':'feed',to:[xx,5,zz],sim_operation:id,sim_tool_diameter:4});
+}
+const surface=model.FertigungsstudioMaterialModel.create(layered,{resolution:150});
+const tag=x=>surface.finishMap[4*(25*surface.nx+5*x)];
+surface.seek(12);
+assert.deepEqual([tag(5),tag(11),tag(22),tag(29)],[255,176,128,0]);
+const final=surface.finishMap.slice(),removed=surface.metrics().removedMm3;
+surface.seek(4);assert.deepEqual([tag(5),tag(11),tag(22)],[128,128,128]);
+surface.seek(12);assert.deepEqual(surface.finishMap,final);assert.equal(surface.metrics().removedMm3,removed);
+console.log('PASS layered finishes, rewind and replay');
+
+const single=model.FertigungsstudioMaterialModel.create({...layered,operation:'pocket',moves:layered.moves.slice(0,8).map(({sim_operation,...move})=>move)},{resolution:150});
+single.seek(8);
+for(const x of [5,11,22])assert.equal(single.finishMap[4*(25*single.nx+5*x)],x===22?128:176);
+console.log('PASS repeated milling within one operation includes the plunge area');

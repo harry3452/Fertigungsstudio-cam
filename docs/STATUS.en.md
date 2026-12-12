@@ -1,5 +1,7 @@
 # Current status
 
+Local preview · Material removal distinguishes stock, milling, drilling and deeper cuts by surface shading. Rewind restores earlier finishes. Unchanged stock reuses the mesh during rapid moves. Colors illustrate machining history, not dimensional accuracy.
+
 Thread milling is under Milling, next to Slot milling. Tapping stays under Drilling.
 
 Drilling → Drilling cycle includes spot drilling, deep drilling with full retract and chip breaking with short retract. For spot drilling, check the selected NC spot drill and enter tip depth under Heights. Preview only. Existing standalone operations remain supported.

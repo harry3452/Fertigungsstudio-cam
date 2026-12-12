@@ -83,6 +83,7 @@
   const includesAdaptive=entries.some(e=>e.data.geometry_source==='adaptive-open-stock-trochoidal'||e.data.adaptive_preview===true);if(moves.length>(includesAdaptive?500000:100000))throw Error('Zu viele Bewegungen für die Setup-Simulation.');
   // The original validator expects a known interchange identifier.
   const combined={...first,adaptive_preview:includesAdaptive,preview_only:bottom<stock.min[2]||entries.some(e=>e.data.preview_only===true),operation:'facing',format:'fertigungsstudio-facing-v1',units:'mm',stock,start:[first.start[0],first.start[1],clearance],clearance_z:clearance,bottom_z:bottom,moves};
+  combined.simulation_drill_ids=entries.filter(e=>e.data.operation==='drilling').map(e=>e.op.id);
   combined.simulation_drill_breakthrough=entries.filter(e=>e.data.operation==='drilling'&&e.data.drill_breakthrough===true).map(e=>({id:e.op.id,allowance:e.data.drill_tip_compensation_mm+e.data.drill_extra_mm}));
   combined.holding_tab_regions=entries.flatMap(e=>e.data.holding_tabs?[e.data.holding_tabs]:[]);
   if(first.work_coordinates){

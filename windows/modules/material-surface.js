@@ -5,12 +5,29 @@ function mesh(sim,featureEdges=null){
  const {nx,ny,levels,dx,dy,min,max,bottom}=sim,out=[];
  const zAt=(i,j)=>levels[Math.max(0,Math.min(ny-1,j))*nx+Math.max(0,Math.min(nx-1,i))];
  const node=(i,j)=>{const a=Math.max(0,Math.min(nx-1,i-1)),b=Math.max(0,Math.min(ny-1,j-1));return {x:i===0?min[0]:i===nx+1?max[0]:min[0]+(i-.5)*dx,y:j===0?min[1]:j===ny+1?max[1]:min[1]+(j-.5)*dy,z:zAt(a,b),i:a,j:b};};
- const gradient=p=>{if(p.gx===undefined){p.gx=(zAt(p.i+1,p.j)-zAt(p.i-1,p.j))/(2*dx);p.gy=(zAt(p.i,p.j+1)-zAt(p.i,p.j-1))/(2*dy);}return p;};
+ // Smooth only lighting normals, without moving the sampled wall.
+ const weights=[1,4,6,4,1];
+ const gradient=p=>{
+  if(p.gx!==undefined)return p;
+  let gx=0,gy=0;
+  for(let t=-2;t<=2;t++){
+   const w=weights[t+2],x=p.i+t,y=p.j+t;
+   gx+=w*(zAt(p.i+2,y)-zAt(p.i-2,y)+2*(zAt(p.i+1,y)-zAt(p.i-1,y)));
+   gy+=w*(zAt(x,p.j+2)-zAt(x,p.j-2)+2*(zAt(x,p.j+1)-zAt(x,p.j-1)));
+  }
+  p.gx=gx/(128*dx);p.gy=gy/(128*dy);return p;
+ };
  const mid=(aa,bb)=>{const a=gradient(aa),b=gradient(bb);return ({x:(a.x+b.x)/2,y:(a.y+b.y)/2,gx:(a.gx+b.gx)/2,gy:(a.gy+b.gy)/2});};
  function vertex(p,z,n){out.push(p.x,p.y,z,...n);}
  function top(poly,z){if(z<=bottom+1e-6)return;for(let k=1;k<poly.length-1;k++)for(const p of [poly[0],poly[k],poly[k+1]])vertex(p,z,[0,0,1]);for(let k=1;k<poly.length-1;k++)for(const p of [poly[0],poly[k+1],poly[k]])vertex(p,bottom,[0,0,-1]);}
- function wall(a,b,low,high,toward){if(high-low<1e-6)return;if(featureEdges){featureEdges.push(a.x,a.y,high,b.x,b.y,high,a.x,a.y,low,b.x,b.y,low);}let n=[b.y-a.y,a.x-b.x,0],len=Math.hypot(n[0],n[1]);if(len<1e-12)return;n=n.map(v=>v/len);if(n[0]*toward[0]+n[1]*toward[1]<0)n=n.map(v=>-v);
-  const normal=p=>{gradient(p);const len=Math.hypot(p.gx,p.gy);if(len<1e-9)return n;const smooth=[-p.gx/len,-p.gy/len,0];return smooth[0]*n[0]+smooth[1]*n[1]>.35?smooth:n;};
+ function isTipStep(a,b,low,high){
+  if(!sim.finishMap||low<=bottom||high>=sim.top||high-low>2*Math.max(dx,dy))return false;
+  const i=Math.floor(((a.x+b.x)*.5-min[0])/dx),j=Math.floor(((a.y+b.y)*.5-min[1])/dy);
+  const k=4*(j*nx+i),m=sim.finishMap;
+  return m[k]===255&&(m[k+2]!==128||m[k+3]!==128);
+ }
+ function wall(a,b,low,high,toward){if(high-low<1e-6)return;if(featureEdges&&!isTipStep(a,b,low,high)){featureEdges.push(a.x,a.y,high,b.x,b.y,high,a.x,a.y,low,b.x,b.y,low);}let n=[b.y-a.y,a.x-b.x,0],len=Math.hypot(n[0],n[1]);if(len<1e-12)return;n=n.map(v=>v/len);if(n[0]*toward[0]+n[1]*toward[1]<0)n=n.map(v=>-v);
+  const normal=p=>{gradient(p);const len=Math.hypot(p.gx,p.gy);if(len<1e-9)return n;const smooth=[-p.gx/len,-p.gy/len,0];return smooth[0]*n[0]+smooth[1]*n[1]>-.05?smooth:n;};
   const na=normal(a),nb=normal(b);vertex(a,low,na);vertex(b,low,nb);vertex(b,high,nb);vertex(a,low,na);vertex(b,high,nb);vertex(a,high,na);
  }
  function outer(a,b,direction){if(Math.abs(a.z-b.z)<1e-6)wall(a,b,bottom,a.z,direction);else{const m=mid(a,b);wall(a,m,bottom,a.z,direction);wall(m,b,bottom,b.z,direction);}}

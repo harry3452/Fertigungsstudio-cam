@@ -1,5 +1,7 @@
 # Aktueller Stand
 
+Lokale Vorschau · Der Materialabtrag zeigt Rohteil, Fräsflächen, Bohrungen und weiteren Abtrag in eigenen Farbtönen. Zurückspulen stellt frühere Oberflächen wieder her. Im Eilgang bleibt das Netz bei unverändertem Material erhalten. Farben zeigen den Bearbeitungsverlauf und erlauben keine Maßprüfung.
+
 Gewindefräsen steht unter Fräsen direkt nach Nutfräsen. Gewindebohren bleibt unter Bohren.
 
 Bohren → Bohrzyklus enthält Zentrierbohren, Tieflochbohren mit vollem Rückzug und Spanbruch mit kurzem Rückzug. Beim Zentrierbohren den gewählten NC-Zentrierbohrer prüfen und unter Höhen die Spitzentiefe eingeben. Nur Vorschau. Ältere Einzelstrategien bleiben erhalten.

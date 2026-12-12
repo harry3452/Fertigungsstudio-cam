@@ -5,7 +5,7 @@
 <script>
 /* Local bounded diagnostics. No automatic transmission. Apache-2.0. */
 (function(root){'use strict';
-const BUILD='2026.12.12-thread-menu.1',KEY='cpf-diagnostics-v1',LIMIT=150;let events=[],busy=false;
+const BUILD='2026.12.12-material.1',KEY='cpf-diagnostics-v1',LIMIT=150;let events=[],busy=false;
 const clean=x=>String(x??'').replace(/([A-Z]:\\Users\\)[^\\]+/gi,'$1<user>').replace(/(token|password|authorization)\s*[:=]\s*\S+/gi,'$1=<redacted>').slice(0,4000);
 try{const saved=JSON.parse(root.localStorage?.getItem(KEY)||'[]');if(Array.isArray(saved))events=saved.filter(e=>e&&typeof e.message==='string').slice(-LIMIT);}catch{}
 function context(){const result={};try{const p=root.FertigungsstudioStudio?.project?.();if(p){result.project=clean(p.name);result.operations=(p.operations||[]).slice(0,40).map(o=>({id:o.id,kind:o.kind,name:clean(o.name)}));}const body=root.document?.getElementById('studioDialogBody');result.fields={};for(const el of body?.querySelectorAll('input[id],select[id]')||[]){if(['password','file','hidden'].includes(el.type)||Object.keys(result.fields).length>=60)continue;result.fields[el.id]=el.type==='checkbox'?el.checked:clean(el.value).slice(0,160);}const toolId=Number(body?.querySelector('#drill-tool')?.value),tool=root.FertigungsstudioStudio?.project?.()?.tools?.find(t=>t.id===toolId);if(tool)result.selectedDrill={id:tool.id,name:clean(tool.name),diameter:tool.diameter,cutLength:tool.cutLength,pointAngle:tool.pointAngle};result.version=root.CPFDistribution?.version||'local';result.uiBuild=BUILD;result.installedRuntimeVersion=root.CPFInstalledVersion||'unknown';}catch{}return result;}
@@ -1488,7 +1488,16 @@ const maximumSamples=12000000;
   if(single&&path.drill_tip_compensation_mm>0)return path.drill_tip_compensation_mm/defaultRadius;
   return 0;
  }
- function dab(x,y,z,radius,slope){
+ // Display-only finish map: operation, cut depth and XY normal of the drill point.
+ const finishMap=new Uint8Array(nx*ny*4);
+ const drillIds=new Set(path.simulation_drill_ids||[]);
+ let revision=0,lastMetrics=-1,removed=0,minHeight=top,modified=0;
+ // An operation changes the finish only when it actually removes material.
+ const owners=path.moves.some(m=>m.sim_operation!=null)?new Uint16Array(nx*ny):null;
+ const operations=new Map();
+ let owner=0,planar=false;
+ const lastPlane=new Float32Array(nx*ny);lastPlane.fill(Infinity);
+ function dab(x,y,z,radius,slope,finish){
   if(z>=top||x+radius<min[0]||x-radius>max[0]||y+radius<min[1]||y-radius>max[1])return;
   const value=clamp(z,bottom,top),r2=radius*radius;
   const ix0=clamp(Math.ceil((x-radius-min[0])/dx-.5),0,nx-1),ix1=clamp(Math.floor((x+radius-min[0])/dx-.5),0,nx-1);
@@ -1497,11 +1506,31 @@ const maximumSamples=12000000;
    const yy=min[1]+(j+.5)*dy,dy2=(yy-y)*(yy-y);
    for(let i=ix0;i<=ix1;i++){
     const xx=min[0]+(i+.5)*dx;
-    const dist2=(xx-x)*(xx-x)+dy2;if(dist2<=r2+1e-9){const k=j*nx+i,level=slope?clamp(z+Math.sqrt(dist2)*slope,bottom,top):value;if(level<levels[k])levels[k]=level;}
+    const dist2=(xx-x)*(xx-x)+dy2;if(dist2<=r2+1e-9){const k=j*nx+i,level=slope?clamp(z+Math.sqrt(dist2)*slope,bottom,top):value;
+     // A plunge may already have reached this floor before horizontal cutting begins.
+     if(planar&&Math.fround(level)===levels[k]&&finishMap[4*k]&&finishMap[4*k]!==255)lastPlane[k]=levels[k];
+     if(level<levels[k]&&(!stockMask||stockMask[k])){
+     const previous=levels[k];levels[k]=level;
+     if(previous===levels[k])continue;
+     revision++;
+     const offset=4*k;
+     let tag=finish;
+     if(owners||finish===128){
+      const last=finishMap[offset],other=(owners&&owners[k]!==owner)||(Number.isFinite(lastPlane[k])&&lastPlane[k]-level>1e-5);
+      if(finish===128&&last!==0)tag=other||last===255?(last===176?196:176):last;
+      if(owners)owners[k]=owner;
+      lastPlane[k]=planar?levels[k]:Infinity;
+     }
+     finishMap[offset]=tag;
+     finishMap[offset+1]=Math.round(255*(top-level)/height);
+     const scale=finish===255&&dist2>1e-12?(slope&&level>bottom?127*slope/Math.sqrt(dist2*(1+slope*slope)):127/Math.sqrt(dist2)):0;
+     finishMap[offset+2]=128+Math.round((x-xx)*scale);
+     finishMap[offset+3]=128+Math.round((y-yy)*scale);
+    }}
    }
   }
  }
- function cutSegment(a,b,radius,slope){
+ function cutSegment(a,b,radius,slope,finish){
   if(Math.min(a[2],b[2])>=top)return;
   const length=Math.hypot(b[0]-a[0],b[1]-a[1]);
   const n=Math.max(1,Math.ceil(length/(Math.min(dx,dy)*.35)));
@@ -1510,11 +1539,11 @@ const maximumSamples=12000000;
   sampleCount+=n+1;
   for(let i=0;i<=n;i++){
    const t=i/n;
-   dab(a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]),a[2]+t*(b[2]-a[2]),radius,slope);
+   dab(a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]),a[2]+t*(b[2]-a[2]),radius,slope,finish);
   }
  }
  function interpolate(a,b,t){return a.map((v,i)=>v+(b[i]-v)*t)}
- function restart(){initialize();cursor=0;sampleCount=0;}
+ function restart(){initialize();finishMap.fill(0);owners?.fill(0);lastPlane.fill(Infinity);revision++;cursor=0;sampleCount=0;}
  function seek(position){
   if(!finite(position)||position<0||position>path.moves.length)fail('Ungültige Simulationsposition.');
   if(position+1e-9<cursor)restart();
@@ -1529,13 +1558,22 @@ const maximumSamples=12000000;
    if(path.moves[i].motion==='feed'){
     const width=path.moves[i].sim_tool_diameter??path.tool_diameter;
     if(!finite(width)||width<=0)fail('Ungültiger Werkzeugdurchmesser im Setup.');
-    cutSegment(interpolate(start,stop,clamp(cursor-i,0,1)),interpolate(start,stop,end-i),width/2,slopeFor(path.moves[i]));
+    if(owners){
+     const id=path.moves[i].sim_operation;
+     if(!operations.has(id))operations.set(id,operations.size+1);
+     owner=operations.get(id);
+    }
+    const move=path.moves[i],drilled=move.sim_operation==null?path.operation==='drilling':drillIds.has(move.sim_operation);
+    planar=!drilled&&start[2]===stop[2]&&(start[0]!==stop[0]||start[1]!==stop[1]);
+    cutSegment(interpolate(start,stop,clamp(cursor-i,0,1)),interpolate(start,stop,end-i),width/2,slopeFor(move),drilled?255:128);
    }
    cursor=end;
   }
   cursor=position;
-  let removed=0,minHeight=top,modified=0;
+  if(lastMetrics!==revision){
+   lastMetrics=revision;removed=0;minHeight=top;modified=0;
   for(let k=0;k<levels.length;k++){if(stockMask&&!stockMask[k])continue;const z=levels[k],depth=top-z;if(depth>1e-6){modified++;removed+=depth*cellArea;minHeight=Math.min(z,minHeight);}}
+  }
   const stockVolume=activeCells*cellArea*height;
   return {
    position:cursor,progress:cursor/path.moves.length,
@@ -1545,7 +1583,7 @@ const maximumSamples=12000000;
   };
  }
  const threaded=['tap','thread-mill'].includes(path.strategy_lab?.id)||path.moves.some(m=>['Gewindebohrer','Gewindefräser'].includes(tools.get(Number(m.sim_tool_number??path.tool_number))?.type));
- const api={path,levels,threaded,stockMask,nx,ny,dx,dy,top,bottom,min,max,radius:defaultRadius,seek,restart,position:()=>cursor,metrics:()=>seek(cursor)};
+ const api={path,levels,finishMap,revision:()=>revision,threaded,stockMask,nx,ny,dx,dy,top,bottom,min,max,radius:defaultRadius,seek,restart,position:()=>cursor,metrics:()=>seek(cursor)};
  return api;
 }
 const api={create};
@@ -1561,12 +1599,29 @@ function mesh(sim,featureEdges=null){
  const {nx,ny,levels,dx,dy,min,max,bottom}=sim,out=[];
  const zAt=(i,j)=>levels[Math.max(0,Math.min(ny-1,j))*nx+Math.max(0,Math.min(nx-1,i))];
  const node=(i,j)=>{const a=Math.max(0,Math.min(nx-1,i-1)),b=Math.max(0,Math.min(ny-1,j-1));return {x:i===0?min[0]:i===nx+1?max[0]:min[0]+(i-.5)*dx,y:j===0?min[1]:j===ny+1?max[1]:min[1]+(j-.5)*dy,z:zAt(a,b),i:a,j:b};};
- const gradient=p=>{if(p.gx===undefined){p.gx=(zAt(p.i+1,p.j)-zAt(p.i-1,p.j))/(2*dx);p.gy=(zAt(p.i,p.j+1)-zAt(p.i,p.j-1))/(2*dy);}return p;};
+ // Smooth only lighting normals, without moving the sampled wall.
+ const weights=[1,4,6,4,1];
+ const gradient=p=>{
+  if(p.gx!==undefined)return p;
+  let gx=0,gy=0;
+  for(let t=-2;t<=2;t++){
+   const w=weights[t+2],x=p.i+t,y=p.j+t;
+   gx+=w*(zAt(p.i+2,y)-zAt(p.i-2,y)+2*(zAt(p.i+1,y)-zAt(p.i-1,y)));
+   gy+=w*(zAt(x,p.j+2)-zAt(x,p.j-2)+2*(zAt(x,p.j+1)-zAt(x,p.j-1)));
+  }
+  p.gx=gx/(128*dx);p.gy=gy/(128*dy);return p;
+ };
  const mid=(aa,bb)=>{const a=gradient(aa),b=gradient(bb);return ({x:(a.x+b.x)/2,y:(a.y+b.y)/2,gx:(a.gx+b.gx)/2,gy:(a.gy+b.gy)/2});};
  function vertex(p,z,n){out.push(p.x,p.y,z,...n);}
  function top(poly,z){if(z<=bottom+1e-6)return;for(let k=1;k<poly.length-1;k++)for(const p of [poly[0],poly[k],poly[k+1]])vertex(p,z,[0,0,1]);for(let k=1;k<poly.length-1;k++)for(const p of [poly[0],poly[k+1],poly[k]])vertex(p,bottom,[0,0,-1]);}
- function wall(a,b,low,high,toward){if(high-low<1e-6)return;if(featureEdges){featureEdges.push(a.x,a.y,high,b.x,b.y,high,a.x,a.y,low,b.x,b.y,low);}let n=[b.y-a.y,a.x-b.x,0],len=Math.hypot(n[0],n[1]);if(len<1e-12)return;n=n.map(v=>v/len);if(n[0]*toward[0]+n[1]*toward[1]<0)n=n.map(v=>-v);
-  const normal=p=>{gradient(p);const len=Math.hypot(p.gx,p.gy);if(len<1e-9)return n;const smooth=[-p.gx/len,-p.gy/len,0];return smooth[0]*n[0]+smooth[1]*n[1]>.35?smooth:n;};
+ function isTipStep(a,b,low,high){
+  if(!sim.finishMap||low<=bottom||high>=sim.top||high-low>2*Math.max(dx,dy))return false;
+  const i=Math.floor(((a.x+b.x)*.5-min[0])/dx),j=Math.floor(((a.y+b.y)*.5-min[1])/dy);
+  const k=4*(j*nx+i),m=sim.finishMap;
+  return m[k]===255&&(m[k+2]!==128||m[k+3]!==128);
+ }
+ function wall(a,b,low,high,toward){if(high-low<1e-6)return;if(featureEdges&&!isTipStep(a,b,low,high)){featureEdges.push(a.x,a.y,high,b.x,b.y,high,a.x,a.y,low,b.x,b.y,low);}let n=[b.y-a.y,a.x-b.x,0],len=Math.hypot(n[0],n[1]);if(len<1e-12)return;n=n.map(v=>v/len);if(n[0]*toward[0]+n[1]*toward[1]<0)n=n.map(v=>-v);
+  const normal=p=>{gradient(p);const len=Math.hypot(p.gx,p.gy);if(len<1e-9)return n;const smooth=[-p.gx/len,-p.gy/len,0];return smooth[0]*n[0]+smooth[1]*n[1]>-.05?smooth:n;};
   const na=normal(a),nb=normal(b);vertex(a,low,na);vertex(b,low,nb);vertex(b,high,nb);vertex(a,low,na);vertex(b,high,nb);vertex(a,high,na);
  }
  function outer(a,b,direction){if(Math.abs(a.z-b.z)<1e-6)wall(a,b,bottom,a.z,direction);else{const m=mid(a,b);wall(a,m,bottom,a.z,direction);wall(m,b,bottom,b.z,direction);}}
@@ -1642,7 +1697,9 @@ const css=document.createElement('style');css.textContent=`
 #studioMaterialStats{padding:9px 13px;font:12px Segoe UI,sans-serif;border-top:1px solid #47606b;min-height:34px}
 #studioMaterialError{color:#ffb5ad}
 .studio-material-legend{display:flex;gap:10px;align-items:center;font-size:11px;color:#bcd2dc}
-.studio-material-swatches{display:inline-block;width:78px;height:9px;background:linear-gradient(90deg,#657f8e,#e4ecf0);border-radius:8px;box-shadow:inset 0 0 0 1px #ffffff25}
+.studio-material-legend[hidden]{display:none}
+.studio-material-legend span::before{content:"";display:inline-block;vertical-align:middle;width:11px;height:11px;border-radius:3px;margin-right:5px;background:var(--tint);box-shadow:inset 0 0 0 1px #ffffff33}
+.studio-material-legend span{white-space:nowrap}
 #studioMaterialPanel{background:#101d27}
 .studio-material-options{border-bottom-color:#2b4655;background:linear-gradient(180deg,#192e3c,#142633);padding:10px 15px}
 .studio-material-options select{background:#203745;border:1px solid #4b6471;color:#eaf2f5}
@@ -1662,7 +1719,7 @@ panel.innerHTML=`<div class="studio-material-options">
 <label><input id="studioMaterialEdges" type="checkbox" checked> Kanten</label>
 <label><input id="studioMaterialTool" type="checkbox" checked> Werkzeug</label>
 <label><input id="studioMaterialHolder" type="checkbox" checked> Halter</label>
-<span class="studio-material-legend"><span class="studio-material-swatches"></span> Konturgeglättete Oberfläche</span>
+<span class="studio-material-legend" data-cpf-no-translate><span></span><span></span><span></span><span></span></span>
 </div><div class="studio-material-stage"><canvas id="studioMaterialCanvas" aria-label="Berechnetes verbleibendes Material"></canvas><div class="studio-material-caption">2,5D-Restmaterial · vereinfachte Werkzeug-/Halterform · keine Kollisionsprüfung</div></div><div id="studioMaterialStats" role="status">Materialabtrag noch nicht berechnet.</div>`;
 scene.insertBefore(panel,$('studioSim'));
 const canvas=$('studioMaterialCanvas'),ctx=canvas.getContext('2d');
@@ -1703,7 +1760,7 @@ function setMode(next){
 }
 function clear(){path=null;sim=null;stats=null;lastProgress=-1;setMode('3d');panel.hidden=true;btn.hidden=true;}
 function setPath(d){
- path=d;panel.querySelector('.studio-material-caption').textContent=d.operation==='turning'?'Rotationssymmetrische Drehvorschau · vereinfachte Schneide/Halter · keine Kollisionsprüfung':'2,5D-Restmaterial · vereinfachte Werkzeug-/Halterform · keine Kollisionsprüfung';btn.hidden=false;lastProgress=-1;sim=null;stats=null;setMode('3d');
+ path=d;panel.querySelector('.studio-material-legend').hidden=d.operation==='turning';panel.querySelector('.studio-material-caption').textContent=d.operation==='turning'?'Rotationssymmetrische Drehvorschau · vereinfachte Schneide/Halter · keine Kollisionsprüfung':'2,5D-Restmaterial · vereinfachte Werkzeug-/Halterform · keine Kollisionsprüfung';btn.hidden=false;lastProgress=-1;sim=null;stats=null;setMode('3d');
  try{resetModel();$('studioMaterialStats').textContent='Materialdarstellung bereit. Auf „Materialabtrag“ klicken.';}
  catch(e){$('studioMaterialStats').textContent=e.message;btn.disabled=true;return;}
  btn.disabled=false;
@@ -1733,6 +1790,7 @@ function createPolishedRenderer(surface){
  out vec3 vNormal;
  out vec3 vPosition;
  out float vCut;
+ uniform vec2 uLineOffset;
  void main(){
    vec3 relative=aPos-vec3(0.0,0.0,uBottom);
    vec2 q=vec2(dot(relative,uRight),dot(relative,uDown));
@@ -1740,7 +1798,7 @@ function createPolishedRenderer(surface){
    gl_Position=vec4(2.0*(q.x-uBounds.x)/(uBounds.y-uBounds.x)-1.0,
                     1.0-2.0*(q.y-uBounds.z)/(uBounds.w-uBounds.z),
                     1.0-2.0*(depth-uDepth.x)/(uDepth.y-uDepth.x),1.0);
-   if(uObject>3.5)gl_Position.z-=0.00004;
+   if(uObject>3.5){gl_Position.z-=0.00004;gl_Position.xy+=uLineOffset;}
    vNormal=aNormal;
    vPosition=aPos;
    vCut=clamp((uTop-aPos.z)/max(0.0001,uTop-uBottom),0.0,1.0);
@@ -1751,12 +1809,19 @@ function createPolishedRenderer(surface){
  in vec3 vPosition;
   in float vCut;
   uniform float uFinish;
+  uniform sampler2D uSurface;
+  uniform bool uFast;
+  uniform vec4 uGrid;
+  uniform vec3 uForward;
+  uniform float uTop;
+  uniform float uBottom;
   uniform float uObject;
   uniform int uTabCount;
   uniform vec4 uTabs[64];
   uniform vec2 uViewport;
   out vec4 fragColor;
   void main(){
+   if(uObject>3.5){fragColor=vec4(0.08,0.16,0.21,1.0);return;}
    vec3 n=normalize(vNormal);
    float flatness=clamp(n.z,0.0,1.0);
    float machined=step(0.00005,vCut);
@@ -1777,12 +1842,50 @@ function createPolishedRenderer(surface){
    base*=mix(0.83,1.0,flatness);
    float illumination=0.52+0.36*kd+0.14*fd;
    float edgeLight=0.10*pow(rd,4.0);
-   vec3 viewDirection=normalize(vec3(0.42,0.56,1.35));
+   vec3 viewDirection=normalize(uForward);
    vec3 halfVector=normalize(key+viewDirection);
    float gloss=pow(max(dot(n,halfVector),0.0),52.0);
    float brushed=0.985+0.015*sin(vPosition.x*0.27+vPosition.y*0.065);
    float specular=(uFinish>1.5)?0.035:0.095;
    vec3 color=base*illumination*brushed+vec3(specular*gloss+edgeLight);
+   if(uObject<0.5&&uGrid.z>0.0){
+     vec2 cell=1.0/vec2(textureSize(uSurface,0));
+     vec2 uv=(vPosition.xy-uGrid.xy)*uGrid.zw;
+     // A wall belongs to the lower sample, in the direction of its normal.
+     vec2 sampleUV=uv+cell*n.xy*0.91;
+     vec4 finish=texture(uSurface,sampleUV);
+     float cut=step(0.25,finish.r)*step(-0.1,n.z);
+     float bore=step(0.8,finish.r)*cut;
+     float recut=step(0.6,finish.r)*cut-bore;
+     vec2 tipNormal=(finish.ba*255.0-128.0)/127.0;
+     vec3 N=n;
+     if(bore>0.5&&flatness<0.1&&dot(tipNormal,tipNormal)>0.001)N=normalize(vec3(tipNormal,0.0));
+     if(bore>0.5&&dot(tipNormal,tipNormal)>0.001&&dot(tipNormal,tipNormal)<0.985&&abs(vCut-finish.g)<0.012)
+       N=normalize(vec3(tipNormal,sqrt(max(0.0,1.0-dot(tipNormal,tipNormal)))));
+     float floorLight=max(0.0,N.z);
+     vec3 metal=mix(stock*0.89,vec3(0.83,0.86,0.87),cut);
+     metal=mix(metal,vec3(0.41,0.66,0.81),bore);
+     if(uFinish>0.5&&uFinish<1.5)metal=mix(mix(stock*0.84,vec3(0.59,0.62,0.65),cut),vec3(0.29,0.49,0.61),bore);
+     if(uFinish>1.5)metal=mix(mix(stock,vec3(0.54,0.79,0.76),cut),vec3(0.22,0.51,0.78),bore);
+     // Four nearby height samples soften the contact at recessed edges.
+     metal=mix(metal,uFinish>1.5?vec3(0.98,0.76,0.44):uFinish>0.5?vec3(0.69,0.56,0.4):vec3(0.89,0.77,0.59),recut);
+     metal*=1.0-cut*0.21*sqrt(vCut)-recut*step(0.74,finish.r)*0.18;
+     vec2 d=cell*2.35;
+     vec4 nearDepth=vec4(vCut);
+     if(!uFast)nearDepth=vec4(texture(uSurface,uv+vec2(d.x,0)).g,texture(uSurface,uv-vec2(d.x,0)).g,
+                         texture(uSurface,uv+vec2(0,d.y)).g,texture(uSurface,uv-vec2(0,d.y)).g);
+     float shadow=dot(smoothstep(vec4(0.01),vec4(0.12),(vCut-nearDepth)*(uTop-uBottom)),vec4(0.095))*cut;
+     vec3 R=reflect(-viewDirection,N);
+     float strip=dot(R,normalize(vec3(0.58,-0.74,0.36)))+dot(uv-0.5,vec2(0.46,0.18));
+     float shine=0.16*exp(-16.0*strip*strip)+0.085*exp(-140.0*(strip-0.57)*(strip-0.57));
+     float light=0.44+0.42*max(dot(N,key),0.0)+0.19*max(dot(N,fill),0.0)+0.055*floorLight;
+     light+=0.12*dot(N,viewDirection)*(1.0-floorLight);
+     float grain=mix(vPosition.y*17.0+vPosition.x*0.16,vPosition.z*24.0,bore);
+     float lines=uFast?0.0:sin(grain)*(1.0-smoothstep(0.5,3.0,fwidth(grain)));
+     float satin=0.045*sin(dot(uv,vec2(7.5,3.0)))+0.015*lines;
+     if(cut>0.5&&floorLight>0.9)shine+=0.064*exp(-48.0*pow(abs(dot(uv-0.5,vec2(0.81,-0.36))),2.0));
+     color=(metal*(light+satin)+vec3(shine*(0.45+cut*0.84)+0.07*pow(max(dot(N,rim),0.0),5.0)))*(1.0-shadow);
+   }
    if(uObject<0.5&&n.z>0.5)for(int i=0;i<64;i++){if(i>=uTabCount)break;vec4 tab=uTabs[i];if(abs(vPosition.z-tab.w)<0.0001&&distance(vPosition.xy,tab.xy)<tab.z){color=vec3(0.94,0.64,0.16)*(0.65+0.35*kd);break;}}
    if(uObject>0.5){vec3 objectColor=uObject<1.5?vec3(0.20,0.74,0.55):uObject<2.5?vec3(0.73,0.79,0.84):vec3(0.27,0.36,0.43);color=objectColor*(0.50+0.45*kd+0.16*fd)+vec3(0.16*gloss);}
    // Filmic shoulder: prevent harsh overbright metal on light surfaces.
@@ -1801,6 +1904,17 @@ function createPolishedRenderer(surface){
  gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);
  gl.bindVertexArray(null);
  const toolVao=gl.createVertexArray(),toolBuffer=gl.createBuffer();gl.bindVertexArray(toolVao);gl.bindBuffer(gl.ARRAY_BUFFER,toolBuffer);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);gl.bindVertexArray(null);
+ const edgeVao=gl.createVertexArray(),edgeBuffer=gl.createBuffer();
+ gl.bindVertexArray(edgeVao);gl.bindBuffer(gl.ARRAY_BUFFER,edgeBuffer);
+ gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);
+ gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);
+ gl.bindVertexArray(null);
+ const lineOffsetLoc=gl.getUniformLocation(program,'uLineOffset'),fastLoc=gl.getUniformLocation(program,'uFast');
+ const gridLoc=gl.getUniformLocation(program,'uGrid'),finishTexture=gl.createTexture();
+ gl.bindTexture(gl.TEXTURE_2D,finishTexture);
+ for(const key of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,key,gl.NEAREST);
+ for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.CLAMP_TO_EDGE);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
  let cachedSim=null,cachedPosition=-1,cachedVertices=null,cachedEdges=null;
  const objectLoc=gl.getUniformLocation(program,'uObject'),tabCountLoc=gl.getUniformLocation(program,'uTabCount'),tabsLoc=gl.getUniformLocation(program,'uTabs[0]');
  const boundsLoc=gl.getUniformLocation(program,'uBounds'),depthLoc=gl.getUniformLocation(program,'uDepth');
@@ -1811,11 +1925,21 @@ function createPolishedRenderer(surface){
   if(surface.width!==Math.round(w*ratio)||surface.height!==Math.round(h*ratio)){surface.width=Math.round(w*ratio);surface.height=Math.round(h*ratio);}
   gl.viewport(0,0,surface.width,surface.height);
    gl.clearColor(0.085,0.145,0.19,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  if(cachedSim!==sim||cachedPosition!==sim.position()){const materialLines=[];cachedVertices=root.FertigungsstudioMaterialSurface.mesh(sim,materialLines);const exposed=root.CPFMaterialEdges.visible(sim,modelEdgeSource);cachedEdges=root.CPFMaterialEdges.vertices([...materialLines,...exposed.lines]);edgeStats={materialSegments:materialLines.length/6,exposedModelSegments:exposed.lines.length/6,truncated:exposed.truncated};cachedSim=sim;cachedPosition=sim.position();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,cachedVertices,gl.DYNAMIC_DRAW);}
+  const state=sim.revision?sim.revision():sim.position();
+  if(cachedSim!==sim||cachedPosition!==state){
+   if(sim.finishMap){
+    if(cachedSim!==sim)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,sim.nx,sim.ny,0,gl.RGBA,gl.UNSIGNED_BYTE,sim.finishMap);
+    else gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,sim.nx,sim.ny,gl.RGBA,gl.UNSIGNED_BYTE,sim.finishMap);
+   }
+   const materialLines=[];cachedVertices=root.FertigungsstudioMaterialSurface.mesh(sim,materialLines);const exposed=root.CPFMaterialEdges.visible(sim,modelEdgeSource);cachedEdges=root.CPFMaterialEdges.vertices([...materialLines,...exposed.lines]);edgeStats={materialSegments:materialLines.length/6,exposedModelSegments:exposed.lines.length/6,truncated:exposed.truncated};gl.bindBuffer(gl.ARRAY_BUFFER,edgeBuffer);gl.bufferData(gl.ARRAY_BUFFER,cachedEdges,gl.DYNAMIC_DRAW);
+   cachedSim=sim;cachedPosition=state;gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,cachedVertices,gl.DYNAMIC_DRAW);}
   const vertices=cachedVertices;
   const view=materialCamera.frame(sim,w,h,Math.max(sim.top,path.clearance_z+tool.length+tool.holderLength));
   gl.useProgram(program);
   gl.uniform4fv(boundsLoc,view.bounds);gl.uniform2fv(depthLoc,view.depth);
+  gl.uniform1i(fastLoc,root.FertigungsstudioPlayback?.getState?.().playing||$('studioMaterialResolution').value==='100'?1:0);
+  if(sim.finishMap)gl.uniform4f(gridLoc,sim.min[0],sim.min[1],1/(sim.max[0]-sim.min[0]),1/(sim.max[1]-sim.min[1]));
+  else gl.uniform4f(gridLoc,0,0,0,0);
    gl.uniform3fv(rightLoc,view.right);gl.uniform3fv(downLoc,view.down);gl.uniform3fv(forwardLoc,view.forward);gl.uniform1f(topLoc,sim.top);gl.uniform1f(bottomLoc,sim.bottom);
    const finish=$('studioMaterialFinish')?.value||'aluminium';
    gl.uniform1f(finishLoc,finish==='graphit'?1:finish==='technisch'?2:0);
@@ -1825,7 +1949,16 @@ function createPolishedRenderer(surface){
   function part(z,height,radius,material){const data=root.FertigungsstudioMaterialSurface.cylinder(tool.tip,z,height,radius);if(!data.length)return;gl.bindVertexArray(toolVao);gl.bindBuffer(gl.ARRAY_BUFFER,toolBuffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);gl.uniform1f(objectLoc,material);gl.drawArrays(gl.TRIANGLES,0,data.length/6);}
   const object=(data,material)=>{gl.bindVertexArray(toolVao);gl.bindBuffer(gl.ARRAY_BUFFER,toolBuffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);gl.uniform1f(objectLoc,material);gl.drawArrays(gl.TRIANGLES,0,data.length/6);};
   if(sim.turning){if(showTool)object(tool.cuttingVertices,1);if(showHolder)object(tool.holderVertices,3);}else if(tool.assembly){for(const [kind,material,visible]of [['cutting',1,showTool],['shank',2,showTool],['holder',3,showHolder]])if(visible)object(root.CPFAssemblyGeometry.surface(tool.assembly,tool.tip,kind),material);}else{if(showTool){part(tool.tip[2],tool.cutLength,tool.diameter/2,1);part(tool.tip[2]+tool.cutLength,tool.length-tool.cutLength,tool.shaft/2,2);}if(showHolder)part(tool.tip[2]+tool.length,tool.holderLength,tool.holderDiameter/2,3);}
-  if(showEdges&&cachedEdges?.length){gl.bindVertexArray(toolVao);gl.bindBuffer(gl.ARRAY_BUFFER,toolBuffer);gl.bufferData(gl.ARRAY_BUFFER,cachedEdges,gl.DYNAMIC_DRAW);gl.uniform1f(objectLoc,4);gl.depthMask(false);gl.lineWidth(1);gl.drawArrays(gl.LINES,0,cachedEdges.length/6);gl.depthMask(true);}
+  if(showEdges&&cachedEdges?.length){gl.bindVertexArray(edgeVao);gl.uniform1f(objectLoc,4);gl.depthMask(false);gl.lineWidth(1);gl.uniform2f(lineOffsetLoc,0,0);gl.drawArrays(gl.LINES,0,cachedEdges.length/6);
+   // Subpixel coverage of exposed CAD edges on antialiased canvases.
+   const first=edgeStats.materialSegments*2,count=cachedEdges.length/6-first;
+   if(count>0){
+    for(const dir of [-1,1]){
+     gl.uniform2f(lineOffsetLoc,dir*0.85/surface.width,dir*0.85/surface.height);
+     gl.drawArrays(gl.LINES,first,count);
+    }
+   }
+   gl.depthMask(true);}
   gl.bindVertexArray(null);
   return vertices.length/18;
  }
@@ -1856,7 +1989,18 @@ function showTop(w,h){
 function showIso(w,h){if(sim.turning){const tool=root.CPFTurningSimulation.toolMesh(path,progressPosition(),root.FertigungsstudioStudio.project().tools);root.CPFTurningSimulation.fallback(ctx,sim,materialCamera.frame(sim,w,h,sim.top),tool,$('studioMaterialTool').checked,$('studioMaterialHolder').checked);return;}
  const studio=root.FertigungsstudioStudio,tool=root.FertigungsstudioMaterialSurface.assembly(path,progressPosition(),studio?.project?.().tools||[],id=>studio?.holderForTool?.(id));
  const view=materialCamera.frame(sim,w,h,Math.max(sim.top,path.clearance_z+tool.length+tool.holderLength));
- const triangles=[],add=(data,fill)=>{for(let k=0;k<data.length;k+=18){const points=[],depths=[];for(let v=0;v<3;v++){const p=Array.from(data.slice(k+v*6,k+v*6+3)),q=view.project(p);points.push([q.x,q.y]);depths.push(q.depth);}triangles.push({points,depth:depths.reduce((a,b)=>a+b)/3,fill:fill|| (data[k+5]>.5&&root.FertigungsstudioMaterialSurface.isTab(sim,[0,1,2].map(j=>(data[k+j]+data[k+6+j]+data[k+12+j])/3))?'#e4ad36':Math.abs(data[k+5])>.5?'#b8cbd3':'#6d8793')});}};
+ const shade=(data,k)=>{
+  const nx=data[k+3],ny=data[k+4],nz=data[k+5];
+  const x=(data[k]+data[k+6]+data[k+12])/3+nx*sim.dx*.68;
+  const y=(data[k+1]+data[k+7]+data[k+13])/3+ny*sim.dy*.68;
+  const i=Math.max(0,Math.min(sim.nx-1,Math.floor((x-sim.min[0])/sim.dx)));
+  const j=Math.max(0,Math.min(sim.ny-1,Math.floor((y-sim.min[1])/sim.dy)));
+  const tag=nz<0?0:sim.finishMap[4*(j*sim.nx+i)];
+  if(nz>.5)return tag===255?'#659daf':tag===196?'#b59a72':tag===176?'#daca9e':tag?'#dddcd4':'#abbcc7';
+  const l=Math.round(46-10*nx-8*ny);
+  return (tag===176||tag===196)?'hsl(38 32% '+l+'%)':tag===255?'hsl(197 36% '+l+'%)':tag?'hsl(40 8% '+(l+9)+'%)':'hsl(204 15% '+l+'%)';
+ };
+ const triangles=[],add=(data,fill)=>{for(let k=0;k<data.length;k+=18){const points=[],depths=[];for(let v=0;v<3;v++){const p=Array.from(data.slice(k+v*6,k+v*6+3)),q=view.project(p);points.push([q.x,q.y]);depths.push(q.depth);}triangles.push({points,depth:depths.reduce((a,b)=>a+b)/3,fill:fill|| (data[k+5]>.5&&root.FertigungsstudioMaterialSurface.isTab(sim,[0,1,2].map(j=>(data[k+j]+data[k+6+j]+data[k+12+j])/3))?'#e4ad36':shade(data,k))});}};
  const materialLines=[];add(root.FertigungsstudioMaterialSurface.mesh(sim,materialLines));
  const part=(z,height,radius,fill)=>add(root.FertigungsstudioMaterialSurface.cylinder(tool.tip,z,height,radius,32),fill);
  if($('studioMaterialTool').checked){part(tool.tip[2],tool.cutLength,tool.diameter/2,'#44b494');part(tool.tip[2]+tool.cutLength,tool.length-tool.cutLength,tool.shaft/2,'#bbcbd3');}
@@ -1871,8 +2015,9 @@ function render(){
  const position=progressPosition();
  try{
   stats=sim.seek(position);lastProgress=position;
-  const ratio=Math.min(2,Math.max(1,root.devicePixelRatio||1));
-  canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
+  const playing=root.FertigungsstudioPlayback?.getState?.().playing;
+  const ratio=Math.min(playing?1:2,Math.max(1,root.devicePixelRatio||1));
+  if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);}ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
   const studio=root.FertigungsstudioStudio,tool=root.FertigungsstudioMaterialSurface.assembly(path,position,studio?.project?.().tools||[],id=>studio?.holderForTool?.(id)),showTool=$('studioMaterialTool').checked,showHolder=$('studioMaterialHolder').checked;
   if(polished){try{polished.draw(sim,w,h,ratio,camera,tool,showTool,showHolder,$('studioMaterialEdges').checked);}catch(glError){console.warn('WebGL fallback:',glError);glCanvas.style.display='none';canvas.style.visibility='visible';polished=null;showIso(w,h);}}else{showIso(w,h);}
   $('studioMaterialStats').textContent=(stats.threaded||sim.threaded?'Gewinde: nur Bahn, kein Gewindeflankenabtrag. ':'')+`Bearbeitung ${round((root.FertigungsstudioPlayback?.getState?.().timeFraction??stats.progress)*100)} % · Abtrag ca. ${round(stats.removedMm3)} mm³ (${round(stats.removedPercent)} %) · Restmaterial ca. ${round(stats.remainingMm3)} mm³ · Auflösung ${round(stats.cellSizeX)} ${sim.turning?'mm axial':'× '+round(stats.cellSizeY)+' mm'}`;
@@ -1885,7 +2030,18 @@ btn.hidden=true;btn.onclick=()=>setMode('material');
 for(const id of ['studioView2D','studioView3D'])$(id)?.addEventListener('click',()=>{mode='other';panel.hidden=true;btn.setAttribute('aria-pressed','false');});
  $('studioMaterialCamera').addEventListener('change',e=>{camera=e.target.value;materialCamera.reset(camera);render();});
  $('studioMaterialFit').addEventListener('click',()=>{materialCamera.fit();render();});
- $('studioMaterialFinish').addEventListener('change',render);
+ function finishLegend(){
+  const en=root.FertigungsstudioI18n?.getLanguage?.()==='en';
+  const colors=({graphit:['#687883','#969ea6','#497d9b'],technisch:['#c4cfd5','#89c9c1','#3882c7']})[$('studioMaterialFinish').value]||['#a1aeb7','#d6dfe2','#699fc5'];
+  panel.querySelectorAll('.studio-material-legend span').forEach((el,i)=>{
+   el.textContent=(en?['Stock','Milled','Drilled','Re-cut']:['Rohteil','Gefräst','Gebohrt','Nachgefräst'])[i];
+   colors[3]=({graphit:'#af8e66',technisch:'#fac270'})[$('studioMaterialFinish').value]||'#e3c598';
+   el.style.setProperty('--tint',colors[i]);
+  });
+ }
+ finishLegend();
+ new MutationObserver(finishLegend).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ $('studioMaterialFinish').addEventListener('change',()=>{finishLegend();render();});
  for(const id of ['studioMaterialTool','studioMaterialHolder','studioMaterialEdges'])$(id).addEventListener('change',render);
 $('studioMaterialResolution').addEventListener('change',()=>{try{resetModel();btn.disabled=false;render();}catch(e){$('studioMaterialStats').textContent=e.message;}});
 $('studioProgress')?.addEventListener('input',()=>{if(mode==='material')render();});
@@ -5042,6 +5198,7 @@ body.studio-ready .studio-scene {min-width:0}
   const includesAdaptive=entries.some(e=>e.data.geometry_source==='adaptive-open-stock-trochoidal'||e.data.adaptive_preview===true);if(moves.length>(includesAdaptive?500000:100000))throw Error('Zu viele Bewegungen für die Setup-Simulation.');
   // The original validator expects a known interchange identifier.
   const combined={...first,adaptive_preview:includesAdaptive,preview_only:bottom<stock.min[2]||entries.some(e=>e.data.preview_only===true),operation:'facing',format:'fertigungsstudio-facing-v1',units:'mm',stock,start:[first.start[0],first.start[1],clearance],clearance_z:clearance,bottom_z:bottom,moves};
+  combined.simulation_drill_ids=entries.filter(e=>e.data.operation==='drilling').map(e=>e.op.id);
   combined.simulation_drill_breakthrough=entries.filter(e=>e.data.operation==='drilling'&&e.data.drill_breakthrough===true).map(e=>({id:e.op.id,allowance:e.data.drill_tip_compensation_mm+e.data.drill_extra_mm}));
   combined.holding_tab_regions=entries.flatMap(e=>e.data.holding_tabs?[e.data.holding_tabs]:[]);
   if(first.work_coordinates){
