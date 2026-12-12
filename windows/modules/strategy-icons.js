@@ -48,6 +48,18 @@ bodies['turn-thread']=turnStock()+turnTool()+path('M10 15l5-5 5 5 5-5 5 5 5-5 5 
 bodies['laser-cut']=block()+rect(28,1,10,9,colors.blue)+path('M33 10v12',colors.laser,2)+path('M16 24 36 19 46 24 26 30Z',colors.cut,1.8);
 bodies['laser-engrave']=block()+rect(28,1,10,9,colors.blue)+path('M33 10v12',colors.laser,2)+path('M17 25l8-7 3 10 11-11',colors.cut,1.8);
 bodies['laser-mark']=block()+rect(28,1,10,9,colors.blue)+path('M33 10v12',colors.laser,2)+path('M21 24h18m-9-5v10',colors.cut,1.8);
+// Editor pictograms use the same workpiece, cutter and motion palette as strategy menus.
+bodies['tab-tool']=block()+drill()+arrow(46,27);
+bodies['tab-geometry']=block()+path('M12 23 37 17 51 24 26 31Z',colors.cut,2.4)+path('M23 23 35 20 41 24 29 27Z',colors.edge,1,colors.side);
+bodies['tab-heights']=block()+path('M8 12 41 4 57 12',colors.blue,1,'none','3 2')+path('M48 13v23m-4-18 4-5 4 5m-8 13 4 5 4-5',colors.cut,2);
+bodies['tab-passes']=bodies.facing;
+bodies['tab-entry']=block()+rect(28,1,9,10,colors.blue)+path('M32 11v9q-17 0-17 5t17 5 17-5-17-5q-11 0-11 4t11 4',colors.cut,1.8)+arrow(53,30);
+bodies['tab-tabs']=block()+path('M12 23 37 17 51 24 26 31Z',colors.cut,2)+path('M18 25v6l7 3v-6Zm21-7v6l7 3v-6Z',colors.edge,1,colors.tool);
+bodies['tab-stock']=block()+path('M4 20 40 11 62 22 25 35ZM4 20v17l21 9 37-9V22M25 35v11',colors.warn,1.3,'none','3 2');
+bodies['tab-origin']=block()+path('M24 28V4m-4 5 4-5 4 5',colors.blue,2)+path('M24 28 51 20m-6-2 6 2-4 5',colors.cut,2)+path('M24 28 7 19m2 5-2-5 6 0',colors.warn,2)+ellipse(24,28,2.5,2.5,'#fff');
+bodies['tab-setup']=block()+rect(12,32,12,8,colors.blue)+rect(43,24,12,8,colors.blue)+path('M17 31v-6l12-3m20 1v-6l-9-3',colors.edge,2);
+bodies['tab-machine']=path('M10 40V7h44v33M10 12h44',colors.edge,2,colors.side)+rect(15,14,34,25,'#eff3f5')+rect(28,14,9,10,colors.blue)+path('M32 24v7',colors.tool,3)+path('M17 36h29',colors.cut,3)+rect(6,40,52,5,colors.blue);
+bodies['tab-material']=block()+path('M12 25 34 19m-16 9 22-6m-15 9 22-6',colors.blue,1.4)+path('M8 34 20 39m10-1 24-7',colors.edge,1);
 function key(action,caption=''){if(action?.startsWith('lab-'))return Object.hasOwn(bodies,action.slice(4))?action.slice(4):null;const native={facing:'facing',adaptive:'roughing',trochoidal:'trochoidal',finishing:'finishing',pocket:'pocket',drilling:'drilling'};if(action==='contour')return /Innen|Inside/i.test(caption)?'contour-inside':'contour-outside';if(action==='future'){if(caption==='Konturschnitt')return 'laser-cut';if(caption==='Gravieren')return 'laser-engrave';if(caption==='Markieren')return 'laser-mark';}return native[action]||null;}
 function forOperation(op){if(!op)return null;if(op.strategy)return key('lab-'+op.strategy.id);if(op.finishing)return 'finishing';if(op.adaptive)return op.adaptive.method==='trochoidal'?'trochoidal':'roughing';if(op.kind==='contour')return op.contour?.side==='inside'||/Innen|Inside/i.test(op.name)?'contour-inside':'contour-outside';return key(op.kind);}
 function svg(id,place='menu'){if(!Object.hasOwn(bodies,id))return '';const size=place==='tree'?[24,20]:place==='header'?[42,34]:[44,34];return '<svg xmlns="http://www.w3.org/2000/svg" data-cpf-strategy-icon="'+id+'" viewBox="0 0 64 48" width="'+size[0]+'" height="'+size[1]+'" aria-hidden="true" focusable="false">'+bodies[id]+'</svg>';}

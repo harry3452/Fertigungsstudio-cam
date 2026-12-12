@@ -1,5 +1,7 @@
 # Current status
 
+Local development: colored strategy and setup tabs match the strategy menu pictures. Browser checks passed; user test pending, not published. [Details](color-tabs-2026-12-12.en.md).
+
 Local fix: new strategies remain drafts until applied; cancel/close removes them. Automated checks passed; user acceptance pending, not published. [Details](strategy-draft-2026-12-12.en.md).
 
 Local development 12 December: apply from every tab and collapsed cutting/secondary settings. Automated checks passed; user test pending. This change is not in public 0.3.10. [Details](editor-folds-2026-12-12.en.md).
