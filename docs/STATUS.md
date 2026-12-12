@@ -1,5 +1,13 @@
 # Aktueller Stand
 
+## 12.12.2026 · Lokale Vorschau für 3D-Fräsen
+
+- Parallel- und Kreuzschlichten erlauben kurze, gegen Modell und Bereich geprüfte Verbindungen. Der Kreuzwinkel steht zunächst auf 90°. Radial- und Spiralschlichten bieten Mittelpunkt im Rohteil, Startwinkel, Drehrichtung und Lauf nach innen.
+- Beim Ebenenschruppen und der Restbearbeitung kann die Reihenfolge je Tiefenlage wechseln. Für Restmaterial zuerst eine Quelle mit größerem Werkzeug berechnen. Bei Wasserlinien lässt sich die Richtung umkehren. Gerade Abschnitte werden zusammengefasst.
+- Die Bibliothek enthält sechs weitere Kugel- und sechs Torusfräser. Die Materialansicht berücksichtigt Kugel, Eckenradius und Kegel je Bearbeitung auch im gemischten Setup. Zum Test eine Erhebung mit Insel wählen und Einzel- und Setup-Ansicht vergleichen.
+- Raster und obere Modellhülle sind Näherungen. Keine Hinterschnitte, Halterkollisionsprüfung oder 3D-NC. Vorhandene Bahnen für neue Einstellungen neu berechnen.
+
+
 ## 12.12.2026 · Laservorschau
 
 Über Laser eine DXF öffnen. Sichtbarkeit und Rollen der Ebenen festlegen. Konturschnitt, Gravieren oder Markieren wählen. Linien direkt anklicken oder eine Ebene hinzufügen. Erst Übernehmen legt die Bearbeitung an. Reihenfolge und Einstellungen im Baum ändern. Sim spielt den gesamten Ablauf ab.

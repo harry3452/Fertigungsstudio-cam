@@ -1,5 +1,13 @@
 # Current status
 
+## 2026-12-12 · Local 3D milling preview
+
+- Parallel and cross finishing support short links checked against the upper surface and selected region. Cross angle defaults to 90°. Radial and spiral finishing offer a stock XY center, start angle, rotation and inward direction.
+- Level roughing and rest roughing can alternate the order between depth levels. For rest roughing first calculate a source with a larger tool. Waterline contours support reversed direction and merge straight segments.
+- The library adds six ball and six bull nose tools. The material view uses ball, corner radius and taper geometry per operation, including mixed playback. Test a raised feature with an island, then compare individual and setup views.
+- Raster and upper envelope are approximations. No undercuts, holder collision verification or 3D NC. Recalculate existing paths to apply new settings.
+
+
 ## 2026-12-12 · Laser preview
 
 Open a DXF under Laser. Set layer visibility and roles. Choose contour cutting, engraving or marking. Pick individual lines in the drawing or add a layer. Only Apply creates the operation. Edit and reorder it in the tree. Sim plays the full sequence.
