@@ -27,6 +27,25 @@ async function chordAt(point,leftFirst,dx,dy){const first=leftFirst?'left':'righ
 for(const leftFirst of [true,false]){const before=await run('FertigungsstudioMaterialView.cameraState()');await chordAt(stage,leftFirst,45,-15);const after=await run('FertigungsstudioMaterialView.cameraState()');assert(Math.abs(after.panX-before.panX-45)<.01&&Math.abs(after.panY-before.panY+15)<.01&&after.yaw===before.yaw&&after.pitch===before.pitch,'Both buttons pan material view without orbit, '+(leftFirst?'left':'right')+' pressed first');}
 
 const retained=await run('JSON.stringify(FertigungsstudioMaterialView.cameraState())');await run('FertigungsstudioPlayback.seek(.8);FertigungsstudioPlayback.start();FertigungsstudioPlayback.advance(.02);FertigungsstudioPlayback.pause()');assert(retained===await run('JSON.stringify(FertigungsstudioMaterialView.cameraState())'),'Simulation progress preserves chosen camera');
+// The same physical points must stay at the same screen pixels, including toolbar offsets.
+const pixels=async material=>{
+ await new Promise(resolve=>setTimeout(resolve,200));
+ return run('('+function(material){
+  const nav=FertigungsstudioNavigation,el=document.querySelector(material?'.studio-material-stage':'#scene'),r=el.getBoundingClientRect();
+  const view=material?FertigungsstudioMaterialCamera.shared(nav,el).frame(FertigungsstudioMaterialView.get(),el.clientWidth,el.clientHeight,60):null;
+  return [[32,32,6],[9,20,7],[45,38,12]].flatMap(p=>{
+   const pt=material?view.project(p):nav.project(p.map((v,i)=>(v-[32,32,6][i])*100/64));
+   return [pt.x+r.left,pt.y+r.top];
+  });
+ }+')('+material+')');
+};
+const materialPoints=await pixels(true);
+await run('document.getElementById("studioView2D").click()');
+await run('document.getElementById("studioView3D").click()');
+const pathPoints=await pixels(false);
+assert(pathPoints.every((x,i)=>Math.abs(x-materialPoints[i])<1),'Material to paths via 2D preserves screen coordinates');
+await run('FertigungsstudioMaterialView.open()');
+assert((await pixels(true)).every((x,i)=>Math.abs(x-pathPoints[i])<1),'Returning to material preserves screen coordinates');
 await run('document.getElementById("studioMaterialFit").click()');assert(await run('FertigungsstudioMaterialView.cameraState().zoom===1&&FertigungsstudioMaterialView.cameraState().panX===0'),'Fit restores framing');
 await run('document.getElementById("studioMaterialCamera").value="top";document.getElementById("studioMaterialCamera").dispatchEvent(new Event("change"))');assert(await run('FertigungsstudioMaterialView.cameraState().pitch===Math.PI/2'),'Top preset restores top view');
 assert(await run('JSON.stringify(FertigungsstudioToolpath.get())===__materialPathBefore'),'Camera does not change machining coordinates');

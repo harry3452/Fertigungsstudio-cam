@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 12.12.2026 · Gemeinsame Ansicht · [English](STATUS.en.md)
+
+Bearbeitung, 3D-Werkstück und Materialabtrag teilen Drehung, Zoom und Verschiebung. Die 2D-Bahnansicht hat eine eigene Projektion. Beim Zurückwechseln bleibt die 3D-Ausrichtung erhalten. Isometrisch und Einpassen bleiben manuell verfügbar.
+
 ## 12.12.2026 · Stechkanten · [English](STATUS.en.md)
 
 Der Benutzer hat die Korrektur unter Windows mit Stand `0f265a1` bestätigt. In `881985a` war der Auswahlring versetzt. Separate Browsertests bestätigten die 3-mm- und 5-mm-Nuten an Testteil 15. Der native Linux-Test steht aus.

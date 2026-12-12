@@ -1,5 +1,9 @@
 # Current status
 
+## 12.12.2026 · Shared view · [Deutsch](STATUS.md)
+
+Editing, 3D workpiece and material removal share rotation, zoom and pan. The 2D path view uses its own projection. Returning from it preserves the 3D pose. Isometric and Fit remain available manually.
+
 ## 12.12.2026 · Turning edge selection · [Deutsch](STATUS.md)
 
 The user confirmed the fix in Windows build `0f265a1`. The selection ring was displaced in `881985a`. Separate browser tests verified the 3 mm and 5 mm grooves on part 15. Native Linux testing is pending.
