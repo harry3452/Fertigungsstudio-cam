@@ -1,5 +1,14 @@
 # Aktueller Stand
 
+## 12.12.2026 · Laservorschau
+
+Über Laser eine DXF öffnen. Sichtbarkeit und Rollen der Ebenen festlegen. Konturschnitt, Gravieren oder Markieren wählen. Linien direkt anklicken oder eine Ebene hinzufügen. Erst Übernehmen legt die Bearbeitung an. Reihenfolge und Einstellungen im Baum ändern. Sim spielt den gesamten Ablauf ab.
+
+- Konturschnitt fährt geschlossene Linien nach Flächeninhalt von klein nach groß ab. Keine Schnittspaltkorrektur.
+- Gravieren folgt Linien oder schraffiert Flächen im Wechsel mit wählbarem Winkel und Abstand. Verschachtelte Konturen sparen Inseln nach der Gerade-Ungerade-Regel aus. Markieren unterstützt auch offene Linien.
+- Fein, Standard und Breit sind optische Strahlprofile. Die 2D-Oberfläche, Leistungsdarstellung und Zeitangaben sind schematisch. Keine thermische Berechnung, Durchtrennungsprüfung oder Maschinenausgabe. Gespeicherte Projekte erzeugen die Vorschau aus DXF-Konturen und Einstellungen erneut.
+
+
 ## 12.12.2026 · Drehvorschau
 
 - Mit einem Z-Zylinder starten. Für das gesamte Setup müssen Rohteil-Ø, Länge und Vorbohrung in allen Bearbeitungen übereinstimmen. X ist ein Durchmesser, Z läuft ab null ins Negative. Testbeispiel Ø40 × 60 mm mit durchgehend Ø12 mm Vorbohrung.

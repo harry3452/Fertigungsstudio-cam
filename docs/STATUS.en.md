@@ -1,5 +1,14 @@
 # Current status
 
+## 2026-12-12 · Laser preview
+
+Open a DXF under Laser. Set layer visibility and roles. Choose contour cutting, engraving or marking. Pick individual lines in the drawing or add a layer. Only Apply creates the operation. Edit and reorder it in the tree. Sim plays the full sequence.
+
+- Cutting follows closed centerlines, smaller areas first. No kerf compensation.
+- Engraving supports lines or alternating hatch lines with angle and spacing. Nested loops leave islands by the even-odd rule. Marking also accepts open paths.
+- Fine, standard and wide beam profiles are optical presets. The 2D surface, power shading and timeline are schematic. No thermal calculation, penetration check or machine output. Saved projects regenerate the preview from their DXF paths and settings.
+
+
 ## 2026-12-12 · Turning preview
 
 - Start with a Z cylinder. For a combined setup keep the same stock diameter, stock length and initial bore for every operation. Profile X is a diameter. Z runs from zero towards negative values. Test with Ø40 × 60 mm and a shared Ø12 mm bore.
