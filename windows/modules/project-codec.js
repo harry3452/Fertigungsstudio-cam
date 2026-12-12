@@ -46,7 +46,7 @@ function safeProject(p){
    fail('Ungültige Bohrbearbeitungsdaten.');
   if(d.version===2){
    if(!['stock','model'].includes(d.heightReference)||d.through!=null&&typeof d.through!=='boolean'||
-      d.mode!=null&&!['simple','peck','chipbreak'].includes(d.mode))
+      d.mode!=null&&!['simple','spot','peck','chipbreak'].includes(d.mode))
     fail('Ungültiger Höhenbezug oder Bohrzyklus.');
    if(d.bottomEdge!=null&&(!obj(d.bottomEdge)||!finite(d.bottomEdge.z)||d.bottomEdge.side!=='inside'||d.floor!=null))
     fail('Ungültige untere Bohrungskante.');

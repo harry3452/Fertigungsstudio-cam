@@ -5,7 +5,7 @@
 <script>
 /* Local bounded diagnostics. No automatic transmission. Apache-2.0. */
 (function(root){'use strict';
-const BUILD='2026.12.12-blind-mill.1',KEY='cpf-diagnostics-v1',LIMIT=150;let events=[],busy=false;
+const BUILD='2026.12.12-spot.1',KEY='cpf-diagnostics-v1',LIMIT=150;let events=[],busy=false;
 const clean=x=>String(x??'').replace(/([A-Z]:\\Users\\)[^\\]+/gi,'$1<user>').replace(/(token|password|authorization)\s*[:=]\s*\S+/gi,'$1=<redacted>').slice(0,4000);
 try{const saved=JSON.parse(root.localStorage?.getItem(KEY)||'[]');if(Array.isArray(saved))events=saved.filter(e=>e&&typeof e.message==='string').slice(-LIMIT);}catch{}
 function context(){const result={};try{const p=root.FertigungsstudioStudio?.project?.();if(p){result.project=clean(p.name);result.operations=(p.operations||[]).slice(0,40).map(o=>({id:o.id,kind:o.kind,name:clean(o.name)}));}const body=root.document?.getElementById('studioDialogBody');result.fields={};for(const el of body?.querySelectorAll('input[id],select[id]')||[]){if(['password','file','hidden'].includes(el.type)||Object.keys(result.fields).length>=60)continue;result.fields[el.id]=el.type==='checkbox'?el.checked:clean(el.value).slice(0,160);}const toolId=Number(body?.querySelector('#drill-tool')?.value),tool=root.FertigungsstudioStudio?.project?.()?.tools?.find(t=>t.id===toolId);if(tool)result.selectedDrill={id:tool.id,name:clean(tool.name),diameter:tool.diameter,cutLength:tool.cutLength,pointAngle:tool.pointAngle};result.version=root.CPFDistribution?.version||'local';result.uiBuild=BUILD;result.installedRuntimeVersion=root.CPFInstalledVersion||'unknown';}catch{}return result;}
@@ -312,7 +312,7 @@ function safeProject(p){
    fail('Ungültige Bohrbearbeitungsdaten.');
   if(d.version===2){
    if(!['stock','model'].includes(d.heightReference)||d.through!=null&&typeof d.through!=='boolean'||
-      d.mode!=null&&!['simple','peck','chipbreak'].includes(d.mode))
+      d.mode!=null&&!['simple','spot','peck','chipbreak'].includes(d.mode))
     fail('Ungültiger Höhenbezug oder Bohrzyklus.');
    if(d.bottomEdge!=null&&(!obj(d.bottomEdge)||!finite(d.bottomEdge.z)||d.bottomEdge.side!=='inside'||d.floor!=null))
     fail('Ungültige untere Bohrungskante.');
@@ -652,7 +652,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports={parse};
 })(globalThis);
 </script><script>// Fertigungsstudio user-configurable desktop UI. The Rust CAM engine is unchanged.
 (()=>{'use strict';try{if(globalThis.FertigungsstudioStudio)return;const host=document.createElement('div');host.className='studio-shell';host.id='studioShell';host.innerHTML='<div class="studio-ribbon"><nav class="studio-menus" id="studioMenus" aria-label="Fertigungsfunktionen"></nav><div class="studio-theme"><small>DESIGN</small><div><button type="button" data-theme="light" aria-pressed="true" aria-label="Hell">☀</button><button type="button" data-theme="dark" aria-pressed="false" aria-label="Dunkel">☾</button></div></div></div><div class="studio-main"><aside class="studio-tree" aria-label="Bearbeitungsbaum"><h2>BEARBEITUNGSBAUM</h2><div class="studio-project" id="studioProject"></div><h3 id="studioOperationsHeading">Bearbeitungen</h3><div id="studioOperations"></div></aside><div class="studio-scene" id="studioScene"><div id="studioSim" class="studio-sim-controls" hidden><button id="studioPlay" type="button" title="Simulation starten oder fortsetzen">▶ Start</button><button id="studioPause" type="button" title="An aktueller Position anhalten">Ⅱ Pause</button><button id="studioStop" type="button" title="Anhalten und an den Anfang zurücksetzen">■ Stopp</button><button id="studioBack" type="button" title="Eine Werkzeugbewegung zurück">◀ Schritt</button><button id="studioForward" type="button" title="Eine Werkzeugbewegung vorwärts">Schritt ▶</button><output id="studioStepReadout" aria-live="off">Schritt 0 / 0</output><input id="studioProgress" type="range" min="0" max="1000" value="0" aria-label="Simulationsposition"><label><input id="studioCut" type="checkbox" checked> <span style="color:#65e2b4">●</span> Schnitt</label><label><input id="studioRapid" type="checkbox" checked> <span style="color:#ee9191">●</span> Eilgang</label><label><input id="studioLead" type="checkbox" checked> <span style="color:#e9bf6f">●</span> An-/Abfahrt (Z)</label><label>Werkzeug <select id="studioToolMode"><option value="full">Komplett</option><option value="cut">Nur Schneide</option><option value="off">Ausblenden</option></select></label><label><input id="studioHolder" type="checkbox" checked> Halter</label><button id="studioShowAll" type="button">Alle Bahnen</button><button id="studioHideAll" type="button">Keine Bahnen</button><button id="studioExportPath" type="button" title="Nur neutrale Bewegungsdaten, kein G-Code">Bahn-JSON</button><span id="studioWcsReadout" class="studio-pill" aria-live="off">WCS: Noch keine berechnete Bahn</span></div></div></div><div class="studio-info" id="studioInfo" role="status">Bedienentwurf: keine NC-Ausgabe, keine Kollisionsprüfung.</div>';document.body.insertBefore(host,document.body.firstChild);const returnButton=document.createElement('button');returnButton.type='button';returnButton.id='studioReturnEdit';returnButton.textContent='← Zur Bearbeitung';returnButton.title='Simulation verlassen und normale Modellansicht anzeigen';returnButton.hidden=true;host.querySelector('#studioMenus').appendChild(returnButton);const scene=document.querySelector('.layout .view');if(!scene)throw Error('Legacy CAM scene missing');host.querySelector('#studioScene').insertBefore(scene,host.querySelector('#studioSim'));document.body.classList.add('studio-ready');const $=id=>document.getElementById(id);const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','&#39;':'&#39;'}[c]));const num=(v,def=0)=>{const n=Number(v);return Number.isFinite(n)?n:def};const mm=v=>Number(v).toLocaleString('de-DE',{maximumFractionDigits:3});const uid=arr=>Math.max(0,...arr.map(a=>a.id))+1;const iconPaths={'Datei':'M7 3h12l7 7v19H7z M19 3v8h7 M11 17h11 M11 22h11','Setup':'M16 3v26 M3 16h26 M16 6a10 10 0 1 1 0 20a10 10 0 1 1 0-20 M16 12a4 4 0 1 0 0 8a4 4 0 1 0 0-8','Werkzeugliste':'M5 4h9v12l-4.5 6L5 16z M5 10h9 M9.5 22v7 M21 4h7v20l-3.5 5-3.5-5z M21 12h7','Fräsen':'M4 22h24v6H4z M7 18h18 M12 3h8v10l-4 5-4-5z M12 9h8','3D Fräsen':'M16 3 28 10v13l-12 7L4 23V10z M4 10l12 7 12-7 M16 17v13','Drehen':'M5 7h7v18H5z M12 10h11v12H12z M23 11h4v10h-4 M2 16h28','Laser':'M9 3h14v7H9z M16 10v7 M10 27h12 M16 17l-5 8m5-8 5 8m-5-8v9','Sim':'M16 4a12 12 0 1 0 0 24a12 12 0 1 0 0-24 M12 9l11 7-11 7z','Post':'M7 3h12l7 7v19H7z M19 3v8h7 M11 17h11 M11 22h11 M11 26h7'
-};iconPaths.Bohren='M12 2h8v18l-4 9-4-9z M12 7l8 5m-8 0 8 5 M4 27h7m10 0h7';iconPaths['Zeichnung importieren']='M5 3h16l6 6v20H5z M21 3v7h6 M9 23l4-7 4 4 5-7 M9 12h7';const opKinds={Planfräsen:'facing',Außenkontur:'contour',Innenkontur:'contour',Taschenfräsen:'pocket',Bohren:'drilling','2D Kontur':'contour','2D Tasche':'pocket'};const options={"Datei":[["Werkzeugliste","tools"],["–","divider"],["Neues Projekt","new"],["Projekt öffnen","open"],["Projekt schließen","close-project"],["Bauteil laden","part"],["Aus DXF erstellen","drawing"],["–","divider"],["Speichern","save"],["Speichern unter…","saveas"],["–","divider"],["Programm beenden","exit"]],"Setup":[["Aufspannung","setup"],["Rohteil und Material","stock"],["Nullpunkt und Achsausrichtung","origin"],["–","divider"],["Materialverwaltung","materials"]],"Fräsen":[["Planfräsen","facing"],["Flächenschruppen","adaptive"],["Schlichten aus Schruppen","finishing"],["Außenkontur","contour"],["Innenkontur","contour"],["Taschenfräsen","pocket"],["–","divider"],["Nutfräsen","lab-slot"],["Fasenfräsen","lab-chamfer"],["Gravieren","lab-engrave"]],"3D Fräsen":[["3D Parallel schlichten","lab-3d-parallel"],["3D Kreuzschlichten","lab-3d-cross"],["3D Radial schlichten","lab-3d-radial"],["3D Spiral schlichten","lab-3d-spiral"],["3D Ebenenschruppen","lab-3d-rough"],["3D Wasserlinie","lab-3d-waterline"],["3D Restmaterial","lab-3d-rest"]],"Drehen":[["Plandrehen","lab-turn-face"],["Längsdrehen schruppen","lab-turn-rough"],["Profildrehen schlichten","lab-turn-finish"],["Innendrehen","lab-turn-bore"],["Einstechen","lab-turn-groove"],["Abstechen","lab-turn-part"],["Gewindedrehen","lab-turn-thread"]],"Laser":[["DXF öffnen","laser-dxf"],["–","divider"],["Konturschnitt","future"],["Gravieren","future"],["Markieren","future"]],"Bohren":[["Bohren","drilling"],["Zentrierbohren","lab-spot"],["Tieflochbohren","lab-drill-deep"],["Spanbrechen","lab-drill-chip"],["Reiben","lab-ream"],["Senken","lab-countersink"],["Ausspindeln","lab-bore"],["Gewindebohren","lab-tap"],["Helix-Bohrfräsen","lab-bore-helix"],["Gewindefräsen","lab-thread-mill"]]};const defaults=()=>({...globalThis.CPFMachineProfiles.initialProject(),formatVersion:1,name:'Neues Projekt',part:'Kein Modell geladen',setup:'Aufspannung 1',wcs:'G54',stock:{x:120,y:80,z:20,materialId:1},origin:{x:0,y:0,z:20,rotation:0,reverseZ:false},materials:[
+};iconPaths.Bohren='M12 2h8v18l-4 9-4-9z M12 7l8 5m-8 0 8 5 M4 27h7m10 0h7';iconPaths['Zeichnung importieren']='M5 3h16l6 6v20H5z M21 3v7h6 M9 23l4-7 4 4 5-7 M9 12h7';const opKinds={Planfräsen:'facing',Außenkontur:'contour',Innenkontur:'contour',Taschenfräsen:'pocket',Bohren:'drilling','2D Kontur':'contour','2D Tasche':'pocket'};const options={"Datei":[["Werkzeugliste","tools"],["–","divider"],["Neues Projekt","new"],["Projekt öffnen","open"],["Projekt schließen","close-project"],["Bauteil laden","part"],["Aus DXF erstellen","drawing"],["–","divider"],["Speichern","save"],["Speichern unter…","saveas"],["–","divider"],["Programm beenden","exit"]],"Setup":[["Aufspannung","setup"],["Rohteil und Material","stock"],["Nullpunkt und Achsausrichtung","origin"],["–","divider"],["Materialverwaltung","materials"]],"Fräsen":[["Planfräsen","facing"],["Flächenschruppen","adaptive"],["Schlichten aus Schruppen","finishing"],["Außenkontur","contour"],["Innenkontur","contour"],["Taschenfräsen","pocket"],["–","divider"],["Nutfräsen","lab-slot"],["Fasenfräsen","lab-chamfer"],["Gravieren","lab-engrave"]],"3D Fräsen":[["3D Parallel schlichten","lab-3d-parallel"],["3D Kreuzschlichten","lab-3d-cross"],["3D Radial schlichten","lab-3d-radial"],["3D Spiral schlichten","lab-3d-spiral"],["3D Ebenenschruppen","lab-3d-rough"],["3D Wasserlinie","lab-3d-waterline"],["3D Restmaterial","lab-3d-rest"]],"Drehen":[["Plandrehen","lab-turn-face"],["Längsdrehen schruppen","lab-turn-rough"],["Profildrehen schlichten","lab-turn-finish"],["Innendrehen","lab-turn-bore"],["Einstechen","lab-turn-groove"],["Abstechen","lab-turn-part"],["Gewindedrehen","lab-turn-thread"]],"Laser":[["DXF öffnen","laser-dxf"],["–","divider"],["Konturschnitt","future"],["Gravieren","future"],["Markieren","future"]],"Bohren":[["Bohren","drilling"],["Reiben","lab-ream"],["Senken","lab-countersink"],["Ausspindeln","lab-bore"],["Gewindebohren","lab-tap"],["Helix-Bohrfräsen","lab-bore-helix"],["Gewindefräsen","lab-thread-mill"]]};const defaults=()=>({...globalThis.CPFMachineProfiles.initialProject(),formatVersion:1,name:'Neues Projekt',part:'Kein Modell geladen',setup:'Aufspannung 1',wcs:'G54',stock:{x:120,y:80,z:20,materialId:1},origin:{x:0,y:0,z:20,rotation:0,reverseZ:false},materials:[
 {id:1,name:'Aluminium EN AW-6082',group:'Aluminium',grade:'EN AW-6082',hardness:''},{id:2,name:'Stahl C45',group:'Stahl',grade:'C45',hardness:''},{id:3,name:'Edelstahl 1.4301',group:'Edelstahl',grade:'1.4301',hardness:''}],tools:[
 {id:1,name:'Planfräser Ø32',category:'mill',type:'Planfräser',diameter:32,shaftDiameter:32,cutLength:10,totalLength:80,teeth:4,radius:0,insert:'',holder:'',holderCad:'',coneAngle:30,threadPitch:1.5,threadHand:'Rechts',turnAngle:95,profiles:{}},{id:2,name:'Schaftfräser Ø8',category:'mill',type:'Schaftfräser',diameter:8,shaftDiameter:8,cutLength:24,totalLength:70,teeth:3,radius:0,insert:'',holder:'',holderCad:'',profiles:{}},{id:3,name:'Außendrehmeißel',category:'turn',type:'Außendrehmeißel',diameter:0,cutLength:0,totalLength:70,teeth:1,radius:.8,insert:'CNMG',holder:'20 × 20',holderCad:'',profiles:{}}],operations:[]
 });const themeKey='fertigungsstudio-ui-theme-v1';
@@ -3901,7 +3901,13 @@ function calculate(options){
  if(!Array.isArray(stock)||stock.length!==3||!stock.every(x=>finite(x)&&x>0&&x<=100000))fail('Ungültiges Rohteil.');
  const [sx,sy,sz]=stock;
  if(!tool||!Number.isInteger(tool.id)||tool.id<1||tool.id>9999||!finite(tool.diameter)||tool.diameter<=0||!finite(tool.cutLength)||tool.cutLength<=0)fail('Gültigen Bohrer aus der Werkzeugbibliothek wählen.');
+ const spot=mode==='spot',single=spot||mode==='simple';
  const mill=tool.type==='Schaftfräser',en=root.FertigungsstudioI18n?.getLanguage?.()==='en';
+ if(spot!==(tool.type==='Zentrierbohrer'))fail(en?'Select a spot drill for spot drilling.':'Für Zentrierbohren einen Zentrierbohrer auswählen.',['drill-tool']);
+ if(spot){
+  if(through||!finite(tool.pointAngle)||tool.pointAngle<=0||tool.pointAngle>=180)fail(en?'Check the spot drill point angle. Breakthrough is unavailable.':'Spitzenwinkel des Zentrierbohrers prüfen. Durchbruch ist nicht möglich.',['drill-tool']);
+  if(!finite(depth)||depth<=0||depth>tool.diameter/(2*Math.tan(tool.pointAngle*Math.PI/360))+EPS)fail(en?'Enter a positive spot depth within the tool cone.':'Zentriertiefe größer als null und innerhalb der Werkzeugspitze eingeben.',['drill-depth']);
+ }
  if(mill){
   if(!flatMill(tool)||through)fail(en?'Use a flat end mill for blind holes only.':'Flachen Schaftfräser nur für Sacklöcher verwenden.',['drill-tool']);
   if(!finite(feed)||feed<=0)fail(en?'Enter a plunge feed.':'Eintauchvorschub eingeben.',['drill-feed']);
@@ -3911,7 +3917,7 @@ function calculate(options){
  if(!finite(depth)||depth<=0||depth>sz)fail('Bohrtiefe muss positiv sein und innerhalb der Rohteilhöhe liegen.',['drill-depth']);
  if(mill&&travel>tool.cutLength)fail(en?'Cutting length is shorter than the blind hole depth.':'Schneidenlänge ist kürzer als die Sacklochtiefe.',['drill-tool']);
  if(travel>tool.cutLength){const en=root.FertigungsstudioI18n?.getLanguage?.()==='en';fail(en?'Cutting length insufficient: required '+travel.toFixed(3)+' mm including drill tip, tool T'+tool.id+' has '+tool.cutLength.toFixed(3)+' mm.':'Schneidenlänge reicht nicht: benötigt '+travel.toFixed(3)+' mm einschließlich Bohrerspitze, Werkzeug T'+tool.id+' hat '+tool.cutLength.toFixed(3)+' mm.',['drill-tool']);}
- if(!['simple','peck','chipbreak'].includes(mode))fail('Ungültiger Bohrmodus.',['drill-mode']);if(mode!=='simple'&&(!finite(step)||step<=0||step>100000))fail('Ungültiger Bohrschritt.',['drill-step']);
+ if(!['simple','spot','peck','chipbreak'].includes(mode))fail('Ungültiger Bohrmodus.',['drill-mode']);if(!single&&(!finite(step)||step<=0||step>100000))fail('Ungültiger Bohrschritt.',['drill-step']);
  if(!finite(feed)||feed<=0||!finite(clearance)||clearance<=0||sz+clearance>1000000)fail('Ungültiger Vorschub oder Sicherheitshöhe.');
  if(mode==='chipbreak'&&(!finite(retract)||retract<=0||retract>step))fail('Kurzer Rückzug muss positiv und höchstens so groß wie der Bohrschritt sein.',['drill-retract']);
  let bottom=Infinity;const safe=sz+clearance,rad=tool.diameter/2,targets=[];
@@ -3926,11 +3932,12 @@ function calculate(options){
    if(Math.abs(tool.diameter-h.diameter)>.001)fail(en?'End mill must match hole diameter. Use helical bore milling for smaller tools.':'Fräser-Ø muss dem Bohrungs-Ø entsprechen. Für kleinere Fräser Helix-Bohrfräsen wählen.',['drill-tool']);
    if(nominalBottom<=EPS)fail(en?'Blind hole must end above the stock bottom.':'Sackloch muss oberhalb der Rohteilunterseite enden.',['drill-depth']);
   }
-  if(tool.diameter>h.diameter+0.001)fail('Bohrer ist größer als die gewählte Bohrung (Ø '+h.diameter.toFixed(3)+' mm).');
+  if(spot&&(nominalBottom<=EPS||2*depth*Math.tan(tool.pointAngle*Math.PI/360)>h.diameter+.001))fail(en?'Reduce spot depth to stay within the hole.':'Zentriertiefe verringern. Die Zentrierung überschreitet die Bohrung.',['drill-depth']);
+  if(!spot&&tool.diameter>h.diameter+0.001)fail('Bohrer ist größer als die gewählte Bohrung (Ø '+h.diameter.toFixed(3)+' mm).');
   if(positions.some(p=>Math.hypot(p[0]-x,p[1]-y)<0.001))fail('Doppelte Bohrungsmitte erkannt.');
   positions.push([x,y]);
   add([x,y,safe],'rapid');
-  if(mode==='simple'){
+  if(single){
    add([x,y,holeBottom],'feed');
    add([x,y,safe],'rapid');
   }else{
@@ -3944,7 +3951,7 @@ function calculate(options){
   }
  }
  const start=[positions[0][0],positions[0][1],safe];
- return {format:'fertigungsstudio-toolpath-v1',operation:'drilling',...(mill?{preview_only:true,drill_flat_mill:true}:{}),units:'mm',stock:{min:[0,0,0],max:stock.slice()},tool_diameter:tool.diameter,bottom_z:bottom,clearance_z:safe,start,moves,tool_number:tool.id,cutting_length:tool.cutLength,cutting_feed:feed,plunge_feed:feed,geometry_source:'selected-model-holes',drill_breakthrough:through===true,drill_tip_compensation_mm:tip,drill_extra_mm:through?extra:0,drill_height_reference:heightReference,drill_depth_mm:depth,drill_targets:targets,drill_count:holes.length,drill_mode:mode,drill_step_mm:mode!=='simple'?step:null,drill_retract_mm:mode==='chipbreak'?retract:null};
+ return {format:'fertigungsstudio-toolpath-v1',operation:'drilling',...(spot?{preview_only:true}:{}),...(mill?{preview_only:true,drill_flat_mill:true}:{}),units:'mm',stock:{min:[0,0,0],max:stock.slice()},tool_diameter:tool.diameter,bottom_z:bottom,clearance_z:safe,start,moves,tool_number:tool.id,cutting_length:tool.cutLength,cutting_feed:feed,plunge_feed:feed,geometry_source:'selected-model-holes',drill_breakthrough:through===true,drill_tip_compensation_mm:tip,drill_extra_mm:through?extra:0,drill_height_reference:heightReference,drill_depth_mm:depth,drill_targets:targets,drill_count:holes.length,drill_mode:mode,drill_step_mm:!single?step:null,drill_retract_mm:mode==='chipbreak'?retract:null};
 }
 const api={flatMill,sampleCircle,fromLoop,calculate};
 root.CamDrillingModel=api;
@@ -3965,7 +3972,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('de-DE',{maximumFractionDigits:4});
 const op=()=>{const v=studio.currentOperation();return v?.kind==='drilling'?v:null};
-const tools=()=>studio.project().tools.filter(t=>(t.type==='Bohrer'||model.flatMill(t))&&t.category==='mill'&&Number(t.diameter)>0&&Number(t.cutLength)>0).sort((a,b)=>Number(model.flatMill(a))-Number(model.flatMill(b)));
+const tools=()=>studio.project().tools.filter(t=>(t.type==='Bohrer'||t.type==='Zentrierbohrer'||model.flatMill(t))&&t.category==='mill'&&Number(t.diameter)>0&&Number(t.cutLength)>0).sort((a,b)=>Number(a.type!=='Bohrer')-Number(b.type!=='Bohrer'));
 const fields=['depth','step','feed','clearance','tool','mode','heightReference','retract','through','extra'];
 let editorOp=null,pending=null,tab='tool',picking=false,pickMode=null,pickRestore=null;
 function config(){return op()?.drilling&&typeof op().drilling==='object'?op().drilling:{};}
@@ -3981,7 +3988,7 @@ function floorGeometry(){const c=config(),p=picker();if(c.bottomEdge){const edge
  const f=p?.resolveFace(c.floor);if(!f)throw Error('Gespeicherte Bohrungsbodenfläche passt nicht mehr zum Modell. Bitte neu auswählen.');
  return f;
 }
-function capture(){const v={...config(),...(pending||{})};for(const id of fields){const n=$('drill-'+id);if(n)v[id]=n.type==='checkbox'?n.checked:n.value;}return v;}
+function capture(){const v={...config(),...(pending||{})};for(const id of fields){const n=$('drill-'+id);if(n)v[id]=n.type==='checkbox'?n.checked:n.value;}if(v.mode==='spot'){v.floor=null;v.bottomEdge=null;v.through=false;}return v;}
 function changed(values){const c=op();if(!c)throw Error('Bitte die Bohrbearbeitung auswählen.');const reference=values.heightReference??$('drill-heightReference')?.value??config().heightReference??(config().version===2?'model':'stock');c.drilling={...config(),...values,heightReference:reference,version:2};studio.touch();studio.render();}
 function message(v,error=false){const n=$('drill-message');if(n){n.textContent=v;n.classList.toggle('studio-error',error);if(error)globalThis.FertigungsstudioNotices?.present(n);}else studio.status(v);}
 function save(){try{changed(capture());pending=null;message('Bohrparameter gespeichert. Datei → Speichern sichert das Projekt.');}catch(e){message(e.message,true);}}
@@ -4030,36 +4037,66 @@ function open(){
  const holePane='<p>Bohrungsinnenkanten direkt am Bauteil auswählen.</p><button type="button" id="drill-pick">Bohrung am Modell anklicken (+)</button><button type="button" id="drill-same" '+(!holes.length?'disabled':'')+'>Gleiche Bohrungsgrößen auswählen</button><div id="drill-picked">'+holeText+'</div><button type="button" id="drill-clear">Bohrungen löschen</button>';
  const paramPane='<div class="studio-modal-grid"><label>Höhenbezug<select id="drill-heightReference"><option value="model" '+(c.heightReference==='model'?'selected':'')+'>Gewählte Modelloberkante</option><option value="stock" '+(c.heightReference==='stock'?'selected':'')+'>Rohteiloberseite (bisheriger Bezug)</option></select></label>'+entry('Bohrtiefe ab gewähltem Bezug (mm)','depth',c.depth)+entry('Sicherheitshöhe über Rohteil (mm)','clearance',c.clearance)+'</div><div id="drill-breakthrough-controls" style="display:flex;flex-direction:column;gap:8px"><button type="button" id="drill-pick-bottom-edge">Untere Bohrungskante wählen</button><label style="display:flex;align-items:center;gap:8px"><input style="width:auto;flex:none" id="drill-through" type="checkbox" '+(c.through?'checked':'')+'>Bohrerspitze durchfahren (voller Durchmesser)</label>'+entry('Zusätzlicher Durchbruch (mm)','extra',c.extra)+'</div><button type="button" id="drill-pick-floor" '+(picker()?.modelFormat?.()==='dxf'?'disabled':'')+'>Bohrungsboden am Modell anklicken</button><p id="drill-floor-picked">'+(floor?'Boden Z '+fmt(floor.z)+' mm':'Kein Boden gewählt – Bohrtiefe manuell eingeben.')+'</p>';
  const english=globalThis.FertigungsstudioI18n?.getLanguage?.()==='en';
- const toolPane='<p id="drill-flat-note" hidden>'+(english?'Blind hole · Use a center-cutting flat end mill matching the hole diameter. Enter plunge feed. Preview only.':'Sackloch · Nur über Mitte schneidende, flache Schaftfräser mit Bohrungs-Ø verwenden. Eintauchvorschub eingeben. Nur Vorschau.')+'</p>'+'<div class="studio-modal-grid"><label>Bohrwerkzeug<select id="drill-tool">'+(available.length?available.map(t=>'<option value="'+t.id+'" '+(String(c.tool)===String(t.id)?'selected':'')+'>T'+t.id+' · '+esc(t.name)+' · Ø '+fmt(t.diameter)+' · Schneide '+fmt(t.cutLength)+' mm</option>').join(''):'<option value="">Kein Bohrer in der Werkzeugliste</option>')+'</select></label></div>'+entry('Bohrvorschub (mm/min)','feed',c.feed);
- const cyclePane='<div class="studio-modal-grid"><label>Bohrablauf<select id="drill-mode"><option value="simple" '+(c.mode==='simple'?'selected':'')+'>Durchgehend eintauchen</option><option value="peck" '+(c.mode==='peck'?'selected':'')+'>Bohrschritte mit vollem Rückzug</option><option value="chipbreak" '+(c.mode==='chipbreak'?'selected':'')+'>Spanbruch mit kurzem Rückzug</option></select></label>'+entry('Kurzer Rückzug (mm)','retract',c.retract)+entry('Maximaler Bohrschritt (mm)','step',c.step)+'</div>';
+ const toolPane='<p id="drill-spot-note" hidden>'+(english?'Spot drilling · Enter the tip depth under Heights. Preview only.':'Zentrierbohren · Spitzentiefe unter Höhen eingeben. Nur Vorschau.')+'</p>'+'<p id="drill-flat-note" hidden>'+(english?'Blind hole · Use a center-cutting flat end mill matching the hole diameter. Enter plunge feed. Preview only.':'Sackloch · Nur über Mitte schneidende, flache Schaftfräser mit Bohrungs-Ø verwenden. Eintauchvorschub eingeben. Nur Vorschau.')+'</p>'+'<div class="studio-modal-grid"><label>Bohrwerkzeug<select id="drill-tool">'+(available.length?available.map(t=>'<option value="'+t.id+'" '+(String(c.tool)===String(t.id)?'selected':'')+'>T'+t.id+' · '+esc(t.name)+' · Ø '+fmt(t.diameter)+' · Schneide '+fmt(t.cutLength)+' mm</option>').join(''):'<option value="">Kein Bohrer in der Werkzeugliste</option>')+'</select></label></div>'+entry('Bohrvorschub (mm/min)','feed',c.feed);
+ const cyclePane='<div class="studio-modal-grid"><label>Bohrablauf<select id="drill-mode"><option value="simple" '+(c.mode==='simple'?'selected':'')+'>Durchgehend eintauchen</option><option value="spot" '+(c.mode==='spot'?'selected':'')+'>'+(english?'Spot drilling':'Zentrierbohren')+'</option><option value="peck" '+(c.mode==='peck'?'selected':'')+'>' + (english?'Deep drilling · Full retract':'Tieflochbohren · voller Rückzug') + '</option><option value="chipbreak" '+(c.mode==='chipbreak'?'selected':'')+'>Spanbruch mit kurzem Rückzug</option></select></label>'+entry('Kurzer Rückzug (mm)','retract',c.retract)+entry('Maximaler Bohrschritt (mm)','step',c.step)+'</div>';
  studio.showDialog('Bohren · Modellgeometrie-Vorschau',
   '<nav class="studio-op-tabs" role="tablist" aria-label="Bohren">'+nav.map(([id,label])=>'<button type="button" role="tab" data-drill-tab="'+id+'">'+label+'</button>').join('')+'</nav>'+pane('tool',toolPane)+pane('holes',holePane)+pane('params',paramPane)+pane('cycle',cyclePane)+
   '<p id="drill-message" role="status" aria-live="polite"></p><div class="studio-modal-actions"><button type="button" id="drill-save">Parameter speichern</button><button type="button" class="primary" id="drill-run">Werkzeugbahn berechnen</button><button type="button" id="drill-close">Schließen</button></div>');
  nav.forEach(([id])=>{document.querySelector('[data-drill-tab="'+id+'"]').onclick=()=>setTab(id)});
  $('drill-save').onclick=save;$('drill-run').onclick=run;$('drill-close').onclick=()=>studio.closeDialog();
- $('drill-heightReference').onchange=()=>{try{const floor=floorGeometry(),hs=holeGeometry();if(floor&&hs.length){const top=$('drill-heightReference').value==='model'?hs[0].z:p.stock.z;const depth=top-floor.z;if(depth>0)$('drill-depth').value=String(Number(depth.toFixed(6)));}}catch(e){message(e.message,true);}};
+ $('drill-heightReference').onchange=()=>{if($('drill-mode').value==='spot')return;try{const floor=floorGeometry(),hs=holeGeometry();if(floor&&hs.length){const top=$('drill-heightReference').value==='model'?hs[0].z:p.stock.z;const depth=top-floor.z;if(depth>0)$('drill-depth').value=String(Number(depth.toFixed(6)));}}catch(e){message(e.message,true);}};
  $('drill-pick-bottom-edge').onclick=()=>beginPick('bottom');$('drill-extra').disabled=!$('drill-through').checked;$('drill-through').onchange=()=>{$('drill-extra').disabled=!$('drill-through').checked;};
  $('drill-same').onclick=selectSame;
- function updateMill(){
-  const flat=model.flatMill(available.find(t=>String(t.id)===$('drill-tool').value));
+ const mode=$('drill-mode'),select=$('drill-tool'),depth=$('drill-depth');
+ const selected=()=>available.find(t=>String(t.id)===select.value);
+ const isSpot=t=>t?.type==='Zentrierbohrer';
+ let wasSpot=c.mode==='spot',regularTool=wasSpot?null:select.value;
+ const depths={spot:wasSpot?depth.value:'',regular:wasSpot?'':depth.value};
+ function updateCycle(){
+  const spot=mode.value==='spot',flat=model.flatMill(selected()),single=spot||mode.value==='simple';
+  if(spot!==wasSpot){
+   depths[wasSpot?'spot':'regular']=depth.value;
+   depth.value=depths[spot?'spot':'regular'];wasSpot=spot;
+  }
+  $('drill-spot-note').hidden=!spot;
   $('drill-flat-note').hidden=!flat;
-  $('drill-breakthrough-controls').hidden=flat;
-  $('drill-breakthrough-controls').style.display=flat?'none':'flex';
-  if(flat)$('drill-through').checked=false;
-  $('drill-through').disabled=flat;
-  $('drill-extra').disabled=flat||!$('drill-through').checked;
+  $('drill-breakthrough-controls').hidden=flat||spot;
+  $('drill-breakthrough-controls').style.display=flat||spot?'none':'flex';
+  if(flat||spot)$('drill-through').checked=false;
+  $('drill-through').disabled=flat||spot;
+  $('drill-extra').disabled=flat||spot||!$('drill-through').checked;
+  $('drill-pick-floor').hidden=spot;
+  $('drill-floor-picked').hidden=spot;
+  for(const [id,hide] of [['step',single],['retract',mode.value!=='chipbreak']]){
+   const field=$('drill-'+id);field.disabled=hide;field.closest('label').hidden=hide;
+  }
  }
- $('drill-tool').addEventListener('change',updateMill);updateMill();
+ select.addEventListener('change',()=>{
+  if(isSpot(selected()))mode.value='spot';
+  else{regularTool=select.value;if(mode.value==='spot')mode.value='simple';}
+  updateCycle();
+ });
+ mode.onchange=()=>{
+  const spot=mode.value==='spot';
+  if(spot!==isSpot(selected())){
+   const t=spot?available.find(isSpot):available.find(t=>String(t.id)===regularTool)||available.find(t=>!isSpot(t));
+   if(!t){mode.value=wasSpot?'spot':'simple';message(english?'No matching tool in the library.':'Kein passendes Werkzeug in der Bibliothek.',true);return;}
+   select.value=String(t.id);select.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  updateCycle();
+ };
+ if(isSpot(selected()))mode.value='spot';
+ updateCycle();
  $('drill-pick').onclick=()=>beginPick('hole');$('drill-pick-floor').onclick=()=>beginPick('floor');
  $('drill-clear').onclick=()=>{pending={...capture(),holes:[],floor:null,bottomEdge:null,through:false};changed(pending);globalThis.CPFEditorWorkflow?globalThis.CPFEditorWorkflow.reopen(()=>{studio.closeDialog();open();}):(studio.closeDialog(),open());};
  document.querySelectorAll('[data-remove-drill]').forEach(b=>{b.onclick=()=>{
   const i=Number(b.dataset.removeDrill),refs=holeRefs().filter((_,j)=>i!==j);
   pending={...capture(),holes:refs,...(!refs.length?{floor:null,bottomEdge:null,through:false}:{})};changed(pending);globalThis.CPFEditorWorkflow?globalThis.CPFEditorWorkflow.reopen(()=>{studio.closeDialog();open();}):(studio.closeDialog(),open());
  }});
- const cycleFields=()=>{$('drill-step').closest('label').hidden=$('drill-mode').value==='simple';$('drill-step').disabled=$('drill-mode').value==='simple';$('drill-retract').closest('label').hidden=$('drill-mode').value!=='chipbreak';$('drill-retract').disabled=$('drill-mode').value!=='chipbreak';};$('drill-mode').onchange=cycleFields;cycleFields();setTab(tab);if(pickError)message(pickError,true);
+ setTab(tab);if(pickError)message(pickError,true);
  globalThis.FertigungsstudioFieldHelp?.register({'drill-heightReference':['Höhenbezug','Modelloberkante: Die Tiefe beginnt an der ausgewählten Bohrungskante. Rohteiloberseite: bisheriger Bezug für ältere Bearbeitungen.','depth'],'drill-depth':['Bohrtiefe ab gewähltem Bezug (mm)','Die Tiefe bezieht sich auf Modell- oder Rohteiloberseite. Ein gewählter Bohrungsboden übernimmt seine gemessene Höhe.','depth'],'drill-clearance':['Sicherheitshöhe über Rohteil (mm)','Zwischen Bohrungen wird oberhalb des Rohteils verfahren. Spannmittel sind zusätzlich zu berücksichtigen.','clearance'],'drill-feed':['Bohrvorschub (mm/min)','Werte stammen aus der Werkzeugbibliothek und bleiben für diese Bearbeitung veränderbar.','tool'],'drill-mode':['Bohrablauf','Durchgehend eintauchen: ein Schnitt bis zur Tiefe. Bohrschritte: nach jedem Schritt vollständig zur Sicherheitshöhe zurückziehen.','depth']});pending=null;
 }
-function selectSame(){try{pending=capture();const hs=holeGeometry(),seed=hs[0];if(!seed)return;const refs=holeRefs().slice(),seen=hs.map(x=>x.center),floor=config().floor;for(const loop of picker().loops({drilling:true})){let hole;try{hole=model.fromLoop(loop,studio.project().stock.z);}catch{continue;}if(Math.abs(hole.diameter-seed.diameter)>.01||Math.abs(hole.z-seed.z)>.001||seen.some(p=>Math.hypot(p[0]-hole.center[0],p[1]-hole.center[1])<.001))continue;if(floor){const bottom=picker().findBlindFloor?.(hole);if(!bottom||Math.abs(bottom.z-floor.z)>.001)continue;}if(refs.length>=200)throw Error('Maximal 200 Bohrungen je Bearbeitung.');refs.push({ref:hole.ref});seen.push(hole.center);}changed({...pending,holes:refs});globalThis.CPFEditorWorkflow.reopen(()=>{studio.closeDialog();open();});}catch(e){message(e.message,true);}}
+function selectSame(){try{pending=capture();const hs=holeGeometry(),seed=hs[0];if(!seed)return;const refs=holeRefs().slice(),seen=hs.map(x=>x.center),floor=pending.floor;for(const loop of picker().loops({drilling:true})){let hole;try{hole=model.fromLoop(loop,studio.project().stock.z);}catch{continue;}if(Math.abs(hole.diameter-seed.diameter)>.01||Math.abs(hole.z-seed.z)>.001||seen.some(p=>Math.hypot(p[0]-hole.center[0],p[1]-hole.center[1])<.001))continue;if(floor){const bottom=picker().findBlindFloor?.(hole);if(!bottom||Math.abs(bottom.z-floor.z)>.001)continue;}if(refs.length>=200)throw Error('Maximal 200 Bohrungen je Bearbeitung.');refs.push({ref:hole.ref});seen.push(hole.center);}changed({...pending,holes:refs});globalThis.CPFEditorWorkflow.reopen(()=>{studio.closeDialog();open();});}catch(e){message(e.message,true);}}
 function beginPick(kind){
  if(!picker()?.hasModel()){message('Zuerst ein STL-, DXF- oder STEP-Modell laden.',true);return;}
  pending=capture();tab=kind==='hole'?'holes':'params';picking=true;pickMode=kind;
@@ -4074,7 +4111,7 @@ function beginPick(kind){
      const existing=holeGeometry();if(existing.some(x=>Math.hypot(x.center[0]-h.center[0],x.center[1]-h.center[1])<0.001))throw Error('Diese Bohrungsmitte ist bereits ausgewählt.');
      if(existing.length>=200)throw Error('Maximal 200 Bohrungen je Bearbeitung.');
      const previous=holeGeometry(),newHoles=[...holeRefs(),{ref:h.ref}];
-     if(previous.length&&config().floor){if(reference==='model'&&previous.some(old=>Math.abs(old.z-h.z)>.001))throw Error('Für einen gemeinsamen Boden Bohrungen mit gleicher Starthöhe auswählen.');
+     if(previous.length&&pending.floor){if(reference==='model'&&previous.some(old=>Math.abs(old.z-h.z)>.001))throw Error('Für einen gemeinsamen Boden Bohrungen mit gleicher Starthöhe auswählen.');
       const otherFloor=picker().findBlindFloor?.(h);
       if(!otherFloor||Math.abs(otherFloor.z-config().floor.z)>0.001)
        throw Error('Unterschiedliche Bohrungsbodenhöhen: Bitte getrennte Bohrbearbeitungen anlegen.');
@@ -4082,7 +4119,7 @@ function beginPick(kind){
      // For a blind STEP hole, an actual horizontal B-Rep bottom face at the
      // selected hole center provides its exact model Z. A through-hole has
      // no bottom face there, therefore no depth is inferred.
-     const floor=previous.length===0?picker().findBlindFloor?.(h):null;
+     const floor=pending.mode!=='spot'&&previous.length===0?picker().findBlindFloor?.(h):null;
      if(floor){
       const measured=Number(((reference==='model'?h.z:studio.project().stock.z)-floor.z).toFixed(6));
       if(measured>0){changed({...pending,holes:newHoles,floor:{cadFaceId:floor.cadFaceId,z:floor.z,point:floor.point.slice()},depth:String(measured)});

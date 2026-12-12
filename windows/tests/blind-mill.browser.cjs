@@ -8,6 +8,9 @@ await wait('!document.documentElement.classList.contains("cpf-booting")');
 
 
 
+await run('document.querySelector("[data-studio-menu=Bohren]").click()');
+assert(await run('(()=>{const t=document.getElementById("studioMenuPopup").innerText;return t.includes("Senken")&&t.includes("Bohren")&&!/Zentrierbohren|Tieflochbohren|Spanbrechen/.test(t)})()'),'Drilling menu excludes redundant cycles');
+await run('document.getElementById("scene").click()');
 const bytes=fs.readFileSync(process.env.CPF_STEP_SOURCE),preview=fs.readFileSync(process.env.CPF_STEP_PREVIEW),topology=JSON.parse(fs.readFileSync(process.env.CPF_STEP_TOPOLOGY,'utf8'));
 await run('window.__bytes=Uint8Array.from(atob('+JSON.stringify(bytes.toString('base64'))+'),c=>c.charCodeAt(0));window.__preview=Uint8Array.from(atob('+JSON.stringify(preview.toString('base64'))+'),c=>c.charCodeAt(0));window.__topology='+JSON.stringify(topology)+';FertigungsstudioI18n.setLanguage("de");{const p=FertigungsstudioStudio.project(),pick=FertigungsstudioSTLPicker;pick.load(__preview.buffer,true);p.stock={...p.stock,x:160,y:110,z:25};p.partPlacement={x:0,y:0,z:0};p.stlInfo={name:"PathForge-Bohrtest.step",format:"step",size:[160,110,25]};p.origin={...p.origin,x:0,y:0,z:25};FertigungsstudioSTEP.remember(__bytes,__preview,__topology);pick.invalidatePlacement();p.tools.push({id:990,name:"Test flat mill",type:"Schaftfräser",category:"mill",diameter:8,cutLength:40,pointAngle:118});p.operations=[{id:990,name:"Drilling",kind:"drilling",visible:true}];FertigungsstudioStudio.render();document.querySelector("[data-edit-op]").click();}');
 await wait('!!document.getElementById("drill-pick")');
@@ -36,4 +39,12 @@ assert(await run('FertigungsstudioOperationSimulation.saveReport().paths===1'),'
 await run('{const input=[...document.querySelectorAll("input")].find(x=>x.accept===".json,.fscam"),dt=new DataTransfer();dt.items.add(new File([__saved],"drilling.fscam"));input.files=dt.files;input.dispatchEvent(new Event("change",{bubbles:true}))}');
 await wait('FertigungsstudioStudio.project()!==__before&&FertigungsstudioOperationSimulation.isCurrent(990)');
 assert(await run('JSON.stringify(FertigungsstudioStudio.project().operations[0].drilling)===JSON.stringify(__before.operations[0].drilling)&&JSON.stringify(FertigungsstudioToolpath.get().moves)===__moves'),'Reopen preserves blind floor, tool and moves');
+await run('FertigungsstudioStudio.leaveSimulation();document.querySelector("[data-edit-op]").click()');
+await wait('!!document.getElementById("drill-mode")');
+await run('document.getElementById("drill-mode").value="spot";document.getElementById("drill-mode").dispatchEvent(new Event("change",{bubbles:true}))');
+assert(await run('FertigungsstudioStudio.project().tools.some(t=>t.id===Number(document.getElementById("drill-tool").value)&&t.type==="Zentrierbohrer")&&document.getElementById("drill-depth").value===""&&document.getElementById("drill-through").disabled'),'Spot cycle selects a center drill without inheriting full depth');
+await run('document.getElementById("drill-depth").value="0.5";document.getElementById("drill-feed").value="70";document.getElementById("cpfEditorApply").click()');
+await wait('FertigungsstudioToolpath.get()?.drill_mode==="spot"');
+assert(await run('FertigungsstudioToolpath.get().bottom_z===24.5&&FertigungsstudioToolpath.get().preview_only===true'),'Spotting uses independent tip depth');
+assert(await run('FertigungsstudioStudio.saveProject()'),'Spot cycle saves');
 assert(errors.length===0,'No uncaught errors');await call('Browser.close');})().catch(e=>{console.error(e);process.exit(1)});

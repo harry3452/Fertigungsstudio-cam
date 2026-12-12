@@ -1,5 +1,7 @@
 # Current status
 
+Drilling → Drilling cycle includes spot drilling, deep drilling with full retract and chip breaking with short retract. For spot drilling, check the selected NC spot drill and enter tip depth under Heights. Preview only. Existing standalone operations remain supported.
+
 Drilling now previews flat-bottom blind holes with a matching flat end mill. Verify center-cutting capability and enter plunge feed. No breakthrough or NC export. For smaller tools use helical bore milling.
 
 Projects accept legacy and current drilling data. Saving and reopening a STEP drilling project preserves the selected rims, chip breaking and calculated toolpath.

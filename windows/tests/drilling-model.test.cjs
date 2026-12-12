@@ -26,3 +26,12 @@ const two=m.calculate({...base,tool:drill,depth:10,through:true,extra:.2,holes:[
  for(const opts of [{through:true},{depth:10},{tool:{...tool,diameter:6}},{tool:{...tool,radius:.5}},{tool:{...tool,centerCutting:false}}])a.throws(()=>m.calculate({...base,tool,...opts}));
  console.log('PASS flat mill blind depth and incompatible selections');
 }
+
+{
+ const tool={...base.tool,type:'Zentrierbohrer',pointAngle:90,diameter:10};
+ const opts={...base,tool,mode:'spot',depth:1};
+ const spot=m.calculate(opts);
+ a.equal(spot.bottom_z,9);a.equal(spot.drill_step_mm,null);a.equal(spot.preview_only,true);
+ for(const change of [{through:true},{depth:4.5},{tool:base.tool},{mode:'peck'}])a.throws(()=>m.calculate({...opts,...change}));
+ console.log('PASS spot drill accepts wider shank, checks cone engagement and rejects breakthrough');
+}
