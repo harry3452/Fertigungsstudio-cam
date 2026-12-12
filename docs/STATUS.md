@@ -2,6 +2,8 @@
 
 ## 12.12.2026 · Stechkanten · [English](STATUS.en.md)
 
+Der Benutzer hat die Korrektur unter Windows mit Stand `0f265a1` bestätigt. In `881985a` war der Auswahlring versetzt. Separate Browsertests bestätigten die 3-mm- und 5-mm-Nuten an Testteil 15. Der native Linux-Test steht aus.
+
 Einstechen und Abstechen · Markierungen passen zum Modellfenster. Verdeckte Kanten werden beim Anklicken übersprungen. Bei verfügbaren STEP-Ringen übernimmt ein Klick neben der Kante keine zufällige Z-Position.
 
 ## 12.12.2026 · Stechpositionen · [English](STATUS.en.md)

@@ -2,6 +2,8 @@
 
 ## 12.12.2026 · Turning edge selection · [Deutsch](STATUS.md)
 
+The user confirmed the fix in Windows build `0f265a1`. The selection ring was displaced in `881985a`. Separate browser tests verified the 3 mm and 5 mm grooves on part 15. Native Linux testing is pending.
+
 Grooving and parting · The overlay now matches the viewport. Hidden edges are skipped. When STEP rings are available, missing an edge no longer assigns an arbitrary axial position.
 
 ## 12.12.2026 · Turning positions · [Deutsch](STATUS.md)
