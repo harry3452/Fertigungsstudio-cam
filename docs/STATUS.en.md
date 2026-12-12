@@ -1,5 +1,7 @@
 # Current status
 
+Local development 12 December: apply from every tab and collapsed cutting/secondary settings. Automated checks passed; user test pending. This change is not in public 0.3.10. [Details](editor-folds-2026-12-12.en.md).
+
 [Deutsch](STATUS.md) · Source snapshot: **11 December 2026**
 
 Public **Windows and Linux 0.3.10 previews, released 11 December 2026**, include the current development snapshot. Public NC export stays locked. [Windows](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.10-preview.20261211) · [Linux](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.10-linux-preview.20261211). Native builds, fresh Windows installation, actual0.3.9→0.3.10 upgrade and original platform-specific update-client detection verified. [Release evidence](release-0.3.10-2026-12-11.en.md).

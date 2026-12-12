@@ -1,5 +1,7 @@
 # Aktueller Stand
 
+Lokale Entwicklung 12.12.: Übernehmen von jedem Reiter, Schnittwerte/Zusatzangaben eingeklappt. Automatisch geprüft, Benutzertest offen. Noch nicht in öffentlicher 0.3.10 enthalten. [Details](editor-folds-2026-12-12.md).
+
 [English](STATUS.en.md) · Quellstand: **11.12.2026**
 
 Öffentliche **Windows-/Linux-Vorschau 0.3.10 vom 11.12.2026** enthält den aktuellen Entwicklungsstand. Öffentlicher NC-Export bleibt gesperrt. [Windows](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.10-preview.20261211) · [Linux](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.10-linux-preview.20261211). Native Builds, frische Windows-Installation, echtes Upgrade 0.3.9→0.3.10 und Erkennung durch die ursprünglichen Update-Clients beider Plattformen geprüft. [Release-Nachweise](release-0.3.10-2026-12-11.md).
