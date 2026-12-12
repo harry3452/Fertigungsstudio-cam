@@ -17,7 +17,31 @@ function mesh(sim,featureEdges=null){
   }
   p.gx=gx/(128*dx);p.gy=gy/(128*dy);return p;
  };
- const mid=(aa,bb)=>{const a=gradient(aa),b=gradient(bb);return ({x:(a.x+b.x)/2,y:(a.y+b.y)/2,gx:(a.gx+b.gx)/2,gy:(a.gy+b.gy)/2});};
+ // Intersect a changing triangle edge with the swept tool rim. Compute
+ // from the low side in both adjoining triangles so they share a vertex.
+ function mid(aa,bb){
+  const a=gradient(aa.z<bb.z?aa:bb),b=gradient(a===aa?bb:aa);
+  const x=b.x-a.x,y=b.y-a.y,k=4*(a.j*nx+a.i),rim=sim.rim;
+  let t=.5,onRim=false;
+  if(rim&&rim[k+2]>0&&b.z>a.z+1e-6){
+   const u=a.x-rim[k],v=a.y-rim[k+1],r=rim[k+2];
+   const l=x*x+y*y,d=u*x+v*y,c=r*r-u*u-v*v;
+   if(l>0&&c>=-1e-6&&l+2*d>c){
+    onRim=true;t=Math.min(.9999,Math.max(.0001,(Math.sqrt(Math.max(0,d*d+l*c))-d)/l));
+   }
+  }
+  const px=a.x+x*t,py=a.y+y*t;
+  // Radial normals on cylindrical bores. For moving cutters, estimate
+  // the tangent from the cutter radius and neighbouring heights.
+  if(onRim){
+   if(sim.finishMap?.[k]===255)return {x:px,y:py,gx:px-rim[k],gy:py-rim[k+1]};
+   // Blend derivatives on both sides to avoid discontinuities between cells.
+   const ax=a.gx+(b.gx-a.gx)*t,ay=a.gy+(b.gy-a.gy)*t;
+   const length=Math.hypot(ax,ay),r=rim[k+2];
+   if(length>0)return {x:px,y:py,gx:.45*ax/length+.55*(px-rim[k])/r,gy:.45*ay/length+.55*(py-rim[k+1])/r};
+  }
+  return {x:px,y:py,gx:a.gx+(b.gx-a.gx)*t,gy:a.gy+(b.gy-a.gy)*t};
+ }
  function vertex(p,z,n){out.push(p.x,p.y,z,...n);}
  function top(poly,z){if(z<=bottom+1e-6)return;for(let k=1;k<poly.length-1;k++)for(const p of [poly[0],poly[k],poly[k+1]])vertex(p,z,[0,0,1]);for(let k=1;k<poly.length-1;k++)for(const p of [poly[0],poly[k+1],poly[k]])vertex(p,bottom,[0,0,-1]);}
  function isTipStep(a,b,low,high){

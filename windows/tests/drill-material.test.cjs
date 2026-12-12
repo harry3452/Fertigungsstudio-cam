@@ -41,3 +41,20 @@ const single=model.FertigungsstudioMaterialModel.create({...layered,operation:'p
 single.seek(8);
 for(const x of [5,11,22])assert.equal(single.finishMap[4*(25*single.nx+5*x)],x===22?128:176);
 console.log('PASS repeated milling within one operation includes the plunge area');
+
+const mesh=require('../modules/material-surface.js').mesh;
+const round=model.FertigungsstudioMaterialModel.create({operation:'drilling',stock:{min:[0,0,0],max:[30,30,10]},tool_diameter:8,start:[12.23,13.43,12],moves:[{motion:'feed',to:[12.23,13.43,-1]}]},{resolution:60});
+round.seek(1);
+function rimError(sim){
+ const edges=[];mesh(sim,edges);
+ let error=0,count=0;
+ for(let i=0;i<edges.length;i+=3){
+  const r=Math.hypot(edges[i]-12.23,edges[i+1]-13.43);
+  if(r<6){error=Math.max(error,Math.abs(r-4));count++;}
+ }
+ assert(count>80);return error;
+}
+const coarse=rimError({...round,rim:null}),smooth=rimError(round);
+assert(smooth<.001&&coarse>.1);
+round.seek(0);assert(!round.rim.some(Boolean));round.seek(1);assert.equal(rimError(round),smooth);
+console.log('PASS bore rim vertex deviation in mm',coarse,smooth);

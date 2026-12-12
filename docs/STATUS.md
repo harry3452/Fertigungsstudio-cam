@@ -1,5 +1,7 @@
 # Aktueller Stand
 
+Lokale Vorschau · Werkzeugradien verfeinern die Darstellung von Schnittkanten und die Beleuchtung der Bohrungen. Kleine Details bleiben durch das Abtragsraster begrenzt. Werkzeugbahnen und berechnete Materialhöhen bleiben unverändert.
+
 Lokale Vorschau · Der Materialabtrag zeigt Rohteil, Fräsflächen, Bohrungen und weiteren Abtrag in eigenen Farbtönen. Zurückspulen stellt frühere Oberflächen wieder her. Im Eilgang bleibt das Netz bei unverändertem Material erhalten. Farben zeigen den Bearbeitungsverlauf und erlauben keine Maßprüfung.
 
 Gewindefräsen steht unter Fräsen direkt nach Nutfräsen. Gewindebohren bleibt unter Bohren.
