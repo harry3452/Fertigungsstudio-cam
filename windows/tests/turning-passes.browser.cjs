@@ -20,7 +20,7 @@ for(const id of ['turn-face','turn-rough','turn-finish','turn-bore','turn-groove
   }
   if(id==='turn-finish'){
    if(!el('profile').value.includes('32')||Number(el('finishStock').value)!==.4)throw Error('rough transfer');
-   el('finishPasses').value=2;el('springPass').checked=true;
+   el('stepdown').value=.2;el('stepdown').dispatchEvent(new Event('input',{bubbles:true}));if(el('finishPasses').value!=='2'||!el('finishByStep').checked)throw Error('automatic pass count');el('springPass').checked=true;
   }
   if(el('referenceDiameter'))el('referenceDiameter').value=32;
   if(id==='turn-groove'||id==='turn-part'){
@@ -29,6 +29,9 @@ for(const id of ['turn-face','turn-rough','turn-finish','turn-bore','turn-groove
    if(Number(el('insertWidth').value)!==1.5)throw Error('insert width');
    el('grooveZ').value=id==='turn-part'?-55:-32;
   }
+  document.querySelector('[data-lab-tab=passes]').click();
+  if(!el('stepdown').offsetWidth||!el('step-info').textContent)throw Error('No step control '+id);
+  if(id==='turn-face'&&!el('stepdown').parentElement.textContent.includes('Axiale'))throw Error('Facing step label');
   el('run').click();
  }+')('+JSON.stringify(id)+')');
  await wait('CPFTurningSimulation.active()||FertigungsstudioNotices.isOpen()');

@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 12.12.2026 · Zustellung beim Drehen · [English](STATUS.en.md)
+
+Alle sieben Drehstrategien zeigen die Zustellung unter Bahnen. Plandrehen stellt axial in Z zu. Beim Profilschlichten kann man das radiale Schlichtaufmaß nach maximaler Zustellung oder Gangzahl verteilen. Eingabe der Zustellung aktiviert die automatische Gangzahl. Bestehende Projekte behalten den manuellen Modus. Bahnvergleich und gemeinsame Materialsimulation bestanden. Benutzertest offen.
+
 ## 12.12.2026 · Drehen beim Einrichten · [English](STATUS.en.md)
 
 Freies Drehen um die Bildschirmachsen mit rechter Maustaste in Setup, Drehstrategie und bei Rundmaterial. Horizontale und vertikale Drehung sowie Verschieben im Browser geprüft. Benutzertest offen.

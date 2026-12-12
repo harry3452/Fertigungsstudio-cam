@@ -35,3 +35,18 @@ for(const leftHand of [false,true]){
  assert(sim.mesh(model).every(Number.isFinite));
 }
 console.log('PASS turning pass distribution, bore and groove limits, thread phase, direction and rewind');
+// Compare resulting feed points, not just form values.
+for(const id of ['face','rough','bore','groove','part','thread','finish']){
+ const calc=stepdown=>feed(plan(id,{stepdown,finishByStep:id==='finish',finishStock:.6,profile:[[26,0],[26,-60]],allowance:0}));
+ const fine=calc(.2),coarse=calc(.5);
+ assert(fine.length>coarse.length,id+' finer step must produce more passes');
+ assert.deepEqual(fine.at(-1),coarse.at(-1),id+' unchanged endpoint');
+ if(id==='face')assert.deepEqual(fine[0],[12,-.2]);
+ if(id==='finish')assert.deepEqual(fine.map(([x])=>x),[26.8,26.8,26.4,26.4,26,26]);
+ if(['rough','groove','part'].includes(id))assert.equal(fine[0][0],39.6);
+ if(id==='bore')assert.equal(fine[0][0],12.4);
+ if(id==='thread')assert.equal(fine[0][0],39.6);
+}
+assert.throws(()=>plan('finish',{finishByStep:true,finishStock:0}),/Schlichtaufmaß/);
+assert.throws(()=>plan('finish',{finishByStep:true,finishStock:.6,stepdown:.001}),/Zustellung/);
+console.log('PASS all seven turning step sizes, X diameter vs Z, automatic finishing and limits');
