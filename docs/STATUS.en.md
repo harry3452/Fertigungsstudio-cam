@@ -1,5 +1,7 @@
 # Current status
 
+Local countersinking: model diameter/angle/bore, matching selection and automatic tip depth. Checked with actual STEP fixture; user acceptance pending. [Details](countersink-2026-12-12.en.md).
+
 Local drilling revised: model height reference, compact tabs and cutting data. User acceptance pending; unpublished. [Details](drilling-2026-12-12.en.md).
 
 Local development: pockets offer contour-parallel or long-edge straight passes; surface roughing can follow the long stock side. Numeric and actual worker checks passed, user acceptance pending. Not published. [Details](parallel-long-2026-12-12.en.md).

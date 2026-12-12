@@ -1,5 +1,7 @@
 # Aktueller Stand
 
+Lokales Senken: Modellwahl mit Ø/Winkel/Vorbohrung, gleiche Senkungen und automatische Spitzentiefe. An echter STEP-Testplatte geprüft, Benutzertest offen. [Details](countersink-2026-12-12.md).
+
 Lokales Bohren überarbeitet: Modellhöhenbezug, kompakte Reiter und Schnittwerte. Benutzertest offen; nicht veröffentlicht. [Details](drilling-2026-12-12.md).
 
 Lokale Entwicklung: Taschen konturparallel oder mit geraden Bahnen entlang der langen Kante; Flächenschruppen kann der langen Rohteilseite folgen. Numerisch und mit echten Workern geprüft, Benutzertest offen. Nicht veröffentlicht. [Details](parallel-long-2026-12-12.md).

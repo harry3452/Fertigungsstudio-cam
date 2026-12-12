@@ -1748,5 +1748,12 @@
   "Gewählte Unterkante passt nicht mehr zum Modell. Bitte neu auswählen.": "The selected lower edge no longer matches the model. Select it again.",
   "Spitzenwinkel des Bohrers fehlt oder ist ungültig.": "The drill point angle is missing or invalid.",
   "Ungültiger zusätzlicher Durchbruch.": "Invalid additional breakthrough.",
-  "Bohrtiefe muss positiv sein und innerhalb der Rohteilhöhe liegen.": "Drilling depth must be positive and within stock height."
+  "Bohrtiefe muss positiv sein und innerhalb der Rohteilhöhe liegen.": "Drilling depth must be positive and within stock height.",
+  "Senkung am Modell wählen": "Select countersink on model",
+  "Senkungswinkel nicht erkannt; Werkzeugwinkel prüfen.": "Countersink angle not recognized; check tool angle.",
+  "Senkerwinkel passt nicht zur gewählten Senkung.": "Tool angle does not match the selected countersink.",
+  "Senkung passt nicht mehr zum Modell. Neu wählen.": "Countersink no longer matches the model. Select it again.",
+  "Senkdurchmesser ist kleiner als die Vorbohrung.": "Countersink diameter is smaller than the pilot hole.",
+  "Senkung liegt außerhalb des Rohteils.": "Countersink lies outside the stock.",
+  "Senktiefe überschreitet Rohteil oder Schneidenlänge.": "Countersink depth exceeds stock or cutting length."
 }

@@ -1748,5 +1748,12 @@
   "Gewählte Unterkante passt nicht mehr zum Modell. Bitte neu auswählen.": "Gewählte Unterkante passt nicht mehr zum Modell. Bitte neu auswählen.",
   "Spitzenwinkel des Bohrers fehlt oder ist ungültig.": "Spitzenwinkel des Bohrers fehlt oder ist ungültig.",
   "Ungültiger zusätzlicher Durchbruch.": "Ungültiger zusätzlicher Durchbruch.",
-  "Bohrtiefe muss positiv sein und innerhalb der Rohteilhöhe liegen.": "Bohrtiefe muss positiv sein und innerhalb der Rohteilhöhe liegen."
+  "Bohrtiefe muss positiv sein und innerhalb der Rohteilhöhe liegen.": "Bohrtiefe muss positiv sein und innerhalb der Rohteilhöhe liegen.",
+  "Senkung am Modell wählen": "Senkung am Modell wählen",
+  "Senkungswinkel nicht erkannt; Werkzeugwinkel prüfen.": "Senkungswinkel nicht erkannt; Werkzeugwinkel prüfen.",
+  "Senkerwinkel passt nicht zur gewählten Senkung.": "Senkerwinkel passt nicht zur gewählten Senkung.",
+  "Senkung passt nicht mehr zum Modell. Neu wählen.": "Senkung passt nicht mehr zum Modell. Neu wählen.",
+  "Senkdurchmesser ist kleiner als die Vorbohrung.": "Senkdurchmesser ist kleiner als die Vorbohrung.",
+  "Senkung liegt außerhalb des Rohteils.": "Senkung liegt außerhalb des Rohteils.",
+  "Senktiefe überschreitet Rohteil oder Schneidenlänge.": "Senktiefe überschreitet Rohteil oder Schneidenlänge."
 }
