@@ -5,7 +5,7 @@
 <script>
 /* Local bounded diagnostics. No automatic transmission. Apache-2.0. */
 (function(root){'use strict';
-const BUILD='2026.12.12-countersink.1',KEY='cpf-diagnostics-v1',LIMIT=150;let events=[],busy=false;
+const BUILD='2026.12.12-countersink.2',KEY='cpf-diagnostics-v1',LIMIT=150;let events=[],busy=false;
 const clean=x=>String(x??'').replace(/([A-Z]:\\Users\\)[^\\]+/gi,'$1<user>').replace(/(token|password|authorization)\s*[:=]\s*\S+/gi,'$1=<redacted>').slice(0,4000);
 try{const saved=JSON.parse(root.localStorage?.getItem(KEY)||'[]');if(Array.isArray(saved))events=saved.filter(e=>e&&typeof e.message==='string').slice(-LIMIT);}catch{}
 function context(){const result={};try{const p=root.FertigungsstudioStudio?.project?.();if(p){result.project=clean(p.name);result.operations=(p.operations||[]).slice(0,40).map(o=>({id:o.id,kind:o.kind,name:clean(o.name)}));}const body=root.document?.getElementById('studioDialogBody');result.fields={};for(const el of body?.querySelectorAll('input[id],select[id]')||[]){if(['password','file','hidden'].includes(el.type)||Object.keys(result.fields).length>=60)continue;result.fields[el.id]=el.type==='checkbox'?el.checked:clean(el.value).slice(0,160);}const toolId=Number(body?.querySelector('#drill-tool')?.value),tool=root.FertigungsstudioStudio?.project?.()?.tools?.find(t=>t.id===toolId);if(tool)result.selectedDrill={id:tool.id,name:clean(tool.name),diameter:tool.diameter,cutLength:tool.cutLength,pointAngle:tool.pointAngle};result.version=root.CPFDistribution?.version||'local';result.uiBuild=BUILD;result.installedRuntimeVersion=root.CPFInstalledVersion||'unknown';}catch{}return result;}
@@ -1436,7 +1436,7 @@ $('iso').click(); // Reset the 3D camera to exact isometric projection.
  new ResizeObserver(()=>{if(mode==='2d'&&data)redraw()}).observe(panel);canvas.addEventListener('pointermove',e=>{if(!data||panel.hidden)return;const rect=canvas.getBoundingClientRect();const w=rect.width,h=rect.height;if(w<80||h<80)return;try{const chart=model.plot(data,null),b=chart.bounds,spanX=b.maxX-b.minX,spanY=b.maxY-b.minY;const scale=Math.min((w-84)/spanX,(h-84)/spanY);const x0=(w-spanX*scale)/2,y0=(h-spanY*scale)/2;const px=e.clientX-rect.left,py=e.clientY-rect.top;const x=b.minX+(px-x0)/scale,y=b.minY+(h-y0-py)/scale;$('studioPathCursor').textContent=data.operation==='turning'?'Z '+label(x)+' mm · X '+label(y*2)+' mm':'Mausposition Rohteil: X '+label(x)+' mm · Y '+label(y)+' mm';}catch{}});canvas.addEventListener('pointerleave',()=>{$('studioPathCursor').textContent='Schnitt: grün · Eilgang: rot gestrichelt · Eintauchen: gelb'});globalThis.FertigungsstudioPathView={onPathLoaded,onPathCleared,open:()=>switchMode('2d'),view3D:()=>switchMode('3d'),showToolbar:(visible)=>{bar.hidden=!visible||!data;}};})();</script><script>
 /* Fertigungsstudio CAM: eigenständige 2,5D-Restmaterialsimulation.
  * Berechnet eine gerasterte Höhenkarte aus linearen Schnittbewegungen und
- * einem idealisierten flachen zylindrischen Fräser. Keine Kollisionsprüfung,
+ * flachen oder kegelförmigen Werkzeugspitzen. Keine Kollisionsprüfung,
  * keine NC-Freigabe, keine echte 3D-Volumensimulation. Apache-2.0.
  */
 (function(root){
@@ -1447,7 +1447,7 @@ const fail=m=>{throw Error(m)};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function create(path,options={}){
  if(!path||!path.stock||!point(path.stock.min)||!point(path.stock.max)||!point(path.start)||!Array.isArray(path.moves))fail('Ungültige Werkzeugbahndaten.');
- if(!['facing','contour','pocket'].includes(path.operation||'facing'))fail('Materialdarstellung nur für Fräsbahnen mit flachem Fräser verfügbar.');
+ if(!['facing','contour','pocket','drilling'].includes(path.operation||'facing'))fail('Materialdarstellung nur für Fräsbahnen mit flachem Fräser verfügbar.');
  if(!finite(path.tool_diameter)||path.tool_diameter<=0)fail('Werkzeugdurchmesser fehlt.');
  const min=path.stock.min,max=path.stock.max;
  const wx=max[0]-min[0],wy=max[1]-min[1],height=max[2]-min[2];
@@ -1467,7 +1467,20 @@ function create(path,options={}){
 const maximumSamples=12000000;
  const stockMask=root.CPFStockShape?.mask(path.stock,nx,ny)||null;const activeCells=stockMask?stockMask.reduce((a,b)=>a+b,0):nx*ny;function initialize(){levels.fill(top);if(stockMask)for(let k=0;k<levels.length;k++)if(!stockMask[k])levels[k]=bottom;}initialize();
  for(const m of path.moves){if(!m||!point(m.to)||!['rapid','feed'].includes(m.motion))fail('Ungültige Werkzeugbewegung.');}
- function dab(x,y,z,radius){
+ // Use the tool for the current setup segment. A conical tip removes less
+ // material at the rim than at the axis, including during partial playback.
+ const tools=new Map((options.tools||[]).map(t=>[Number(t.id),t]));
+ function slopeFor(move){
+  const single=move.sim_operation==null;
+  const tool=tools.get(Number(move.sim_tool_number??path.tool_number));
+  const angle=single&&path.countersink?.angle||
+   (['Bohrer','Zentrierbohrer'].includes(tool?.type)?tool.pointAngle:
+    ['Senker','Fasenfräser'].includes(tool?.type)?tool.coneAngle:0);
+  if(angle>0&&angle<180)return 1/Math.tan(angle*Math.PI/360);
+  if(single&&path.drill_tip_compensation_mm>0)return path.drill_tip_compensation_mm/defaultRadius;
+  return 0;
+ }
+ function dab(x,y,z,radius,slope){
   if(z>=top||x+radius<min[0]||x-radius>max[0]||y+radius<min[1]||y-radius>max[1])return;
   const value=clamp(z,bottom,top),r2=radius*radius;
   const ix0=clamp(Math.ceil((x-radius-min[0])/dx-.5),0,nx-1),ix1=clamp(Math.floor((x+radius-min[0])/dx-.5),0,nx-1);
@@ -1476,11 +1489,11 @@ const maximumSamples=12000000;
    const yy=min[1]+(j+.5)*dy,dy2=(yy-y)*(yy-y);
    for(let i=ix0;i<=ix1;i++){
     const xx=min[0]+(i+.5)*dx;
-    if((xx-x)*(xx-x)+dy2<=r2+1e-9){const k=j*nx+i;if(value<levels[k])levels[k]=value;}
+    const dist2=(xx-x)*(xx-x)+dy2;if(dist2<=r2+1e-9){const k=j*nx+i,level=slope?clamp(z+Math.sqrt(dist2)*slope,bottom,top):value;if(level<levels[k])levels[k]=level;}
    }
   }
  }
- function cutSegment(a,b,radius){
+ function cutSegment(a,b,radius,slope){
   if(Math.min(a[2],b[2])>=top)return;
   const length=Math.hypot(b[0]-a[0],b[1]-a[1]);
   const n=Math.max(1,Math.ceil(length/(Math.min(dx,dy)*.35)));
@@ -1489,7 +1502,7 @@ const maximumSamples=12000000;
   sampleCount+=n+1;
   for(let i=0;i<=n;i++){
    const t=i/n;
-   dab(a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]),a[2]+t*(b[2]-a[2]),radius);
+   dab(a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]),a[2]+t*(b[2]-a[2]),radius,slope);
   }
  }
  function interpolate(a,b,t){return a.map((v,i)=>v+(b[i]-v)*t)}
@@ -1508,7 +1521,7 @@ const maximumSamples=12000000;
    if(path.moves[i].motion==='feed'){
     const width=path.moves[i].sim_tool_diameter??path.tool_diameter;
     if(!finite(width)||width<=0)fail('Ungültiger Werkzeugdurchmesser im Setup.');
-    cutSegment(interpolate(start,stop,clamp(cursor-i,0,1)),interpolate(start,stop,end-i),width/2);
+    cutSegment(interpolate(start,stop,clamp(cursor-i,0,1)),interpolate(start,stop,end-i),width/2,slopeFor(path.moves[i]));
    }
    cursor=end;
   }
@@ -1523,7 +1536,8 @@ const maximumSamples=12000000;
    minimumZ:minHeight,cellSizeX:dx,cellSizeY:dy,nx,ny,
   };
  }
- const api={path,levels,stockMask,nx,ny,dx,dy,top,bottom,min,max,radius:defaultRadius,seek,restart,position:()=>cursor,metrics:()=>seek(cursor)};
+ const threaded=['tap','thread-mill'].includes(path.strategy_lab?.id)||path.moves.some(m=>['Gewindebohrer','Gewindefräser'].includes(tools.get(Number(m.sim_tool_number??path.tool_number))?.type));
+ const api={path,levels,threaded,stockMask,nx,ny,dx,dy,top,bottom,min,max,radius:defaultRadius,seek,restart,position:()=>cursor,metrics:()=>seek(cursor)};
  return api;
 }
 const api={create};
@@ -1688,7 +1702,7 @@ function setPath(d){
 }
 function resetModel(){
  if(!path)return;
- sim=(path.operation==='turning'?root.CPFTurningSimulation:model).create(path,{resolution:Number($('studioMaterialResolution').value)});
+ sim=(path.operation==='turning'?root.CPFTurningSimulation:model).create(path,{resolution:Number($('studioMaterialResolution').value),tools:root.FertigungsstudioStudio?.project()?.tools});
  modelEdgeSource=path.operation==='turning'?null:root.CPFMaterialEdges.prepare(root.FertigungsstudioSTLPicker?.materialEdges?.()||[]);edgeStats=null;lastProgress=-1;
 }
 // Smooth shaded CAD-like presentation of the SAME heightfield data.
@@ -1853,7 +1867,7 @@ function render(){
   canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
   const studio=root.FertigungsstudioStudio,tool=root.FertigungsstudioMaterialSurface.assembly(path,position,studio?.project?.().tools||[],id=>studio?.holderForTool?.(id)),showTool=$('studioMaterialTool').checked,showHolder=$('studioMaterialHolder').checked;
   if(polished){try{polished.draw(sim,w,h,ratio,camera,tool,showTool,showHolder,$('studioMaterialEdges').checked);}catch(glError){console.warn('WebGL fallback:',glError);glCanvas.style.display='none';canvas.style.visibility='visible';polished=null;showIso(w,h);}}else{showIso(w,h);}
-  $('studioMaterialStats').textContent=(stats.threaded?'Gewinde: nur Bahn, kein Gewindeflankenabtrag. ':'')+`Bearbeitung ${round((root.FertigungsstudioPlayback?.getState?.().timeFraction??stats.progress)*100)} % · Abtrag ca. ${round(stats.removedMm3)} mm³ (${round(stats.removedPercent)} %) · Restmaterial ca. ${round(stats.remainingMm3)} mm³ · Auflösung ${round(stats.cellSizeX)} ${sim.turning?'mm axial':'× '+round(stats.cellSizeY)+' mm'}`;
+  $('studioMaterialStats').textContent=(stats.threaded||sim.threaded?'Gewinde: nur Bahn, kein Gewindeflankenabtrag. ':'')+`Bearbeitung ${round((root.FertigungsstudioPlayback?.getState?.().timeFraction??stats.progress)*100)} % · Abtrag ca. ${round(stats.removedMm3)} mm³ (${round(stats.removedPercent)} %) · Restmaterial ca. ${round(stats.remainingMm3)} mm³ · Auflösung ${round(stats.cellSizeX)} ${sim.turning?'mm axial':'× '+round(stats.cellSizeY)+' mm'}`;
  }catch(e){$('studioMaterialStats').textContent='Simulation angehalten: '+e.message;btn.disabled=true;}
 }
 const load=pathView.onPathLoaded,unload=pathView.onPathCleared;
@@ -2328,8 +2342,10 @@ function drawMesh(map,useGpu=false){
   }
  }
  // Preserve the complete contour from the model (never its decimated preview).
- const drillMarks=new Set([...(globalThis.FertigungsstudioDrillingUI?.markedIds()||[]),...(globalThis.CPFStrategyLabUI?.markedIds()||[])]);
- if(pickingKind!=='axis'&&(picking||selected||drillMarks.size))for(const loop of loc.pickLoops){
+ const drillMarks=new Set([...(globalThis.FertigungsstudioDrillingUI?.markedIds()||[]),...(globalThis.CPFStrategyLabUI?.markedIds(picking)||[])]);
+ // Draw chosen rings last, including while picking another concentric edge.
+ const rings=picking&&drillMarks.size?[...loc.pickLoops.filter(w=>!drillMarks.has(w.id)),...loc.pickLoops.filter(w=>drillMarks.has(w.id))]:loc.pickLoops;
+ if(pickingKind!=='axis'&&(picking||selected||drillMarks.size))for(const loop of rings){
   const isSelected=drillMarks.size?drillMarks.has(loop.id):loop.id===selected,active=picking&&loop.id===hover;if((!picking||pickingKind==='face')&&!isSelected)continue;
   const ps=loop.points.map(p=>map([p[0],p[1],(mesh.format==='dxf'?loc.partTopZ:(loop.z??loc.partTopZ))]));
   for(let i=0;i<ps.length;i++){
@@ -6355,7 +6371,7 @@ const api={profile,intervals,validate,plan,fromMesh};root.CPFTurningStrategies=a
 <script id="cpfStrategyLabUI">
 /* Shared local strategy editor: left dock, in-model picks, workers and XZ preview. */
 (function(root){'use strict';const core=root.CPFStrategyLab,studio=root.FertigungsstudioStudio,$=id=>document.getElementById(id);if(!core||!studio)return;
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),clone=v=>JSON.parse(JSON.stringify(v));let sinkSelection=[];let worker=null,url=null,unlock=null,runId=0,turnFrame=null,turnView=null;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),clone=v=>JSON.parse(JSON.stringify(v));let sinkOwner=null,sinkSelection=[];let worker=null,url=null,unlock=null,runId=0,turnFrame=null,turnView=null;
 const style=document.createElement('style');style.textContent='#studioMenuPopup{max-height:calc(100vh - 175px);overflow-y:auto}#lab-form label{display:block;margin:10px 0}#lab-form input,#lab-form select,#lab-form textarea{display:block;box-sizing:border-box;width:100%;margin-top:5px;padding:8px;border:1px solid var(--studio-line);border-radius:6px;background:var(--studio-panel);color:var(--studio-ink)}#lab-form input[type=checkbox]{display:inline-block;width:auto;margin-right:6px}#lab-form textarea{min-height:130px;font-family:Consolas,monospace}#lab-form small{display:block;color:var(--studio-muted);font-size:12px;line-height:1.4;margin:5px 0}#lab-tabs{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:12px}#lab-tabs button{font-size:12px;padding:7px}#lab-tabs button[aria-selected=true]{border-color:var(--studio-accent);color:var(--studio-accent)}#lab-form section[hidden]{display:none}#lab-picks>div{display:flex;justify-content:space-between;align-items:center;margin:5px 0}#cpfTurningViewport{position:absolute;inset:0;z-index:16;background:var(--studio-panel);display:flex;flex-direction:column;overflow:hidden;padding:15px;box-sizing:border-box}#cpfTurningViewport[hidden]{display:none!important}#cpfTurningViewport svg{width:100%;min-height:220px;flex:1;background:var(--studio-bg);border-radius:8px}#cpfTurningViewport .turn-actions{display:flex;gap:8px;align-items:center;padding-top:10px;flex-wrap:wrap}#cpfTurningViewport input[type=range]{flex:1;min-width:100px}#cpfTurningViewport button,#cpfTurningViewport select{padding:7px;border:1px solid var(--studio-line);border-radius:5px;background:var(--studio-panel);color:var(--studio-ink)}';document.head.appendChild(style);
 const notice=(text,error=false)=>{const node=$('lab-message');if(node){node.textContent=text;node.className=error?'studio-error':'';}studio.status(text);if(error)root.FertigungsstudioNotices?.show(root.FertigungsstudioI18n?.translate(text)||text,node||$('studioInfo'));};
 function stop(){if(worker)worker.terminate();worker=null;if(url)URL.revokeObjectURL(url);url=null;runId++;if(unlock)unlock();unlock=null;if($('lab-run'))$('lab-run').disabled=false;if($('lab-stop'))$('lab-stop').disabled=true;}
@@ -6363,7 +6379,7 @@ function defaults(d,t,p){const rec=root.FertigungsstudioToolRecommendations?.pro
 function circle(ref){const pts=ref.points;if(!Array.isArray(pts)||pts.length<8)throw Error('Eine runde Bohrungskontur wählen.');const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x=(Math.min(...xs)+Math.max(...xs))/2,y=(Math.min(...ys)+Math.max(...ys))/2,rs=pts.map(p=>Math.hypot(p[0]-x,p[1]-y)),r=rs.reduce((a,b)=>a+b)/rs.length;if(r<=0||Math.max(...rs.map(v=>Math.abs(v-r)))>Math.max(.03,r*.012))throw Error('Die gewählte Kontur ist nicht kreisförmig.');return {x,y,diameter:2*r,ref:clone(ref)};}
 const context=op=>JSON.stringify([op.strategy,studio.project().stock,studio.project().tools.find(t=>t.id===op.strategy.params.toolId)]);
 function open(){stop();const op=studio.currentOperation();if(!op?.strategy)return;const d=core.def(op.strategy.id),p=studio.project(),tools=p.tools.filter(t=>{try{core.validateTool(t,d.id);return true;}catch{return false;}}),old=op.strategy.params||{},t=tools.find(t=>t.id===old.toolId)||tools.find(t=>t.id===studio.selectedTool()?.id)||tools[0],cfg={...defaults(d,t,p),...clone(old)},turn=d.kind==='turning',surface=d.kind==='surface3d',drill=d.kind==='drilling',circular=['thread-mill','bore-helix'].includes(d.id),line=!turn&&!surface&&!drill&&!circular;if(surface&&old.angle===undefined&&old.direction==='y')cfg.angle=90;let tab='tool';
-if(d.id==='countersink'){cfg.sinkAuto=old.sinkAuto??(Object.keys(old).length===0);sinkSelection=cfg.holes;}
+if(d.id==='countersink'){cfg.sinkAuto=old.sinkAuto??(Object.keys(old).length===0);sinkOwner=op;sinkSelection=cfg.holes;}
 const field=(label,key,type='number')=>'<label>'+label+'<input data-lab-key="'+key+'" id="lab-'+key+'" type="'+type+'" '+(type==='number'?'step="any"':'')+' value="'+esc(cfg[key])+'"></label>',button=(label,id)=>'<button type="button" id="lab-'+id+'">'+label+'</button>',select=(label,key,items)=>'<label>'+label+'<select data-lab-key="'+key+'" id="lab-'+key+'">'+items.map(([v,label])=>'<option value="'+esc(v)+'" '+(String(cfg[key])===String(v)?'selected':'')+'>'+label+'</option>').join('')+'</select></label>',check=(label,key)=>'<label><input data-lab-key="'+key+'" id="lab-'+key+'" type="checkbox" '+(cfg[key]?'checked':'')+'>'+label+'</label>',tabs=[['tool','Werkzeug'],['geometry','Geometrie'],['heights','Höhen'],['passes','Bahnen'],['entry','Eintauchen']];
 let geometry='';if(turn){geometry=field('Rohteildurchmesser (mm)','stockDiameter')+field('Rohteillänge (mm)','length')+(['turn-rough','turn-finish','turn-bore'].includes(d.id)?'<label>Drehprofil · X-Durchmesser ; Z (mm)<textarea id="lab-profile">'+esc(cfg.profile.map(p=>p.join(' ; ')).join('\n'))+'</textarea></label>':'')+(d.id==='turn-bore'?field('Vorbohrung Ø (mm)','initialBore'):'')+(!['turn-face','turn-groove','turn-part','turn-thread','turn-bore'].includes(d.id)?'<details><summary>Hüllprofil vom Modell</summary>'+select('Drehachse','axis',[['x','X'],['y','Y'],['z','Z']])+field('Achsmitte · erste Querkoordinate (mm)','centerA')+field('Achsmitte · zweite Querkoordinate (mm)','centerB')+field('Profilabschnitte','samples')+button('Hüllprofil am Modell übernehmen','model-profile')+'<small>Äußeres Hüllprofil der gewählten Achse. Nach Übernahme im XZ-Bild prüfen.</small></details>':'');}
 else if(surface){geometry=(d.id==='3d-rest'?select('Berechnete Schruppquelle','sourceId',p.operations.slice(0,p.operations.findIndex(o=>o.id===op.id)).filter(o=>o.kind!=='turning').map(o=>[String(o.id),esc(o.name)])):'')+button('Bereichskontur am Modell wählen','pick-contour')+button('Bereich aussparen','pick-island')+button('Gesamtes Modell verwenden','all-model')+select('Begrenzung bezieht sich auf','boundaryMode',[['tool','Gesamten Fräser'],['center','Werkzeugmitte']])+'<div id="lab-picks"></div>';}
@@ -6408,7 +6424,7 @@ function preview(id){const op=studio.project().operations.find(o=>o.id===id);ret
 const sim=root.FertigungsstudioOperationSimulation;if(sim){for(const key of ['previewOperation','runOperation']){const native=sim[key];sim[key]=function(id){const op=studio.project().operations.find(o=>o.id===id);if(op?.kind==='turning')return showTurn(op);hideTurn();return native.call(this,id);};}const run=sim.runCurrent;sim.runCurrent=()=>studio.currentOperation()?.kind==='turning'?showTurn(studio.currentOperation()):run();const setup=sim.runSetup;sim.runSetup=()=>{if(studio.project().operations.some(o=>o.kind==='turning')){try{return root.CPFTurningSimulation.openSetup();}catch(e){notice(e.message,true);return false;}}return setup();};}
 
 new MutationObserver(()=>{if(worker&&!$('lab-form'))stop();if(turnView&&(studio.project()!==turnView.project||studio.currentOperation()?.id!==turnView.opId))hideTurn();}).observe($('studioDialogBody'),{childList:true});$('studioDialog').addEventListener('close',()=>{if(!$('studioDialog').open)stop();});
-document.addEventListener('click',e=>{if(!e.target.closest('#studioViewMaterial'))return;const path=root.FertigungsstudioToolpath?.get(),ops=studio.project().operations,ids=new Set(ops.filter(o=>o.strategy).map(o=>o.id)),local=path?.strategy_lab||path?.moves?.some(m=>ids.has(m.sim_operation));if(local&&path?.operation!=='turning'){e.preventDefault();e.stopImmediatePropagation();notice('Für lokale Strategien steht zunächst die Bahnvorschau zur Verfügung. Materialabtrag ist noch nicht gekoppelt.',true);}},true);root.CPFStrategyLabUI={markedIds(){return $('studioDialog')?.open&&studio.currentOperation()?.strategy?.id==='countersink'?sinkSelection.map(h=>h.ref?.id).filter(Boolean):[];},open,stop,preview,hideTurn,isTurningCurrent:op=>!!op?.turningPreview&&op.turningPreview.context===context(op),create:id=>studio.createLocalStrategy(id)};
+document.addEventListener('click',e=>{if(!e.target.closest('#studioViewMaterial'))return;const path=root.FertigungsstudioToolpath?.get(),ops=studio.project().operations,supported=id=>['spot','drill-deep','drill-chip','ream','countersink','bore','tap','bore-helix','thread-mill'].includes(id),ids=new Set(ops.filter(o=>o.strategy&&!supported(o.strategy.id)).map(o=>o.id)),local=path?.strategy_lab&&!supported(path.strategy_lab.id)||path?.moves?.some(m=>ids.has(m.sim_operation));if(local&&path?.operation!=='turning'){e.preventDefault();e.stopImmediatePropagation();notice('Für lokale Strategien steht zunächst die Bahnvorschau zur Verfügung. Materialabtrag ist noch nicht gekoppelt.',true);}},true);root.CPFStrategyLabUI={markedIds(picking=false){return (picking||$('studioDialog')?.open&&$('lab-picks'))&&studio.currentOperation()===sinkOwner&&sinkOwner?.strategy?.id==='countersink'?sinkSelection.map(h=>h.ref?.id).filter(id=>id!=null):[];},open,stop,preview,hideTurn,isTurningCurrent:op=>!!op?.turningPreview&&op.turningPreview.context===context(op),create:id=>studio.createLocalStrategy(id)};
 })(globalThis);
 </script>
 

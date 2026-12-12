@@ -1,5 +1,7 @@
 # CNC PathForge Studio
 
+Bohren und Senken unterstützen die Materialvorschau. Ausgewählte Senkungen bleiben beim Auswählen weiterer Ringe markiert. [Details](docs/countersink-2026-12-12.md)
+
 [Deutsch](README.md) · [English](README.en.md)
 
 CAM-Entwicklungsvorschau für Windows und Linux mit deutscher/englischer Oberfläche.

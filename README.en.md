@@ -1,5 +1,7 @@
 # CNC PathForge Studio
 
+Drilling and countersinking support material preview. Selected countersinks stay highlighted while picking further rings. [Details](docs/countersink-2026-12-12.en.md)
+
 [Deutsch](README.md) · [English](README.en.md)
 
 CAM development preview for Windows and Linux with German/English UI.
