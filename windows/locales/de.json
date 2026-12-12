@@ -1718,5 +1718,8 @@
   "trochoidalMethods.1": "Normal fräsen",
   "trochoidalMethods.2": "Werkzeug und Wirbelkreis müssen in den Bereich passen. Engstellen und getrennte Bereiche können Restmaterial behalten.",
   "trochoidalMethods.3": "Geschlossene Nutbegrenzung wählen. Werkzeug und Wirbelkreis müssen hineinpassen; verbleibendes Material nacharbeiten.",
-  "trochoidal.contour.residual": "Konturumlauf: In engen oder getrennten Bereichen bleibt Restmaterial. Kleineren Fräser oder separate Restbearbeitung verwenden."
+  "trochoidal.contour.residual": "Konturumlauf: In engen oder getrennten Bereichen bleibt Restmaterial. Kleineren Fräser oder separate Restbearbeitung verwenden.",
+  "parallelLong.method": "Parallel zur langen Kante",
+  "parallelLong.contour": "Konturparallel",
+  "parallelLong.description": "Bahnmethode wählen. Randkonturen und Inseln bleiben geschützt; Verbindungen werden nur bei ausreichendem Freiraum unten gefahren."
 }

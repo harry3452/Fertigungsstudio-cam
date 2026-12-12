@@ -1,0 +1,13 @@
+# Parallel zur langen Kante und Konturparallel – 12.12.2026
+
+[English](parallel-long-2026-12-12.en.md)
+
+Im Taschenfräsen stehen unter Bahnen/Fräsparameter Konturparallel, Parallel zur langen Kante und Wirbelfräsen zur Wahl. Konturparallel benennt die bisherige normale Räumfront-Methode; alte normal-Einstellungen bleiben kompatibel. Die neue Parallelmethode erkennt die lange Richtung über das orientierte minimale Umrahmungsrechteck der Taschenkontur, auch bei gedrehten Konturen. Die geraden Hauptbahnen laufen längs, die Zustellung quer. Quadratische oder runde Bereiche erhalten eine deterministische Richtung. Ein manuell gewählter Winkel oder Kanten-Picker ist in diesem Update nicht enthalten.
+
+Werkzeugabstand, Aufmaß, Inseln, getrennte Schnittabschnitte, sichere Rückzüge sowie Materialeingriff zwischen Bahnen werden geprüft. Die erste lange Eintrittsreihe ist wie der bisherige Taschen-Einstieg von der seitlichen Eingriffsgrenze ausgenommen. Helix, Rampe und senkrechter Einstieg bleiben wählbar. Gerade Bahnen verwenden konservativ 80 Prozent der eingestellten seitlichen Zustellung als Reihenabstand. Nicht geradlinig erreichbare Restbereiche und Randkonturen werden über die bewährte Konturfront-Planung bearbeitet; bei ausreichend geräumten insellosen Taschen genügt der geprüfte Randumlauf. Bei Inseln können zusätzliche Leerfahrten entstehen; die spätere Optimierung bleibt offen. Werkzeug unten halten wird berücksichtigt.
+
+Beim Flächenschruppen steht Parallel zur langen Kante ebenfalls zur Wahl: lange X- oder Y-Rohteilseite automatisch; Geometrie, Inseln und Aufmaß werden im transformierten Planungsrahmen geprüft und korrekt zurücktransformiert. Neue Methoden werden gespeichert und wieder geöffnet. Die Post-Geometrieprüfung akzeptiert die neue Parallelmethode und die zuvor integrierte Wirbel-Taschenmethode; vorhandene Exportbeschränkungen bleiben erhalten.
+
+Prüfung: 67 gemeinsame numerische Suiten bestanden. Zusätzlich abschließende Prüfungen der direkten Randbereinigung und sicheren Übergaben bestanden. Taschen bei 0°, 90°, 30°, Inseln, alle drei Einstiege, Eingriffsprüfung, gedrehte Geometrie und langes Y-Rohteil geprüft. Echte Browserworker bestätigen Taschenmethode, Flächenschruppen entlang Y, Wiedereinlesen, DE/EN, Konturabschluss und Post-Geometrieprüfung; bisherige Wirbelworker weiter geprüft. Benutzer- und native Linux-Abnahme offen.
+
+Privates kumulatives CNC-PathForge-Parallelbahnen-Update.zip enthält alle vorherigen lokalen Updates. Build 2026.12.12-parallel-long.1. Updater auf isolierten Windows-/POSIX-Kopien prüfen. Keine Installation oder Veröffentlichung.

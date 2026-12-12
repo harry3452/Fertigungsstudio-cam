@@ -1,5 +1,7 @@
 # Current status
 
+Local development: pockets offer contour-parallel or long-edge straight passes; surface roughing can follow the long stock side. Numeric and actual worker checks passed, user acceptance pending. Not published. [Details](parallel-long-2026-12-12.en.md).
+
 Local development: staged residual cleanup and final contour passes after trochoidal clearing, retaining radial allowance. 66 numerical suites and actual worker checks passed; user test pending. Not published. [Details](trochoidal-contour-2026-12-12.en.md).
 
 Local development: trochoidal milling is now a method within surface roughing, pockets and slots; the standalone menu entry is removed. Automated checks passed; user acceptance pending. Not published. [Details](trochoidal-methods-2026-12-12.en.md).

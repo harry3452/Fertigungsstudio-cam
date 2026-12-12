@@ -1,5 +1,7 @@
 # Aktueller Stand
 
+Lokale Entwicklung: Taschen konturparallel oder mit geraden Bahnen entlang der langen Kante; Flächenschruppen kann der langen Rohteilseite folgen. Numerisch und mit echten Workern geprüft, Benutzertest offen. Nicht veröffentlicht. [Details](parallel-long-2026-12-12.md).
+
 Lokale Entwicklung: kleine Restabnahmen und abschließender Konturumlauf nach Wirbelfräsen bei erhaltenem Aufmaß. 66 numerische Suiten und echte Workerprüfungen bestanden; Benutzertest offen. Nicht veröffentlicht. [Details](trochoidal-contour-2026-12-12.md).
 
 Lokale Entwicklung: Wirbelfräsen als Bahnmethode bei Flächenschruppen, Taschen und Nuten; eigener Menüpunkt entfernt. Automatisch geprüft, Benutzertest offen. Nicht veröffentlicht. [Details](trochoidal-methods-2026-12-12.md).

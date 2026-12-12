@@ -15,7 +15,7 @@ function boundaryContour(raw,distance,gridCell){
  }
  try{return g.normalize(out).points;}catch{throw Error('Konturumfahrt geometrisch nicht eindeutig. Kleineres Werkzeug verwenden oder Kontur nachfahren ausschalten.');}
 }
-function plan(o,progress=()=>{}){
+function plan(o,progress=()=>{}){if(o.method==='parallel-long'){const swap=o.stock[1]>o.stock[0],xy=p=>[p[1],p[0],...p.slice(2)],options={...o,method:'parallel',stock:swap?[o.stock[1],o.stock[0],o.stock[2]]:o.stock,islands:swap?(o.islands||[]).map(r=>r.map(xy)):o.islands,recognition:swap&&o.recognition?{...o.recognition,gridCell:o.recognition.gridCell?.slice().reverse()}:o.recognition},out=plan(options,progress);if(swap){out.stock={min:xy(out.stock.min),max:xy(out.stock.max)};out.start=xy(out.start);out.moves=out.moves.map(m=>({...m,to:xy(m.to)}));out.roughing.envelope=out.roughing.envelope.map(xy);out.roughing.boundaryContours=out.roughing.boundaryContours.map(c=>({...c,points:c.points.map(xy)}));}out.roughing.orientation='long-edge';out.roughing.axis=swap?[0,1]:[1,0];verify(out,o);return out;}
  const g=root.CamPolygonPocket;if(!g)throw Error('Polygon-Geometrie fehlt.');
  const num=(x,label,min=0,max=100000)=>{if(!Number.isFinite(x)||x<min||x>max)throw Error(label+': ungültiger Wert.');return x;};
  const [w,h,top]=(o.stock||[]).map(x=>num(x,'Rohteil',.001));if(!w||!h||!top)throw Error('Rohteil fehlt.');

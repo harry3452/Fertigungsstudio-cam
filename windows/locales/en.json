@@ -1718,5 +1718,8 @@
   "trochoidalMethods.1": "Normal milling",
   "trochoidalMethods.2": "The cutter and orbit must fit inside the region. Narrow or disconnected areas may retain material.",
   "trochoidalMethods.3": "Select a closed slot boundary. Cutter and orbit must fit inside; machine residual material separately.",
-  "trochoidal.contour.residual": "Boundary pass: narrow or disconnected regions retain material. Use a smaller cutter or separate rest machining."
+  "trochoidal.contour.residual": "Boundary pass: narrow or disconnected regions retain material. Use a smaller cutter or separate rest machining.",
+  "parallelLong.method": "Parallel to long edge",
+  "parallelLong.contour": "Contour parallel",
+  "parallelLong.description": "Choose the toolpath method. Boundary contours and islands remain protected; links stay down only where sufficient clearance is verified."
 }
