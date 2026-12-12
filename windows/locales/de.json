@@ -1717,5 +1717,6 @@
   "trochoidalMethods.0": "Bahnmethode",
   "trochoidalMethods.1": "Normal fräsen",
   "trochoidalMethods.2": "Werkzeug und Wirbelkreis müssen in den Bereich passen. Engstellen und getrennte Bereiche können Restmaterial behalten.",
-  "trochoidalMethods.3": "Geschlossene Nutbegrenzung wählen. Werkzeug und Wirbelkreis müssen hineinpassen; verbleibendes Material nacharbeiten."
+  "trochoidalMethods.3": "Geschlossene Nutbegrenzung wählen. Werkzeug und Wirbelkreis müssen hineinpassen; verbleibendes Material nacharbeiten.",
+  "trochoidal.contour.residual": "Konturumlauf: In engen oder getrennten Bereichen bleibt Restmaterial. Kleineren Fräser oder separate Restbearbeitung verwenden."
 }

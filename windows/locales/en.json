@@ -1717,5 +1717,6 @@
   "trochoidalMethods.0": "Toolpath method",
   "trochoidalMethods.1": "Normal milling",
   "trochoidalMethods.2": "The cutter and orbit must fit inside the region. Narrow or disconnected areas may retain material.",
-  "trochoidalMethods.3": "Select a closed slot boundary. Cutter and orbit must fit inside; machine residual material separately."
+  "trochoidalMethods.3": "Select a closed slot boundary. Cutter and orbit must fit inside; machine residual material separately.",
+  "trochoidal.contour.residual": "Boundary pass: narrow or disconnected regions retain material. Use a smaller cutter or separate rest machining."
 }
