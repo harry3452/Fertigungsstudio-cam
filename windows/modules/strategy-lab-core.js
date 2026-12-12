@@ -21,7 +21,153 @@ function helix(o){const c=common(o),list=holes(o),b=builder(o,c,[list[0].x,list[
 function contour(o){const c=common(o),ring=o.contour;if(!Array.isArray(ring)||ring.length<3||ring.length>2048||!ring.every(p=>point(p,2)))throw Error('Eine geschlossene Modellkontur wählen.');const lengths=ring.map((p,i)=>Math.hypot(p[0]-ring[(i+1)%ring.length][0],p[1]-ring[(i+1)%ring.length][1])),length=lengths.reduce((a,b)=>a+b,0);if(length<EPS)throw Error('Kontur hat keine Länge.');const q=positive(o.stepdown,'Tiefenzustellung'),layers=Math.ceil((c.top-c.bottom)/q);if(layers*ring.length>MAX_MOVES-10)throw Error('Zu viele Konturbewegungen.');const b=builder(o,c,ring[0]);b.add([...ring[0],c.top],'feed',{feed:c.plunge});for(let layer=1;layer<=layers;layer++){const a=c.top-(layer-1)*q,target=Math.max(c.bottom,c.top-layer*q);let travelled=0;for(let i=0;i<ring.length;i++){travelled+=lengths[i];b.add([...ring[(i+1)%ring.length],Math.max(target,a-(a-target)*travelled/length)],'feed',{feed:c.feed});}}for(let i=1;i<=ring.length;i++)b.add([...ring[i%ring.length],c.bottom],'feed',{feed:c.feed});b.out.strategy_lab.centerline=true;return b.finish();}
 function slotTrochoidal(o){const c=common(o),engine=root.FertigungsstudioAdaptive||(typeof require==='function'?require('./adaptive-clearing.js'):null),raw=engine.plan({stock:[c.stock[0],c.stock[1],c.top],diameter:Number(o.tool.diameter),cuttingLength:Number(o.tool.cutLength),toolNumber:o.tool.id,targetZ:c.bottom,stepdown:o.stepdown,engagement:o.engagement,clearance:o.clearance,feed:c.feed,plunge:c.plunge,boundary:o.contour,islands:[],orbitRadius:o.orbitRadius,arcTolerance:o.tolerance,rotation:o.rotation,sideAllowance:o.sideAllowance||0});const oldSafe=raw.clearance_z;raw.stock.max=c.stock.slice();raw.clearance_z=c.safe;const adjust=p=>[p[0],p[1],Math.abs(p[2]-oldSafe)<EPS?c.safe:p[2]];raw.start=adjust(raw.start);raw.moves=raw.moves.map(m=>({...m,to:adjust(m.to)}));if(o.entryType&&o.entryType!=='plunge'){const entry=root.CamPocketEntry||(typeof require==='function'?require('./pocket-entry.js'):null);raw.pocket_trochoidal={seed:raw.adaptive.seed};const applied=entry.apply(raw,{type:o.entryType,angle:o.entryAngle,radius:o.entryRadius,stockTop:c.top,toolDiameter:Number(o.tool.diameter)+2*(o.sideAllowance||0),stepdown:o.stepdown,points:o.contour,islands:[],bounds:[0,0,c.stock[0],c.stock[1]]});Object.assign(raw,applied);}raw.operation='contour';raw.strategy_lab={version:VERSION,id:'slot',method:'trochoidal',label:c.d.label};return raw;}
 function countersink(o){const list=holes(o),tool=o.tool;validateTool(tool,'countersink');const angle=positive(tool.coneAngle,'Senkerwinkel');if(angle>=180)throw Error('Ungültiger Senkerwinkel.');const diameter=positive(o.sinkDiameter,'Senkdurchmesser');if(diameter>Number(tool.diameter)+EPS)throw Error('Senkdurchmesser ist größer als das Werkzeug.');const tangent=Math.tan(angle*Math.PI/360),targets=list.map(h=>{if(h.detected&&Math.abs(h.sinkAngle-angle)>.5)throw Error('Senkerwinkel passt nicht zur gewählten Senkung.');const top=Number.isFinite(h.z)?h.z:o.topZ;if(h.detected&&diameter<h.boreDiameter-EPS)throw Error('Senkdurchmesser ist kleiner als die Vorbohrung.');return {...h,top,bottom:top-diameter/(2*tangent)};}),top=targets[0].top,bottom=Math.min(...targets.map(h=>h.bottom)),c=common({...o,topZ:top,bottomZ:bottom}),b=builder(o,c,[list[0].x,list[0].y]);for(const h of targets){if(h.x-diameter/2<0||h.y-diameter/2<0||h.x+diameter/2>c.stock[0]||h.y+diameter/2>c.stock[1])throw Error('Senkung liegt außerhalb des Rohteils.');if(h.top-h.bottom>tool.cutLength+EPS||h.bottom<0)throw Error('Senktiefe überschreitet Rohteil oder Schneidenlänge.');b.transfer(h.x,h.y);b.add([h.x,h.y,h.bottom],'feed');b.retract();}b.out.countersink={diameter,angle,targets:targets.map(h=>({x:h.x,y:h.y,topZ:h.top,tipZ:h.bottom}))};return b.finish();}
-function plan(o){if(o.id==='countersink'&&o.sinkAuto===true)return countersink(o);const d=def(o.id);if(o.id==='slot'&&o.method==='trochoidal')return slotTrochoidal(o);if(d.kind==='turning')throw Error('Drehmodul verwenden.');if(d.kind==='surface3d')throw Error('3D-Modul verwenden.');return d.kind==='drilling'?drill(o):['thread-mill','bore-helix'].includes(o.id)?helix(o):contour(o);}
+function cycle(o){
+ const c=common(o),list=holes(o),D=Number(o.tool.diameter),b=builder(o,c,[list[0].x,list[0].y]);
+ const tapping=o.id==='tap',pitch=tapping?positive(o.pitch,'Gewindesteigung'):0;
+ if(tapping){
+  if(o.tool.threadPitch>0&&Math.abs(o.tool.threadPitch-pitch)>.001)throw Error('Gewindesteigung passt nicht zum Werkzeug.');
+  b.out.cutting_feed=b.out.plunge_feed=positive(positive(o.rpm,'Drehzahl')*pitch,'Gewindevorschub');
+  Object.assign(b.out.strategy_lab,{requiresSynchronization:true,threadHand:o.leftHand?'left':'right',pitch});
+ }
+ for(const h of list){
+  if(tapping){
+   if(h.diameter>D+.02||h.diameter<D-1.25*pitch-.02)throw Error('Kernloch oder Nennmaß passt nicht zum Gewindebohrer.');
+  }else if(Math.abs(D-h.diameter)>.02)throw Error('Werkzeugdurchmesser muss dem gewählten Fertigmaß entsprechen.');
+  b.transfer(h.x,h.y);
+  b.add([h.x,h.y,c.top],'feed',{feed:c.plunge});
+  if(tapping){
+   b.add([h.x,h.y,c.bottom],'feed',{feed:b.out.cutting_feed,event:'synchronized-thread-down'});
+   b.add([h.x,h.y,c.top],'feed',{feed:b.out.cutting_feed,event:'reverse-spindle-thread-up'});
+  }else{
+   b.add([h.x,h.y,c.bottom],'feed',{feed:c.feed});
+   b.add([h.x,h.y,c.top],'feed',{feed:positive(o.returnFeed??c.feed,'Rückzugsvorschub')});
+  }
+ }
+ b.out.strategy_lab.holes=list.length;
+ return b.finish();
+}
+function circularCycle(o){
+ const c=common(o),list=holes(o),D=Number(o.tool.diameter),b=builder(o,c,[list[0].x,list[0].y]);
+ const thread=o.id==='thread-mill',outside=thread&&o.external;
+ const pitch=positive(thread?o.pitch:o.stepdown,'Helixsteigung'),tol=positive(o.tolerance,'Bahntoleranz');
+ const sign=(thread?o.leftHand:o.rotation==='cw')?-1:1;
+ if(thread&&o.tool.threadPitch>0&&Math.abs(o.tool.threadPitch-pitch)>.001)throw Error('Gewindesteigung passt nicht zum Werkzeug.');
+ for(const h of list){
+  const nominal=thread&&o.nominalDiameter?positive(o.nominalDiameter,'Nenndurchmesser'):h.diameter;
+  if(thread&&!outside&&D>=nominal-pitch-EPS)throw Error('Werkzeug passt nicht ins angenommene Kernloch.');
+  if(thread&&(h.diameter>nominal+.02||h.diameter<nominal-1.25*pitch-.02||outside&&Math.abs(h.diameter-nominal)>.02))throw Error('Nenndurchmesser und gewählte Geometrie passen nicht zusammen.');
+  const radius=(nominal+(outside?D:-D))/2-(outside?.61343*pitch:0);
+  if(radius<=tol||(!outside&&D>=h.diameter-EPS))throw Error('Werkzeug muss kleiner als die Innenbohrung sein.');
+  const xy=(r,a)=>[h.x+r*Math.cos(a),h.y+r*Math.sin(a)];
+  function spiral(r,from,to,turns,start=0){
+   const n=Math.ceil(roundSegments(r,tol)*turns);
+   if(!Number.isFinite(n)||n>MAX_MOVES)throw Error('Zu viele Helixbewegungen.');
+   for(let i=1;i<=n;i++)b.add([...xy(r,start+sign*2*Math.PI*turns*i/n),from+(to-from)*i/n],'feed',{feed:c.feed});
+   return start+sign*2*Math.PI*turns;
+  }
+  if(thread){
+   const lead=outside?(nominal+D)/2+pitch:0;
+   b.transfer(...xy(lead,0));
+   b.add([...xy(lead,0),c.bottom],'feed',{feed:c.plunge});
+   b.add([...xy(radius,0),c.bottom],'feed',{feed:c.feed});
+   const end=spiral(radius,c.bottom,c.top,(c.top-c.bottom)/pitch);
+   b.add([...xy(lead,end),c.top],'feed',{feed:c.feed});
+  }else{
+   const ae=number(o.engagement??D*.3,'Seitliche Zustellung',EPS,D*.8);
+   const inner=Math.min(radius,D*.4),rings=Math.ceil((radius-inner)/ae);
+   if(rings>1000)throw Error('Zu viele radiale Zustellungen.');
+   b.transfer(...xy(inner,0));b.add([...xy(inner,0),c.top],'feed',{feed:c.plunge});
+   let z=c.top;
+   while(z>c.bottom+EPS){
+    const target=Math.max(c.bottom,z-pitch);
+    spiral(inner,z,target,1);
+    for(let i=0;i<=rings;i++){
+     const r=i===rings?radius:inner+ae*i;
+     b.add([...xy(r,0),target]);spiral(r,target,target,1);
+    }
+    if(o.springPass&&target===c.bottom)spiral(radius,target,target,1);
+    b.add([...xy(inner,0),target]);z=target;
+   }
+   b.add([h.x,h.y,c.bottom]);
+  }
+  b.retract();
+ }
+ Object.assign(b.out.strategy_lab,{pitch,holes:list.length,...(thread?{threadHand:o.leftHand?'left':'right',external:!!outside}:{})});
+ return b.finish();
+}
+function straightSlot(o){
+ const c=common(o),ring=o.contour,D=Number(o.tool.diameter),ae=number(o.engagement,'Seitliche Zustellung',EPS,D),q=positive(o.stepdown,'Tiefenzustellung');
+ if(!Array.isArray(ring)||ring.length<3||ring.length>2048||!ring.every(p=>point(p,2)))throw Error('Geschlossene Nutbegrenzung wählen.');
+ const inset=D/2+number(o.sideAllowance??0,'Seitliches Aufmaß');
+ let poly=ring.slice(),axis,len=0;
+ const edges=ring.map(([x,y],i)=>{const [u,v]=ring[(i+1)%ring.length];return [x,y,u-x,v-y];});
+ const sense=Math.sign(edges.reduce((s,[x,y,u,v])=>s+x*v-y*u,0));
+ if(!sense)throw Error('Ungültige Nutkontur.');
+ for(const [x,y,u,v] of edges){
+  const l=Math.hypot(u,v);if(l<EPS)continue;
+  if(l>len){len=l;axis=[u/l,v/l];}
+  const dist=p=>sense*((p[1]-y)*u-(p[0]-x)*v)/l;
+  if(ring.some(p=>dist(p)<-1e-5))throw Error('Für eine Nut mit Einbuchtungen Taschenfräsen verwenden.');
+  const next=[];
+  poly.forEach((p,i)=>{
+   const a=poly[(i+poly.length-1)%poly.length],da=dist(a)-inset,dp=dist(p)-inset;
+   if((da< -EPS)!==(dp< -EPS))next.push(a.map((x,k)=>x+(p[k]-x)*da/(da-dp)));
+   if(dp>=-EPS)next.push(p);
+  });
+  poly=next;
+  if(!poly.length)throw Error('Werkzeug und Aufmaß passen nicht in die Nut.');
+ }
+ const [u,v]=axis,at=([x,y])=>u*y-v*x,across=([x,y])=>u*x+v*y;
+ const lo=Math.min(...poly.map(at)),hi=Math.max(...poly.map(at)),rows=Math.ceil((hi-lo-EPS)/ae);
+ if(rows>10000||Math.ceil((c.top-c.bottom)/q)>1000)throw Error('Zu viele Nutbahnen.');
+ const sweep=[];
+ for(let i=0;i<=rows;i++){
+  const y=lo+(hi-lo)*i/(rows||1),xs=[];
+  poly.forEach((p,j)=>{
+   const a=poly[(j+1)%poly.length],dy=at(a)-at(p);
+   if(Math.abs(at(p)-y)<EPS)xs.push(across(p));
+   if((at(p)-y)*(at(a)-y)<0)xs.push(across(p)+(across(a)-across(p))*(y-at(p))/dy);
+  });
+  if(!xs.length)throw Error('Nutquerschnitt ungültig.');
+  const pair=[Math.min(...xs),Math.max(...xs)];
+  if(i%2)pair.reverse();
+  for(const x of pair)sweep.push([u*x-v*y,v*x+u*y]);
+ }
+ const b=builder(o,c,sweep[0]);
+ b.add([...sweep[0],c.top],'feed',{feed:c.plunge});
+ for(let z=c.top;z>c.bottom+EPS;){
+  z=Math.max(c.bottom,z-q);
+  b.add([...sweep[0],z],'feed',{feed:c.plunge});
+  for(const p of sweep)b.add([...p,z]);
+  for(const p of [...poly,poly[0],sweep[0]])b.add([...p,z]);
+ }
+ b.out.strategy_lab.rows=rows+1;
+ return b.finish();
+}
+function edgeCycle(o){
+ const angle=number(o.tool.coneAngle||90,'Werkzeugwinkel',1,179),tip=number(o.tool.tipDiameter??0,'Spitzendurchmesser')/2;
+ const depth=o.id==='chamfer'?(positive(o.chamferWidth,'Fasenbreite')-tip)/Math.tan(angle*Math.PI/360):o.topZ-o.bottomZ;
+ if(depth<=0||depth*Math.tan(angle*Math.PI/360)+tip>o.tool.diameter/2+EPS)throw Error('Fasenbreite oder Gravurtiefe passt nicht zur Werkzeugspitze.');
+ const params={...o,bottomZ:o.topZ-depth};
+ if(!o.openLine)return contour(params);
+ const c=common(params),pts=o.contour;
+ if(!Array.isArray(pts)||pts.length<2||pts.length>2048||!pts.every(p=>point(p,2))||!pts.some(p=>Math.hypot(p[0]-pts[0][0],p[1]-pts[0][1])>EPS))throw Error('Offene Linie prüfen.');
+ const b=builder(o,c,pts[0]),q=positive(o.stepdown,'Tiefenzustellung');
+ b.add([...pts[0],c.top],'feed',{feed:c.plunge});
+ for(let z=c.top,forward=true;z>c.bottom+EPS;forward=!forward){
+  z=Math.max(c.bottom,z-q);b.add([...b.here.slice(0,2),z],'feed',{feed:c.plunge});
+  for(const p of forward?pts:pts.slice().reverse())b.add([...p,z]);
+ }
+ return b.finish();
+}
+function precisionPlan(o){
+ for(const h of o.holes||[])if(h.x<0||h.y<0||h.x>o.stock[0]||h.y>o.stock[1])throw Error('Bohrung liegt außerhalb des Rohteils.');
+ if(['ream','bore','tap'].includes(o.id))return cycle(o);
+ if(['bore-helix','thread-mill'].includes(o.id))return circularCycle(o);
+ if(o.id==='slot')return o.method==='trochoidal'?slotTrochoidal(o):straightSlot(o);
+ return edgeCycle(o);
+}
+function plan(o){if(o.precision===true&&['ream','bore','tap','bore-helix','slot','thread-mill','chamfer','engrave'].includes(o.id))return precisionPlan(o);if(o.id==='countersink'&&o.sinkAuto===true)return countersink(o);const d=def(o.id);if(o.id==='slot'&&o.method==='trochoidal')return slotTrochoidal(o);if(d.kind==='turning')throw Error('Drehmodul verwenden.');if(d.kind==='surface3d')throw Error('3D-Modul verwenden.');return d.kind==='drilling'?drill(o):['thread-mill','bore-helix'].includes(o.id)?helix(o):contour(o);}
 function supportTools(materials=[]){const base=root.CPFStandardToolCatalog?.build(materials).find(t=>t.type==='Bohrer'&&t.substrate==='HSS'&&t.diameter===6)?.profiles||{},defs=[['Zentrierbohrer',3,6,40],['Zentrierbohrer',6,10,50],['Reibahle',6,24,80],['Reibahle',8,32,90],['Reibahle',10,40,100],['Reibahle',12,48,110],['Senker',12,6,60],['Senker',16,8,70],['Ausdrehwerkzeug',10,30,80],['Ausdrehwerkzeug',16,40,100],['Gravierstichel',6,8,50]];return defs.map(([type,d,cutLength,totalLength])=>{const profiles=JSON.parse(JSON.stringify(base));for(const p of Object.values(profiles)){p.feed=type==='Reibahle'?.08:type==='Ausdrehwerkzeug'?.05:.04;p.feedUnit=type==='Gravierstichel'?'tooth':'rev';p.reviewRequired=true;}return {localStrategyTemplate:type+'-'+d,name:type+' Ø'+d+' · Startvorlage',category:'mill',type,diameter:d,shaftDiameter:d,cutLength,totalLength,teeth:type==='Reibahle'?6:2,radius:0,coneAngle:90,pointAngle:90,substrate:'HSS',geometryStatus:'nominal-template',profiles};});}
 const api={supportTools,VERSION,MAX_MOVES,defs,def,number,positive,point,validateTool,common,builder,roundSegments,plan};root.CPFStrategyLab=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);

@@ -73,7 +73,7 @@
    // Lift their air-plane points to the common setup plane; never change cuts.
    const safePoint=p=>[p[0],p[1],p[2]===d.clearance_z?clearance:p[2]];
    for(const move of d.moves){
-    moves.push({...move,to:safePoint(move.to),sim_operation:part.op.id,sim_tool_diameter:d.tool_diameter,sim_tool_number:d.tool_number,sim_cutting_length:d.cutting_length,sim_cutting_feed:d.cutting_feed,sim_plunge_feed:d.plunge_feed,sim_rapid_feed:d.rapid_feed});
+    moves.push({...move,to:safePoint(move.to),sim_operation:part.op.id,sim_tool_diameter:d.tool_diameter,sim_tool_number:d.tool_number,sim_cutting_length:d.cutting_length,sim_cutting_feed:move.sim_cutting_feed??d.cutting_feed,sim_plunge_feed:move.sim_plunge_feed??d.plunge_feed,sim_rapid_feed:d.rapid_feed});
    }
    here=[...moves[moves.length-1].to];
    sections.push({name:part.op.name,start:sectionStart,end:moves.length});

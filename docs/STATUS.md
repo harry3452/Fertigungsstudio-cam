@@ -1,5 +1,13 @@
 # Aktueller Stand
 
+## 12.12.2026 · Lokale Vorschau für acht Bearbeitungen
+
+- Reiben und Ausspindeln verwenden das gewählte Fertigmaß und einen eigenen Rückzugsvorschub. Gleiche Bohrungen auf einer Höhe wählen, danach die untere Kreiskante für die gemeinsame Zielhöhe anklicken. Beim Gewindebohren folgt der Vorschub aus Drehzahl und Steigung.
+- Helix-Bohrfräsen räumt Mitte und Boden in radialen Bahnen. Normale Nuten benötigen eine geschlossene konvexe Kontur. Die längste gerade Kante bestimmt die Richtung. Für Einbuchtungen Taschenfräsen nutzen. Gewindefräsen unterstützt Innen- und Außenbahnen.
+- Die Fasenbreite bestimmt die Tiefe. Fasen und Gravuren können einer geschlossenen Kante oder einer offenen XY-Strecke folgen. Die Materialansicht berücksichtigt bei feinen V-Schnitten eine halbe Rasterzelle. Sie ist besonders bei engen Rillen und Gewinden angenähert. Gewindeflanken und Kollisionen werden nicht geprüft.
+- Neu sind 13 Reibahlen, 13 Ausdrehwerkzeuge und 8 Gravierstichel. Beispiel für die Simulation mit Ø8 am Modell, Ø8 Reibahle oder Ausdrehwerkzeug, Ø3 Schaftfräser für die Helix und M8 × 1,25 zum Gewindetest. Neue Bearbeitung anlegen oder gespeicherte Bahnen neu berechnen. Nur für die Simulation, keine NC-Freigabe.
+
+
 Lokale Vorschau · [Postprofile und Offline-Test](../windows/post-tools/README.de.md) mit editierbaren Ausgaberegeln und unabhängiger XYZ-Prüfung.
 
 Lokale Vorschau · Einstellungen → Postprozessoren verwaltet 15 Fräs- und Bohrprofile. [Formate und Grenzen](post-profiles.md)

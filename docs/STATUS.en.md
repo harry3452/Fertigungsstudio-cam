@@ -1,5 +1,13 @@
 # Current status
 
+## 2026-12-12 · Local preview for eight operations
+
+- Reaming and boring use the selected finish diameter and a separate return feed. Pick equal holes on one level, then a lower circular edge for the common target. Tapping derives synchronized feed from spindle speed and pitch.
+- Helical boring clears the center and floor in radial passes. Normal slot milling takes a closed convex boundary and follows its longest straight edge. Use pocket milling for recesses. Thread milling supports internal and external paths.
+- Chamfer width drives depth. Chamfering and engraving follow a closed edge or an open XY segment. Fine V cuts use a half-cell display allowance. The material view is approximate, particularly on narrow grooves and threads. It does not resolve thread flanks or check collisions.
+- The catalog adds 13 reamers, 13 boring tools and 8 engraving cutters. Example for simulation only: Ø8 feature, Ø8 reamer or boring tool, Ø3 end mill for helical boring, M8 × 1.25 for thread tests. Start with a new operation or recalculate saved paths. Verify in the simulator only. No NC release.
+
+
 Local preview · [Post profile editor and offline tests](../windows/post-tools/README.md) with editable output rules and independent XYZ replay.
 
 Local preview · Settings → Post processors manages 15 milling and drilling profiles. [Formats and limits](post-profiles.en.md)
