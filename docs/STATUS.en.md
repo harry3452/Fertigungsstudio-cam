@@ -1,5 +1,9 @@
 # Current status
 
+## 12.12.2026 · Orbit direction · [Deutsch](STATUS.md)
+
+Free orbit follows horizontal mouse movement. Both directions tested in a browser before setup and in the turning editor. User testing pending.
+
 ## 12.12.2026 · Turning stock · [Deutsch](STATUS.md)
 
 Turning setup simulation tolerates rounding differences up to 0.00001 mm. Model profiles retain stock dimensions. For mismatched dimensions, copy stock from the first turning operation under Geometry, check and recalculate. Browser tests with three and seven operations passed. User testing pending.

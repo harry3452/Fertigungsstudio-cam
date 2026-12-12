@@ -124,7 +124,7 @@ canvas.addEventListener('contextmenu',e=>e.preventDefault());
 // Renderer and picking both consume Rz(roll) Rx(pitch) Rz(yaw).
 function orbitSetup(dx,dy){
  const c=Math.cos(yaw),s=Math.sin(yaw),p=Math.cos(pitch),q=Math.sin(pitch),r=Math.cos(viewRoll),t=Math.sin(viewRoll);
- const horizontal=-dx*.008,vertical=-dy*.008;
+ const horizontal=dx*.008,vertical=-dy*.008;
  const rotate=([x,y,z])=>{
   const a=x*Math.cos(horizontal)+z*Math.sin(horizontal),b=z*Math.cos(horizontal)-x*Math.sin(horizontal);
   return [a,y*Math.cos(vertical)-b*Math.sin(vertical),y*Math.sin(vertical)+b*Math.cos(vertical)];

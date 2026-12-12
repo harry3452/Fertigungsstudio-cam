@@ -19,7 +19,10 @@ await wait('!document.documentElement.classList.contains("cpf-booting")');for(co
  await send('mousePressed',830,1,'left');await send('mousePressed',830,3);await send('mouseMoved',890,3);await send('mouseReleased',890,1);await send('mouseReleased',890,0,'left');
  await new Promise(r=>setTimeout(r,150));console.log(await get());
 assert(before!==after&&after!==await shot(),'visible orbit and pan');
-assert(await run('Math.abs(FertigungsstudioNavigation.project([0,0,20]).x-FertigungsstudioNavigation.project([0,0,0]).x)>10'),'horizontal drag tilts Z axis from top');
+const axisX=()=>run('FertigungsstudioNavigation.project([0,0,20]).x-FertigungsstudioNavigation.project([0,0,0]).x');
+assert(await axisX()>10,'right drag tilts towards right');
+await send('mousePressed',830,2);await send('mouseMoved',700,2);await send('mouseReleased',700,0);
+assert(await axisX()<-10,'left drag tilts towards left');
 assert(await run('FertigungsstudioNavigation.state().panX===60'),'two button pan');
 await send('mousePressed',830,2);await call('Input.dispatchMouseEvent',{type:'mouseMoved',button:'right',buttons:2,x:830,y:565});await send('mouseReleased',830,0);
 assert(await run('Math.abs(FertigungsstudioNavigation.project([0,0,20]).y-FertigungsstudioNavigation.project([0,0,0]).y)>10'),'vertical tilt');

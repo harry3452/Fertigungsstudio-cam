@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 12.12.2026 · Mausrichtung · [English](STATUS.en.md)
+
+Freies Drehen folgt horizontal der Maus. Links und rechts vor dem Setup und in der Drehstrategie im Browser geprüft. Benutzertest offen.
+
 ## 12.12.2026 · Drehrohteil · [English](STATUS.en.md)
 
 Die Dreh-Gesamtsimulation toleriert Rundungsabweichungen bis 0,00001 mm. Das Modellprofil behält die Rohteilmaße. Bei abweichenden Maßen unter Geometrie die Werte der ersten Drehbearbeitung übernehmen, prüfen und neu berechnen. Browserprüfung mit drei und sieben Bearbeitungen bestanden. Benutzertest offen.
