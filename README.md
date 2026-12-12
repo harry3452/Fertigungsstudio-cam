@@ -24,6 +24,8 @@ Vorhandene öffentliche Installationen: **Updates → Prüfen**. Früher herunte
 
 Unsignierte Vorschau. Eigene Projekte separat sichern. Neue native Windows-/Linux-Pakete, Installation/Update und Exportsperre automatisiert geprüft; menschliche Maschinen-/Hardwareabnahme bleibt offen. [Release-Nachweise](docs/release-0.3.10-2026-12-11.md).
 
+Die [lokale Drehvorschau](docs/STATUS.md) wurde am 12.12.2026 unter Windows getestet. Der öffentliche Download bleibt unverändert.
+
 ## Mitmachen
 
 Softwaretests, Fehlermeldungen, Ideen, Dokumentation, Übersetzungen, Rust-/Geometrie-/UI-Entwicklung und Unterstützung sind willkommen. Programmieren ist keine Voraussetzung.

@@ -1,36 +1,38 @@
 # Aktueller Stand
 
+Der Benutzer bestätigt, dass die bisher erprobten Drehfunktionen im installierten Windows-Stand (52577e6) funktionieren. Die Oberfläche entspricht dem Sammelupdate Drehprofil-Aufmass. Einzelne Testfälle und der native Linux-Test bleiben offen. Die lokale Vorschau hat keine Maschinenfreigabe.
+
 ## 12.12.2026 · Axiales Aufmaß · [English](STATUS.en.md)
 
-Ein kürzeres Hüllprofil behält seine Lage im längeren Rohteil. Vorne und hinten verbleibendes Aufmaß wird in der Profilvorschau angezeigt. Modellprofil erneut übernehmen und Bahnen berechnen. Mit 60 mm in 61 mm geprüft. Benutzertest offen.
+Ein kürzeres Hüllprofil behält seine Lage im längeren Rohteil. Vorne und hinten verbleibendes Aufmaß wird in der Profilvorschau angezeigt. Modellprofil erneut übernehmen und Bahnen berechnen. Mit 60 mm in 61 mm geprüft.
 
 ## 12.12.2026 · Mausrichtung · [English](STATUS.en.md)
 
-Freies Drehen folgt horizontal der Maus. Links und rechts vor dem Setup und in der Drehstrategie im Browser geprüft. Benutzertest offen.
+Freies Drehen folgt horizontal der Maus. Links und rechts vor dem Setup und in der Drehstrategie im Browser geprüft.
 
 ## 12.12.2026 · Drehrohteil · [English](STATUS.en.md)
 
-Die Dreh-Gesamtsimulation toleriert Rundungsabweichungen bis 0,00001 mm. Das Modellprofil behält die Rohteilmaße. Bei abweichenden Maßen unter Geometrie die Werte der ersten Drehbearbeitung übernehmen, prüfen und neu berechnen. Browserprüfung mit drei und sieben Bearbeitungen bestanden. Benutzertest offen.
+Die Dreh-Gesamtsimulation toleriert Rundungsabweichungen bis 0,00001 mm. Das Modellprofil behält die Rohteilmaße. Bei abweichenden Maßen unter Geometrie die Werte der ersten Drehbearbeitung übernehmen, prüfen und neu berechnen. Browserprüfung mit drei und sieben Bearbeitungen bestanden.
 
 ## 12.12.2026 · Freies Drehen nach Import · [English](STATUS.en.md)
 
-Rechte Maustaste dreht geladene 3D-Modelle bereits vor dem Setup frei um die Bildschirmachsen. Mit beiden Maustasten verschieben. Im Browser vor dem Setup und in der Drehstrategie geprüft. Benutzertest offen.
+Rechte Maustaste dreht geladene 3D-Modelle bereits vor dem Setup frei um die Bildschirmachsen. Mit beiden Maustasten verschieben. Im Browser vor dem Setup und in der Drehstrategie geprüft.
 
 ## 12.12.2026 · Zustellung beim Drehen · [English](STATUS.en.md)
 
-Alle sieben Drehstrategien zeigen die Zustellung unter Bahnen. Plandrehen stellt axial in Z zu. Beim Profilschlichten kann man das radiale Schlichtaufmaß nach maximaler Zustellung oder Gangzahl verteilen. Eingabe der Zustellung aktiviert die automatische Gangzahl. Bestehende Projekte behalten den manuellen Modus. Bahnvergleich und gemeinsame Materialsimulation bestanden. Benutzertest offen.
+Alle sieben Drehstrategien zeigen die Zustellung unter Bahnen. Plandrehen stellt axial in Z zu. Beim Profilschlichten kann man das radiale Schlichtaufmaß nach maximaler Zustellung oder Gangzahl verteilen. Eingabe der Zustellung aktiviert die automatische Gangzahl. Bestehende Projekte behalten den manuellen Modus. Bahnvergleich und gemeinsame Materialsimulation bestanden.
 
 ## 12.12.2026 · Drehen beim Einrichten · [English](STATUS.en.md)
 
-Freies Drehen um die Bildschirmachsen mit rechter Maustaste in Setup, Drehstrategie und bei Rundmaterial. Horizontale und vertikale Drehung sowie Verschieben im Browser geprüft. Benutzertest offen.
+Freies Drehen um die Bildschirmachsen mit rechter Maustaste in Setup, Drehstrategie und bei Rundmaterial. Horizontale und vertikale Drehung sowie Verschieben im Browser geprüft.
 
 ## 12.12.2026 · Drehansicht · [English](STATUS.en.md)
 
-Bahnen · XZ beim Drehen mit der Maus verschieben, am Mauszeiger zoomen und per Doppelklick einpassen. Browserprüfung für XZ, 3D und Materialabtrag bestanden. Benutzertest offen.
+Bahnen · XZ beim Drehen mit der Maus verschieben, am Mauszeiger zoomen und per Doppelklick einpassen. Browserprüfung für XZ, 3D und Materialabtrag bestanden.
 
 ## 12.12.2026 · Drehwerkzeuge · [English](STATUS.en.md)
 
-55 Drehwerkzeugvorlagen mit gemeinsamer Schneidenkontur in Bibliothek, Editor und Drehvorschau. Neu ist DCMT070204 Rechts. Fehlende Kopfmaße sind schematisch und werden nicht für die Kollisionsprüfung ergänzt. Die Drehbahnen bleiben unverändert. Browser-Stichproben und Modultests bestanden. Benutzertest und natives Linux offen.
+55 Drehwerkzeugvorlagen mit gemeinsamer Schneidenkontur in Bibliothek, Editor und Drehvorschau. Neu ist DCMT070204 Rechts. Fehlende Kopfmaße sind schematisch und werden nicht für die Kollisionsprüfung ergänzt. Die Drehbahnen bleiben unverändert. Browser-Stichproben und Modultests bestanden.
 
 ## 12.12.2026 · Lokale Vorschau für 3D-Fräsen
 

@@ -1,36 +1,38 @@
 # Current status
 
+The user confirmed that the turning workflow tested so far works on the installed Windows build (52577e6). The installed UI matches the cumulative Drehprofil-Aufmass update. Individual cases and native Linux have not all been verified. This is a local preview without machine approval.
+
 ## 12.12.2026 · Axial stock · [Deutsch](STATUS.md)
 
-Shorter envelope profiles keep their position within longer stock. The preview shows front and rear allowances. Import the model profile again and recalculate. Tested with a 60 mm profile in 61 mm stock. User testing pending.
+Shorter envelope profiles keep their position within longer stock. The preview shows front and rear allowances. Import the model profile again and recalculate. Tested with a 60 mm profile in 61 mm stock.
 
 ## 12.12.2026 · Orbit direction · [Deutsch](STATUS.md)
 
-Free orbit follows horizontal mouse movement. Both directions tested in a browser before setup and in the turning editor. User testing pending.
+Free orbit follows horizontal mouse movement. Both directions tested in a browser before setup and in the turning editor.
 
 ## 12.12.2026 · Turning stock · [Deutsch](STATUS.md)
 
-Turning setup simulation tolerates rounding differences up to 0.00001 mm. Model profiles retain stock dimensions. For mismatched dimensions, copy stock from the first turning operation under Geometry, check and recalculate. Browser tests with three and seven operations passed. User testing pending.
+Turning setup simulation tolerates rounding differences up to 0.00001 mm. Model profiles retain stock dimensions. For mismatched dimensions, copy stock from the first turning operation under Geometry, check and recalculate. Browser tests with three and seven operations passed.
 
 ## 12.12.2026 · Free orbit after import · [Deutsch](STATUS.md)
 
-Right-drag to orbit imported 3D models around screen axes even before setup. Drag with both buttons to pan. Browser checks passed before setup and in the turning editor. User testing pending.
+Right-drag to orbit imported 3D models around screen axes even before setup. Drag with both buttons to pan. Browser checks passed before setup and in the turning editor.
 
 ## 12.12.2026 · Turning steps · [Deutsch](STATUS.md)
 
-All seven turning operations show the step under Passes. Facing steps along Z. Profile finishing divides radial finishing stock by maximum step or pass count. Editing the step enables automatic pass count. Existing projects keep manual mode. Path comparisons and combined material simulation passed. User testing pending.
+All seven turning operations show the step under Passes. Facing steps along Z. Profile finishing divides radial finishing stock by maximum step or pass count. Editing the step enables automatic pass count. Existing projects keep manual mode. Path comparisons and combined material simulation passed.
 
 ## 12.12.2026 · Setup orbit · [Deutsch](STATUS.md)
 
-Right-drag to orbit around screen axes in setup, turning operations and with round stock. Both tilt directions and pan checked in a browser. User verification pending.
+Right-drag to orbit around screen axes in setup, turning operations and with round stock. Both tilt directions and pan checked in a browser.
 
 ## 12.12.2026 · Turning navigation · [Deutsch](STATUS.md)
 
-Drag to pan turning paths in XZ, zoom at the cursor and double-click to fit. Browser checks passed for XZ, 3D and material removal. User verification pending.
+Drag to pan turning paths in XZ, zoom at the cursor and double-click to fit. Browser checks passed for XZ, 3D and material removal.
 
 ## 12.12.2026 · Turning tools · [Deutsch](STATUS.md)
 
-55 turning templates share insert outlines across the library, editor and turning preview. New DCMT070204 right-hand template. Missing head dimensions are schematic and are never inferred for collision checks. Turning paths remain unchanged. Browser spot checks and module tests passed. User testing and native Linux pending.
+55 turning templates share insert outlines across the library, editor and turning preview. New DCMT070204 right-hand template. Missing head dimensions are schematic and are never inferred for collision checks. Turning paths remain unchanged. Browser spot checks and module tests passed.
 
 ## 2026-12-12 · Local 3D milling preview
 

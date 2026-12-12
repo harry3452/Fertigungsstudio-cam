@@ -24,6 +24,8 @@ Existing public installations: **Updates → Check**. Previously downloaded olde
 
 Unsigned preview. Back up personal projects. New native Windows/Linux packages, installation/update and export lock passed automated checks; human machine/hardware acceptance remains open. [Release evidence](docs/release-0.3.10-2026-12-11.en.md).
 
+The [local turning preview](docs/STATUS.en.md) was tested on Windows on 12 December 2026. The public download remains unchanged.
+
 ## Contribute
 
 Software testing, bug reports, ideas, documentation, translations, Rust/geometry/UI development and support are welcome. Coding is optional.
