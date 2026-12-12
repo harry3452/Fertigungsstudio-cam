@@ -1,5 +1,9 @@
 # Current status
 
+## 12.12.2026 · Turning stock · [Deutsch](STATUS.md)
+
+Turning setup simulation tolerates rounding differences up to 0.00001 mm. Model profiles retain stock dimensions. For mismatched dimensions, copy stock from the first turning operation under Geometry, check and recalculate. Browser tests with three and seven operations passed. User testing pending.
+
 ## 12.12.2026 · Free orbit after import · [Deutsch](STATUS.md)
 
 Right-drag to orbit imported 3D models around screen axes even before setup. Drag with both buttons to pan. Browser checks passed before setup and in the turning editor. User testing pending.

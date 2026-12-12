@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 12.12.2026 · Drehrohteil · [English](STATUS.en.md)
+
+Die Dreh-Gesamtsimulation toleriert Rundungsabweichungen bis 0,00001 mm. Das Modellprofil behält die Rohteilmaße. Bei abweichenden Maßen unter Geometrie die Werte der ersten Drehbearbeitung übernehmen, prüfen und neu berechnen. Browserprüfung mit drei und sieben Bearbeitungen bestanden. Benutzertest offen.
+
 ## 12.12.2026 · Freies Drehen nach Import · [English](STATUS.en.md)
 
 Rechte Maustaste dreht geladene 3D-Modelle bereits vor dem Setup frei um die Bildschirmachsen. Mit beiden Maustasten verschieben. Im Browser vor dem Setup und in der Drehstrategie geprüft. Benutzertest offen.

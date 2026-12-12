@@ -9,6 +9,12 @@ for(const id of ['turn-face','turn-rough','turn-finish','turn-bore','turn-groove
  await run('('+function(id){
   CPFStrategyLabUI.create(id);
   const el=k=>document.getElementById('lab-'+k);
+  if(id==='turn-rough'){
+   el('stockDiameter').value=42;
+   el('sync-turn-stock').click();
+   if(+el('stockDiameter').value!==40)throw Error('restore first stock');
+   el('stockDiameter').value=40.00000173319241;
+  }
   if(id==='turn-face')el('initialBore').value=12;
   if(el('initialBore').value!=='12')throw Error('Missing bore '+id);
   if(id==='turn-rough'||id==='turn-bore'){

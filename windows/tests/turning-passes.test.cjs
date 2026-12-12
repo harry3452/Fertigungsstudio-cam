@@ -50,3 +50,13 @@ for(const id of ['face','rough','bore','groove','part','thread','finish']){
 assert.throws(()=>plan('finish',{finishByStep:true,finishStock:0}),/Schlichtaufmaß/);
 assert.throws(()=>plan('finish',{finishByStep:true,finishStock:.6,stepdown:.001}),/Zustellung/);
 console.log('PASS all seven turning step sizes, X diameter vs Z, automatic finishing and limits');
+
+const standard={diameter:42,length:60,bore:0};
+assert.equal(turn.stockDifference(standard,{length:60,diameter:42.00000173319241}),null);
+for(const key of ['diameter','length','bore'])assert.equal(turn.stockDifference(standard,{...standard,[key]:standard[key]+.001}),key);
+const hull={profile:[[24,0],[40.00000173319241,-60]],diameter:40.00000173319241,length:60};
+assert.deepEqual(turn.fitModelProfile(hull,40,60),[[24,0],[40,-60]]);
+assert.deepEqual(turn.fitModelProfile(hull,42,60),hull.profile);
+assert.throws(()=>turn.fitModelProfile(hull,39,60),/Rohteil/);
+assert.throws(()=>turn.fitModelProfile(hull,42,59),/Profillänge/);
+console.log('PASS model stock retained, mesh noise accepted and stock mismatches rejected');

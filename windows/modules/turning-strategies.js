@@ -50,5 +50,20 @@ function plan(o){const d=core.validateTool(o.tool,o.id);if(d.kind!=='turning')th
   }}
  withdraw();add(out.start,'rapid');if(!out.moves.some(m=>m.motion==='feed'))throw Error('Keine Drehbearbeitung erzeugt.');return validate(out);}
 function fromMesh(o){const triangles=o.triangles;if(!Array.isArray(triangles)||!triangles.length||triangles.length>200000)throw Error('Zuerst ein Volumenmodell laden.');const axis=({x:0,y:1,z:2})[o.axis||'z'];if(axis==null)throw Error('Drehachse wählen.');const axes=[0,1,2].filter(a=>a!==axis),samples=Math.round(core.number(o.samples??64,'Profilauflösung',4,512));if(samples*triangles.length>12000000)throw Error('Modell zu groß für diese Profilauflösung.');let front=-Infinity,back=Infinity;for(const t of triangles)for(const p of t){if(!core.point(p,3))throw Error('Ungültiges Modell.');front=Math.max(front,p[axis]);back=Math.min(back,p[axis]);}const length=front-back;if(length<EPS)throw Error('Modell hat keine Länge entlang der Drehachse.');const center=o.center;if(!core.point(center,2))throw Error('Achsmitte muss zwei Koordinaten enthalten.');const points=[];for(let k=0;k<=samples;k++){const cut=front-length*k/samples;let radius=0;for(const t of triangles){const hits=[];for(let i=0;i<3;i++){const a=t[i],b=t[(i+1)%3];if(Math.abs(a[axis]-cut)<EPS)hits.push(a);if((a[axis]<cut&&b[axis]>cut)||(a[axis]>cut&&b[axis]<cut)){const f=(cut-a[axis])/(b[axis]-a[axis]);hits.push(a.map((v,j)=>v+f*(b[j]-v)));}}for(const p of hits)radius=Math.max(radius,Math.hypot(p[axes[0]]-center[0],p[axes[1]]-center[1]));}if(radius<EPS)throw Error('Keine geschlossene Außenhülle an einer Profilstelle. Achse oder Mitte prüfen.');points.push([2*radius,-length*k/samples]);}return {profile:points,length,diameter:Math.max(...points.map(p=>p[0])),axis,front,approximate:true};}
-const api={profile,intervals,validate,plan,fromMesh};root.CPFTurningStrategies=api;if(typeof module==='object'&&module.exports)module.exports=api;
+// Mesh-derived dimensions can differ by a few millionths of a millimetre.
+const stockTolerance=1e-5;
+function stockDifference(a,b){
+ for(const key of ['diameter','length','bore']){
+  const x=a[key]??(key==='bore'?0:NaN),y=b[key]??(key==='bore'?0:NaN);
+  if(!Number.isFinite(x)||!Number.isFinite(y)||Math.abs(x-y)>stockTolerance)return key;
+ }
+ return null;
+}
+function fitModelProfile(result,D,L,en=false){
+ D=core.positive(D,'Rohteildurchmesser');L=core.positive(L,'Rohteillänge');
+ if(result.diameter>D+stockTolerance)throw Error((en?'Profile exceeds stock diameter. Check axis and stock. Required Ø ':'Profil größer als Rohteil. Achse und Rohteil prüfen. Benötigter Ø ')+Number(result.diameter.toFixed(5))+' mm.');
+ if(Math.abs(result.length-L)>stockTolerance)throw Error((en?'Check profile and stock lengths (mm) ':'Profillänge und Rohteillänge prüfen (mm) ')+Number(result.length.toFixed(5))+' / '+L);
+ return result.profile.map(([x,z],i)=>[Math.min(x,D),i===result.profile.length-1?-L:Math.max(-L,z)]);
+}
+const api={stockDifference,fitModelProfile,profile,intervals,validate,plan,fromMesh};root.CPFTurningStrategies=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);

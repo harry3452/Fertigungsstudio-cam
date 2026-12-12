@@ -23,7 +23,7 @@ if(turn){
   if(d.id==='turn-part')cfg.grooveWidth=cfg.insertWidth;
   if(d.id==='turn-thread'){cfg.stepdown=.2;cfg.radialDepth=Math.round(.61343*cfg.pitch*1000)/1000;}
   if(d.id==='turn-finish'){
-   const rough=earlier.reverse().find(v=>v.strategy.id==='turn-rough'&&v.strategy.params.profile?.length&&v.strategy.params.stockDiameter===cfg.stockDiameter&&v.strategy.params.length===cfg.length);
+   const rough=earlier.reverse().find(v=>v.strategy.id==='turn-rough'&&v.strategy.params.profile?.length&&!root.CPFTurningStrategies.stockDifference({diameter:v.strategy.params.stockDiameter,length:v.strategy.params.length,bore:v.strategy.params.initialBore},{diameter:cfg.stockDiameter,length:cfg.length,bore:cfg.initialBore}));
    if(rough){cfg.profile=clone(rough.strategy.params.profile);cfg.finishStock=rough.strategy.params.allowance||0;}
   }
  }
@@ -67,6 +67,8 @@ if(turn){
   geometry+='<div id="lab-turn-sketch"></div><details><summary>'+tr('Zylinder oder Kegel','Cylinder or taper')+'</summary>'+field(tr('Ø vorne (mm)','Front Ø (mm)'),'manualFront')+field(tr('Ø hinten (mm)','Rear Ø (mm)'),'manualRear')+button(tr('Profil einsetzen','Use profile'),'make-profile')+'</details>';
  }
 }
+const firstTurn=turn&&p.operations.slice(0,p.operations.findIndex(v=>v.id===op.id)).find(v=>v.kind==='turning'&&v.strategy?.params?.stockDiameter);
+if(firstTurn)geometry+=button(tr('Rohteil aus erster Drehbearbeitung übernehmen','Use stock from first turning operation'),'sync-turn-stock');
 const heights=turn?field('Sicherheitsabstand (mm)','clearance')+(d.id==='turn-face'?field('Planabtrag (mm)','faceDepth'):'')+(['turn-groove','turn-part'].includes(d.id)?field('Nutposition Z (mm)','grooveZ'):'')+(['turn-groove','turn-thread'].includes(d.id)?field(d.id==='turn-thread'?'Radiale Gewindetiefe (mm)':'Radiale Nuttiefe (mm)','radialDepth'):'')+(d.id==='turn-thread'?field('Gewindelänge (mm)','threadLength'):''):field('Starthöhe Z im Rohteil (mm)','topZ')+button('Startfläche am Modell wählen','pick-top')+field('Zielhöhe Z im Rohteil (mm)','bottomZ')+button('Zielfläche am Modell wählen','pick-bottom')+(round?button(tr('Untere Kreiskante wählen','Pick lower circular edge'),'lower'):'')+(!surface&&!['ream','bore','tap','thread-mill'].includes(d.id)||['3d-rough','3d-rest','3d-waterline'].includes(d.id)?field(d.id==='3d-waterline'?'Höhenabstand (mm)':d.id==='bore-helix'?tr('Tiefe je Umlauf (mm)','Depth per turn (mm)'):'Tiefenzustellung (mm)','stepdown'):'')+field('Sicherheit über Rohteil (mm)','clearance')+(d.id==='chamfer'?field('Fasenbreite (mm)','chamferWidth'):'')+(d.id==='countersink'?field('Senkdurchmesser (mm)','sinkDiameter'):'')+(surface?field('Aufmaß in Z (mm)','allowance')+field('Seitliches Aufmaß XY (mm)','sideAllowance'):'');
 const stepTitle=d.id==='turn-face'?tr('Axiale Zustellung Z (mm)','Axial step Z (mm)'):d.id==='turn-finish'?tr('Max. radiale Zustellung (mm)','Max. radial step (mm)'):tr('Radiale Zustellung (mm)','Radial step (mm)');
 let passes=turn?field(stepTitle,'stepdown')+'<small id="lab-step-info" aria-live="polite"></small>'+(['turn-rough','turn-finish','turn-bore'].includes(d.id)?field('Radiales Restaufmaß (mm)','allowance'):'')+(['turn-groove','turn-part'].includes(d.id)?field('Nutbreite (mm)','grooveWidth')+field('Stechplattenbreite (mm)','insertWidth'):''):surface?(d.id!=='3d-waterline'?field('Bahnabstand (mm)','engagement')+(['3d-parallel','3d-cross','3d-radial','3d-spiral'].includes(d.id)?select('Bahnabstand bestimmen','spacingMode',[['manual','Manuell'],['scallop','Aus theoretischer Rautiefe']])+field('Theoretische Rautiefe (mm)','scallopHeight')+'<small id="lab-spacing-info"></small>':''):'')+field('Rasterauflösung (mm)','resolution')+(['3d-parallel','3d-cross','3d-rough','3d-rest'].includes(d.id)?field('Bahnwinkel (°)','angle')+select('Bahnlauf','cutDirection',[['zigzag','Zickzack'],['one-way','Einweg']]):''):field('Bahntoleranz (mm)','tolerance');
@@ -146,6 +148,22 @@ if(d.id==='tap')syncTap();
 if(d.id==='chamfer')synchronizeDepth();
 root.FertigungsstudioI18n?.refresh();}
 $('lab-add-tools').onclick=()=>{try{studio.addLocalStrategyTools();open();}catch(e){notice(e.message,true);}};$('lab-tool').onchange=()=>{if(surface){try{const next=persist();const selected=p.tools.find(t=>t.id===next.toolId);delete op.strategy.params.toolTipDiameter;delete op.strategy.params.toolConeAngle;studio.touch();open();applyTool();}catch(e){notice(e.message,true);}}else{applyTool();if(d.id==='countersink')synchronizeDepth();}};$('lab-tool-values').onclick=applyTool;picks();
+if(firstTurn)$('lab-sync-turn-stock').onclick=()=>{
+ const ref=firstTurn.strategy.params;
+ for(const key of ['stockDiameter','length','initialBore'])$('lab-'+key).value=ref[key]??0;
+ if($('lab-profile')){
+  const rows=$('lab-profile').value.trim().split(/\r?\n/).map(line=>line.trim().split(/[;\s]+/).map(x=>Number(x.replace(',','.'))));
+  if(rows.length>1&&rows.every(row=>row.length===2&&row.every(Number.isFinite))){
+   const D=Number(ref.stockDiameter),L=Number(ref.length);
+   for(const pt of rows){
+    if(pt[0]>D&&pt[0]-D<=1e-5)pt[0]=D;
+    if(Math.abs(pt[1]+L)<=1e-5)pt[1]=-L;
+   }
+   $('lab-profile').value=rows.map(pt=>pt.join(' ; ')).join('\n');
+  }
+ }
+ $('lab-stockDiameter').dispatchEvent(new Event('input',{bubbles:true}));
+};
 if($('lab-turn-sketch')){
  const sketch=()=>{
   const canvas=$('lab-turn-sketch');
@@ -204,7 +222,7 @@ if($('lab-pick-hole'))$('lab-pick-hole').onclick=()=>{try{persist();root.Fertigu
 if(round&&!cfg.holes.length)setTop(ref.z);addHole(h);op.strategy.params.holes=clone(cfg.holes);op.strategy.params.topZ=ref.z??cfg.topZ;studio.touch();open();showTab('geometry');}catch(e){notice(e.message,true);}},round?{drilling:true}:{});}catch(e){notice(e.message,true);}};
 if($('lab-same-holes'))$('lab-same-holes').onclick=()=>{try{if(!cfg.holes.length)throw Error('Zuerst eine Bohrung wählen.');const first=cfg.holes[0];for(const ref of root.FertigungsstudioSTLPicker.loops(round?{drilling:true}:{})){if(ref.side!=='inside'||Number.isFinite(first.ref?.z)&&Math.abs(ref.z-first.ref.z)>.001)continue;try{const h=d.id==='countersink'?root.CPFCountersinkModel.recognize(ref,root.FertigungsstudioSTLPicker.contourEdgeSource({surfaces:true})):circle(ref);if(Math.abs(h.diameter-first.diameter)<.01&&(d.id!=='countersink'||h.detected===first.detected&&(!h.detected||Math.abs(h.sinkAngle-first.sinkAngle)<.5&&Math.abs(h.boreDiameter-first.boreDiameter)<.01)))addHole(h);}catch{}}picks();}catch(e){notice(e.message,true);}};
 if($('lab-manual-hole'))$('lab-manual-hole').onclick=()=>{try{addHole({x:core.number($('lab-manualX').value,'X',0,p.stock.x),y:core.number($('lab-manualY').value,'Y',0,p.stock.y),diameter:core.positive($('lab-manualDiameter').value,'Durchmesser')});}catch(e){notice(e.message,true);}};
-if($('lab-model-profile'))$('lab-model-profile').onclick=()=>{try{const next=read(),result=root.CPFTurningStrategies.fromMesh({triangles:root.FertigungsstudioSTLPicker.planningTriangles(),axis:next.axis,center:[next.centerA,next.centerB],samples:next.samples});Object.assign(cfg,next,{profile:result.profile,length:result.length,stockDiameter:Math.max(next.stockDiameter,result.diameter+2)});op.strategy.params=clone(cfg);studio.touch();open();showTab('geometry');}catch(e){notice(e.message,true);}};
+if($('lab-model-profile'))$('lab-model-profile').onclick=()=>{try{const next=read(),result=root.CPFTurningStrategies.fromMesh({triangles:root.FertigungsstudioSTLPicker.planningTriangles(),axis:next.axis,center:[next.centerA,next.centerB],samples:next.samples});Object.assign(cfg,next,{profile:root.CPFTurningStrategies.fitModelProfile(result,next.stockDiameter,next.length,root.FertigungsstudioI18n?.getLanguage?.()==='en')});op.strategy.params=clone(cfg);studio.touch();open();showTab('geometry');}catch(e){notice(e.message,true);}};
 function synchronizeDepth(){const selected=p.tools.find(t=>t.id===Number($('lab-tool').value)),angle=Number(selected?.coneAngle)||90,top=Number($('lab-topZ')?.value);if(d.id==='chamfer'){const width=Number($('lab-chamferWidth').value);$('lab-bottomZ').value=top-(width-Number(selected?.tipDiameter||0)/2)/Math.tan(angle*Math.PI/360);}if(d.id==='countersink'){const diameter=Number($('lab-sinkDiameter').value);$('lab-bottomZ').value=top-diameter/(2*Math.tan(angle*Math.PI/360));}}
 if(d.id==='chamfer'||d.id==='countersink'){if(!Object.keys(old).length||d.id==='countersink'&&cfg.sinkAuto)synchronizeDepth();for(const key of ['chamferWidth','sinkDiameter','topZ'])if($('lab-'+key))$('lab-'+key).addEventListener('input',synchronizeDepth);}
 if((precise||surface)&&$('lab-add-tools'))$('lab-add-tools').hidden=tools.length>0;
