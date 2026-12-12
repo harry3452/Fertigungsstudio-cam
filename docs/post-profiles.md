@@ -1,5 +1,7 @@
 # Postprozessoren · lokale Vorschau
 
+[Ausgaberegeln und Beispiele](../windows/post-tools/README.de.md) · **Profil prüfen** testet ein Beispielsetup. Geänderte Regeln sind auf die Vorschau beschränkt.
+
 **Einstellungen → Postprozessoren** öffnet die Bibliothek. Standardprofile bleiben erhalten. Kopien und letzte Auswahl werden auf diesem Rechner gespeichert. JSON enthält Einstellungen, keinen Programmcode. Programmstart und -ende erlauben ASCII-Kommentare. Die Steuerbefehle bleiben fest.
 
 Unter **Postprozessor** die Steuerung und eine berechnete Bearbeitung oder das gesamte Setup wählen. Nach einem Profilwechsel die Vorschau neu erzeugen. Das Projekt behält seine Bearbeitungsparameter. Die Profilauswahl gilt projektübergreifend.

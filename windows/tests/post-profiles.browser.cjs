@@ -21,4 +21,10 @@ await run('document.getElementById("cpf-post-edit").click();{const p=CPFPostProf
 await wait('document.getElementById("pp-name").value==="MASSO"&&document.getElementById("pp-status").textContent.length>0');
 await run('document.getElementById("pp-save").click()');
 assert(await run('CPFPostLibrary.current().id==="masso"&&!document.getElementById("nc-code").value'),'JSON profile imported and stale NC cleared');
+await run('document.getElementById("cpf-post-edit").click();document.getElementById("pp-repeatFeed").checked=true;document.getElementById("pp-test").click()');
+assert(await run('!document.getElementById("pp-result").hidden&&document.getElementById("pp-result").textContent.includes("G01 X13 Y3 Z-1 F400")'),'Edited rule tested with detached setup');
+await run('document.getElementById("pp-maxRpm").value=2000;document.getElementById("pp-test").click()');
+assert(await run('document.getElementById("pp-result").hidden&&document.getElementById("pp-status").textContent.includes("Profilgrenze")'),'Profile limit clears obsolete result');
+await run('document.getElementById("pp-maxRpm").value=8000;document.getElementById("pp-save").click()');
+assert(await run('CPFPostLibrary.current().rules.maxRpm===8000&&CPFPostLibrary.current().rules.repeatFeed'),'Edited rules restored');
 assert(errors.length===0,'No uncaught errors');await call('Browser.close');})().catch(e=>{console.error(e);process.exit(1)});

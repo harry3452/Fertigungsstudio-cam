@@ -1,5 +1,7 @@
 # Post processors · local preview
 
+[Profile rules and examples](../windows/post-tools/README.md) · Use **Check profile** to test a detached setup. Modified rules are preview-only.
+
 Open **Settings → Post processors**. Editing a preset creates a copy. Copies and the most recent selection are local to this computer. JSON contains settings only. Start and end fields accept ASCII comments. Control commands remain fixed.
 
 Under **Post processor**, select the controller and a calculated operation or the whole setup. Regenerate after switching profiles. Project files retain operation parameters. The selected profile applies across projects.

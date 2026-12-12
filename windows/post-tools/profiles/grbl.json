@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "id": "grbl",
+  "name": "GRBL 1.1",
+  "ext": "gcode",
+  "start": "",
+  "end": "",
+  "change": "same-tool",
+  "coolant": "inherit",
+  "number": 1000,
+  "blocks": false,
+  "rules": {
+    "digits": 1,
+    "step": 10,
+    "repeatFeed": false,
+    "spindleFirst": false,
+    "end": "M30",
+    "wrap": false,
+    "maxRpm": 0,
+    "maxFeed": 0
+  }
+}

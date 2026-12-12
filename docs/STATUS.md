@@ -1,5 +1,7 @@
 # Aktueller Stand
 
+Lokale Vorschau · [Postprofile und Offline-Test](../windows/post-tools/README.de.md) mit editierbaren Ausgaberegeln und unabhängiger XYZ-Prüfung.
+
 Lokale Vorschau · Einstellungen → Postprozessoren verwaltet 15 Fräs- und Bohrprofile. [Formate und Grenzen](post-profiles.md)
 
 Lokale Vorschau · Fräsen und Bohren nutzen Werkzeugbewegungen für Schnittkanten, zusammenhängende Rampen und Spitzen sowie zusätzliche Randpunkte an Quadern. Beim Drehen werden lineare Kegel verbunden. Normal und Hoch verfeinern die Ansicht bei Pause. Die Vorschau bleibt rasterbasiert und eignet sich weder zur Maß- noch zur Kollisionsprüfung.

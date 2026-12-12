@@ -12,7 +12,7 @@ function note(p){
  if(p.id==='estlcam'||p.id==='winpc')text+=tr(' · mm, mm/min und Werkstücknullpunkt in der Steuerung prüfen.',' · Check mm, mm/min and work zero on the controller.');
  if(p.id==='estlcam')text+=tr(' Drehzahl extern prüfen.',' Verify spindle speed externally.');
  if(p.id!=='mach4')text+=tr(' · Manuelle Länge, Anlaufzeit 0 s.',' · Manual length, spin-up 0 s.');
- if(p.change==='auto'||api.capability(p.id,'mill')==='review')text+=tr(' · Nur Textvorschau',' · Text preview only');
+ if(api.custom(p)||p.change==='auto'||api.capability(p.id,'mill')==='review')text+=tr(' · Nur Textvorschau',' · Text preview only');
  return text;
 }
 function current(){
@@ -55,6 +55,18 @@ function open(){
  '<label>'+tr('Werkzeugwechsel im Setup','Setup tool changes')+'<select id="pp-change"></select></label><label>'+tr('Kühlmittel','Coolant')+'<select id="pp-coolant"></select></label>'+
  '<label>'+tr('Programmstart · Kommentar','Start comment')+'<input id="pp-start" maxlength="48"></label><label>'+tr('Programmende · Kommentar','End comment')+'<input id="pp-end" maxlength="48"></label>'+
  '<label>'+tr('Programmnummer','Program number')+'<input type="number" min="1" max="9999" id="pp-number"></label><label>'+tr('Satznummern','Block numbers')+'<input type="checkbox" id="pp-blocks"></label></div>'+
+ '<details style="margin-top:12px"><summary style="cursor:pointer">'+tr('Ausgaberegeln und Grenzen','Output rules and limits')+'</summary><div class="ppgrid" style="margin:12px 0">'+
+ '<label>'+tr('G- und M-Befehle','G and M codes')+'<select id="pp-digits"><option value="1">G1 / M3</option><option value="2">G01 / M03</option></select></label>'+
+ '<label>'+tr('Satznummernschritt','Block increment')+'<select id="pp-step">'+[1,5,10,20,100].map(v=>'<option>'+v+'</option>').join('')+'</select></label>'+
+ '<label>'+tr('Spindel vor Drehzahl','Spindle before speed')+'<input id="pp-spindleFirst" type="checkbox"></label>'+
+ '<label>'+tr('Vorschub in jedem Schnittsatz','Feed on every cutting block')+'<input id="pp-repeatFeed" type="checkbox"></label>'+
+ '<label>'+tr('Programmabschluss','Program end')+'<select id="pp-termination"></select></label>'+
+ '<label>'+tr('Prozentzeichen am Anfang und Ende','Percent delimiters')+'<input id="pp-wrap" type="checkbox"></label>'+
+ '<label>'+tr('Max. Drehzahl (U/min)','Max. speed (rpm)')+'<input id="pp-maxRpm" type="number" min="0" max="1000000"></label>'+
+ '<label>'+tr('Max. Vorschub (mm/min)','Max. feed (mm/min)')+'<input id="pp-maxFeed" type="number" min="0" max="1000000"></label></div>'+
+ '<small>'+tr('0 bedeutet keine zusätzliche Profilgrenze. Abweichende Regeln sind nur für Textvorschauen freigegeben.','0 means no extra profile limit. Modified rules are for text previews only.')+'</small></details>'+
+ '<div class="pprow"><button id="pp-test">'+tr('Profil prüfen','Check profile')+'</button></div>'+
+ '<pre data-cpf-no-translate id="pp-result" hidden style="max-height:180px;overflow:auto;font-size:12px"></pre>'+
  '<p id="pp-note"></p><small>'+tr('Änderungen an Standardprofilen werden als Kopie gespeichert. Kommentare nur ASCII ohne Klammern. Drehen hat einen eigenen Mach4-Post. Laser ist vorbereitet, ohne Ausgabe.','Changes to presets are saved as copies. ASCII comments without parentheses only. Turning uses its own Mach4 post. Laser is reserved, with no output.')+'</small>'+
  '<p id="pp-status" role="alert"></p><div class="pprow"><button id="pp-cancel">'+tr('Abbrechen','Cancel')+'</button><button id="pp-save" style="background:#08775e;color:white">'+tr('Übernehmen','Apply')+'</button></div>';
  document.body.append(dialog);
@@ -63,7 +75,12 @@ function open(){
  const field=k=>el('pp-'+k);
  for(const ext of api.extensions)field('ext').add(new Option('.'+ext,ext));
  for(const [v,a,b] of [['inherit','Aus Bearbeitung','From operation'],['off','Aus','Off'],['mist','Nebel','Mist'],['flood','Flut','Flood']])field('coolant').add(new Option(tr(a,b),v));
+ const controls=['digits','step','spindleFirst','repeatFeed','termination','wrap','maxRpm','maxFeed'];
+ const prop=k=>k==='termination'?'end':k;
+ function clearTest(){el('pp-result').hidden=true;el('pp-result').textContent='';status.textContent='';}
+ dialog.addEventListener('input',clearTest);
  function show(){
+  clearTest();
   fill(select,db);status.textContent='';
   const p=db.list[db.selected],change=field('change');
   change.replaceChildren(new Option(tr('Nur ein Werkzeug','Single tool only'),'same-tool'),new Option(tr('Manuell','Manual'),'manual'));
@@ -71,6 +88,15 @@ function open(){
   for(const k of fields)field(k)[k==='blocks'?'checked':'value']=p[k];
   field('number').disabled=!['haas','fanuc','heidenhain'].includes(p.id);
   field('blocks').disabled=['heidenhain','estlcam','grbl','grblhal','fluidnc'].includes(p.id);
+  const r=api.upgrade(p).rules;
+  const endings=p.id==='estlcam'?['eof']:['M2','M30'];
+  field('termination').replaceChildren(...endings.map(x=>new Option(x,x)));
+  for(const k of controls){
+   const el=field(k);
+   el[el.type==='checkbox'?'checked':'value']=r[prop(k)];
+   el.disabled=(['estlcam','heidenhain'].includes(p.id)&&['wrap','digits','termination','spindleFirst'].includes(k))
+    ||(k==='step'&&['estlcam','grbl','grblhal','fluidnc'].includes(p.id));
+  }
   el('pp-delete').disabled=!db.selected.startsWith('copy-');
   const state=v=>v==='reserved'?tr('vorbereitet','reserved'):v==='review'?tr('nur Vorschau','preview only'):tr('Testpost','test post');
   el('pp-note').textContent=note(p)+' · '+tr('Drehen','Turning')+' '+state(api.capability(p.id,'turn'))+' · Laser '+state(api.capability(p.id,'laser'));
@@ -79,6 +105,12 @@ function open(){
  function read(){
   const p={...db.list[db.selected]};
   for(const k of fields)p[k]=k==='blocks'?field(k).checked:k==='number'?field(k).valueAsNumber:field(k).value.trim();
+  const r=api.rules(p.id);
+  for(const k of controls){
+   const el=field(k);
+   r[prop(k)]=el.type==='checkbox'?el.checked:k==='termination'?el.value:el.value===''?NaN:Number(el.value);
+  }
+  if(p.version===2||api.custom({id:p.id,rules:r})){p.version=2;p.rules=r;}
   return validate(p);
  }
  function copy(p){
@@ -96,10 +128,16 @@ function open(){
   const p=validate(JSON.parse(await file.text()));
   if(dialog.open){copy(p);status.textContent=tr('Import geprüft. Zum Speichern übernehmen.','Import checked. Apply to save.');}
  });
+ el('pp-test').onclick=guard(()=>{
+  clearTest();
+  const report=root.CPFPostCheck.inspect(read());
+  status.textContent=tr('Beispiel geprüft · Einzelbahn / Setup · Bewegungen ','Sample checked · single / setup · moves ')+report.single+' / '+report.setup+tr(' · Keine Maschinenfreigabe',' · No machine approval');
+  const box=el('pp-result');box.textContent=report.preview;box.hidden=false;
+ });
  el('pp-export').onclick=guard(()=>{
-  const p=read(),a=document.createElement('a');
+  const p=api.upgrade(read()),a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'}));
-  a.download='PathForge-'+p.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+  a.download='PathForge-'+p.name.replace(/[^a-zA-Z0-9_-]+/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
  });
  el('pp-close').onclick=el('pp-cancel').onclick=()=>dialog.close();
  el('pp-save').onclick=guard(()=>{

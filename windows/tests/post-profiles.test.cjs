@@ -32,3 +32,22 @@ for(const [id] of profiles.catalog){
  assert.throws(()=>profiles.validate({...p,script:'unknown'}));
 }
 console.log('PASS profile validation and multi-tool setup previews');
+
+const selfTest=require('../modules/post-check.js');
+for(const [id] of profiles.catalog){
+ const original=profiles.defaults(id),v2=profiles.upgrade(original);
+ const base=post.generate(a,{...opts,post:original});
+ assert.equal(post.generate(a,{...opts,post:v2}).code,base.code);
+ v2.rules.repeatFeed=true;
+ const adjusted=post.generate(a,{...opts,post:v2});
+ assert(adjusted.reviewOnly);
+ assert.deepEqual(adjusted.audit.moves,base.audit.moves);
+ assert.equal(selfTest.inspect(v2).setup,12);
+ for(const bad of [{maxRpm:-1},{step:0},{digits:3},{repeatFeed:'yes'},{end:'M30\nM3'},{script:'test'}]){
+  assert.throws(()=>profiles.validate({...v2,rules:{...v2.rules,...bad}}));
+ }
+ for(const limit of [{maxFeed:350},{maxRpm:5900}]){
+  assert.throws(()=>selfTest.inspect({...v2,rules:{...v2.rules,...limit}}),/Profilgrenze/);
+ }
+}
+console.log('PASS v1/v2 parity, edited rules, detached setup checks and limit rejection');

@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "id": "haas",
+  "name": "Haas · Mill",
+  "ext": "nc",
+  "start": "",
+  "end": "",
+  "change": "same-tool",
+  "coolant": "inherit",
+  "number": 1000,
+  "blocks": false,
+  "rules": {
+    "digits": 2,
+    "step": 10,
+    "repeatFeed": false,
+    "spindleFirst": false,
+    "end": "M30",
+    "wrap": true,
+    "maxRpm": 0,
+    "maxFeed": 0
+  }
+}

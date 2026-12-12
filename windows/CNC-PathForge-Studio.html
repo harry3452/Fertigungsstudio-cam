@@ -6410,16 +6410,38 @@ function defaults(id){
  check(row,'Unbekannte Steuerung','Unknown controller');
  return {version:1,id,name:row[1],ext:row[2],start:'',end:'',change:'same-tool',coolant:'inherit',number:1000,blocks:false};
 }
+// V2 profiles add declarative output rules. No executable imports.
+function rules(id){
+ const padded=['estlcam','winpc','heidenhain','fanuc','haas','masso','mach3'].includes(id);
+ return {digits:padded?2:1,step:10,repeatFeed:false,spindleFirst:id==='estlcam',
+  end:id==='estlcam'?'eof':id==='linuxcnc'?'M2':'M30',wrap:['mach4','mach3','fanuc','haas'].includes(id),
+  maxRpm:0,maxFeed:0};
+}
+function validateRules(id,v,fail){
+ const d=rules(id);
+ if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).length!==Object.keys(d).length||
+  Object.keys(d).some(k=>!Object.hasOwn(v,k)||typeof v[k]!==typeof d[k]))fail();
+ if(![1,2].includes(v.digits)||![1,5,10,20,100].includes(v.step)||
+   ![v.maxRpm,v.maxFeed].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=1000000)||
+   !(id==='estlcam'?v.end==='eof':['M2','M30'].includes(v.end)))fail();
+ if(['heidenhain','estlcam'].includes(id)&&
+   (v.wrap!==d.wrap||v.digits!==d.digits||v.spindleFirst!==d.spindleFirst||v.end!==d.end))fail();
+ return Object.fromEntries(Object.keys(d).map(k=>[k,v[k]]));
+}
+function upgrade(input){
+ const p=validate(input);
+ return {...p,version:2,rules:p.rules||rules(p.id)};
+}
 function validate(p){
  const fail=()=>{throw Error(tr('Ungültiges Postprofil','Invalid post profile'));};
  if(!p||typeof p!=='object'||Array.isArray(p))fail();
- const d=defaults(p.id);
+ const d=defaults(p.id);if(p.version===2)d.rules=validateRules(p.id,p.rules,fail);
  if(Object.keys(p).length!==Object.keys(d).length||Object.keys(d).some(k=>!Object.hasOwn(p,k)))fail();
- if(p.version!==1||typeof p.name!=='string'||!p.name.trim()||p.name.length>64||/[\x00-\x1f<>]/.test(p.name)||
+ if(![1,2].includes(p.version)||typeof p.name!=='string'||!p.name.trim()||p.name.length>64||/[\x00-\x1f<>]/.test(p.name)||
  !extensions.includes(p.ext)||![p.start,p.end].every(v=>typeof v==='string'&&/^[a-zA-Z0-9 ._:,+/-]{0,48}$/.test(v))||
  !['same-tool','manual','auto'].includes(p.change)||p.change==='auto'&&!allowATC(p.id)||
  !['inherit','off','flood','mist'].includes(p.coolant)||typeof p.blocks!=='boolean'||!Number.isInteger(p.number)||p.number<1||p.number>9999)fail();
- return {...p};
+ return {...p,...(p.version===2?{rules:d.rules}:{})};
 }
 const key='cpf-post-library-v1';
 function library(){
@@ -6443,74 +6465,110 @@ function save({list,selected}){
  check(items.length<=80&&Object.hasOwn(list,selected),'Profilverwaltung prüfen','Check post library');
  root.localStorage.setItem(key,JSON.stringify({selected,items}));
 }
-function format(r,input){
- const p=validate(input),id=p.id,est=id==='estlcam',win=id==='winpc',tnc=id==='heidenhain',
- simple=est||win||tnc,grbl=['grbl','grblhal','fluidnc'].includes(id),iso=['fanuc','haas'].includes(id);
- const auto=p.change==='auto';
- if(id==='mach4'&&!auto&&!p.blocks&&!p.start&&!p.end)return {...r,filename:r.filename.replace(/\.nc$/,'.'+p.ext)};
- const text=r.code.trimEnd().split(/\r?\n/);
- check(!simple||r.wcs==='G54','Dieses Profil benötigt G54 als einzigen Bezug.','This profile requires G54 as its only work reference.');
- check(id==='mach4'||!text.some(v=>/^G4 P/.test(v)),'Anlaufzeit für dieses Profil auf 0 setzen.','Set spin-up delay to 0 for this profile.');
- check(id==='mach4'||!text.some(v=>/\bG43\b/.test(v)),'Werkzeuglänge manuell einmessen oder anderes Profil wählen.','Select manual tool length or a different profile.');
- check(!est||!text.some(v=>/^S\d+ M4$|^M7$/.test(v)),'Estlcam unterstützt hier nur M3 und kein M7.','Estlcam requires M3 and does not support M7 here.');
- check(!grbl||!text.includes('M7'),'M7 hängt von der Firmware ab. Kühlung ändern.','M7 depends on firmware. Change coolant.');
- const lines=[],program=String(p.number).padStart(4,'0'),wrapped=id==='mach4'||id==='mach3'||iso;
- if(wrapped)lines.push('%');
+function format({events,...result},input){
+ const p=upgrade(input),id=p.id,r=p.rules,est=id==='estlcam',win=id==='winpc',tnc=id==='heidenhain';
+ const simple=est||win||tnc,grbl=['grbl','grblhal','fluidnc'].includes(id),iso=['fanuc','haas'].includes(id);
+ const auto=p.change==='auto',mach=id==='mach4';
+ const modified=custom(p);
+ check(!simple||result.wcs==='G54','Dieses Profil benötigt G54 als einzigen Bezug.','This profile requires G54 as its only work reference.');
+ const lines=[],program=String(p.number).padStart(4,'0');
+ if(r.wrap)lines.push('%');
  if(iso)lines.push('O'+program);
  if(tnc)lines.push('%PF'+program+' G71 *');
- let n=0;
+ let n=0,feed=null;
  function add(line){
   if(tnc&&line.startsWith('('))line='; '+line.slice(1,-1);
   const number=tnc||(p.blocks&&!est&&!grbl&&!line.startsWith('('));
-  lines.push((number?'N'+(++n*10)+' ':'')+line+(tnc?' *':''));
+  lines.push((number?'N'+(++n*r.step)+' ':'')+line+(tnc?' *':''));
  }
+ const word=(letter,num)=>letter+String(num).padStart(r.digits,'0');
+ const m=num=>word('M',num);
  if(p.start)add('('+p.start+')');
- let lastTool=0;
- for(let line of text){
-  if(line==='%')continue;
-  if(line==='M30'){
-   if(p.end)add('('+p.end+')');
-   if(!est)add(id==='linuxcnc'?'M2':'M30');
-   continue;
-  }
-  if(line==='(CNC PATHFORGE STUDIO - MACH4 3 AXIS TEST OUTPUT)')line='(PATHFORGE '+id.toUpperCase()+' XYZ TEST)';
-  if(auto){
-   line=line.replace('NO AUTOMATIC TOOL CHANGE','ATC REVIEW ONLY');
-   const tool=/^M0 \((?:VERIFY LOADED TOOL|MANUAL CHANGE TO TOOL) T(\d+)/.exec(line);
-   if(tool){lastTool=Number(tool[1]);add('T'+lastTool+' M6');}
-  }
-  if(id!=='mach4'){
-   if(line==='G21 G90 G17 G94 G40 G80'){
-    if(win){add('G71');add('G90');add('G17');}
-    else if(!simple){for(const cmd of ['G21','G90','G17','G94','G40','G80'])add(cmd);}
-    continue;
+ for(const e of events){
+  switch(e.kind){
+   case 'begin':
+    add(mach&&!auto&&!p.blocks&&!p.start&&!p.end?'(CNC PATHFORGE STUDIO - MACH4 3 AXIS TEST OUTPUT)':'(PATHFORGE '+id.toUpperCase()+' XYZ TEST)');
+    add('('+e.job+' / '+e.title+')');
+    add('(TOOL T'+e.tool+' '+e.name+' - '+(auto?'ATC REVIEW ONLY':'NO AUTOMATIC TOOL CHANGE')+')');
+    break;
+   case 'modes':
+    if(mach)add('G21 G90 G17 G94 G40 G80');
+    else if(win){add('G71');add('G90');add('G17');}
+    else if(!simple)for(const cmd of ['G21','G90','G17','G94','G40','G80'])add(cmd);
+    break;
+   case 'stop': add(m(5));break;
+   case 'cancelLength': if(!simple&&id!=='masso')add('G49');break;
+   case 'frame':
+    if(mach)for(const cmd of ['G50','G69','G15','G52 X0 Y0 Z0','G92.1','G97','G61'])add(cmd);
+    if(!simple)add(e.wcs);
+    break;
+   case 'operation': add('(OP '+e.index+' - '+e.name+')');break;
+   case 'verify':
+   case 'change': {
+    if(auto)add('T'+e.tool+' M6');
+    const zero=(simple?'WORK':e.wcs)+' TOOL TIP ZERO'+(mach?' WITH G49':'');
+    const note=e.kind==='change'?'MANUAL CHANGE TO TOOL T'+e.tool+' - VERIFY TOOL LENGTH AND WORK OFFSET':
+      'VERIFY LOADED TOOL T'+e.tool+' AND '+(e.offset?'LENGTH OFFSET H'+e.offset:zero);
+    add(m(0)+' ('+note+')');break;
    }
-   if(['G50','G69','G15','G52 X0 Y0 Z0','G92.1','G97','G61'].includes(line))continue;
-   if(line==='G49'&&(simple||id==='masso'))continue;
-   if(/^G5[4-9]$/.test(line)&&simple)continue;
-   line=line.replace(' TOOL TIP ZERO WITH G49',' TOOL TIP ZERO');
-   if(simple)line=line.replace('G54 TOOL TIP','WORK TOOL TIP');
-   if(est||win||tnc||iso||id==='masso'||id==='mach3')line=line.replace(/^([GM])(\d)(?= |$)/,'$10$2');
-   if(tnc&&/^G0[01] /.test(line))line=line.replace(/([XYZ])(\d)/g,'$1+$2');
-   if(est&&/^S/.test(line))line=line.replace(/^S(\d+) M3$/,'M03 S$1');
+   case 'spindle': {
+    check(!est||e.direction==='M3','Estlcam benötigt M3.','Estlcam requires M3.');
+    check(!r.maxRpm||e.rpm<=r.maxRpm,'Drehzahl über Profilgrenze','RPM exceeds profile limit');
+    const speed='S'+e.rpm;
+    add(r.spindleFirst?m(Number(e.direction.slice(1)))+' '+speed:speed+' '+e.direction);
+    feed=null;break;
+   }
+   case 'dwell':
+    check(mach,'Anlaufzeit für dieses Profil auf 0 setzen.','Set spin-up delay to 0 for this profile.');
+    add(word('G',4)+' P'+e.seconds);break;
+   case 'coolant':
+    check(e.mode!=='mist'||(!grbl&&!est),'M7 für dieses Profil gesperrt.','M7 unavailable with this profile.');
+    add(m(e.mode==='off'?9:e.mode==='flood'?8:7));break;
+   case 'rapid':
+   case 'feed': {
+    check(!e.offset||mach,'Werkzeuglänge manuell einmessen oder anderes Profil wählen.','Select manual tool length or a different profile.');
+    let line=word('G',e.kind==='rapid'?0:1)+(e.offset?' G43 H'+e.offset:'');
+    for(let i=0;i<3;i++){
+     const x=e.xyz[i];if(x===null)continue;
+     line+=' '+'XYZ'[i]+(tnc&&x>=0?'+':'')+x;
+    }
+    if(e.kind==='feed'){
+     check(!r.maxFeed||e.feed<=r.maxFeed,'Vorschub über Profilgrenze','Feed exceeds profile limit');
+     if(r.repeatFeed||e.feed!==feed)line+=' F'+e.feed;
+     feed=e.feed;
+    }
+    add(line);break;
+   }
+   case 'end':
+    if(p.end)add('('+p.end+')');
+    if(r.end!=='eof')add(r.end);
+    break;
+   default: throw Error('Unsupported post event: '+e.kind);
   }
-  add(line);
  }
- if(auto)check(lastTool>0,'Werkzeugwechsel fehlt','Missing tool change');
- if(wrapped)lines.push('%');
+ if(r.wrap)lines.push('%');
  const code=lines.join('\r\n')+'\r\n';
- // Independently replay the actual output movements with explicit external
- // unit assumptions for controllers whose import settings supply those modes.
+ // Replay emitted motion independently against the numeric event sequence.
  const normalized=lines.map(v=>v.replace(/^N\d+ /,'').replace(/ \*$/,'').replace(/([XYZ])\+/g,'$1'))
   .filter(v=>!/^;|^%PF|^O\d+$|^T\d+ M6$/.test(v))
   .map(v=>v==='G71'?'G21':v==='M2'?'M30':v);
  if(est||tnc)normalized.unshift('G21 G90 G17');
  if(est)normalized.push('M30');
  const audit=(root.CPFNCReplay||(typeof require==='function'?require('./nc-replay.js'):null)).inspect(normalized.join('\n'));
- check(audit.moves.length===r.audit.moves.length&&audit.moves.every((m,i)=>{
-  const ref=r.audit.moves[i];return m.motion===ref.motion&&m.feed===ref.feed&&m.to.every((x,j)=>x===ref.to[j]);
- }),'Abweichende NC-Bewegung','NC movement mismatch');
- return {...r,code,lines:lines.length,profile:id,audit,filename:r.filename.replace(/-mach4\.nc$/,'-'+id+'.'+p.ext),reviewOnly:auto||capability(id,'mill')==='review'};
+ let i=0,stops=0;
+ const at=[null,null,null];
+ for(const event of events){
+  if(['verify','change'].includes(event.kind))stops++;
+  if(!event.xyz)continue;
+  const actual=audit.moves[i++];
+  event.xyz.forEach((v,j)=>{if(v!==null)at[j]=v;});
+  check(actual&&actual.motion===event.kind&&actual.to.every((x,j)=>x===at[j])&&
+   (event.kind!=='feed'||actual.feed===event.feed),'Abweichende NC-Bewegung','NC movement mismatch');
+ }
+ check(i===audit.moves.length&&audit.manualStops.length===stops,'NC-Prüfung fehlgeschlagen','NC replay failed');
+ const reviewOnly=modified||auto||capability(id,'mill')==='review';
+ return {...result,code,lines:lines.length,profile:mach?'mach4-mill-3-axis-v1':id,audit,
+  filename:result.filename+'-'+id+'.'+p.ext,...(reviewOnly?{reviewOnly}:{} )};
 }
 function capability(id,process){
  defaults(id);
@@ -6519,7 +6577,8 @@ function capability(id,process){
  if(process==='laser')return 'reserved';
  throw Error('Unknown post process');
 }
-const api={capability,catalog,extensions,tr,validate,defaults,allowATC,library,save,format};
+function custom(p){return !!p.rules&&JSON.stringify(p.rules)!==JSON.stringify(rules(p.id));}
+const api={custom,rules,upgrade,capability,catalog,extensions,tr,validate,defaults,allowATC,library,save,format};
 root.CPFPostProfiles=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
 /* Mach4 3-axis test post for validated milling and drilling paths. Apache-2.0. */
@@ -6534,12 +6593,25 @@ function comment(v){return String(v??'').normalize('NFKD').replace(/[\u0300-\u03
 function compile(input,options){const o=validateOptions(options),{project:p,operation:op,path:d,tool}=input||{};if(!p||!op||!d||!tool)fail('source');if(p.machine!=null){const machines=root.CPFMachineProfiles||(typeof require==='function'?require('./machine-profiles.js'):null);if(!machines)fail('contract');machines.assertPost(p.machine);machines.assertLimits(p.machine,o,d);}if(!strategies)fail('contract');if(d.moves?.some(m=>m.sim_operation!==undefined||m.sim_tool_number!==undefined))fail('preview');if(!root.CamPathData?.validate)fail('contract');root.CamPathData.validate(d);if(d.moves.length>MAX_MOVES)throw Error('Zu viele Bahnbewegungen für diesen Testpost.');const cfg=strategies.verify(input),spindle=cfg.spindle||(cfg.allowPostSpindle?o.spindle:null);if(!['M3','M4'].includes(spindle)){if(cfg.allowPostSpindle)throw Error('Spindelrichtung im Post festlegen (M3 oder M4).');fail('spindle');}if(d.pocket_fronts&&spindle!=='M3')throw Error('Diese Gleichlauf-Taschenbahn benötigt M3 / This climb pocket path requires M3');if(tool.category!=='mill'||!(cfg.type==='drilling'?['Bohrer']:['Schaftfräser','Planfräser']).includes(tool.type)||!Number.isInteger(tool.id)||tool.id<1||tool.id>9999||cfg.toolId!==tool.id||d.tool_number!==tool.id||!positive(Number(tool.diameter))||!positive(Number(tool.cutLength))||!finite(d.cutting_length)||Math.abs(d.tool_diameter-Number(tool.diameter))>1e-7||Math.abs(d.cutting_length-Number(tool.cutLength))>1e-7)fail('tool');if(!positive(d.cutting_feed)||!positive(d.plunge_feed)||!finite(cfg.cuttingFeed)||!finite(cfg.plungeFeed)||Math.abs(d.cutting_feed-cfg.cuttingFeed)>1e-7||Math.abs(d.plunge_feed-cfg.plungeFeed)>1e-7)fail('feed');if(!p.stock||!['x','y','z'].every(k=>positive(p.stock[k]))||!d.stock.min.every(v=>v===0)||!d.stock.max.every((v,i)=>Math.abs(v-[p.stock.x,p.stock.y,p.stock.z][i])<1e-7))fail('stock');const origin=p.origin;if(!origin||origin.reverseZ!==false)fail('frame');if(!['G54','G55','G56','G57','G58','G59'].includes(p.wcs)||![0,90,180,270].includes(origin.rotation)||!['x','y','z'].every(k=>finite(origin[k])&&origin[k]>=0&&origin[k]<=p.stock[k]))fail('origin');
 const preflight=root.CPFToolPreflight||(typeof require==='function'?require('./tool-preflight.js'):null);if(!preflight)fail('contract');preflight.assert(input);
 const basis={0:[1,0],90:[0,1],180:[-1,0],270:[0,-1]}[origin.rotation],transform=q=>{const x=q[0]-origin.x,y=q[1]-origin.y;return [basis[0]*x+basis[1]*y,-basis[1]*x+basis[0]*y,q[2]-origin.z];};
-const rounded=n=>{const v=Number(n.toFixed(o.precision));return Object.is(v,-0)?0:v;},number=n=>String(rounded(n)),safe=d.clearance_z-origin.z;if(rounded(safe)-rounded(p.stock.z-origin.z)<Math.pow(10,-o.precision)*.999)fail('clearance');if(rounded(d.cutting_feed)<=0||rounded(Math.min(d.plunge_feed,d.cutting_feed))<=0)fail('feed');if(rounded(d.stock.max[2]-origin.z)<=rounded(d.bottom_z-origin.z))fail('resolution');const start=transform(d.start),bounds={min:[...start],max:[...start]},lines=['%','(CNC PATHFORGE STUDIO - MACH4 3 AXIS TEST OUTPUT)','('+comment(p.name)+' / '+comment(op.name)+')','(TOOL T'+tool.id+' '+comment(tool.name)+' - NO AUTOMATIC TOOL CHANGE)','G21 G90 G17 G94 G40 G80','M5','M9','G49','G50','G69','G15','G52 X0 Y0 Z0','G92.1','G97','G61',p.wcs,o.lengthMode==='table'?'M0 (VERIFY LOADED TOOL T'+tool.id+' AND LENGTH OFFSET H'+o.offset+')':'M0 (VERIFY LOADED TOOL T'+tool.id+' AND '+p.wcs+' TOOL TIP ZERO WITH G49)',o.lengthMode==='table'?'G0 G43 H'+o.offset+' Z'+number(start[2]):'G0 Z'+number(start[2]),'G0 X'+number(start[0])+' Y'+number(start[1]),'S'+o.rpm+' '+spindle];if(o.spinup>0)lines.push('G4 P'+String(o.spinup));if(o.coolant!=='off')lines.push(o.coolant==='flood'?'M8':'M7');let from=d.start,feed=null;
-for(const move of d.moves){const q=transform(move.to);for(let i=0;i<3;i++){bounds.min[i]=Math.min(bounds.min[i],q[i]);bounds.max[i]=Math.max(bounds.max[i],q[i]);}let line=(move.motion==='rapid'?'G0':'G1')+' X'+number(q[0])+' Y'+number(q[1])+' Z'+number(q[2]);if(move.motion==='feed'){const value=move.to[2]<from[2]-1e-8?Math.min(d.cutting_feed,d.plunge_feed):d.cutting_feed;if(feed!==value){line+=' F'+number(value);feed=value;}}lines.push(line);from=move.to;}
-lines.push('M9','M5','M30','%');const filePart=v=>comment(v).replace(/[^A-Za-z0-9._-]+/g,'_').replace(/^\.+/,'').slice(0,60)||'project';return {profile:PROFILE,code:lines.join('\r\n')+'\r\n',filename:filePart(p.name)+'-'+filePart(op.name)+'-mach4.nc',moves:d.moves.length,lines:lines.length,bounds,options:o,toolId:tool.id,wcs:p.wcs,parts:{header:lines.slice(0,17),lengthMove:lines[17],xyMove:lines[18],machining:lines.slice(19,-2)}};}
-// Compose validated individual programs structurally. Only the first preamble and
-// length activation are used. Every XY transfer occurs at the common clearance.
-function singleProgram(input,options){const {parts,...result}=compile(input,options),safe=Number((input.path.clearance_z-input.project.origin.z).toFixed(result.options.precision));result.code=result.code.replace('M30\r\n%\r\n','G0 Z'+safe+'\r\nG0 X0 Y0\r\nM30\r\n%\r\n');result.lines+=2;for(let axis=0;axis<2;axis++){result.bounds.min[axis]=Math.min(result.bounds.min[axis],0);result.bounds.max[axis]=Math.max(result.bounds.max[axis],0);}const audit=root.CPFNCReplay||(typeof require==='function'?require('./nc-replay.js'):null);if(!audit)throw Error('NC replay module missing');result.audit=audit.inspect(result.code);return result;}
+const rounded=n=>{const v=Number(n.toFixed(o.precision));return Object.is(v,-0)?0:v;},number=n=>String(rounded(n)),safe=d.clearance_z-origin.z;if(rounded(safe)-rounded(p.stock.z-origin.z)<Math.pow(10,-o.precision)*.999)fail('clearance');if(rounded(d.cutting_feed)<=0||rounded(Math.min(d.plunge_feed,d.cutting_feed))<=0)fail('feed');if(rounded(d.stock.max[2]-origin.z)<=rounded(d.bottom_z-origin.z))fail('resolution');const start=transform(d.start),bounds={min:[...start],max:[...start]};
+ const motion=[];
+ let from=d.start;
+ for(const move of d.moves){
+  const q=transform(move.to);
+  for(let i=0;i<3;i++){
+   bounds.min[i]=Math.min(bounds.min[i],q[i]);bounds.max[i]=Math.max(bounds.max[i],q[i]);
+  }
+  const feed=move.motion==='feed'?(move.to[2]<from[2]-1e-8?Math.min(d.cutting_feed,d.plunge_feed):d.cutting_feed):null;
+  motion.push({kind:move.motion,xyz:q.map(rounded),feed:feed===null?null:rounded(feed)});
+  from=move.to;
+ }
+ return {id:op.id,name:comment(op.name),job:comment(p.name),wcs:p.wcs,toolId:tool.id,
+  toolName:comment(tool.name),start:start.map(rounded),clearance:safe,options:o,spindle,motion,bounds};
+}
+function prepare(input,options){
+ const op=compile(input,options);
+ return [op];
+}
 function setupProgram(inputs,options){
  if(!Array.isArray(inputs)||!inputs.length||inputs.length>1000)throw Error('Das Setup enthält keine ausgebbaren Bearbeitungen oder zu viele Bearbeitungen.');
  const first=inputs[0],frame=x=>JSON.stringify([x?.project?.stock,x?.project?.origin,x?.project?.wcs]),tool=x=>JSON.stringify(x?.tool);
@@ -6549,37 +6621,86 @@ function setupProgram(inputs,options){
  if(new Set(inputs.map(x=>x?.operation?.id)).size!==inputs.length)throw Error('Doppelte Bearbeitung im Setup.');
  const total=inputs.reduce((n,x)=>n+(Array.isArray(x?.path?.moves)?x.path.moves.length:MAX_MOVES+1),0);
  if(total>MAX_MOVES)throw Error('Das Setup enthält zu viele Bahnbewegungen für diesen Testpost.');
- const programs=inputs.map(x=>{try{const local={...options,...(options.byOperation?.[x.operation.id]||{})};if(multipleTools&&local.lengthMode==='table'){const H=options.toolOffsets?.[x.tool.id]??options.byOperation?.[x.operation.id]?.offset;if(!Number.isInteger(H)||H<1||H>9999)throw Error('Each changed tool requires an explicit H offset.');local.offset=H;}return compile(x,local);}catch(error){error.operationName=x.operation?.name;throw error;}}),o=programs[0].options;
- const safeLocal=Math.max(...inputs.map(x=>x.path.clearance_z)),safe=Number((safeLocal-first.project.origin.z).toFixed(o.precision)),z=n=>String(Number((n-first.project.origin.z).toFixed(o.precision)));
- const lines=[...programs[0].parts.header];
- lines[2]='('+comment(first.project.name)+' / SETUP - '+inputs.length+' OPERATIONS)';
- const bounds={min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity]};
- for(let i=0;i<programs.length;i++){
-  const program=programs[i],source=inputs[i];lines.push('(OP '+(i+1)+' - '+comment(source.operation.name)+')');
-  if(i>0&&source.tool.id!==inputs[i-1].tool.id){lines.push('G0 Z'+safe,'M5','M9','G49','M0 (MANUAL CHANGE TO TOOL T'+source.tool.id+' - VERIFY TOOL LENGTH AND WORK OFFSET)');lines.push(program.parts.lengthMove.replace(/Z-?[0-9.]+$/,'Z'+safe));}else lines.push(i===0?program.parts.lengthMove.replace(/Z-?[0-9.]+$/,'Z'+safe):'G0 Z'+safe);
-  lines.push(program.parts.xyMove);
-  if(z(source.path.clearance_z)!==String(safe))lines.push('G0 Z'+z(source.path.clearance_z));
-  lines.push(...program.parts.machining);
-  for(let axis=0;axis<3;axis++){bounds.min[axis]=Math.min(bounds.min[axis],program.bounds.min[axis]);bounds.max[axis]=Math.max(bounds.max[axis],program.bounds.max[axis]);}
+ const programs=inputs.map(x=>{try{const local={...options,...(options.byOperation?.[x.operation.id]||{})};if(multipleTools&&local.lengthMode==='table'){const H=options.toolOffsets?.[x.tool.id]??options.byOperation?.[x.operation.id]?.offset;if(!Number.isInteger(H)||H<1||H>9999)throw Error('Each changed tool requires an explicit H offset.');local.offset=H;}return compile(x,local);}catch(error){error.operationName=x.operation?.name;throw error;}});
+ return programs;
+}
+// Plan a complete sequence of controller-independent events. No text parsing.
+function compose(operations,setup){
+ const first=operations[0],precision=first.options.precision;
+ const safe=Number(Math.max(...operations.map(op=>op.clearance)).toFixed(precision));
+ const events=[],bounds={min:[0,0,safe],max:[0,0,safe]};
+ let moves=0;
+ const add=(kind,data={})=>events.push({kind,...data});
+ add('begin',{job:first.job,title:setup?'SETUP - '+operations.length+' OPERATIONS':first.name,tool:first.toolId,name:first.toolName});
+ add('modes');add('stop');add('coolant',{mode:'off'});add('cancelLength');
+ add('frame',{wcs:first.wcs});
+ add('verify',{tool:first.toolId,offset:first.options.offset,wcs:first.wcs});
+ for(const [i,op] of operations.entries()){
+  const change=i>0&&op.toolId!==operations[i-1].toolId,o=op.options;
+  if(setup)add('operation',{index:i+1,name:op.name});
+  if(change){
+   add('rapid',{xyz:[null,null,safe]});add('stop');add('coolant',{mode:'off'});add('cancelLength');
+   add('change',{tool:op.toolId});
+  }
+  add('rapid',{xyz:[null,null,safe],offset:i===0||change?o.offset:null});
+  add('rapid',{xyz:[op.start[0],op.start[1],null]});
+  const local=Number(op.clearance.toFixed(precision));
+  if(setup&&local!==safe)add('rapid',{xyz:[null,null,local]});
+  add('spindle',{rpm:o.rpm,direction:op.spindle});
+  if(o.spinup>0)add('dwell',{seconds:o.spinup});
+  if(o.coolant!=='off')add('coolant',{mode:o.coolant});
+  for(const move of op.motion)events.push(move);
+  add('coolant',{mode:'off'});add('stop');
+  moves+=op.motion.length;
+  for(let j=0;j<3;j++){
+   bounds.min[j]=Math.min(bounds.min[j],op.bounds.min[j]);
+   bounds.max[j]=Math.max(bounds.max[j],op.bounds.max[j]);
+  }
  }
- // Finish above every operation's clearance, without a guessed machine-home move.
- lines.push('G0 Z'+safe,'G0 X0 Y0','M30','%');bounds.max[2]=Math.max(bounds.max[2],safe);for(let axis=0;axis<2;axis++){bounds.min[axis]=Math.min(bounds.min[axis],0);bounds.max[axis]=Math.max(bounds.max[axis],0);}
- const code=lines.join('\r\n')+'\r\n',audit=(root.CPFNCReplay||(typeof require==='function'?require('./nc-replay.js'):null)).inspect(code);return {audit,profile:PROFILE,code,filename:(comment(first.project.name).replace(/[^A-Za-z0-9._-]+/g,'_').replace(/^\.+/,'').slice(0,60)||'project')+'-setup-mach4.nc',moves:total,lines:lines.length,bounds,options:o,toolId:first.tool.id,wcs:first.project.wcs,operations:inputs.length};
+ add('rapid',{xyz:[null,null,safe]});add('rapid',{xyz:[0,0,null]});add('end');
+ const file=v=>v.replace(/[^A-Za-z0-9._-]+/g,'_').replace(/^\.+/,'').slice(0,60)||'project';
+ return {events,filename:file(first.job)+'-'+(setup?'setup':file(first.name)),moves,bounds,
+  options:first.options,toolId:first.toolId,wcs:first.wcs,...(setup?{operations:operations.length}:{})};
 }
-function emit(program,data,o){
- const result=program(data,o);
- if(!o?.post)return result;
+function emit(ops,setup,o){
  const profiles=root.CPFPostProfiles||(typeof require==='function'?require('./post-profiles.js'):null);
- return profiles.format(result,o.post);
+ return profiles.format(compose(ops,setup),o.post??profiles.defaults('mach4'));
 }
-function generate(data,o){return emit(singleProgram,data,o);}
-function generateSetup(data,o){return emit(setupProgram,data,o);}
+function generate(data,o){return emit(prepare(data,o),false,o);}
+function generateSetup(data,o){return emit(setupProgram(data,o),true,o);}
 const policy=()=>root.CPFPreviewSafety||(typeof require==='function'?require('./preview-safety.js'):null),protect=result=>{const p=policy();if(!p)throw Error('Machine output locked: preview policy missing');return p.protect(result);};
 const api={PROFILE,MAX_MOVES,ERR,validateOptions,generate:(...args)=>protect(generate(...args)),generateSetup:(...args)=>protect(generateSetup(...args))};root.CNCPathForgeMach4Post=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
 </script>
 
 <script id="cpfMach4PostUI">
+/* Detached fixture for the editor and Node CLI. Never reads the open project. */
+(function(root){'use strict';
+function sample(id,toolId){
+ return {
+  project:{name:'Profile check',stock:{x:20,y:10,z:5},origin:{x:2,y:3,z:5,rotation:0,reverseZ:false},wcs:'G54'},
+  tool:{id:toolId,name:'Sample',category:'mill',type:'Schaftfräser',diameter:8,cutLength:20,shaftDiameter:8,totalLength:60,stickout:30},
+  operation:{id,name:'Sample '+id,kind:'facing',facing:{toolId,spindle:'M3',cuttingFeed:400,plungeFeed:100}},
+  path:{format:'fertigungsstudio-facing-v1',operation:'facing',units:'mm',stock:{min:[0,0,0],max:[20,10,5]},
+   tool_number:toolId,tool_diameter:8,cutting_length:20,cutting_feed:400,plunge_feed:100,
+   clearance_z:8,bottom_z:3,start:[0,0,8],moves:[
+    {motion:'rapid',to:[5,5,8]},{motion:'feed',to:[5,5,4]},{motion:'feed',to:[15,5,4]},
+    {motion:'feed',to:[15,6,4]},{motion:'feed',to:[15,6,3]},{motion:'rapid',to:[15,6,8]}]}
+ };
+}
+function inspect(input){
+ const post=root.CPFPostProfiles.validate(input),core=root.CNCPathForgeMach4Post;
+ const opts={rpm:6000,lengthMode:'manual-zero',coolant:post.coolant==='inherit'?'off':post.coolant,
+  spinup:0,precision:4,post,toolChangeMode:post.change==='same-tool'?'same-tool':'manual'};
+ const a=sample(1,2),b=sample(2,post.change==='same-tool'?2:3);
+ const single=core.generate(a,opts),setup=core.generateSetup([a,b],opts);
+ if(!single.audit.checked||!setup.audit.checked||single.moves!==6||setup.moves!==12)throw Error('Profile check failed');
+ return {single:single.moves,setup:setup.moves,stops:setup.audit.manualStops.length,
+  preview:setup.previewOnly?setup.code:setup.code.trimEnd().split(/\r?\n/).map(line=>'| '+line).join('\n')};
+}
+root.CPFPostCheck={inspect};
+if(typeof module==='object'&&module.exports)module.exports=root.CPFPostCheck;
+})(globalThis);
 /* Local profile library. Imported profiles are data only. */
 (function(root){'use strict';
 const api=root.CPFPostProfiles,{tr,validate,defaults,allowATC}=api;
@@ -6594,7 +6715,7 @@ function note(p){
  if(p.id==='estlcam'||p.id==='winpc')text+=tr(' · mm, mm/min und Werkstücknullpunkt in der Steuerung prüfen.',' · Check mm, mm/min and work zero on the controller.');
  if(p.id==='estlcam')text+=tr(' Drehzahl extern prüfen.',' Verify spindle speed externally.');
  if(p.id!=='mach4')text+=tr(' · Manuelle Länge, Anlaufzeit 0 s.',' · Manual length, spin-up 0 s.');
- if(p.change==='auto'||api.capability(p.id,'mill')==='review')text+=tr(' · Nur Textvorschau',' · Text preview only');
+ if(api.custom(p)||p.change==='auto'||api.capability(p.id,'mill')==='review')text+=tr(' · Nur Textvorschau',' · Text preview only');
  return text;
 }
 function current(){
@@ -6637,6 +6758,18 @@ function open(){
  '<label>'+tr('Werkzeugwechsel im Setup','Setup tool changes')+'<select id="pp-change"></select></label><label>'+tr('Kühlmittel','Coolant')+'<select id="pp-coolant"></select></label>'+
  '<label>'+tr('Programmstart · Kommentar','Start comment')+'<input id="pp-start" maxlength="48"></label><label>'+tr('Programmende · Kommentar','End comment')+'<input id="pp-end" maxlength="48"></label>'+
  '<label>'+tr('Programmnummer','Program number')+'<input type="number" min="1" max="9999" id="pp-number"></label><label>'+tr('Satznummern','Block numbers')+'<input type="checkbox" id="pp-blocks"></label></div>'+
+ '<details style="margin-top:12px"><summary style="cursor:pointer">'+tr('Ausgaberegeln und Grenzen','Output rules and limits')+'</summary><div class="ppgrid" style="margin:12px 0">'+
+ '<label>'+tr('G- und M-Befehle','G and M codes')+'<select id="pp-digits"><option value="1">G1 / M3</option><option value="2">G01 / M03</option></select></label>'+
+ '<label>'+tr('Satznummernschritt','Block increment')+'<select id="pp-step">'+[1,5,10,20,100].map(v=>'<option>'+v+'</option>').join('')+'</select></label>'+
+ '<label>'+tr('Spindel vor Drehzahl','Spindle before speed')+'<input id="pp-spindleFirst" type="checkbox"></label>'+
+ '<label>'+tr('Vorschub in jedem Schnittsatz','Feed on every cutting block')+'<input id="pp-repeatFeed" type="checkbox"></label>'+
+ '<label>'+tr('Programmabschluss','Program end')+'<select id="pp-termination"></select></label>'+
+ '<label>'+tr('Prozentzeichen am Anfang und Ende','Percent delimiters')+'<input id="pp-wrap" type="checkbox"></label>'+
+ '<label>'+tr('Max. Drehzahl (U/min)','Max. speed (rpm)')+'<input id="pp-maxRpm" type="number" min="0" max="1000000"></label>'+
+ '<label>'+tr('Max. Vorschub (mm/min)','Max. feed (mm/min)')+'<input id="pp-maxFeed" type="number" min="0" max="1000000"></label></div>'+
+ '<small>'+tr('0 bedeutet keine zusätzliche Profilgrenze. Abweichende Regeln sind nur für Textvorschauen freigegeben.','0 means no extra profile limit. Modified rules are for text previews only.')+'</small></details>'+
+ '<div class="pprow"><button id="pp-test">'+tr('Profil prüfen','Check profile')+'</button></div>'+
+ '<pre data-cpf-no-translate id="pp-result" hidden style="max-height:180px;overflow:auto;font-size:12px"></pre>'+
  '<p id="pp-note"></p><small>'+tr('Änderungen an Standardprofilen werden als Kopie gespeichert. Kommentare nur ASCII ohne Klammern. Drehen hat einen eigenen Mach4-Post. Laser ist vorbereitet, ohne Ausgabe.','Changes to presets are saved as copies. ASCII comments without parentheses only. Turning uses its own Mach4 post. Laser is reserved, with no output.')+'</small>'+
  '<p id="pp-status" role="alert"></p><div class="pprow"><button id="pp-cancel">'+tr('Abbrechen','Cancel')+'</button><button id="pp-save" style="background:#08775e;color:white">'+tr('Übernehmen','Apply')+'</button></div>';
  document.body.append(dialog);
@@ -6645,7 +6778,12 @@ function open(){
  const field=k=>el('pp-'+k);
  for(const ext of api.extensions)field('ext').add(new Option('.'+ext,ext));
  for(const [v,a,b] of [['inherit','Aus Bearbeitung','From operation'],['off','Aus','Off'],['mist','Nebel','Mist'],['flood','Flut','Flood']])field('coolant').add(new Option(tr(a,b),v));
+ const controls=['digits','step','spindleFirst','repeatFeed','termination','wrap','maxRpm','maxFeed'];
+ const prop=k=>k==='termination'?'end':k;
+ function clearTest(){el('pp-result').hidden=true;el('pp-result').textContent='';status.textContent='';}
+ dialog.addEventListener('input',clearTest);
  function show(){
+  clearTest();
   fill(select,db);status.textContent='';
   const p=db.list[db.selected],change=field('change');
   change.replaceChildren(new Option(tr('Nur ein Werkzeug','Single tool only'),'same-tool'),new Option(tr('Manuell','Manual'),'manual'));
@@ -6653,6 +6791,15 @@ function open(){
   for(const k of fields)field(k)[k==='blocks'?'checked':'value']=p[k];
   field('number').disabled=!['haas','fanuc','heidenhain'].includes(p.id);
   field('blocks').disabled=['heidenhain','estlcam','grbl','grblhal','fluidnc'].includes(p.id);
+  const r=api.upgrade(p).rules;
+  const endings=p.id==='estlcam'?['eof']:['M2','M30'];
+  field('termination').replaceChildren(...endings.map(x=>new Option(x,x)));
+  for(const k of controls){
+   const el=field(k);
+   el[el.type==='checkbox'?'checked':'value']=r[prop(k)];
+   el.disabled=(['estlcam','heidenhain'].includes(p.id)&&['wrap','digits','termination','spindleFirst'].includes(k))
+    ||(k==='step'&&['estlcam','grbl','grblhal','fluidnc'].includes(p.id));
+  }
   el('pp-delete').disabled=!db.selected.startsWith('copy-');
   const state=v=>v==='reserved'?tr('vorbereitet','reserved'):v==='review'?tr('nur Vorschau','preview only'):tr('Testpost','test post');
   el('pp-note').textContent=note(p)+' · '+tr('Drehen','Turning')+' '+state(api.capability(p.id,'turn'))+' · Laser '+state(api.capability(p.id,'laser'));
@@ -6661,6 +6808,12 @@ function open(){
  function read(){
   const p={...db.list[db.selected]};
   for(const k of fields)p[k]=k==='blocks'?field(k).checked:k==='number'?field(k).valueAsNumber:field(k).value.trim();
+  const r=api.rules(p.id);
+  for(const k of controls){
+   const el=field(k);
+   r[prop(k)]=el.type==='checkbox'?el.checked:k==='termination'?el.value:el.value===''?NaN:Number(el.value);
+  }
+  if(p.version===2||api.custom({id:p.id,rules:r})){p.version=2;p.rules=r;}
   return validate(p);
  }
  function copy(p){
@@ -6678,10 +6831,16 @@ function open(){
   const p=validate(JSON.parse(await file.text()));
   if(dialog.open){copy(p);status.textContent=tr('Import geprüft. Zum Speichern übernehmen.','Import checked. Apply to save.');}
  });
+ el('pp-test').onclick=guard(()=>{
+  clearTest();
+  const report=root.CPFPostCheck.inspect(read());
+  status.textContent=tr('Beispiel geprüft · Einzelbahn / Setup · Bewegungen ','Sample checked · single / setup · moves ')+report.single+' / '+report.setup+tr(' · Keine Maschinenfreigabe',' · No machine approval');
+  const box=el('pp-result');box.textContent=report.preview;box.hidden=false;
+ });
  el('pp-export').onclick=guard(()=>{
-  const p=read(),a=document.createElement('a');
+  const p=api.upgrade(read()),a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'}));
-  a.download='PathForge-'+p.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+  a.download='PathForge-'+p.name.replace(/[^a-zA-Z0-9_-]+/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
  });
  el('pp-close').onclick=el('pp-cancel').onclick=()=>dialog.close();
  el('pp-save').onclick=guard(()=>{

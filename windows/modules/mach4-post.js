@@ -10,12 +10,25 @@ function comment(v){return String(v??'').normalize('NFKD').replace(/[\u0300-\u03
 function compile(input,options){const o=validateOptions(options),{project:p,operation:op,path:d,tool}=input||{};if(!p||!op||!d||!tool)fail('source');if(p.machine!=null){const machines=root.CPFMachineProfiles||(typeof require==='function'?require('./machine-profiles.js'):null);if(!machines)fail('contract');machines.assertPost(p.machine);machines.assertLimits(p.machine,o,d);}if(!strategies)fail('contract');if(d.moves?.some(m=>m.sim_operation!==undefined||m.sim_tool_number!==undefined))fail('preview');if(!root.CamPathData?.validate)fail('contract');root.CamPathData.validate(d);if(d.moves.length>MAX_MOVES)throw Error('Zu viele Bahnbewegungen für diesen Testpost.');const cfg=strategies.verify(input),spindle=cfg.spindle||(cfg.allowPostSpindle?o.spindle:null);if(!['M3','M4'].includes(spindle)){if(cfg.allowPostSpindle)throw Error('Spindelrichtung im Post festlegen (M3 oder M4).');fail('spindle');}if(d.pocket_fronts&&spindle!=='M3')throw Error('Diese Gleichlauf-Taschenbahn benötigt M3 / This climb pocket path requires M3');if(tool.category!=='mill'||!(cfg.type==='drilling'?['Bohrer']:['Schaftfräser','Planfräser']).includes(tool.type)||!Number.isInteger(tool.id)||tool.id<1||tool.id>9999||cfg.toolId!==tool.id||d.tool_number!==tool.id||!positive(Number(tool.diameter))||!positive(Number(tool.cutLength))||!finite(d.cutting_length)||Math.abs(d.tool_diameter-Number(tool.diameter))>1e-7||Math.abs(d.cutting_length-Number(tool.cutLength))>1e-7)fail('tool');if(!positive(d.cutting_feed)||!positive(d.plunge_feed)||!finite(cfg.cuttingFeed)||!finite(cfg.plungeFeed)||Math.abs(d.cutting_feed-cfg.cuttingFeed)>1e-7||Math.abs(d.plunge_feed-cfg.plungeFeed)>1e-7)fail('feed');if(!p.stock||!['x','y','z'].every(k=>positive(p.stock[k]))||!d.stock.min.every(v=>v===0)||!d.stock.max.every((v,i)=>Math.abs(v-[p.stock.x,p.stock.y,p.stock.z][i])<1e-7))fail('stock');const origin=p.origin;if(!origin||origin.reverseZ!==false)fail('frame');if(!['G54','G55','G56','G57','G58','G59'].includes(p.wcs)||![0,90,180,270].includes(origin.rotation)||!['x','y','z'].every(k=>finite(origin[k])&&origin[k]>=0&&origin[k]<=p.stock[k]))fail('origin');
 const preflight=root.CPFToolPreflight||(typeof require==='function'?require('./tool-preflight.js'):null);if(!preflight)fail('contract');preflight.assert(input);
 const basis={0:[1,0],90:[0,1],180:[-1,0],270:[0,-1]}[origin.rotation],transform=q=>{const x=q[0]-origin.x,y=q[1]-origin.y;return [basis[0]*x+basis[1]*y,-basis[1]*x+basis[0]*y,q[2]-origin.z];};
-const rounded=n=>{const v=Number(n.toFixed(o.precision));return Object.is(v,-0)?0:v;},number=n=>String(rounded(n)),safe=d.clearance_z-origin.z;if(rounded(safe)-rounded(p.stock.z-origin.z)<Math.pow(10,-o.precision)*.999)fail('clearance');if(rounded(d.cutting_feed)<=0||rounded(Math.min(d.plunge_feed,d.cutting_feed))<=0)fail('feed');if(rounded(d.stock.max[2]-origin.z)<=rounded(d.bottom_z-origin.z))fail('resolution');const start=transform(d.start),bounds={min:[...start],max:[...start]},lines=['%','(CNC PATHFORGE STUDIO - MACH4 3 AXIS TEST OUTPUT)','('+comment(p.name)+' / '+comment(op.name)+')','(TOOL T'+tool.id+' '+comment(tool.name)+' - NO AUTOMATIC TOOL CHANGE)','G21 G90 G17 G94 G40 G80','M5','M9','G49','G50','G69','G15','G52 X0 Y0 Z0','G92.1','G97','G61',p.wcs,o.lengthMode==='table'?'M0 (VERIFY LOADED TOOL T'+tool.id+' AND LENGTH OFFSET H'+o.offset+')':'M0 (VERIFY LOADED TOOL T'+tool.id+' AND '+p.wcs+' TOOL TIP ZERO WITH G49)',o.lengthMode==='table'?'G0 G43 H'+o.offset+' Z'+number(start[2]):'G0 Z'+number(start[2]),'G0 X'+number(start[0])+' Y'+number(start[1]),'S'+o.rpm+' '+spindle];if(o.spinup>0)lines.push('G4 P'+String(o.spinup));if(o.coolant!=='off')lines.push(o.coolant==='flood'?'M8':'M7');let from=d.start,feed=null;
-for(const move of d.moves){const q=transform(move.to);for(let i=0;i<3;i++){bounds.min[i]=Math.min(bounds.min[i],q[i]);bounds.max[i]=Math.max(bounds.max[i],q[i]);}let line=(move.motion==='rapid'?'G0':'G1')+' X'+number(q[0])+' Y'+number(q[1])+' Z'+number(q[2]);if(move.motion==='feed'){const value=move.to[2]<from[2]-1e-8?Math.min(d.cutting_feed,d.plunge_feed):d.cutting_feed;if(feed!==value){line+=' F'+number(value);feed=value;}}lines.push(line);from=move.to;}
-lines.push('M9','M5','M30','%');const filePart=v=>comment(v).replace(/[^A-Za-z0-9._-]+/g,'_').replace(/^\.+/,'').slice(0,60)||'project';return {profile:PROFILE,code:lines.join('\r\n')+'\r\n',filename:filePart(p.name)+'-'+filePart(op.name)+'-mach4.nc',moves:d.moves.length,lines:lines.length,bounds,options:o,toolId:tool.id,wcs:p.wcs,parts:{header:lines.slice(0,17),lengthMove:lines[17],xyMove:lines[18],machining:lines.slice(19,-2)}};}
-// Compose validated individual programs structurally. Only the first preamble and
-// length activation are used. Every XY transfer occurs at the common clearance.
-function singleProgram(input,options){const {parts,...result}=compile(input,options),safe=Number((input.path.clearance_z-input.project.origin.z).toFixed(result.options.precision));result.code=result.code.replace('M30\r\n%\r\n','G0 Z'+safe+'\r\nG0 X0 Y0\r\nM30\r\n%\r\n');result.lines+=2;for(let axis=0;axis<2;axis++){result.bounds.min[axis]=Math.min(result.bounds.min[axis],0);result.bounds.max[axis]=Math.max(result.bounds.max[axis],0);}const audit=root.CPFNCReplay||(typeof require==='function'?require('./nc-replay.js'):null);if(!audit)throw Error('NC replay module missing');result.audit=audit.inspect(result.code);return result;}
+const rounded=n=>{const v=Number(n.toFixed(o.precision));return Object.is(v,-0)?0:v;},number=n=>String(rounded(n)),safe=d.clearance_z-origin.z;if(rounded(safe)-rounded(p.stock.z-origin.z)<Math.pow(10,-o.precision)*.999)fail('clearance');if(rounded(d.cutting_feed)<=0||rounded(Math.min(d.plunge_feed,d.cutting_feed))<=0)fail('feed');if(rounded(d.stock.max[2]-origin.z)<=rounded(d.bottom_z-origin.z))fail('resolution');const start=transform(d.start),bounds={min:[...start],max:[...start]};
+ const motion=[];
+ let from=d.start;
+ for(const move of d.moves){
+  const q=transform(move.to);
+  for(let i=0;i<3;i++){
+   bounds.min[i]=Math.min(bounds.min[i],q[i]);bounds.max[i]=Math.max(bounds.max[i],q[i]);
+  }
+  const feed=move.motion==='feed'?(move.to[2]<from[2]-1e-8?Math.min(d.cutting_feed,d.plunge_feed):d.cutting_feed):null;
+  motion.push({kind:move.motion,xyz:q.map(rounded),feed:feed===null?null:rounded(feed)});
+  from=move.to;
+ }
+ return {id:op.id,name:comment(op.name),job:comment(p.name),wcs:p.wcs,toolId:tool.id,
+  toolName:comment(tool.name),start:start.map(rounded),clearance:safe,options:o,spindle,motion,bounds};
+}
+function prepare(input,options){
+ const op=compile(input,options);
+ return [op];
+}
 function setupProgram(inputs,options){
  if(!Array.isArray(inputs)||!inputs.length||inputs.length>1000)throw Error('Das Setup enthält keine ausgebbaren Bearbeitungen oder zu viele Bearbeitungen.');
  const first=inputs[0],frame=x=>JSON.stringify([x?.project?.stock,x?.project?.origin,x?.project?.wcs]),tool=x=>JSON.stringify(x?.tool);
@@ -25,31 +38,53 @@ function setupProgram(inputs,options){
  if(new Set(inputs.map(x=>x?.operation?.id)).size!==inputs.length)throw Error('Doppelte Bearbeitung im Setup.');
  const total=inputs.reduce((n,x)=>n+(Array.isArray(x?.path?.moves)?x.path.moves.length:MAX_MOVES+1),0);
  if(total>MAX_MOVES)throw Error('Das Setup enthält zu viele Bahnbewegungen für diesen Testpost.');
- const programs=inputs.map(x=>{try{const local={...options,...(options.byOperation?.[x.operation.id]||{})};if(multipleTools&&local.lengthMode==='table'){const H=options.toolOffsets?.[x.tool.id]??options.byOperation?.[x.operation.id]?.offset;if(!Number.isInteger(H)||H<1||H>9999)throw Error('Each changed tool requires an explicit H offset.');local.offset=H;}return compile(x,local);}catch(error){error.operationName=x.operation?.name;throw error;}}),o=programs[0].options;
- const safeLocal=Math.max(...inputs.map(x=>x.path.clearance_z)),safe=Number((safeLocal-first.project.origin.z).toFixed(o.precision)),z=n=>String(Number((n-first.project.origin.z).toFixed(o.precision)));
- const lines=[...programs[0].parts.header];
- lines[2]='('+comment(first.project.name)+' / SETUP - '+inputs.length+' OPERATIONS)';
- const bounds={min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity]};
- for(let i=0;i<programs.length;i++){
-  const program=programs[i],source=inputs[i];lines.push('(OP '+(i+1)+' - '+comment(source.operation.name)+')');
-  if(i>0&&source.tool.id!==inputs[i-1].tool.id){lines.push('G0 Z'+safe,'M5','M9','G49','M0 (MANUAL CHANGE TO TOOL T'+source.tool.id+' - VERIFY TOOL LENGTH AND WORK OFFSET)');lines.push(program.parts.lengthMove.replace(/Z-?[0-9.]+$/,'Z'+safe));}else lines.push(i===0?program.parts.lengthMove.replace(/Z-?[0-9.]+$/,'Z'+safe):'G0 Z'+safe);
-  lines.push(program.parts.xyMove);
-  if(z(source.path.clearance_z)!==String(safe))lines.push('G0 Z'+z(source.path.clearance_z));
-  lines.push(...program.parts.machining);
-  for(let axis=0;axis<3;axis++){bounds.min[axis]=Math.min(bounds.min[axis],program.bounds.min[axis]);bounds.max[axis]=Math.max(bounds.max[axis],program.bounds.max[axis]);}
+ const programs=inputs.map(x=>{try{const local={...options,...(options.byOperation?.[x.operation.id]||{})};if(multipleTools&&local.lengthMode==='table'){const H=options.toolOffsets?.[x.tool.id]??options.byOperation?.[x.operation.id]?.offset;if(!Number.isInteger(H)||H<1||H>9999)throw Error('Each changed tool requires an explicit H offset.');local.offset=H;}return compile(x,local);}catch(error){error.operationName=x.operation?.name;throw error;}});
+ return programs;
+}
+// Plan a complete sequence of controller-independent events. No text parsing.
+function compose(operations,setup){
+ const first=operations[0],precision=first.options.precision;
+ const safe=Number(Math.max(...operations.map(op=>op.clearance)).toFixed(precision));
+ const events=[],bounds={min:[0,0,safe],max:[0,0,safe]};
+ let moves=0;
+ const add=(kind,data={})=>events.push({kind,...data});
+ add('begin',{job:first.job,title:setup?'SETUP - '+operations.length+' OPERATIONS':first.name,tool:first.toolId,name:first.toolName});
+ add('modes');add('stop');add('coolant',{mode:'off'});add('cancelLength');
+ add('frame',{wcs:first.wcs});
+ add('verify',{tool:first.toolId,offset:first.options.offset,wcs:first.wcs});
+ for(const [i,op] of operations.entries()){
+  const change=i>0&&op.toolId!==operations[i-1].toolId,o=op.options;
+  if(setup)add('operation',{index:i+1,name:op.name});
+  if(change){
+   add('rapid',{xyz:[null,null,safe]});add('stop');add('coolant',{mode:'off'});add('cancelLength');
+   add('change',{tool:op.toolId});
+  }
+  add('rapid',{xyz:[null,null,safe],offset:i===0||change?o.offset:null});
+  add('rapid',{xyz:[op.start[0],op.start[1],null]});
+  const local=Number(op.clearance.toFixed(precision));
+  if(setup&&local!==safe)add('rapid',{xyz:[null,null,local]});
+  add('spindle',{rpm:o.rpm,direction:op.spindle});
+  if(o.spinup>0)add('dwell',{seconds:o.spinup});
+  if(o.coolant!=='off')add('coolant',{mode:o.coolant});
+  for(const move of op.motion)events.push(move);
+  add('coolant',{mode:'off'});add('stop');
+  moves+=op.motion.length;
+  for(let j=0;j<3;j++){
+   bounds.min[j]=Math.min(bounds.min[j],op.bounds.min[j]);
+   bounds.max[j]=Math.max(bounds.max[j],op.bounds.max[j]);
+  }
  }
- // Finish above every operation's clearance, without a guessed machine-home move.
- lines.push('G0 Z'+safe,'G0 X0 Y0','M30','%');bounds.max[2]=Math.max(bounds.max[2],safe);for(let axis=0;axis<2;axis++){bounds.min[axis]=Math.min(bounds.min[axis],0);bounds.max[axis]=Math.max(bounds.max[axis],0);}
- const code=lines.join('\r\n')+'\r\n',audit=(root.CPFNCReplay||(typeof require==='function'?require('./nc-replay.js'):null)).inspect(code);return {audit,profile:PROFILE,code,filename:(comment(first.project.name).replace(/[^A-Za-z0-9._-]+/g,'_').replace(/^\.+/,'').slice(0,60)||'project')+'-setup-mach4.nc',moves:total,lines:lines.length,bounds,options:o,toolId:first.tool.id,wcs:first.project.wcs,operations:inputs.length};
+ add('rapid',{xyz:[null,null,safe]});add('rapid',{xyz:[0,0,null]});add('end');
+ const file=v=>v.replace(/[^A-Za-z0-9._-]+/g,'_').replace(/^\.+/,'').slice(0,60)||'project';
+ return {events,filename:file(first.job)+'-'+(setup?'setup':file(first.name)),moves,bounds,
+  options:first.options,toolId:first.toolId,wcs:first.wcs,...(setup?{operations:operations.length}:{})};
 }
-function emit(program,data,o){
- const result=program(data,o);
- if(!o?.post)return result;
+function emit(ops,setup,o){
  const profiles=root.CPFPostProfiles||(typeof require==='function'?require('./post-profiles.js'):null);
- return profiles.format(result,o.post);
+ return profiles.format(compose(ops,setup),o.post??profiles.defaults('mach4'));
 }
-function generate(data,o){return emit(singleProgram,data,o);}
-function generateSetup(data,o){return emit(setupProgram,data,o);}
+function generate(data,o){return emit(prepare(data,o),false,o);}
+function generateSetup(data,o){return emit(setupProgram(data,o),true,o);}
 const policy=()=>root.CPFPreviewSafety||(typeof require==='function'?require('./preview-safety.js'):null),protect=result=>{const p=policy();if(!p)throw Error('Machine output locked: preview policy missing');return p.protect(result);};
 const api={PROFILE,MAX_MOVES,ERR,validateOptions,generate:(...args)=>protect(generate(...args)),generateSetup:(...args)=>protect(generateSetup(...args))};root.CNCPathForgeMach4Post=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);

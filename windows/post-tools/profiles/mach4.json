@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "id": "mach4",
+  "name": "Mach4",
+  "ext": "nc",
+  "start": "",
+  "end": "",
+  "change": "same-tool",
+  "coolant": "inherit",
+  "number": 1000,
+  "blocks": false,
+  "rules": {
+    "digits": 1,
+    "step": 10,
+    "repeatFeed": false,
+    "spindleFirst": false,
+    "end": "M30",
+    "wrap": true,
+    "maxRpm": 0,
+    "maxFeed": 0
+  }
+}
