@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 12.12.2026 · Stechpositionen · [English](STATUS.en.md)
+
+Einstechen und Abstechen · Unter Geometrie Startposition und Endposition am Modell wählen. Der Abstand in Z bestimmt die Breite. Bei nur einer Auswahl gilt die eingestellte Breite. Beim Einstechen lässt sich der Nutgrund über den Durchmesser wählen. Esc beendet die Auswahl.
+
 ## 12.12.2026 · Simulationskanten · [English](STATUS.en.md)
 
 Kanten zeigt beim Drehen die Ränder des Restmaterials und freigelegte Modellkanten. Beim Laser bleiben sichtbare DXF-Layer auch in der Materialvorschau als Referenz verfügbar. Der Schalter wirkt nur auf die Darstellung. Am Ende wird das Materialbild mit geglätteten Konturen und ohne künstliche Bürststruktur dargestellt. Das berechnete Restmaterial bleibt unverändert.

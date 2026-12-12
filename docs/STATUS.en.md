@@ -1,5 +1,9 @@
 # Current status
 
+## 12.12.2026 · Turning positions · [Deutsch](STATUS.md)
+
+Grooving and parting · Select start and end on the model under Geometry. Their axial distance sets the width. A single pick retains the specified width. For grooving, select the floor diameter to set radial depth. Esc cancels picking.
+
 ## 12.12.2026 · Simulation edges · [Deutsch](STATUS.md)
 
 Edges shows turned stock boundaries and exposed model edges. In laser simulation, visible DXF layers remain available as references in material view. The toggle affects display only. At completion the material display uses smoother contours without artificial brushing. Computed stock is unchanged.

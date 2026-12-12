@@ -7632,6 +7632,7 @@ if(turn){
  const prior=earlier.at(-1)?.strategy.params;
  if(!Object.keys(old).length){
   if(prior){
+   for(const key of ['axis','centerA','centerB'])if(prior[key]!=null)cfg[key]=prior[key];
    cfg.stockDiameter=prior.stockDiameter;cfg.length=prior.length;
    const bore=earlier[0].strategy.params.initialBore||0;if(d.id!=='turn-bore'||bore>0)cfg.initialBore=bore;
    cfg.profile[1][1]=-cfg.length;
@@ -7674,11 +7675,13 @@ function setTop(z){
 
 if(d.id==='countersink'){cfg.sinkAuto=old.sinkAuto??(Object.keys(old).length===0);sinkOwner=op;sinkSelection=cfg.holes;}
 const field=(label,key,type='number')=>'<label>'+label+'<input data-lab-key="'+key+'" id="lab-'+key+'" type="'+type+'" '+(type==='number'?'step="any"':'')+' value="'+esc(cfg[key])+'"></label>',button=(label,id)=>'<button type="button" id="lab-'+id+'">'+label+'</button>',select=(label,key,items)=>'<label>'+label+'<select data-lab-key="'+key+'" id="lab-'+key+'">'+items.map(([v,label])=>'<option value="'+esc(v)+'" '+(String(cfg[key])===String(v)?'selected':'')+'>'+label+'</option>').join('')+'</select></label>',check=(label,key)=>'<label><input data-lab-key="'+key+'" id="lab-'+key+'" type="checkbox" '+(cfg[key]?'checked':'')+'>'+label+'</label>',tabs=[['tool','Werkzeug'],['geometry','Geometrie'],['heights','Höhen'],['passes',turn?tr('Bahnen · Zustellung','Passes · Step'):'Bahnen'],['entry','Eintauchen']];
+const stech=['turn-groove','turn-part'].includes(d.id);
 let geometry='';if(turn){geometry=field('Rohteildurchmesser (mm)','stockDiameter')+field('Rohteillänge (mm)','length')+(['turn-rough','turn-finish','turn-bore'].includes(d.id)?'<label>Drehprofil · X-Durchmesser ; Z (mm)<textarea id="lab-profile">'+esc(cfg.profile.map(p=>p.join(' ; ')).join('\n'))+'</textarea></label>':'')+(d.id==='turn-bore'?field('Vorbohrung Ø (mm)','initialBore'):'')+(!['turn-face','turn-groove','turn-part','turn-thread','turn-bore'].includes(d.id)?'<details><summary>Hüllprofil vom Modell</summary>'+select('Drehachse','axis',[['x','X'],['y','Y'],['z','Z']])+field('Achsmitte · erste Querkoordinate (mm)','centerA')+field('Achsmitte · zweite Querkoordinate (mm)','centerB')+field('Profilabschnitte','samples')+button('Hüllprofil am Modell übernehmen','model-profile')+'<small>Äußeres Hüllprofil der gewählten Achse. Nach Übernahme im XZ-Bild prüfen.</small></details>':'');}
 else if(surface){geometry=(d.id==='3d-rest'?select('Berechnete Schruppquelle','sourceId',p.operations.slice(0,p.operations.findIndex(o=>o.id===op.id)).filter(o=>o.kind!=='turning').map(o=>[String(o.id),esc(o.name)])):'')+button('Bereichskontur am Modell wählen','pick-contour')+button('Bereich aussparen','pick-island')+button('Gesamtes Modell verwenden','all-model')+select('Begrenzung bezieht sich auf','boundaryMode',[['tool','Gesamten Fräser'],['center','Werkzeugmitte']])+'<div id="lab-picks"></div>';}
 else if(line){geometry=button('Kontur am Modell wählen','pick-contour')+(edge?'<details><summary>'+tr('Offene Linie über XY','Open line by XY')+'</summary>'+field('X1','manualX1')+field('Y1','manualY1')+field('X2','manualX2')+field('Y2','manualY2')+button(tr('Linie verwenden','Use line'),'line')+'</details>':'')+'<div id="lab-picks"></div>';}
 else{geometry=button(d.id==='countersink'?'Senkung am Modell wählen':'Bohrung am Modell wählen','pick-hole')+button('Gleiche Bohrungen übernehmen','same-holes')+'<div id="lab-picks"></div><details><summary>Position über Koordinaten</summary>'+field('Mittelpunkt X (mm)','manualX')+field('Mittelpunkt Y (mm)','manualY')+field('Bohrungsdurchmesser (mm)','manualDiameter')+button('Position hinzufügen','manual-hole')+'</details>';}
 if(turn){
+ if(stech)geometry+=button(tr('Startposition wählen','Pick start position'),'stech-start')+button(tr('Endposition wählen','Pick end position'),'stech-end')+(d.id==='turn-groove'?button(tr('Nutgrund wählen','Pick groove floor'),'stech-floor'):'')+'<small id="lab-stech-info" aria-live="polite" style="display:block"></small><details><summary>'+tr('Drehachse und Mitte','Turning axis and center')+'</summary>'+select(tr('Drehachse','Turning axis'),'axis',[['x','X'],['y','Y'],['z','Z']])+field(tr('Achsmitte A (mm)','Axis center A (mm)'),'centerA')+field(tr('Achsmitte B (mm)','Axis center B (mm)'),'centerB')+'</details>';
  if(['turn-groove','turn-part','turn-thread'].includes(d.id))geometry+=field(tr('Bezugs-Ø am Absatz (mm) · 0 = Rohteil','Shoulder Ø (mm) · 0 = stock'),'referenceDiameter');
  if(d.id!=='turn-bore')geometry+='<details><summary>'+tr('Hohlmaterial','Hollow stock')+'</summary>'+field('Vorbohrung Ø (mm)','initialBore')+'</details>';
  if(['turn-rough','turn-finish','turn-bore'].includes(d.id)){
@@ -7757,8 +7760,10 @@ if(first&&Number.isFinite(cfg.bottomZ))for(const r of root.FertigungsstudioSTLPi
 }
 }if(surface||line){const s=document.createElement('small');s.textContent=cfg.contour?.length?('Konturpunkte: '+cfg.contour.length):surface?'Gesamtes Modell':'Noch keine Kontur gewählt.';node.appendChild(s);if(surface)for(const [i,island]of (cfg.islands||[]).entries()){const row=document.createElement('div'),label=document.createElement('small'),remove=document.createElement('button');label.textContent='Ausgesparter Bereich '+(i+1);remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','Ausgesparten Bereich entfernen');remove.onclick=()=>{cfg.islands.splice(i,1);cfg.islandRefs?.splice(i,1);picks();};row.append(label,remove);node.appendChild(row);}} else for(const [i,h]of cfg.holes.entries()){const row=document.createElement('div'),label=document.createElement('small'),remove=document.createElement('button');label.textContent=d.id==='countersink'&&h.detected?(root.FertigungsstudioI18n?.getLanguage?.()==='en'?'Countersink Ø ':'Senkung Ø ')+h.sinkDiameter.toFixed(3)+' mm · '+h.sinkAngle.toFixed(1)+(root.FertigungsstudioI18n?.getLanguage?.()==='en'?'° · Pilot hole Ø ':'° · Vorbohrung Ø ')+h.boreDiameter.toFixed(3)+' mm':'Ø '+h.diameter.toFixed(3)+' · X '+h.x.toFixed(3)+' Y '+h.y.toFixed(3);if(round&&['ream','bore'].includes(d.id)){const match=tools.find(t=>Math.abs(t.diameter-h.diameter)<=.02);label.textContent+=match?' · T'+match.id:tr(' · kein passendes Ø',' · no matching Ø');}if(d.id==='countersink'&&!h.detected)label.textContent+=' · Senkungswinkel nicht erkannt; Werkzeugwinkel prüfen.';remove.type='button';remove.textContent='×';remove.onclick=()=>{cfg.holes.splice(i,1);picks();};row.append(label,remove);node.appendChild(row);}}
 function applyTool(){const selected=p.tools.find(t=>t.id===Number($('lab-tool').value)),rec=root.FertigungsstudioToolRecommendations?.propose(selected,p.stock.materialId,turn?Number($('lab-stockDiameter').value):null)||{};for(const [key,value]of Object.entries({rpm:rec.rpm,feed:rec.feed,fn:rec.fn,stepdown:rec.ap,engagement:rec.ae,pitch:selected?.threadPitch}))if(value>0&&$('lab-'+key))$('lab-'+key).value=Math.round(value*1000000)/1000000;if(turn&&selected?.insertWidth&&$('lab-insertWidth')){
+ const autoWidth=Number($('lab-grooveWidth')?.value)===Number($('lab-insertWidth').value);
  $('lab-insertWidth').value=selected.insertWidth;
- if(d.id==='turn-part')$('lab-grooveWidth').value=selected.insertWidth;
+ if(d.id==='turn-part'&&autoWidth)$('lab-grooveWidth').value=selected.insertWidth;
+ fieldOfStech?.();
 }
 if(d.id==='thread-mill')$('lab-nominalDiameter').value=Number(selected?.catalogKey?.split('threadmill-M')[1])||0;
 if(turn)explainTurnStep();
@@ -7782,6 +7787,116 @@ if(firstTurn)$('lab-sync-turn-stock').onclick=()=>{
  }
  $('lab-stockDiameter').dispatchEvent(new Event('input',{bubbles:true}));
 };
+let fieldOfStech;
+if(stech){
+ const form=$('lab-form'),scene=$('scene'),picker=root.FertigungsstudioSTLPicker;
+ const fieldOf=k=>$('lab-'+k),val=k=>Number(fieldOf(k).value),set=(k,v)=>fieldOf(k).value=Number(v.toFixed(5));
+ const status=fieldOf('stech-info'),keys=['start','end',...(d.id==='turn-groove'?['floor']:[])];
+ const fmt=x=>Number(x.toFixed(5)).toLocaleString(tr('de-DE','en-US'),{maximumFractionDigits:5});
+ let mode='',down=null,marks={},hover=null,edges=[],overlay=null,frame=0,last='',controller;
+ const axis=()=>['x','y','z'].indexOf(fieldOf('axis').value);
+ const diameter=pt=>{const [a,b]=pt.filter((_,i)=>i!==axis());return 2*Math.hypot(a-val('centerA'),b-val('centerB'));};
+ function refresh(){
+  const z=val('grooveZ'),w=val('grooveWidth');
+  status.textContent='Start Z '+fmt(z)+' · '+tr('Ende','End')+' Z '+fmt(z-w)+' · '+tr('Breite ','Width ')+fmt(w)+' mm'+(mode?' · '+tr('Kante anklicken · Esc bricht ab','Pick edge · Esc cancels'):'');
+  for(const key of keys)fieldOf('stech-'+key).setAttribute('aria-pressed',String(key===mode));
+  last='';explainTurnStep();
+ }
+ function finish(){mode='';hover=down=null;refresh();}
+ function clear(){
+  controller?.abort();controller=null;cancelAnimationFrame(frame);overlay?.remove();overlay=null;marks={};edges=[];if(form.isConnected)finish();
+ }
+ function project(pt){
+  const dims=[p.stock.x,p.stock.y,p.stock.z],scale=100/Math.max(...dims,1);
+  return root.FertigungsstudioNavigation.project(pt.map((v,i)=>(v-dims[i]/2)*scale));
+ }
+ function paint(){
+  if(!form.isConnected||!$('studioDialog').open||studio.currentOperation()?.id!==op.id){clear();return;}
+  if(tab!=='geometry'&&mode)finish();
+  overlay.hidden=tab!=='geometry';
+  const r=scene.getBoundingClientRect(),key=JSON.stringify([root.FertigungsstudioNavigation.state(),r.left,r.top,r.width,r.height]);
+  if(last!==key){
+   last=key;overlay.width=r.width;overlay.height=r.height;
+   overlay.style.left=r.left+'px';overlay.style.top=r.top+'px';
+   const c=overlay.getContext('2d');
+   for(const [item,color] of [[marks.start,'#00e7ac'],[marks.end,'#ffb438'],[marks.floor,'#68caff'],[hover,'#fff479']]){
+    if(!item)continue;
+    const a=project(item.point);c.strokeStyle=color;c.lineWidth=3;c.beginPath();
+    for(const segment of item.lines){const u=project(segment[0]),v=project(segment[1]);c.moveTo(u.x,u.y);c.lineTo(v.x,v.y);}
+    c.stroke();c.beginPath();c.arc(a.x,a.y,5,0,Math.PI*2);c.fillStyle=color;c.fill();c.strokeStyle='#183044';c.lineWidth=1;c.stroke();
+   }
+  }
+  frame=requestAnimationFrame(paint);
+ }
+ function hit(e,allowFace){
+  const rect=scene.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+  let best=100,result=null;
+  for(const edge of edges)for(const [a,b] of edge.lines){
+   const u=project(a),v=project(b),dx=v.x-u.x,dy=v.y-u.y;
+   const t=Math.max(0,Math.min(1,((x-u.x)*dx+(y-u.y)*dy)/(dx*dx+dy*dy||1)));
+   const distance=(x-u.x-t*dx)**2+(y-u.y-t*dy)**2;
+   if(distance<best){best=distance;result={lines:edge.lines,point:mode==='floor'?(diameter(a)<diameter(b)?a:b):a.map((q,i)=>q+t*(b[i]-q))};}
+  }
+  if(!result&&allowFace){const point=picker.pickSurfacePoint(x,y);if(point)result={point,lines:[]};}
+  return result;
+ }
+ function choose(item){
+  if(!item)throw Error(tr('Keine Kante getroffen.','No edge selected.'));
+  const L=val('length'),z=Number((item.point[axis()]-L).toFixed(5));
+  if(!Number.isFinite(z)||z>0||z< -L)throw Error(tr('Position außerhalb der Rohteillänge.','Position outside stock length.'));
+  if(mode==='floor'){
+   const depth=((val('referenceDiameter')||val('stockDiameter'))-diameter(item.point))/2;
+   if(!(depth>0&&diameter(item.point)>=val('initialBore')-1e-5))throw Error(tr('Nutgrund und Bezugsdurchmesser prüfen.','Check groove floor and reference diameter.'));
+   set('radialDepth',depth);
+  }else{
+   const other=mode==='start'?'end':'start',prev=marks[other];
+   if(prev){
+    const w=Math.abs(z-prev.z);
+    if(w+1e-6<val('insertWidth')||w<1e-6)throw Error(tr('Abstand kleiner als die Stechplattenbreite. Andere Kante wählen.','Distance smaller than insert width. Pick another edge.'));
+    set('grooveZ',Math.max(z,prev.z));set('grooveWidth',w);
+   }else set('grooveZ',mode==='start'?z:z+val('grooveWidth'));
+  }
+  marks[mode]={...item,z};
+  if(marks.start&&marks.end&&marks.start.z<marks.end.z)[marks.start,marks.end]=[marks.end,marks.start];
+  finish();
+ }
+ function begin(k){
+  if(mode===k)return finish();
+  if(!picker?.hasModel())return notice(tr('Zuerst ein Modell laden.','Load a model first.'),true);
+  if(!controller){
+   picker.end();hideTurn();root.FertigungsstudioToolpath?.clear();studio.leaveSimulation();
+   const groups=new Map(),i=axis();
+   for(const wire of picker.materialEdges()){
+    const points=wire.points||wire;
+    for(let n=1;n<points.length;n++){
+     const a=points[n-1],b=points[n];if(Math.abs(a[i]-b[i])>1e-5)continue;
+     const key=a[i].toFixed(5)+'/'+diameter(a).toFixed(3)+'/'+diameter(b).toFixed(3);
+     if(!groups.has(key))groups.set(key,{lines:[]});groups.get(key).lines.push([a,b]);
+    }
+   }
+   edges=[...groups.values()];
+   controller=new AbortController();const opts={capture:true,signal:controller.signal};
+   overlay=document.createElement('canvas');overlay.id='lab-stech-overlay';overlay.style.cssText='position:fixed;pointer-events:none;z-index:22';document.body.append(overlay);
+   scene.addEventListener('pointermove',e=>{if(mode&&!e.buttons){hover=hit(e,false);last='';}},opts);
+   scene.addEventListener('pointerleave',()=>{hover=down=null;last='';},opts);
+   scene.addEventListener('pointerdown',e=>{down=mode&&e.button===0&&e.buttons===1?e:null;},opts);
+   scene.addEventListener('pointerup',e=>{
+    const from=down;down=null;
+    if(!mode||!from||e.button!==0||e.buttons||Math.hypot(e.clientX-from.clientX,e.clientY-from.clientY)>5)return;
+    e.stopImmediatePropagation();
+    try{choose(hit(e,true));}catch(err){notice(err.message,true);}
+   },opts);
+   root.addEventListener('keydown',e=>{if(mode&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();finish();}},opts);
+   frame=requestAnimationFrame(paint);
+  }
+  mode=k;refresh();
+ }
+ for(const k of keys)fieldOf('stech-'+k).onclick=()=>begin(k);
+ form.addEventListener('input',e=>{if(['axis','centerA','centerB','length','grooveZ','grooveWidth','insertWidth','radialDepth','tool','stockDiameter','referenceDiameter'].includes(e.target.id.slice(4)))clear();});
+ fieldOfStech=refresh;
+ fieldOf('sync-turn-stock')?.addEventListener('click',clear);
+ refresh();
+}
 if($('lab-turn-sketch')){
  const sketch=()=>{
   const canvas=$('lab-turn-sketch');
