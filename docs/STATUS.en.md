@@ -1,5 +1,13 @@
 # Current status
 
+## 2026-12-12 · Turning preview
+
+- Start with a Z cylinder. For a combined setup keep the same stock diameter, stock length and initial bore for every operation. Profile X is a diameter. Z runs from zero towards negative values. Test with Ø40 × 60 mm and a shared Ø12 mm bore.
+- Facing offers an axial final pass. External roughing and boring can trace the profile with allowance. New finishing operations inherit the last matching rough profile and can divide radial stock across multiple passes, followed by a spring pass.
+- Grooving and parting support chip relief and six new insert widths. For a previously turned shoulder enter its diameter in Geometry. Zero uses the original stock. Check the preceding operations have actually cleared the shoulder.
+- Six thread templates, adjustable start Z, hand, pitch and spring pass. The material view approximates one external V helix. The raster, insert envelope and thread volume are approximate. No collision clearance or synchronized thread NC. Test in simulation only.
+
+
 ## 2026-12-12 · Local preview for eight operations
 
 - Reaming and boring use the selected finish diameter and a separate return feed. Pick equal holes on one level, then a lower circular edge for the common target. Tapping derives synchronized feed from spindle speed and pitch.

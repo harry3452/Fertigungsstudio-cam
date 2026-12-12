@@ -1,6 +1,6 @@
 ﻿/* Editable generic tool templates, not manufacturer-specific order data. */
 (function(root){'use strict';
-const VERSION='standard-tools-20261212-v3';
+const VERSION='standard-tools-20261212-v4';
 const GROUPS=[{key:'drill',name:'Bohrer',match:/bohr|drill/i},{key:'mill',name:'Fräser',match:/fras|fraes|mill/i},{key:'turn',name:'Drehmeisel',match:/dreh|turn|lathe/i}];
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),round=n=>Math.round(n*10000)/10000;
 const sizes=Array.from({length:39},(_,i)=>1+i*.5),drillLengths=[[1,34,12],[1.5,40,18],[2,49,24],[2.5,57,30],[3,61,33],[3.5,70,39],[4,75,43],[4.5,80,47],[5,86,52],[5.5,93,57],[6,93,57],[6.5,101,63],[7,109,69],[7.5,109,69],[8,117,75],[8.5,117,75],[9,125,81],[9.5,125,81],[10,133,87],[10.5,133,87],[11,142,94],[11.5,142,94],[12,151,101],[12.5,151,101],[13,151,101],[13.5,160,108],[14,160,108],[14.5,169,114],[15,169,114],[15.5,178,120],[16,178,120],[16.5,184,125],[17,184,125],[17.5,191,130],[18,191,130],[18.5,198,135],[19,198,135],[19.5,205,140],[20,205,140]];
@@ -33,6 +33,9 @@ function build(materials=[]){const tools=[],add=(group,key,name,type,d,extra={})
  const styles=[['SCLCR','Außendrehmeißel','CCMT060204',.4,95],['SDJCR','Außendrehmeißel','DCMT11T304',.4,93],['SVJBR','Außendrehmeißel','VBMT110304',.4,93],['PCLNR','Außendrehmeißel','CNMG120408',.8,95],['PTGNR','Außendrehmeißel','TNMG160408',.8,91],['MGEHR','Stechmeißel','MGMN200',.2,90],['SER','Gewindedrehmeißel','16ER AG60',.1,60]];
  for(const shank of [12,16,20,25])for(const [style,type,insert,radius,angle]of styles)add('turn','turn-'+style+'-'+shank,style+' · '+shank+'×'+shank+' · '+insert,type,0,{teeth:1,radius,insert,turnAngle:angle,shankSize:shank,totalLength:shank===12?100:125,cutLength:15,catalogShape:type==='Stechmeißel'?'parting':type==='Gewindedrehmeißel'?'threadturn':'turn',threadPitch:1.5,threadHand:'Rechts'});
  for(const d of [8,10,12,16,20,25,32])for(const type of ['Innendrehmeißel','Bohrstange'])add('turn','boring-'+type+'-'+d,type+' Ø'+d+' · CCMT060204',type,d,{teeth:1,radius:.4,insert:'CCMT060204',turnAngle:95,shaftDiameter:d,cutLength:20,totalLength:Math.max(100,8*d),catalogShape:'boring'});
+
+ for(const w of [1,1.5,2,2.5,3,4])add('turn','slot-width-'+w,'Stechmeißel · '+w+' mm · 16×16','Stechmeißel',0,{teeth:1,radius:.1,insert:'MGMN'+String(w*100),turnAngle:90,shankSize:16,totalLength:125,cutLength:12,insertWidth:w,catalogShape:'parting'});
+ for(const pitch of [.5,.75,1,1.25,1.5,2])add('turn','thread-pitch-'+pitch,'Gewindedrehmeißel · 60° · P '+pitch+' mm','Gewindedrehmeißel',0,{teeth:1,radius:.05,insert:'16ER 60',turnAngle:60,shankSize:16,totalLength:125,cutLength:15,threadPitch:pitch,threadHand:'Rechts',catalogShape:'threadturn'});
  return tools;
 }
 function merge(state){const libraries=state.libraries.map(x=>({...x})),tools=state.tools.slice(),used=new Set(tools.map(t=>t.id)),seen=new Set(tools.map(t=>t.catalogKey).filter(Boolean));let next=Math.max(999,...used)+1;const ids={};for(const group of GROUPS){let lib=libraries.find(l=>group.match.test(fold(l.name)));if(!lib){lib={id:Math.max(0,...libraries.map(l=>l.id))+1,name:group.name};libraries.push(lib);}ids[group.key]=lib.id;}

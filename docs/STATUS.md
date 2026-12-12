@@ -1,5 +1,13 @@
 # Aktueller Stand
 
+## 12.12.2026 · Drehvorschau
+
+- Mit einem Z-Zylinder starten. Für das gesamte Setup müssen Rohteil-Ø, Länge und Vorbohrung in allen Bearbeitungen übereinstimmen. X ist ein Durchmesser, Z läuft ab null ins Negative. Testbeispiel Ø40 × 60 mm mit durchgehend Ø12 mm Vorbohrung.
+- Plandrehen bietet einen letzten axialen Schnitt. Längsschruppen und Innendrehen können das Profil mit Aufmaß nachfahren. Neue Schlichtbearbeitungen übernehmen das letzte passende Schruppprofil und verteilen das radiale Aufmaß auf mehrere Gänge. Federschnitt optional.
+- Einstechen und Abstechen unterstützen Spanbruch und sechs neue Plattenbreiten. Bei einem bereits gedrehten Absatz dessen Durchmesser unter Geometrie eintragen. Null nutzt das Rohteil. Vorherigen Abtrag am Absatz prüfen.
+- Sechs Gewindevorlagen, Start-Z, Richtung, Steigung und Federschnitt. Die Materialansicht zeigt ein angenähertes eingängiges V-Außengewinde. Raster, Werkzeugform und Gewindevolumen sind Näherungen. Keine Kollisionsfreigabe oder synchronisierte Gewinde-NC. Nur in der Simulation testen.
+
+
 ## 12.12.2026 · Lokale Vorschau für acht Bearbeitungen
 
 - Reiben und Ausspindeln verwenden das gewählte Fertigmaß und einen eigenen Rückzugsvorschub. Gleiche Bohrungen auf einer Höhe wählen, danach die untere Kreiskante für die gemeinsame Zielhöhe anklicken. Beim Gewindebohren folgt der Vorschub aus Drehzahl und Steigung.

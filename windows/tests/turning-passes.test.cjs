@@ -1,0 +1,37 @@
+const assert=require('node:assert/strict'),turn=require('../modules/turning-strategies.js'),core=require('../modules/strategy-lab-core.js'),sim=require('../modules/turning-simulation.js');
+const base={stockDiameter:40,length:60,clearance:1,stepdown:1,fn:.1,rpm:500,initialBore:12,profile:[[26,0],[36,-60]],allowance:.2,faceDepth:2,grooveZ:-12,grooveWidth:2,insertWidth:2,radialDepth:2,pitch:1.5,threadLength:20};
+function plan(id,opts={}){
+ const tool={id:1,category:'turn',type:core.def('turn-'+id).tools[0],shaftDiameter:8};
+ return turn.plan({...base,id:'turn-'+id,tool,...opts});
+}
+const feed=p=>p.moves.filter(m=>m.motion==='feed').map(m=>m.to);
+assert.deepEqual(feed(plan('face',{faceFinish:.2})),[[12,-1],[12,-1.8],[12,-2]]);
+for(const id of ['rough','bore']){
+ const p=plan(id,{traceProfile:true});
+ assert.deepEqual(feed(p).slice(-2),id==='rough'?[[26.4,0],[36.4,-60]]:[[25.6,0],[35.6,-60]]);
+}
+const finished=plan('finish',{finishPasses:2,finishStock:.6,springPass:true,allowance:0});
+assert.deepEqual(feed(finished).map(p=>p[0]),[26.6,36.6,26,36,26,36]);
+assert.throws(()=>plan('finish',{finishPasses:1.5}));
+assert.equal(feed(plan('groove',{referenceDiameter:30})).at(-1)[0],26);
+assert.equal(feed(plan('thread',{referenceDiameter:30})).at(-1)[0],26);
+assert.throws(()=>plan('thread',{referenceDiameter:44}));
+assert.equal(feed(plan('groove')).length,2);
+assert.deepEqual(feed(plan('groove',{chipRelief:.2})),[[38,-13],[38.4,-13],[36,-13]]);
+assert.equal(feed(plan('part')).at(-1)[0],12);
+assert.throws(()=>plan('part',{grooveZ:-59}));
+assert.throws(()=>plan('thread',{threadStart:-50}));
+for(const leftHand of [false,true]){
+ const t=plan('thread',{threadStart:-5,leftHand,springPass:true});
+ const path=sim.display(t),model=sim.create(path);
+ const full=model.seek(path.moves.length);
+ assert(full.removedMm3>0&&full.removedMm3<Math.PI*(400-324)*20);
+ assert.equal(model.leads.at(-1),0);
+ assert.equal(model.leads[270],leftHand?-1.5:1.5);
+ assert.equal(model.threadRadius(270,20,-15,0),18);
+ assert(model.threadRadius(270,20,-15,Math.PI)>18);
+ assert.equal(model.seek(0).removedMm3,0);
+ assert.equal(model.seek(path.moves.length).removedMm3,full.removedMm3);
+ assert(sim.mesh(model).every(Number.isFinite));
+}
+console.log('PASS turning pass distribution, bore and groove limits, thread phase, direction and rewind');

@@ -11,7 +11,7 @@ for(const id of ['turn-rough','turn-face','turn-finish','turn-bore','turn-groove
  assert(await run('!document.getElementById("studioSim").hidden&&!document.getElementById("studioViewSwitch").hidden&&!document.getElementById("cpfTurningViewport")'),id+' uses common controls without old overlay');
  await run('document.getElementById("studioViewMaterial").click();FertigungsstudioPlayback.seek(1)');await wait('FertigungsstudioMaterialView.stats()?.progress===1');
  assert(await run('FertigungsstudioMaterialView.get().turning&&FertigungsstudioMaterialView.stats().remainingMm3>=0'),id+' rotational material model');
- if(id!=='turn-thread')assert(await run('FertigungsstudioMaterialView.stats().removedMm3>0'),id+' material removed');
+ assert(await run('FertigungsstudioMaterialView.stats().removedMm3>0'),id+' material removed');
  await run('FertigungsstudioPlayback.seek(0)');await wait('FertigungsstudioMaterialView.stats()?.progress===0');assert(await run('FertigungsstudioMaterialView.stats().removedMm3===0'),id+' rewind restores stock');
  await run('document.getElementById("studioView3D").click();FertigungsstudioPlayback.step(1)');assert(await run('FertigungsstudioPlayback.getState().progress>0'),id+' common single step');
 }
