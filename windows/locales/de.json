@@ -1734,5 +1734,9 @@
   "Durchgehend eintauchen: ein Schnitt bis zur Tiefe. Bohrschritte: nach jedem Schritt vollständig zur Sicherheitshöhe zurückziehen.": "Durchgehend eintauchen: ein Schnitt bis zur Tiefe. Bohrschritte: nach jedem Schritt vollständig zur Sicherheitshöhe zurückziehen.",
   "Für einen gemeinsamen Boden Bohrungen mit gleicher Starthöhe auswählen.": "Für einen gemeinsamen Boden Bohrungen mit gleicher Starthöhe auswählen.",
   "Bodenhöhe liegt nicht unter dem gewählten Bezug.": "Bodenhöhe liegt nicht unter dem gewählten Bezug.",
-  "Bohrung nicht auf der Rohteiloberseite. Höhenbezug auf Modelloberkante stellen.": "Bohrung nicht auf der Rohteiloberseite. Höhenbezug auf Modelloberkante stellen."
+  "Bohrung nicht auf der Rohteiloberseite. Höhenbezug auf Modelloberkante stellen.": "Bohrung nicht auf der Rohteiloberseite. Höhenbezug auf Modelloberkante stellen.",
+  "Gleiche Bohrungsgrößen auswählen": "Gleiche Bohrungsgrößen auswählen",
+  "Spanbruch mit kurzem Rückzug": "Spanbruch mit kurzem Rückzug",
+  "Kurzer Rückzug (mm)": "Kurzer Rückzug (mm)",
+  "Kurzer Rückzug muss positiv und höchstens so groß wie der Bohrschritt sein.": "Kurzer Rückzug muss positiv und höchstens so groß wie der Bohrschritt sein."
 }

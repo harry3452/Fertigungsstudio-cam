@@ -1734,5 +1734,9 @@
   "Durchgehend eintauchen: ein Schnitt bis zur Tiefe. Bohrschritte: nach jedem Schritt vollständig zur Sicherheitshöhe zurückziehen.": "Continuous drilling: one cut to depth. Peck drilling: fully retract to clearance after each step.",
   "Für einen gemeinsamen Boden Bohrungen mit gleicher Starthöhe auswählen.": "Select holes with the same entry height for a shared floor.",
   "Bodenhöhe liegt nicht unter dem gewählten Bezug.": "The floor is not below the selected reference.",
-  "Bohrung nicht auf der Rohteiloberseite. Höhenbezug auf Modelloberkante stellen.": "The hole is not at stock top. Set the height reference to model top."
+  "Bohrung nicht auf der Rohteiloberseite. Höhenbezug auf Modelloberkante stellen.": "The hole is not at stock top. Set the height reference to model top.",
+  "Gleiche Bohrungsgrößen auswählen": "Select matching hole sizes",
+  "Spanbruch mit kurzem Rückzug": "Chip breaking with short retract",
+  "Kurzer Rückzug (mm)": "Short retract (mm)",
+  "Kurzer Rückzug muss positiv und höchstens so groß wie der Bohrschritt sein.": "Short retract must be positive and no greater than the drilling step."
 }
