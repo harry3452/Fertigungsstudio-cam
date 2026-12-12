@@ -60,3 +60,19 @@ assert.deepEqual(turn.fitModelProfile(hull,42,60),hull.profile);
 assert.throws(()=>turn.fitModelProfile(hull,39,60),/Rohteil/);
 assert.throws(()=>turn.fitModelProfile(hull,42,59),/Profillänge/);
 console.log('PASS model stock retained, mesh noise accepted and stock mismatches rejected');
+
+// Preserve axial setup placement when the blank extends beyond the model.
+for(const rear of [0,.5,1]){
+ const model={...hull,front:60+rear},profile=turn.fitModelProfile(model,40,61);
+ assert.deepEqual(profile,[[24,rear-1],[40,rear-61]]);
+ for(const id of ['rough','finish']){
+  const path=plan(id,{length:61,profile,allowance:0,initialBore:0,traceProfile:true});
+  assert.equal(path.stock.length,61);
+  assert.deepEqual(feed(path).slice(-2),profile);
+  assert(feed(path).every(([,z])=>z<=rear-1&&z>=rear-61));
+  assert.deepEqual(path.moves.at(-1).to,path.start);
+ }
+}
+for(const front of [59,62])assert.throws(()=>turn.fitModelProfile({...hull,front},40,61),/außerhalb/);
+assert.throws(()=>turn.profile([[24,-1],[40,-1]],61,40),/positive Länge/);
+console.log('PASS 60 mm profile in 61 mm stock, front, split and rear allowances, aligned toolpaths');

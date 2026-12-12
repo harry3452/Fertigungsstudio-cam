@@ -1,5 +1,9 @@
 # Current status
 
+## 12.12.2026 · Axial stock · [Deutsch](STATUS.md)
+
+Shorter envelope profiles keep their position within longer stock. The preview shows front and rear allowances. Import the model profile again and recalculate. Tested with a 60 mm profile in 61 mm stock. User testing pending.
+
 ## 12.12.2026 · Orbit direction · [Deutsch](STATUS.md)
 
 Free orbit follows horizontal mouse movement. Both directions tested in a browser before setup and in the turning editor. User testing pending.

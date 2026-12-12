@@ -173,6 +173,13 @@ if($('lab-turn-sketch')){
    const scale=Math.min(300/L,106/D),x=z=>165+(z+L/2)*scale;
    const line=sign=>pts.map(([v,z])=>x(z)+','+(62+sign*v*scale/2)).join(' ');
    canvas.innerHTML='<svg viewBox="0 0 330 126" width="100%"><rect x="'+x(-L)+'" y="'+(62-D*scale/2)+'" width="'+(L*scale)+'" height="'+D*scale+'" stroke="#cea14e" stroke-dasharray="4 3" fill="#809db52b"/><path d="M10 62H320" stroke="#8599ac" stroke-dasharray="6 3"/>'+[-1,1].map(s=>'<polyline points="'+line(s)+'" fill="none" stroke="#20b894" stroke-width="2"/>').join('')+'</svg>';
+   const front=-pts[0][1],rear=L+pts.at(-1)[1];
+   if(front>1e-5||rear>1e-5){
+    const note=document.createElement('small'),fmt=n=>Number(n.toFixed(5)).toLocaleString(tr('de-DE','en-US'),{maximumFractionDigits:5});
+    note.id='lab-turn-axial-stock';
+    note.textContent=tr('Profillänge ','Profile length ')+fmt(pts[0][1]-pts.at(-1)[1])+tr(' mm · Aufmaß vorne ',' mm · Front stock ')+fmt(front)+tr(' mm · hinten ',' mm · rear ')+fmt(rear)+' mm';
+    canvas.append(note);
+   }
   }catch(e){canvas.textContent=e.message;}
  };
  for(const key of ['profile','stockDiameter','length','initialBore'])$('lab-'+key).addEventListener('input',sketch);

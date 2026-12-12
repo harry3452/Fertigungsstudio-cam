@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 12.12.2026 · Axiales Aufmaß · [English](STATUS.en.md)
+
+Ein kürzeres Hüllprofil behält seine Lage im längeren Rohteil. Vorne und hinten verbleibendes Aufmaß wird in der Profilvorschau angezeigt. Modellprofil erneut übernehmen und Bahnen berechnen. Mit 60 mm in 61 mm geprüft. Benutzertest offen.
+
 ## 12.12.2026 · Mausrichtung · [English](STATUS.en.md)
 
 Freies Drehen folgt horizontal der Maus. Links und rechts vor dem Setup und in der Drehstrategie im Browser geprüft. Benutzertest offen.
