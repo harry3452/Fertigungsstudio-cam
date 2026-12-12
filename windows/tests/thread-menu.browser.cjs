@@ -1,0 +1,13 @@
+const fs=require('fs');
+﻿const path=require('path');setTimeout(()=>{console.error('Part Z test timeout');process.exit(1)},60000).unref();
+(async()=>{const targets=await(await fetch('http://127.0.0.1:'+(process.env.CPF_BROWSER_PORT||'9352')+'/json')).json(),ws=new WebSocket(targets.find(x=>x.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);let n=0;const jobs=new Map(),errors=[];const call=(method,params={})=>new Promise((resolve,reject)=>{const id=++n;jobs.set(id,m=>m.error?reject(Error(JSON.stringify(m.error))):resolve(m.result));ws.send(JSON.stringify({id,method,params}));});ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){jobs.get(m.id)?.(m);jobs.delete(m.id);}if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);};async function run(expression){const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;}function assert(ok,msg){if(!ok)throw Error(msg);console.log('PASS '+msg);}async function wait(expr){for(let i=0;i<100;i++){if(await run(expr))return;await new Promise(r=>setTimeout(r,100));}throw Error('Timeout '+expr);}await call('Runtime.enable');await call('Page.enable');await call('Emulation.setDeviceMetricsOverride',{width:1600,height:1000,deviceScaleFactor:1,mobile:false});await call('Page.navigate',{url:process.env.CPF_CAM_URL});await wait('document.readyState==="complete"&&!!FertigungsstudioPlayback.advance');
+
+await wait('!document.documentElement.classList.contains("cpf-booting")');
+await run('FertigungsstudioI18n.setLanguage("de");document.querySelector("[data-studio-menu=Bohren]").click()');
+assert(await run('(()=>{const t=document.getElementById("studioMenuPopup").innerText;return t.includes("Gewindebohren")&&!t.includes("Gewindefräsen")})()'),'Tapping stays under Drilling');
+await run('document.querySelector("[data-studio-menu=Fräsen]").click()');
+assert(await run('(()=>{const t=document.getElementById("studioMenuPopup").innerText;return t.split("Gewindefräsen").length===2&&!t.includes("Gewindebohren")})()'),'Thread milling appears once under Milling');
+await run('[...document.querySelectorAll("#studioMenuPopup button")].find(b=>b.innerText.includes("Gewindefräsen")).click()');
+await wait('FertigungsstudioStudio.currentOperation()?.strategy?.id==="thread-mill"&&!!document.getElementById("lab-tool")');
+assert(errors.length===0,'Thread milling opens without errors');
+await call('Browser.close');})().catch(e=>{console.error(e);process.exit(1)});

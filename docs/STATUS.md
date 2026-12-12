@@ -1,5 +1,7 @@
 # Aktueller Stand
 
+Gewindefräsen steht unter Fräsen direkt nach Nutfräsen. Gewindebohren bleibt unter Bohren.
+
 Bohren → Bohrzyklus enthält Zentrierbohren, Tieflochbohren mit vollem Rückzug und Spanbruch mit kurzem Rückzug. Beim Zentrierbohren den gewählten NC-Zentrierbohrer prüfen und unter Höhen die Spitzentiefe eingeben. Nur Vorschau. Ältere Einzelstrategien bleiben erhalten.
 
 Bohren bietet eine Sacklochvorschau mit flachem Schaftfräser in Bohrungsgröße. Prüfen, ob der Fräser über Mitte schneidet, und Eintauchvorschub angeben. Kein Durchbruch oder NC-Export. Für kleinere Werkzeuge Helix-Bohrfräsen verwenden.
