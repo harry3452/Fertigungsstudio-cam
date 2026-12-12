@@ -1,5 +1,9 @@
 # Current status
 
+## 12.12.2026 · Turning navigation · [Deutsch](STATUS.md)
+
+Drag to pan turning paths in XZ, zoom at the cursor and double-click to fit. Browser checks passed for XZ, 3D and material removal. User verification pending.
+
 ## 12.12.2026 · Turning tools · [Deutsch](STATUS.md)
 
 55 turning templates share insert outlines across the library, editor and turning preview. New DCMT070204 right-hand template. Missing head dimensions are schematic and are never inferred for collision checks. Turning paths remain unchanged. Browser spot checks and module tests passed. User testing and native Linux pending.

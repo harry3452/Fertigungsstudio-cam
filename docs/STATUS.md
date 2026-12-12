@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 12.12.2026 · Drehansicht · [English](STATUS.en.md)
+
+Bahnen · XZ beim Drehen mit der Maus verschieben, am Mauszeiger zoomen und per Doppelklick einpassen. Browserprüfung für XZ, 3D und Materialabtrag bestanden. Benutzertest offen.
+
 ## 12.12.2026 · Drehwerkzeuge · [English](STATUS.en.md)
 
 55 Drehwerkzeugvorlagen mit gemeinsamer Schneidenkontur in Bibliothek, Editor und Drehvorschau. Neu ist DCMT070204 Rechts. Fehlende Kopfmaße sind schematisch und werden nicht für die Kollisionsprüfung ergänzt. Die Drehbahnen bleiben unverändert. Browser-Stichproben und Modultests bestanden. Benutzertest und natives Linux offen.
