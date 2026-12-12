@@ -42,10 +42,18 @@ function safeProject(p){
  for(const op of p.operations){
   if(op.drilling===undefined)continue;
   const d=op.drilling;
-  if(op.kind!=='drilling'||!obj(d)||d.version!==1||!Array.isArray(d.holes)||d.holes.length>200)
+  if(op.kind!=='drilling'||!obj(d)||![1,2].includes(d.version)||!Array.isArray(d.holes)||d.holes.length>200)
    fail('Ungültige Bohrbearbeitungsdaten.');
-  for(const h of d.holes){
-   if(!obj(h)||!obj(h.ref)||typeof h.ref.id!=='string'||h.ref.id.length>250||
+  if(d.version===2){
+   if(!['stock','model'].includes(d.heightReference)||d.through!=null&&typeof d.through!=='boolean'||
+      d.mode!=null&&!['simple','peck','chipbreak'].includes(d.mode))
+    fail('Ungültiger Höhenbezug oder Bohrzyklus.');
+   if(d.bottomEdge!=null&&(!obj(d.bottomEdge)||!finite(d.bottomEdge.z)||d.bottomEdge.side!=='inside'||d.floor!=null))
+    fail('Ungültige untere Bohrungskante.');
+  }
+  const rings=d.version===2&&d.bottomEdge?[...d.holes,{ref:d.bottomEdge}]:d.holes;
+  for(const h of rings){
+   if(!obj(h)||!obj(h.ref)||(h.ref.z!==undefined&&!finite(h.ref.z))||typeof h.ref.id!=='string'||h.ref.id.length>250||
      !['inside','outside'].includes(h.ref.side)||!Array.isArray(h.ref.points)||
      h.ref.points.length<8||h.ref.points.length>2048||
      !h.ref.points.every(v=>Array.isArray(v)&&v.length===2&&v.every(finite))||

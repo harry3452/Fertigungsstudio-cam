@@ -26,4 +26,15 @@ await run('document.querySelector("[data-drill-tab=params]").click();document.ge
 await clickAt(0);
 await wait('Number(document.getElementById("drill-depth").value)===22');
 assert(await run('FertigungsstudioDrillingUI.markedIds().length===4'),'Both pilot holes selected with bottom rims and 22 mm depth');
+await run('document.getElementById("drill-tool").value="990";document.getElementById("drill-mode").value="chipbreak";document.getElementById("cpfEditorApply").click()');
+await wait('FertigungsstudioOperationSimulation.isCurrent(990)');
+await run('document.getElementById("studioViewMaterial").click();window.__before=FertigungsstudioStudio.project();window.__moves=JSON.stringify(FertigungsstudioToolpath.get().moves);window.showSaveFilePicker=async()=>({createWritable:async()=>({write:async text=>{window.__saved=text},close:async()=>{}})})');
+const saved=await run('FertigungsstudioStudio.saveProject()');
+if(!saved)console.log(await run('document.body.innerText.slice(-1200)'));
+assert(saved,'Save drilling from material mode');
+console.log(await run('FertigungsstudioOperationSimulation.saveReport()'));
+assert(await run('FertigungsstudioOperationSimulation.saveReport().paths===1'),'Drill toolpath included');
+await run('{const input=[...document.querySelectorAll("input")].find(x=>x.accept===".json,.fscam"),dt=new DataTransfer();dt.items.add(new File([__saved],"drilling.fscam"));input.files=dt.files;input.dispatchEvent(new Event("change",{bubbles:true}))}');
+await wait('FertigungsstudioStudio.project()!==__before&&FertigungsstudioOperationSimulation.isCurrent(990)');
+assert(await run('JSON.stringify(FertigungsstudioStudio.project().operations[0].drilling)===JSON.stringify(__before.operations[0].drilling)&&JSON.stringify(FertigungsstudioToolpath.get().moves)===__moves'),'Reopen preserves selected rims, cycle, tool and moves');
 assert(errors.length===0,'No uncaught errors');await call('Browser.close');})().catch(e=>{console.error(e);process.exit(1)});

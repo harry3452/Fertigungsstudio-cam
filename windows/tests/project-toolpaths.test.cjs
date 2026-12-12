@@ -15,3 +15,16 @@ assert.equal(await io.encode([],view,emptyGeometry),null);await assert.rejects(i
 const proto=new TextEncoder().encode('{"__proto__":{}}');await assert.rejects(io.decode({engine:io.ENGINE,encoding:'json-base64',bytes:proto,rawByteLength:proto.length},emptyGeometry),/Schlüssel/);
 console.log('PASS compressed/raw round trips, old versions, signatures/model checks, corruption recovery and bounded payloads');
 })().catch(e=>{console.error(e);process.exit(1)});
+
+{
+ const p=clone(project),ref={id:'pilot',side:'inside',points:Array.from({length:16},(_,i)=>[10+3*Math.cos(i*Math.PI/8),10+3*Math.sin(i*Math.PI/8)])};
+ const d={version:1,holes:[{ref}],tool:'1'};
+ p.operations=[{id:1,name:'Drill',kind:'drilling',visible:true,drilling:d}];
+ codec.safeProject(p);
+ Object.assign(d,{version:2,heightReference:'model',bottomEdge:{...ref,z:0},through:true,mode:'chipbreak'});
+ codec.safeProject(p);
+ for(const patch of [{version:3},{heightReference:'unknown'},{through:'false'},{mode:'unknown'},{bottomEdge:{...ref,z:NaN}},{bottomEdge:{...ref,z:0,points:[]}}]){
+  const bad=clone(p);Object.assign(bad.operations[0].drilling,patch);assert.throws(()=>codec.safeProject(bad));
+ }
+ console.log('PASS legacy and current drill data, invalid fields rejected');
+}

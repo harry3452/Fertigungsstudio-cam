@@ -1,5 +1,7 @@
 # Aktueller Stand
 
+Projekte akzeptieren alte und aktuelle Bohrdaten. Beim Speichern und Wiederöffnen eines STEP-Bohrprojekts bleiben ausgewählte Kanten, Spanbruch und berechnete Bohrbahn erhalten.
+
 Ein unveränderter Programmstart lässt sich ohne Speicherabfrage schließen. Automatisch ergänzte Standardwerkzeuge gehören zum Ausgangsstand.
 
 Bohren und Senken unterstützen die Materialvorschau. Ausgewählte Senkungen bleiben beim Auswählen weiterer Ringe markiert. [Details](countersink-2026-12-12.md)

@@ -5,7 +5,7 @@
 <script>
 /* Local bounded diagnostics. No automatic transmission. Apache-2.0. */
 (function(root){'use strict';
-const BUILD='2026.12.12-clean-start.1',KEY='cpf-diagnostics-v1',LIMIT=150;let events=[],busy=false;
+const BUILD='2026.12.12-drill-save.1',KEY='cpf-diagnostics-v1',LIMIT=150;let events=[],busy=false;
 const clean=x=>String(x??'').replace(/([A-Z]:\\Users\\)[^\\]+/gi,'$1<user>').replace(/(token|password|authorization)\s*[:=]\s*\S+/gi,'$1=<redacted>').slice(0,4000);
 try{const saved=JSON.parse(root.localStorage?.getItem(KEY)||'[]');if(Array.isArray(saved))events=saved.filter(e=>e&&typeof e.message==='string').slice(-LIMIT);}catch{}
 function context(){const result={};try{const p=root.FertigungsstudioStudio?.project?.();if(p){result.project=clean(p.name);result.operations=(p.operations||[]).slice(0,40).map(o=>({id:o.id,kind:o.kind,name:clean(o.name)}));}const body=root.document?.getElementById('studioDialogBody');result.fields={};for(const el of body?.querySelectorAll('input[id],select[id]')||[]){if(['password','file','hidden'].includes(el.type)||Object.keys(result.fields).length>=60)continue;result.fields[el.id]=el.type==='checkbox'?el.checked:clean(el.value).slice(0,160);}const toolId=Number(body?.querySelector('#drill-tool')?.value),tool=root.FertigungsstudioStudio?.project?.()?.tools?.find(t=>t.id===toolId);if(tool)result.selectedDrill={id:tool.id,name:clean(tool.name),diameter:tool.diameter,cutLength:tool.cutLength,pointAngle:tool.pointAngle};result.version=root.CPFDistribution?.version||'local';result.uiBuild=BUILD;result.installedRuntimeVersion=root.CPFInstalledVersion||'unknown';}catch{}return result;}
@@ -308,10 +308,18 @@ function safeProject(p){
  for(const op of p.operations){
   if(op.drilling===undefined)continue;
   const d=op.drilling;
-  if(op.kind!=='drilling'||!obj(d)||d.version!==1||!Array.isArray(d.holes)||d.holes.length>200)
+  if(op.kind!=='drilling'||!obj(d)||![1,2].includes(d.version)||!Array.isArray(d.holes)||d.holes.length>200)
    fail('Ungültige Bohrbearbeitungsdaten.');
-  for(const h of d.holes){
-   if(!obj(h)||!obj(h.ref)||typeof h.ref.id!=='string'||h.ref.id.length>250||
+  if(d.version===2){
+   if(!['stock','model'].includes(d.heightReference)||d.through!=null&&typeof d.through!=='boolean'||
+      d.mode!=null&&!['simple','peck','chipbreak'].includes(d.mode))
+    fail('Ungültiger Höhenbezug oder Bohrzyklus.');
+   if(d.bottomEdge!=null&&(!obj(d.bottomEdge)||!finite(d.bottomEdge.z)||d.bottomEdge.side!=='inside'||d.floor!=null))
+    fail('Ungültige untere Bohrungskante.');
+  }
+  const rings=d.version===2&&d.bottomEdge?[...d.holes,{ref:d.bottomEdge}]:d.holes;
+  for(const h of rings){
+   if(!obj(h)||!obj(h.ref)||(h.ref.z!==undefined&&!finite(h.ref.z))||typeof h.ref.id!=='string'||h.ref.id.length>250||
      !['inside','outside'].includes(h.ref.side)||!Array.isArray(h.ref.points)||
      h.ref.points.length<8||h.ref.points.length>2048||
      !h.ref.points.every(v=>Array.isArray(v)&&v.length===2&&v.every(finite))||
@@ -4014,10 +4022,10 @@ function open(){
  $('drill-pick-bottom-edge').onclick=()=>beginPick('bottom');$('drill-extra').disabled=!$('drill-through').checked;$('drill-through').onchange=()=>{$('drill-extra').disabled=!$('drill-through').checked;};
  $('drill-same').onclick=selectSame;
  $('drill-pick').onclick=()=>beginPick('hole');$('drill-pick-floor').onclick=()=>beginPick('floor');
- $('drill-clear').onclick=()=>{changed({holes:[],floor:null});pending=capture();globalThis.CPFEditorWorkflow?globalThis.CPFEditorWorkflow.reopen(()=>{studio.closeDialog();open();}):(studio.closeDialog(),open());};
+ $('drill-clear').onclick=()=>{pending={...capture(),holes:[],floor:null,bottomEdge:null,through:false};changed(pending);globalThis.CPFEditorWorkflow?globalThis.CPFEditorWorkflow.reopen(()=>{studio.closeDialog();open();}):(studio.closeDialog(),open());};
  document.querySelectorAll('[data-remove-drill]').forEach(b=>{b.onclick=()=>{
   const i=Number(b.dataset.removeDrill),refs=holeRefs().filter((_,j)=>i!==j);
-  pending=capture();changed({holes:refs});globalThis.CPFEditorWorkflow?globalThis.CPFEditorWorkflow.reopen(()=>{studio.closeDialog();open();}):(studio.closeDialog(),open());
+  pending={...capture(),holes:refs,...(!refs.length?{floor:null,bottomEdge:null,through:false}:{})};changed(pending);globalThis.CPFEditorWorkflow?globalThis.CPFEditorWorkflow.reopen(()=>{studio.closeDialog();open();}):(studio.closeDialog(),open());
  }});
  const cycleFields=()=>{$('drill-step').closest('label').hidden=$('drill-mode').value==='simple';$('drill-step').disabled=$('drill-mode').value==='simple';$('drill-retract').closest('label').hidden=$('drill-mode').value!=='chipbreak';$('drill-retract').disabled=$('drill-mode').value!=='chipbreak';};$('drill-mode').onchange=cycleFields;cycleFields();setTab(tab);if(pickError)message(pickError,true);
  globalThis.FertigungsstudioFieldHelp?.register({'drill-heightReference':['Höhenbezug','Modelloberkante: Die Tiefe beginnt an der ausgewählten Bohrungskante. Rohteiloberseite: bisheriger Bezug für ältere Bearbeitungen.','depth'],'drill-depth':['Bohrtiefe ab gewähltem Bezug (mm)','Die Tiefe bezieht sich auf Modell- oder Rohteiloberseite. Ein gewählter Bohrungsboden übernimmt seine gemessene Höhe.','depth'],'drill-clearance':['Sicherheitshöhe über Rohteil (mm)','Zwischen Bohrungen wird oberhalb des Rohteils verfahren. Spannmittel sind zusätzlich zu berücksichtigen.','clearance'],'drill-feed':['Bohrvorschub (mm/min)','Werte stammen aus der Werkzeugbibliothek und bleiben für diese Bearbeitung veränderbar.','tool'],'drill-mode':['Bohrablauf','Durchgehend eintauchen: ein Schnitt bis zur Tiefe. Bohrschritte: nach jedem Schritt vollständig zur Sicherheitshöhe zurückziehen.','depth']});pending=null;
@@ -5022,7 +5030,7 @@ body.studio-ready .studio-scene {min-width:0}
   const data=await io.encode(records,view,geometry);exportReport={operations:p.operations.length,paths:records.length+turningCount,missing};return data?{...data,count:records.length}:null;
  }
 
- function validateSavedPath(path,op){root.CamPathData.validate(path);if(path.work_coordinates||path.moves.some(m=>m.sim_operation!==undefined||m.sim_tool_number!==undefined))throw Error('Ungültige gespeicherte Einzelbahn.');if(op.finishing?Number(path.finishing?.sourceId)!==Number(op.finishing.sourceId):path.operation!==op.kind&&!(op.kind==='facing'&&path.format==='fertigungsstudio-facing-v1'))throw Error('Werkzeugbahn gehört zu einer anderen Bearbeitung.');if(op.strategy&&path.strategy_lab?.id!==op.strategy.id)throw Error('Gespeicherte Bahn gehört zu einer anderen Strategie. / Saved path belongs to another strategy.');const p=studio.project(),cfg=op.finishing||op.adaptive||op.strategy?.params||op[op.kind],tool=p.tools.find(t=>t.id===Number(cfg?.toolId));if(!tool||!Number.isFinite(Number(path.cutting_length))||!Number.isFinite(Number(tool.cutLength))||path.tool_number!==tool.id||Math.abs(path.tool_diameter-Number(tool.diameter))>1e-7||Math.abs(Number(path.cutting_length)-Number(tool.cutLength))>1e-7)throw Error('Gespeicherte Werkzeugbahn passt nicht zum Werkzeug.');if(!path.stock.min.every(v=>v===0)||!path.stock.max.every((v,i)=>Math.abs(v-[p.stock.x,p.stock.y,p.stock.z][i])<1e-7))throw Error('Gespeicherte Werkzeugbahn passt nicht zum Rohteil.');return path;}
+ function validateSavedPath(path,op){root.CamPathData.validate(path);if(path.work_coordinates||path.moves.some(m=>m.sim_operation!==undefined||m.sim_tool_number!==undefined))throw Error('Ungültige gespeicherte Einzelbahn.');if(op.finishing?Number(path.finishing?.sourceId)!==Number(op.finishing.sourceId):path.operation!==op.kind&&!(op.kind==='facing'&&path.format==='fertigungsstudio-facing-v1'))throw Error('Werkzeugbahn gehört zu einer anderen Bearbeitung.');if(op.strategy&&path.strategy_lab?.id!==op.strategy.id)throw Error('Gespeicherte Bahn gehört zu einer anderen Strategie. / Saved path belongs to another strategy.');const p=studio.project(),cfg=op.finishing||op.adaptive||op.strategy?.params||op[op.kind],tool=p.tools.find(t=>t.id===Number(op.kind==='drilling'&&!op.strategy?(cfg?.tool??cfg?.toolId):cfg?.toolId));if(!tool||!Number.isFinite(Number(path.cutting_length))||!Number.isFinite(Number(tool.cutLength))||path.tool_number!==tool.id||Math.abs(path.tool_diameter-Number(tool.diameter))>1e-7||Math.abs(Number(path.cutting_length)-Number(tool.cutLength))>1e-7)throw Error('Gespeicherte Werkzeugbahn passt nicht zum Werkzeug.');if(!path.stock.min.every(v=>v===0)||!path.stock.max.every((v,i)=>Math.abs(v-[p.stock.x,p.stock.y,p.stock.z][i])<1e-7))throw Error('Gespeicherte Werkzeugbahn passt nicht zum Rohteil.');return path;}
  async function restoreSavedPaths(descriptor,geometry){sync();paths.clear();signatures.clear();activeView={kind:'none'};if(!descriptor)return {restored:0,skipped:0,view:{kind:'none'},warning:''};const io=root.FertigungsstudioProjectToolpaths,p=studio.project(),pending=[];let payload;try{payload=await io.decode(descriptor,geometry);for(const r of payload.records){const op=p.operations.find(o=>o.id===r.operationId);if(!op||r.signature!==await io.signature(p,op))continue;try{validateSavedPath(r.path,op);pending.push({op,path:root.FertigungsstudioFacingModel.attachWorkCoordinates(r.path,p)});}catch{}}
   const stamp=root.FertigungsstudioFinishingUI.stamp();for(const {op}of pending)if(op.adaptive){op.adaptive.stamp=stamp;if(op.adaptive.floorStamp!==undefined)op.adaptive.floorStamp=stamp;}for(const {op}of pending)if(op.finishing){op.finishing.sourceStamp=stamp;const snapshot=op.finishing.sourceSnapshot;if(snapshot?.stamp!==undefined)snapshot.stamp=stamp;if(snapshot?.floorStamp!==undefined)snapshot.floorStamp=stamp;const source=p.operations.find(s=>s.id===Number(op.finishing.sourceId));op.finishing.sourceSignature=root.FertigungsstudioFinishingSources.signature(source);}
   for(const {op,path}of pending){paths.set(op.id,path);signatures.set(op.id,fingerprint(op));}for(const {op}of pending)if(op.finishing){try{requirePath(op,false);}catch{paths.delete(op.id);signatures.delete(op.id);}}
