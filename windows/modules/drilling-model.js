@@ -46,7 +46,8 @@ function calculate(options){
  if(!tool||!Number.isInteger(tool.id)||tool.id<1||tool.id>9999||!finite(tool.diameter)||tool.diameter<=0||!finite(tool.cutLength)||tool.cutLength<=0)fail('Gültigen Bohrer aus der Werkzeugbibliothek wählen.');
  let tip=0;if(through){if(!finite(tool.pointAngle)||tool.pointAngle<=0||tool.pointAngle>=180)fail('Spitzenwinkel des Bohrers fehlt oder ist ungültig.',['drill-tool']);if(!finite(extra)||extra<0||extra>100000)fail('Ungültiger zusätzlicher Durchbruch.',['drill-extra']);tip=tool.diameter/(2*Math.tan(tool.pointAngle*Math.PI/360));}
  const travel=depth+(through?tip+extra:0);
- if(!finite(depth)||depth<=0||depth>sz||travel>tool.cutLength)fail('Bohrtiefe größer als Rohteil oder Schneidenlänge.',['drill-depth']);
+ if(!finite(depth)||depth<=0||depth>sz)fail('Bohrtiefe muss positiv sein und innerhalb der Rohteilhöhe liegen.',['drill-depth']);
+ if(travel>tool.cutLength){const en=root.FertigungsstudioI18n?.getLanguage?.()==='en';fail(en?'Cutting length insufficient: required '+travel.toFixed(3)+' mm including drill tip, tool T'+tool.id+' has '+tool.cutLength.toFixed(3)+' mm.':'Schneidenlänge reicht nicht: benötigt '+travel.toFixed(3)+' mm einschließlich Bohrerspitze, Werkzeug T'+tool.id+' hat '+tool.cutLength.toFixed(3)+' mm.',['drill-tool']);}
  if(!['simple','peck','chipbreak'].includes(mode))fail('Ungültiger Bohrmodus.',['drill-mode']);if(mode!=='simple'&&(!finite(step)||step<=0||step>100000))fail('Ungültiger Bohrschritt.',['drill-step']);
  if(!finite(feed)||feed<=0||!finite(clearance)||clearance<=0||sz+clearance>1000000)fail('Ungültiger Vorschub oder Sicherheitshöhe.');
  if(mode==='chipbreak'&&(!finite(retract)||retract<=0||retract>step))fail('Kurzer Rückzug muss positiv und höchstens so groß wie der Bohrschritt sein.',['drill-retract']);

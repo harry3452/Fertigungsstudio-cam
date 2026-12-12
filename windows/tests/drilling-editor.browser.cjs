@@ -7,7 +7,7 @@ await wait('!document.documentElement.classList.contains("cpf-booting")');
 
 await run("{const p=FertigungsstudioStudio.project();p.tools.push({id:990,name:'Test drill',type:'Bohrer',category:'mill',diameter:8,cutLength:30,pointAngle:118});p.stock={...p.stock,x:40,y:30,z:12};p.origin={...p.origin,x:0,y:0,z:12};p.operations=[{id:990,name:'Drilling',kind:'drilling',visible:true}];FertigungsstudioStudio.render();document.querySelector('[data-edit-op]').click();}");
 await wait('!!document.getElementById("drill-heightReference")');
-assert(await run('document.getElementById("drill-heightReference").value==="model"'),'New drilling uses model top');
+assert(await run('document.getElementById("drill-heightReference").value==="model"'),'New drilling uses model top');await run('document.querySelector("[data-drill-tab=params]").click()');assert(await run('document.getElementById("drill-heightReference").getBoundingClientRect().height>0&&document.getElementById("drill-pick-bottom-edge").getBoundingClientRect().height>0&&document.getElementById("drill-through").getBoundingClientRect().height>0&&!document.getElementById("drill-pane-v3-heights")'),'Actual Heights tab visibly contains reference, lower edge and breakthrough without legacy duplicate tab');await run('document.querySelector("[data-drill-tab=tool]").click()');
 assert(await run('document.querySelector("[data-drill-tab=tool]").getAttribute("aria-selected")==="true"'),'Tool tab opens first');
 assert(await run('document.getElementById("drill-feed").closest("#drill-pane-tool")!==null'),'Feed belongs to Tool');
 assert(await run('document.getElementById("drill-step").disabled'),'Simple drilling hides peck step');

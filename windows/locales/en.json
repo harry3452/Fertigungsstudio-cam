@@ -1747,5 +1747,6 @@
   "Untere Kante muss unter der gewählten Oberkante liegen.": "The lower edge must be below the selected upper edge.",
   "Gewählte Unterkante passt nicht mehr zum Modell. Bitte neu auswählen.": "The selected lower edge no longer matches the model. Select it again.",
   "Spitzenwinkel des Bohrers fehlt oder ist ungültig.": "The drill point angle is missing or invalid.",
-  "Ungültiger zusätzlicher Durchbruch.": "Invalid additional breakthrough."
+  "Ungültiger zusätzlicher Durchbruch.": "Invalid additional breakthrough.",
+  "Bohrtiefe muss positiv sein und innerhalb der Rohteilhöhe liegen.": "Drilling depth must be positive and within stock height."
 }

@@ -1747,5 +1747,6 @@
   "Untere Kante muss unter der gewählten Oberkante liegen.": "Untere Kante muss unter der gewählten Oberkante liegen.",
   "Gewählte Unterkante passt nicht mehr zum Modell. Bitte neu auswählen.": "Gewählte Unterkante passt nicht mehr zum Modell. Bitte neu auswählen.",
   "Spitzenwinkel des Bohrers fehlt oder ist ungültig.": "Spitzenwinkel des Bohrers fehlt oder ist ungültig.",
-  "Ungültiger zusätzlicher Durchbruch.": "Ungültiger zusätzlicher Durchbruch."
+  "Ungültiger zusätzlicher Durchbruch.": "Ungültiger zusätzlicher Durchbruch.",
+  "Bohrtiefe muss positiv sein und innerhalb der Rohteilhöhe liegen.": "Bohrtiefe muss positiv sein und innerhalb der Rohteilhöhe liegen."
 }
