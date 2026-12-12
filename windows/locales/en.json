@@ -1721,5 +1721,18 @@
   "trochoidal.contour.residual": "Boundary pass: narrow or disconnected regions retain material. Use a smaller cutter or separate rest machining.",
   "parallelLong.method": "Parallel to long edge",
   "parallelLong.contour": "Contour parallel",
-  "parallelLong.description": "Choose the toolpath method. Boundary contours and islands remain protected; links stay down only where sufficient clearance is verified."
+  "parallelLong.description": "Choose the toolpath method. Boundary contours and islands remain protected; links stay down only where sufficient clearance is verified.",
+  "Höhenbezug": "Height reference",
+  "Gewählte Modelloberkante": "Selected model top edge",
+  "Rohteiloberseite (bisheriger Bezug)": "Stock top (legacy reference)",
+  "Bohrtiefe ab gewähltem Bezug (mm)": "Drilling depth from selected reference (mm)",
+  "Bohrungsinnenkanten direkt am Bauteil auswählen.": "Select the inner hole edges directly on the model.",
+  "Modelloberkante: Die Tiefe beginnt an der ausgewählten Bohrungskante. Rohteiloberseite: bisheriger Bezug für ältere Bearbeitungen.": "Model top: depth starts at the selected hole edge. Stock top: legacy reference for existing operations.",
+  "Die Tiefe bezieht sich auf Modell- oder Rohteiloberseite. Ein gewählter Bohrungsboden übernimmt seine gemessene Höhe.": "Depth is measured from the model or stock top. Selecting a hole floor uses its measured height.",
+  "Zwischen Bohrungen wird oberhalb des Rohteils verfahren. Spannmittel sind zusätzlich zu berücksichtigen.": "Travel between holes stays above the stock. Fixtures must be considered separately.",
+  "Werte stammen aus der Werkzeugbibliothek und bleiben für diese Bearbeitung veränderbar.": "Values come from the tool library and can be changed for this operation.",
+  "Durchgehend eintauchen: ein Schnitt bis zur Tiefe. Bohrschritte: nach jedem Schritt vollständig zur Sicherheitshöhe zurückziehen.": "Continuous drilling: one cut to depth. Peck drilling: fully retract to clearance after each step.",
+  "Für einen gemeinsamen Boden Bohrungen mit gleicher Starthöhe auswählen.": "Select holes with the same entry height for a shared floor.",
+  "Bodenhöhe liegt nicht unter dem gewählten Bezug.": "The floor is not below the selected reference.",
+  "Bohrung nicht auf der Rohteiloberseite. Höhenbezug auf Modelloberkante stellen.": "The hole is not at stock top. Set the height reference to model top."
 }
