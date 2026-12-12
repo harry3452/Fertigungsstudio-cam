@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 12.12.2026 · Freies Drehen nach Import · [English](STATUS.en.md)
+
+Rechte Maustaste dreht geladene 3D-Modelle bereits vor dem Setup frei um die Bildschirmachsen. Mit beiden Maustasten verschieben. Im Browser vor dem Setup und in der Drehstrategie geprüft. Benutzertest offen.
+
 ## 12.12.2026 · Zustellung beim Drehen · [English](STATUS.en.md)
 
 Alle sieben Drehstrategien zeigen die Zustellung unter Bahnen. Plandrehen stellt axial in Z zu. Beim Profilschlichten kann man das radiale Schlichtaufmaß nach maximaler Zustellung oder Gangzahl verteilen. Eingabe der Zustellung aktiviert die automatische Gangzahl. Bestehende Projekte behalten den manuellen Modus. Bahnvergleich und gemeinsame Materialsimulation bestanden. Benutzertest offen.

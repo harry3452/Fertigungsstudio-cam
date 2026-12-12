@@ -139,7 +139,7 @@ function freeSetupOrbit(){
  const app=globalThis.FertigungsstudioStudio;
  if(globalThis.FertigungsstudioSetupViewport?.isOpen())return true;
  if(!$('studioSim')?.hidden)return false;
- return app?.currentOperation?.()?.kind==='turning'||app?.project?.()?.stock?.shape==='cylinder';
+ return globalThis.FertigungsstudioSTLPicker?.hasModel?.()||app?.currentOperation?.()?.kind==='turning'||app?.project?.()?.stock?.shape==='cylinder';
 }
 canvas.onpointerdown=e=>{
   if(e.button!==2&&e.button!==1)return; // Links bleibt allein der Konturauswahl vorbehalten.

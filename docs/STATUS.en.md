@@ -1,5 +1,9 @@
 # Current status
 
+## 12.12.2026 · Free orbit after import · [Deutsch](STATUS.md)
+
+Right-drag to orbit imported 3D models around screen axes even before setup. Drag with both buttons to pan. Browser checks passed before setup and in the turning editor. User testing pending.
+
 ## 12.12.2026 · Turning steps · [Deutsch](STATUS.md)
 
 All seven turning operations show the step under Passes. Facing steps along Z. Profile finishing divides radial finishing stock by maximum step or pass count. Editing the step enables automatic pass count. Existing projects keep manual mode. Path comparisons and combined material simulation passed. User testing pending.

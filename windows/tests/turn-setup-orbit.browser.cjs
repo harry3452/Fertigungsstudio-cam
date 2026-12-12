@@ -5,8 +5,10 @@ await call('Runtime.enable');await call('Page.enable');await call('Emulation.set
 await run('FertigungsstudioI18n.setLanguage("de");FertigungsstudioStudio.project().operations=[];FertigungsstudioStudio.addLocalStrategyTools()');
 // Reproduce with an imported original model whose separate renderer is already visible.
 await run('(()=>{const tri=[[[0,0,0],[8,0,0],[0,8,0]],[[0,0,0],[0,0,8],[8,0,0]],[[0,0,0],[0,8,0],[0,0,8]],[[8,0,0],[0,0,8],[0,8,0]]],nl=String.fromCharCode(10),text=["solid original",...tri.map(t=>["facet normal 0 0 0","outer loop",...t.map(v=>"vertex "+v.join(" ")),"endloop","endfacet"].join(nl)),"endsolid"].join(nl),picker=FertigungsstudioSTLPicker,p=FertigungsstudioStudio.project();picker.load(new TextEncoder().encode(text).buffer,true);p.partPlacement={x:0,y:0,z:0};p.stlInfo={name:"original.stl",format:"stl",size:picker.modelSize()};picker.invalidatePlacement();})()');await wait('document.getElementById("studioSolidMesh")&&getComputedStyle(document.getElementById("studioSolidMesh")).display!=="none"');
-for(const id of ['turn-rough','turn-face','turn-finish','turn-bore','turn-groove','turn-part','turn-thread']){
-await run('CPFStrategyLabUI.create("turn-rough");FertigungsstudioNavigation.setView("top")');
+for(const editing of [false,true]){
+ if(editing)await run('CPFStrategyLabUI.create("turn-rough")');
+ else assert(await run('!FertigungsstudioSetupViewport.isOpen()&&!FertigungsstudioStudio.currentOperation()&&FertigungsstudioStudio.project().stock.shape!=="cylinder"'),'import before setup with default stock');
+ await run('FertigungsstudioNavigation.reset();FertigungsstudioNavigation.setView("top")');
 await wait('!document.documentElement.classList.contains("cpf-booting")');for(const mode of ['studioView3D']){
  console.log(await run('JSON.stringify([FertigungsstudioStudio.currentOperation()?.kind,!!document.querySelector("#lab-form"),FertigungsstudioNavigation.state()])'));await new Promise(r=>setTimeout(r,300));
  const get=()=>run('JSON.stringify([document.elementsFromPoint(830,490).slice(0,5).map(x=>x.id||x.tagName),FertigungsstudioNavigation.state(),FertigungsstudioMaterialView.cameraState?.()])');
@@ -23,4 +25,4 @@ await send('mousePressed',830,2);await call('Input.dispatchMouseEvent',{type:'mo
 assert(await run('Math.abs(FertigungsstudioNavigation.project([0,0,20]).y-FertigungsstudioNavigation.project([0,0,0]).y)>10'),'vertical tilt');
 assert(!errors.length,'no browser errors');
 }
-break;}ws.close();process.exit(0)})().catch(e=>{console.error(e);process.exit(1)})
+}ws.close();process.exit(0)})().catch(e=>{console.error(e);process.exit(1)})
