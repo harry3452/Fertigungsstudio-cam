@@ -186,7 +186,7 @@ if(stech){
  }
  function finish(){mode='';hover=down=null;refresh();}
  function clear(){
-  controller?.abort();controller=null;cancelAnimationFrame(frame);overlay?.remove();overlay=null;marks={};edges=[];if(form.isConnected)finish();
+  controller?.abort();controller=null;cancelAnimationFrame(frame);overlay?.remove();overlay=null;marks={};edges=[];cameraKey='';projectedFaces=[];if(form.isConnected)finish();
  }
  function project(pt){
   const dims=[p.stock.x,p.stock.y,p.stock.z],scale=100/Math.max(...dims,1);
@@ -198,9 +198,16 @@ if(stech){
   overlay.hidden=tab!=='geometry';
   const r=scene.getBoundingClientRect(),key=JSON.stringify([root.FertigungsstudioNavigation.state(),r.left,r.top,r.width,r.height]);
   if(last!==key){
-   last=key;overlay.width=r.width;overlay.height=r.height;
-   overlay.style.left=r.left+'px';overlay.style.top=r.top+'px';
+   last=key;
+   // The global canvas style stretches fixed canvases to the full window.
+   // Keep projection, pointer positions and overlay in scene CSS pixels.
+   const scale=Math.min(2,root.devicePixelRatio||1);
+   Object.assign(overlay.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+   const w=Math.round(r.width*scale),h=Math.round(r.height*scale);
+   if(overlay.width!==w||overlay.height!==h){overlay.width=w;overlay.height=h;}
    const c=overlay.getContext('2d');
+   c.setTransform(w/(scene.clientWidth||1),0,0,h/(scene.clientHeight||1),0,0);
+   c.clearRect(0,0,scene.clientWidth,scene.clientHeight);
    for(const [item,color] of [[marks.start,'#00e7ac'],[marks.end,'#ffb438'],[marks.floor,'#68caff'],[hover,'#fff479']]){
     if(!item)continue;
     const a=project(item.point);c.strokeStyle=color;c.lineWidth=3;c.beginPath();
@@ -210,25 +217,55 @@ if(stech){
   }
   frame=requestAnimationFrame(paint);
  }
+ // Depth-test at the snapped point, not at the pointer. The rear rim of a
+ // groove can project almost exactly onto the visible rim of the other wall.
+ let cameraKey='',projectedFaces=[];
+ function obscured(x,y,z){
+  const key=JSON.stringify([root.FertigungsstudioNavigation.state(),scene.clientWidth,scene.clientHeight]);
+  if(cameraKey!==key){
+   cameraKey=key;projectedFaces=[];
+   for(const tri of picker.planningTriangles()||[]){
+    const [a,b,c]=tri.map(project);
+    const u=b.x-a.x,v=b.y-a.y,s=c.x-a.x,t=c.y-a.y,det=u*t-v*s;
+    if(Math.abs(det)<1e-8)continue;
+    projectedFaces.push({a,u,v,s,t,det,d:b.depth-a.depth,e:c.depth-a.depth,
+     xmin:Math.min(a.x,b.x,c.x),xmax:Math.max(a.x,b.x,c.x),ymin:Math.min(a.y,b.y,c.y),ymax:Math.max(a.y,b.y,c.y)});
+   }
+  }
+  for(const f of projectedFaces){
+   if(x<f.xmin||x>f.xmax||y<f.ymin||y>f.ymax)continue;
+   const dx=x-f.a.x,dy=y-f.a.y,i=(dx*f.t-dy*f.s)/f.det,j=(dy*f.u-dx*f.v)/f.det;
+   if(i>=0&&j>=0&&i+j<=1&&f.a.depth+i*f.d+j*f.e>z+.08)return true;
+  }
+  return false;
+ }
  function hit(e,allowFace){
-  const rect=scene.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
-  let best=100,result=null;
+  const rect=scene.getBoundingClientRect(),x=(e.clientX-rect.left)*scene.clientWidth/rect.width,y=(e.clientY-rect.top)*scene.clientHeight/rect.height;
+  const near=[];
   for(const edge of edges)for(const [a,b] of edge.lines){
    const u=project(a),v=project(b),dx=v.x-u.x,dy=v.y-u.y;
    const t=Math.max(0,Math.min(1,((x-u.x)*dx+(y-u.y)*dy)/(dx*dx+dy*dy||1)));
-   const distance=(x-u.x-t*dx)**2+(y-u.y-t*dy)**2;
-   if(distance<best){best=distance;result={lines:edge.lines,point:mode==='floor'?(diameter(a)<diameter(b)?a:b):a.map((q,i)=>q+t*(b[i]-q))};}
+   const px=u.x+t*dx,py=u.y+t*dy,distance=Math.hypot(x-px,y-py);
+   if(distance<=10)near.push({distance,px,py,depth:u.depth+t*(v.depth-u.depth),a,b,t,edge});
   }
-  if(!result&&allowFace){const point=picker.pickSurfacePoint(x,y);if(point)result={point,lines:[]};}
-  return result;
+  near.sort((a,b)=>a.distance-b.distance||b.depth-a.depth);
+  for(const {px,py,depth,a,b,t,edge} of near){
+   if(obscured(px,py,depth))continue;
+   return {lines:edge.lines,point:a.map((q,i)=>q+t*(b[i]-q)),radius:(diameter(a)+diameter(b))/4};
+  }
+  if(allowFace&&(mode==='floor'||!edges.length||picker.modelFormat()!=='step')){
+   const point=picker.pickSurfacePoint(x,y);if(point)return {point,lines:[]};
+  }
+  return null;
  }
  function choose(item){
   if(!item)throw Error(tr('Keine Kante getroffen.','No edge selected.'));
   const L=val('length'),z=Number((item.point[axis()]-L).toFixed(5));
   if(!Number.isFinite(z)||z>0||z< -L)throw Error(tr('Position außerhalb der Rohteillänge.','Position outside stock length.'));
   if(mode==='floor'){
-   const depth=((val('referenceDiameter')||val('stockDiameter'))-diameter(item.point))/2;
-   if(!(depth>0&&diameter(item.point)>=val('initialBore')-1e-5))throw Error(tr('Nutgrund und Bezugsdurchmesser prüfen.','Check groove floor and reference diameter.'));
+   const floorD=item.radius==null?diameter(item.point):2*item.radius;
+   const depth=((val('referenceDiameter')||val('stockDiameter'))-floorD)/2;
+   if(!(depth>0&&floorD>=val('initialBore')-1e-5))throw Error(tr('Nutgrund und Bezugsdurchmesser prüfen.','Check groove floor and reference diameter.'));
    set('radialDepth',depth);
   }else{
    const other=mode==='start'?'end':'start',prev=marks[other];
@@ -259,14 +296,14 @@ if(stech){
    edges=[...groups.values()];
    controller=new AbortController();const opts={capture:true,signal:controller.signal};
    overlay=document.createElement('canvas');overlay.id='lab-stech-overlay';overlay.style.cssText='position:fixed;pointer-events:none;z-index:22';document.body.append(overlay);
-   scene.addEventListener('pointermove',e=>{if(mode&&!e.buttons){hover=hit(e,false);last='';}},opts);
-   scene.addEventListener('pointerleave',()=>{hover=down=null;last='';},opts);
-   scene.addEventListener('pointerdown',e=>{down=mode&&e.button===0&&e.buttons===1?e:null;},opts);
+   scene.addEventListener('pointermove',e=>{if(mode){hover=e.buttons?null:hit(e,false);last='';}},opts);
+   for(const event of ['pointerleave','pointercancel','wheel'])scene.addEventListener(event,()=>{hover=down=null;last='';},opts);
+   scene.addEventListener('pointerdown',e=>{down=mode&&e.button===0&&e.buttons===1?{x:e.clientX,y:e.clientY,item:hit(e,false)}:null;},opts);
    scene.addEventListener('pointerup',e=>{
     const from=down;down=null;
-    if(!mode||!from||e.button!==0||e.buttons||Math.hypot(e.clientX-from.clientX,e.clientY-from.clientY)>5)return;
+    if(!mode||!from||e.button!==0||e.buttons||Math.hypot(e.clientX-from.x,e.clientY-from.y)>5)return;
     e.stopImmediatePropagation();
-    try{choose(hit(e,true));}catch(err){notice(err.message,true);}
+    try{choose(from.item||hit(e,true));}catch(err){notice(err.message,true);}
    },opts);
    root.addEventListener('keydown',e=>{if(mode&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();finish();}},opts);
    frame=requestAnimationFrame(paint);

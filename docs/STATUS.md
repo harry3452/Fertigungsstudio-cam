@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 12.12.2026 · Stechkanten · [English](STATUS.en.md)
+
+Einstechen und Abstechen · Markierungen passen zum Modellfenster. Verdeckte Kanten werden beim Anklicken übersprungen. Bei verfügbaren STEP-Ringen übernimmt ein Klick neben der Kante keine zufällige Z-Position.
+
 ## 12.12.2026 · Stechpositionen · [English](STATUS.en.md)
 
 Einstechen und Abstechen · Unter Geometrie Startposition und Endposition am Modell wählen. Der Abstand in Z bestimmt die Breite. Bei nur einer Auswahl gilt die eingestellte Breite. Beim Einstechen lässt sich der Nutgrund über den Durchmesser wählen. Esc beendet die Auswahl.

@@ -17,6 +17,7 @@ for(const id of ['turn-groove','turn-part']){
  await run('CPFStrategyLabUI.create("'+id+'");window.el=k=>document.getElementById("lab-"+k);el("stockDiameter").value=40;el("length").value=61;document.querySelector("[data-lab-tab=geometry]").click();el("stech-start").click();true');
  await wait('!!el("stech-overlay")');
  await new Promise(resolve=>setTimeout(resolve,300));
+ assert(await run('(()=>{const a=el("stech-overlay").getBoundingClientRect(),b=document.getElementById("scene").getBoundingClientRect();return ["left","top","width","height"].every(k=>Math.abs(a[k]-b[k])<.1)})()'),'guide matches the model viewport');
  const pts=await run('('+function(){
  const dims=['x','y','z'].map(k=>st.project().stock[k]),r=document.getElementById('scene').getBoundingClientRect();
  const items=[];

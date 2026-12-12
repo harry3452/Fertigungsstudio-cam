@@ -1,5 +1,9 @@
 # Current status
 
+## 12.12.2026 · Turning edge selection · [Deutsch](STATUS.md)
+
+Grooving and parting · The overlay now matches the viewport. Hidden edges are skipped. When STEP rings are available, missing an edge no longer assigns an arbitrary axial position.
+
 ## 12.12.2026 · Turning positions · [Deutsch](STATUS.md)
 
 Grooving and parting · Select start and end on the model under Geometry. Their axial distance sets the width. A single pick retains the specified width. For grooving, select the floor diameter to set radial depth. Esc cancels picking.
