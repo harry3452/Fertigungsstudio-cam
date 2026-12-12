@@ -1,5 +1,9 @@
 # Current status
 
+## 13.12.2026 · Planning and simulation · [Deutsch](STATUS.md)
+
+Pockets and 3D milling skip redundant geometry calculations. Identical paths in nine comparison cases. If lateral engagement cannot be verified, the path remains blocked and the message includes the XY position. WebGL adds wall reflections and distinguishes turned surfaces from stock by radius and face position. [Measurements](strategy-benchmark.en.md)
+
 ## 12.12.2026 · Shared view · [Deutsch](STATUS.md)
 
 The user confirmed the view changes on Windows build `731c4fe`. Separate browser tests checked the screen positions of reference points. Native Linux testing is pending.

@@ -5,3 +5,10 @@ const bad=clone(raw),cut=bad.moves.find(m=>m.wave_kind==='front');cut.to=[50,40,
 // Independent dense floor-coverage comparison to the former complete raster, not its ordering.
 const segments=path=>{let a=path.start;const list=[];for(const m of path.moves){if(m.motion==='feed'&&Math.abs(a[2]-path.bottom_z)<1e-6&&Math.abs(m.to[2]-a[2])<1e-6)list.push([a,m.to]);a=m.to;}return list;},prior=[],now=segments(raw),dist=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy);};for(let y=6.012;y<43.988;y+=.6)for(let x=6.012;x<59.988;x+=.6){const a=[x,y],b=[Math.min(59.988,x+.6),y];if(g.clearSegment(a,b,points,3.001**2,islands))prior.push([a,b]);}let samples=0;for(let x=3.4;x<63;x+=.8)for(let y=3.4;y<47;y+=.8){const p=[x,y];if(!prior.some(([a,b])=>dist(p,a,b)<2.97))continue;assert(now.some(([a,b])=>dist(p,a,b)<=3.025),'Residual floor at '+p);samples++;}console.log('PASS independent floor coverage: '+samples+' samples; changed cuts/stepover/removed audit tags rejected');}
 assert.throws(()=>fronts.calculate({...base,islands:[],stepover:.01}),/grid|raster/i);console.log('PASS bounded work for excessive grid size');
+
+// A narrow passage cannot be treated as cleared without a side-contact proof.
+{
+ const round=x=>Array.from({length:24},(_,i)=>[x+4*Math.cos(i*Math.PI/12),25+4*Math.sin(i*Math.PI/12)]);
+ const islands=[round(14),[[25,18],[39,18],[39,32],[25,32]],round(51)];
+ assert.throws(()=>fronts.calculate({...base,islands}),/X 21[.]50 Y 25[.]81.*Unverified side engagement/);
+}

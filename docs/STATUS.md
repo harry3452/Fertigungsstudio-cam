@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 13.12.2026 · Berechnung und Simulation · [English](STATUS.en.md)
+
+Taschen und 3D-Fräsen überspringen unnötige Geometrieprüfungen. Gleiche Bahndaten in neun Vergleichsfällen. Bei fehlendem Nachweis des seitlichen Eingriffs bleibt die Bahn gesperrt und die Meldung nennt die XY-Position. Die WebGL-Vorschau zeigt Lichtreflexe an Wänden und unterscheidet beim Drehen Rohteil und bearbeitete Flächen anhand des Radius und der Stirnposition. [Messwerte](strategy-benchmark.md)
+
 ## 12.12.2026 · Gemeinsame Ansicht · [English](STATUS.en.md)
 
 Der Benutzer hat die Ansichtswechsel unter Windows mit Stand `731c4fe` bestätigt. Separate Browsertests prüften die Bildschirmpositionen der Referenzpunkte. Der native Linux-Test steht aus.

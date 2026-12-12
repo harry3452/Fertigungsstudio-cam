@@ -2120,6 +2120,7 @@ function createPolishedRenderer(surface){
   in float vCut;
   uniform float uFinish;
   uniform bool uFinal;
+  uniform vec4 uLathe;
   uniform sampler2D uSurface;
   uniform bool uFast;
   uniform vec4 uGrid;
@@ -2159,6 +2160,22 @@ function createPolishedRenderer(surface){
    float brushed=uFinal?1.0:0.985+0.015*sin(vPosition.x*0.27+vPosition.y*0.065);
    float specular=(uFinish>1.5)?0.035:0.095;
    vec3 color=base*illumination*brushed+vec3(specular*gloss+edgeLight);
+   if(uObject<0.5&&uLathe.x>0.0){
+     // Turning uses axial X and radial YZ. A cylindrical skin at the
+     // original radius stays stock, regardless of its angular position.
+     float radius=length(vPosition.yz);
+     float tol=max(0.00001,uLathe.w);
+     float skin=step(abs(n.x),0.999);
+     float changedSkin=step(tol,uLathe.x-radius)*step(tol,radius-uLathe.y);
+     float changedFace=step(tol,-vPosition.x)*step(tol,vPosition.x+uLathe.z);
+     float cut=mix(changedFace,changedSkin,skin);
+     vec3 metal=mix(stock*0.86,mix(milled,vec3(0.87,0.9,0.93),0.45),cut);
+     vec3 refl=reflect(-viewDirection,n);
+     float band=dot(refl,normalize(vec3(0.28,-0.65,0.72)));
+     float softbox=0.20*exp(-10.0*band*band)+0.085*exp(-120.0*(band-0.44)*(band-0.44));
+     float fresnel=pow(1.0-clamp(abs(dot(n,viewDirection)),0.0,1.0),3.0);
+     color=metal*(0.47+0.37*kd+0.16*fd)+vec3(softbox*(0.62+0.38*cut)+0.08*fresnel);
+   }
    if(uObject<0.5&&uGrid.z>0.0){
      vec2 cell=1.0/vec2(textureSize(uSurface,0));
      vec2 uv=(vPosition.xy-uGrid.xy)*uGrid.zw;
@@ -2194,7 +2211,7 @@ function createPolishedRenderer(surface){
      metal*=1.0-cut*0.21*sqrt(vCut)-recut*step(0.74,finish.r)*0.18;
      vec2 d=cell*2.35;
      vec4 nearDepth=vec4(vCut);
-     if(!uFast)nearDepth=vec4(texture(uSurface,uv+vec2(d.x,0)).g,texture(uSurface,uv-vec2(d.x,0)).g,
+     if(!uFast&&!uFinal)nearDepth=vec4(texture(uSurface,uv+vec2(d.x,0)).g,texture(uSurface,uv-vec2(d.x,0)).g,
                          texture(uSurface,uv+vec2(0,d.y)).g,texture(uSurface,uv-vec2(0,d.y)).g);
      float shadow=dot(smoothstep(vec4(0.01),vec4(0.12),(vCut-nearDepth)*(uTop-uBottom)),vec4(0.032))*cut*smoothstep(0.55,0.98,floorLight);
      vec3 R=reflect(-viewDirection,N);
@@ -2206,6 +2223,9 @@ function createPolishedRenderer(surface){
      float lines=(uFinal||uFast)?0.0:sin(grain)*(1.0-smoothstep(0.5,3.0,fwidth(grain)));
      float satin=0.045*sin(dot(uv,vec2(7.5,3.0)))+0.012*lines*floorLight;
      if(cut>0.5&&floorLight>0.9)shine+=0.064*exp(-48.0*pow(abs(dot(uv-0.5,vec2(0.81,-0.36))),2.0));
+     // Smooth grazing reflection on machined walls, independent of grid spacing.
+     float grazing=1.0-clamp(abs(dot(N,viewDirection)),0.0,1.0);
+     shine+=0.075*grazing*grazing*(1.0-floorLight);
      color=(metal*(light+satin)+vec3(shine*(0.45+cut*0.84)+0.07*pow(max(dot(N,rim),0.0),5.0)))*(1.0-(uFinal?0.0:shadow));
    }
    if(uObject<0.5&&n.z>0.5)for(int i=0;i<64;i++){if(i>=uTabCount)break;vec4 tab=uTabs[i];if(abs(vPosition.z-tab.w)<0.0001&&distance(vPosition.xy,tab.xy)<tab.z){color=vec3(0.94,0.64,0.16)*(0.65+0.35*kd);break;}}
@@ -2241,7 +2261,7 @@ function createPolishedRenderer(surface){
  const objectLoc=gl.getUniformLocation(program,'uObject'),tabCountLoc=gl.getUniformLocation(program,'uTabCount'),tabsLoc=gl.getUniformLocation(program,'uTabs[0]');
  const boundsLoc=gl.getUniformLocation(program,'uBounds'),depthLoc=gl.getUniformLocation(program,'uDepth');
   const rightLoc=gl.getUniformLocation(program,'uRight'),downLoc=gl.getUniformLocation(program,'uDown'),forwardLoc=gl.getUniformLocation(program,'uForward'),topLoc=gl.getUniformLocation(program,'uTop'),bottomLoc=gl.getUniformLocation(program,'uBottom');
-  const finalLoc=gl.getUniformLocation(program,'uFinal'),finishLoc=gl.getUniformLocation(program,'uFinish'),viewportLoc=gl.getUniformLocation(program,'uViewport');
+  const latheLoc=gl.getUniformLocation(program,'uLathe'),finalLoc=gl.getUniformLocation(program,'uFinal'),finishLoc=gl.getUniformLocation(program,'uFinish'),viewportLoc=gl.getUniformLocation(program,'uViewport');
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
  function draw(sim,w,h,ratio,camera,tool,showTool,showHolder,showEdges){
   if(surface.width!==Math.round(w*ratio)||surface.height!==Math.round(h*ratio)){surface.width=Math.round(w*ratio);surface.height=Math.round(h*ratio);}
@@ -2261,6 +2281,8 @@ function createPolishedRenderer(surface){
   const vertices=cachedVertices;
   const view=materialCamera.frame(sim,w,h,Math.max(sim.top,path.clearance_z+tool.length+tool.holderLength));
   gl.useProgram(program);gl.uniform1i(finalLoc,complete?1:0);
+  if(sim.turning)gl.uniform4f(latheLoc,sim.top,(sim.path.turning_source.stock.bore||0)/2,-sim.min[0],sim.top*(detail ? .0003 : .0011));
+  else gl.uniform4f(latheLoc,0,0,0,0);
   gl.uniform4fv(boundsLoc,view.bounds);gl.uniform2fv(depthLoc,view.depth);
   gl.uniform1i(fastLoc,root.FertigungsstudioPlayback?.getState?.().playing||$('studioMaterialResolution').value==='100'?1:0);
   if(sim.finishMap)gl.uniform4f(gridLoc,sim.min[0],sim.min[1],1/(sim.max[0]-sim.min[0]),1/(sim.max[1]-sim.min[1]));
@@ -4770,7 +4792,20 @@ body.addEventListener('input',e=>clear(e.target));body.addEventListener('change'
 function interval(a,b,c,d,r){const v=[b[0]-a[0],b[1]-a[1]],A=v[0]*v[0]+v[1]*v[1];if(A<1e-16)return dist(a,c,d)<=r+EPS?[0,1]:null;const knots=[0,1],add=t=>{if(t>0&&t<1)knots.push(t);};for(const p of [c,d]){const x=a[0]-p[0],y=a[1]-p[1],B=2*(x*v[0]+y*v[1]),C=x*x+y*y-r*r,disc=B*B-4*A*C;if(disc>=0){add((-B-Math.sqrt(disc))/(2*A));add((-B+Math.sqrt(disc))/(2*A));}}
 const u=[d[0]-c[0],d[1]-c[1]],L=Math.hypot(...u);if(L>EPS){const s=(u[0]*(a[1]-c[1])-u[1]*(a[0]-c[0]))/L,sv=(u[0]*v[1]-u[1]*v[0])/L;if(Math.abs(sv)>EPS)for(const sign of [-1,1]){const t=(sign*r-s)/sv,x=a[0]+v[0]*t,y=a[1]+v[1]*t,projection=((x-c[0])*u[0]+(y-c[1])*u[1])/(L*L);if(projection>=-EPS&&projection<=1+EPS)add(t);}}
 knots.sort((x,y)=>x-y);let lo=Infinity,hi=-Infinity;for(let i=1;i<knots.length;i++){const t=(knots[i-1]+knots[i])/2;if(dist([a[0]+v[0]*t,a[1]+v[1]*t],c,d)<=r+EPS){lo=Math.min(lo,knots[i-1]);hi=Math.max(hi,knots[i]);}}return lo<=hi?[lo,hi]:null;}
-function create(o){const diameter=Number(o.cutterDiameter??o.diameter),engagement=Math.min(Number(o.engagement??o.stepover??diameter/2),diameter/2),radius=diameter/2,stock=o.stock; if(!(diameter>0&&engagement>0&&Number.isFinite(diameter+engagement)))throw Error('Seitliche Zustellung für Bahnverbindungen ungültig / Invalid link stepover');const history=[],limit=o.maxWork??12000000,bins=new Map(),cell=Math.max(diameter*4,Math.max(...(stock?.max||stock||[0,0]).slice(0,2))/128,1);let work=0;function index(h){for(let x=Math.floor(h.x/cell);x<=Math.floor(h.X/cell);x++)for(let y=Math.floor(h.y/cell);y<=Math.floor(h.Y/cell);y++){const key=x+','+y;if(!bins.has(key))bins.set(key,new Set());bins.get(key).add(h);}}function near(a,b,r){const found=new Set();for(let x=Math.floor((Math.min(a[0],b[0])-r)/cell);x<=Math.floor((Math.max(a[0],b[0])+r)/cell);x++)for(let y=Math.floor((Math.min(a[1],b[1])-r)/cell);y<=Math.floor((Math.max(a[1],b[1])+r)/cell);y++)for(const h of bins.get(x+','+y)||[])found.add(h);return found;}
+function create(o){const diameter=Number(o.cutterDiameter??o.diameter),engagement=Math.min(Number(o.engagement??o.stepover??diameter/2),diameter/2),radius=diameter/2,stock=o.stock; if(!(diameter>0&&engagement>0&&Number.isFinite(diameter+engagement)))throw Error('Seitliche Zustellung für Bahnverbindungen ungültig / Invalid link stepover');const history=[],limit=o.maxWork??12000000,bins=new Map(),cell=Math.max(diameter*4,Math.max(...(stock?.max||stock||[0,0]).slice(0,2))/128,1);let work=0,query=0;function index(h){h.visit=0;for(let x=Math.floor(h.x/cell);x<=Math.floor(h.X/cell);x++)for(let y=Math.floor(h.y/cell);y<=Math.floor(h.Y/cell);y++){const key=x+','+y;if(!bins.has(key))bins.set(key,[]);const bin=bins.get(key);if(bin.at(-1)!==h)bin.push(h);}}
+// A cut may span multiple bins. Preserve insertion order and work accounting
+// without building a fresh hash set for every segment.
+function near(a,b,r){
+ const x0=Math.floor((Math.min(a[0],b[0])-r)/cell),x1=Math.floor((Math.max(a[0],b[0])+r)/cell);
+ const y0=Math.floor((Math.min(a[1],b[1])-r)/cell),y1=Math.floor((Math.max(a[1],b[1])+r)/cell);
+ if(x0===x1&&y0===y1)return bins.get(x0+','+y0)||[];
+ const found=[],id=++query;
+ for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){
+  const bucket=bins.get(x+','+y);
+  if(bucket)for(const h of bucket)if(h.visit!==id){h.visit=id;found.push(h);}
+ }
+ return found;
+}
 function outside(a,b){if(!stock)return [];const min=stock.min||[0,0,0],max=stock.max||stock,out=[];for(let axis=0;axis<2;axis++)for(const side of [-1,1]){const edge=side<0?min[axis]-radius+engagement:max[axis]+radius-engagement,delta=b[axis]-a[axis],valid=x=>side<0?x<=edge+EPS:x>=edge-EPS;if(valid(a[axis])&&valid(b[axis]))out.push([0,1]);else if(valid(a[axis])||valid(b[axis])){const t=(edge-a[axis])/delta;out.push(valid(a[axis])?[0,t]:[t,1]);}}return out;}
 function safe(a,b,z){if(work>=limit)return false;const ranges=outside(a,b),r=engagement+EPS;if(ranges.some(q=>q[0]<=EPS&&q[1]>=1-EPS))return true;for(const h of near(a,b,r)){if(h.z>z+EPS)continue;work++;if(work>limit)return false;if(h.X<Math.min(a[0],b[0])-r||h.x>Math.max(a[0],b[0])+r||h.Y<Math.min(a[1],b[1])-r||h.y>Math.max(a[1],b[1])+r)continue;const q=interval(a,b,h.a,h.b,r);if(q)ranges.push(q);}ranges.sort((a,b)=>a[0]-b[0]);let end=0;for(const q of ranges){if(q[0]>end+EPS)return false;end=Math.max(end,q[1]);if(end>=1-EPS)return true;}return false;}
 function add(a,b,m){if(m.motion!=='feed')return;let A=a.slice(0,2),B=b.slice(0,2);if(Math.abs(a[2]-b[2])>EPS){if(Math.hypot(A[0]-B[0],A[1]-B[1])>EPS)return;A=B;}const z=b[2];if(z>=Number(o.clearanceZ??Infinity)-EPS)return;const old=history.at(-1);if(old&&Math.abs(old.z-z)<EPS&&Math.hypot(old.b[0]-A[0],old.b[1]-A[1])<EPS&&dist(A,old.a,B)<EPS){old.b=B;old.x=Math.min(old.a[0],B[0]);old.X=Math.max(old.a[0],B[0]);old.y=Math.min(old.a[1],B[1]);old.Y=Math.max(old.a[1],B[1]);index(old);return;}const record={a:A,b:B,z,x:Math.min(A[0],B[0]),X:Math.max(A[0],B[0]),y:Math.min(A[1],B[1]),Y:Math.max(A[1],B[1])};history.push(record);index(record);}
@@ -7465,10 +7500,12 @@ function clip(poly,axis,bound,greater){const out=[];for(let i=0;i<poly.length;i+
 function heightfield(o,progress=()=>{}){const res=core.positive(o.resolution,'Rasterauflösung'),[sx,sy,sz]=o.stock,nx=Math.ceil(sx/res),ny=Math.ceil(sy/res),dx=sx/nx,dy=sy/ny;if(nx*ny>120000)throw Error('3D-Raster zu fein. Größere Auflösung wählen.');if(!Array.isArray(o.triangles)||!o.triangles.length||o.triangles.length>200000)throw Error('3D-Modell fehlt oder enthält zu viele Dreiecke.');const heights=new Float64Array(nx*ny).fill(-Infinity);let work=0;
  for(let k=0;k<o.triangles.length;k++){const t=o.triangles[k];if(!Array.isArray(t)||t.length!==3||!t.every(p=>core.point(p,3)))throw Error('Ungültige Modelldreiecke.');const minX=Math.min(...t.map(p=>p[0])),maxX=Math.max(...t.map(p=>p[0])),minY=Math.min(...t.map(p=>p[1])),maxY=Math.max(...t.map(p=>p[1]));if(maxX<0||maxY<0||minX>sx||minY>sy)continue;const a=Math.max(0,Math.floor(minX/dx)),b=Math.min(nx-1,Math.floor(maxX/dx)),c=Math.max(0,Math.floor(minY/dy)),d=Math.min(ny-1,Math.floor(maxY/dy));for(let j=c;j<=d;j++)for(let i=a;i<=b;i++){if(++work>12000000)throw Error('3D-Geometrie überschreitet das Berechnungsbudget. Auflösung vergrößern.');let poly=t;poly=clip(poly,0,i*dx,true);poly=clip(poly,0,(i+1)*dx,false);poly=clip(poly,1,j*dy,true);poly=clip(poly,1,(j+1)*dy,false);if(poly.length){const z=Math.max(...poly.map(p=>p[2]));if(z>sz+.01)throw Error('Modell liegt über der Rohteiloberseite. Setup prüfen.');heights[j*nx+i]=Math.max(heights[j*nx+i],z);}}if(k%1000===0)progress({stage:'mesh',done:k,total:o.triangles.length});}
  return {nx,ny,dx,dy,heights,stock:o.stock,work};}
-const pointSegment=(p,a,b)=>{const vx=b[0]-a[0],vy=b[1]-a[1],l=vx*vx+vy*vy,f=l?Math.max(0,Math.min(1,((p[0]-a[0])*vx+(p[1]-a[1])*vy)/l)):0;return Math.hypot(p[0]-a[0]-f*vx,p[1]-a[1]-f*vy);};
-function rectDistance(a,b,x0,y0,x1,y1){let lo=0,hi=1;for(let k=0;k<2;k++){const d=b[k]-a[k],min=k?y0:x0,max=k?y1:x1;if(Math.abs(d)<EPS){if(a[k]<min||a[k]>max){lo=2;break;}}else{let t0=(min-a[k])/d,t1=(max-a[k])/d;if(t0>t1)[t0,t1]=[t1,t0];lo=Math.max(lo,t0);hi=Math.min(hi,t1);}}if(lo<=hi&&hi>=0&&lo<=1)return 0;const pr=p=>Math.hypot(Math.max(x0-p[0],0,p[0]-x1),Math.max(y0-p[1],0,p[1]-y1));return Math.min(pr(a),pr(b),...[[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(p=>pointSegment(p,a,b)));}
+const pointSegment=(x,y,a,b)=>{const vx=b[0]-a[0],vy=b[1]-a[1],l=vx*vx+vy*vy,f=l?Math.max(0,Math.min(1,((x-a[0])*vx+(y-a[1])*vy)/l)):0;return Math.hypot(x-a[0]-f*vx,y-a[1]-f*vy);};
+function rectDistance(a,b,x0,y0,x1,y1){let lo=0,hi=1;for(let k=0;k<2;k++){const d=b[k]-a[k],min=k?y0:x0,max=k?y1:x1;if(Math.abs(d)<EPS){if(a[k]<min||a[k]>max){lo=2;break;}}else{let t0=(min-a[k])/d,t1=(max-a[k])/d;if(t0>t1)[t0,t1]=[t1,t0];lo=Math.max(lo,t0);hi=Math.min(hi,t1);}}if(lo<=hi&&hi>=0&&lo<=1)return 0;const pr=p=>Math.hypot(Math.max(x0-p[0],0,p[0]-x1),Math.max(y0-p[1],0,p[1]-y1));return Math.min(pr(a),pr(b),pointSegment(x0,y0,a,b),pointSegment(x1,y0,a,b),pointSegment(x1,y1,a,b),pointSegment(x0,y1,a,b));}
 function toolRise(tool,dist){const r=Number(tool.diameter)/2;if(dist>r+EPS)return Infinity;if(tool.type==='Kegelfräser'){const tip=core.number(tool.tipDiameter,'Spitzendurchmesser',0,2*r)/2,angle=core.number(tool.coneAngle,'Kegelhalbwinkel',.01,80)*Math.PI/180,height=(r-tip)/Math.tan(angle);if(height>Number(tool.cutLength)+1e-6)throw Error('Kegelmaße passen nicht zur Schneidenlänge.');return Math.max(0,dist-tip)/Math.tan(angle);}if(tool.type==='Kugelfräser')return r-Math.sqrt(Math.max(0,r*r-dist*dist));if(tool.type==='Torusfräser'){const c=Number(tool.radius);if(!(c>0&&c<=r))throw Error('Torus-Eckenradius muss größer 0 und höchstens D/2 sein.');const q=Math.max(0,dist-(r-c));return c-Math.sqrt(Math.max(0,c*c-q*q));}return 0;}
-function envelope(field,tool,a,b,allowance=0,counter={work:0},margin=0){const r=Number(tool.diameter)/2+margin,{nx,ny,dx,dy,heights}=field,i0=Math.max(0,Math.floor((Math.min(a[0],b[0])-r)/dx)),i1=Math.min(nx-1,Math.floor((Math.max(a[0],b[0])+r)/dx)),j0=Math.max(0,Math.floor((Math.min(a[1],b[1])-r)/dy)),j1=Math.min(ny-1,Math.floor((Math.max(a[1],b[1])+r)/dy));let z=-Infinity;for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){if(++counter.work>35000000)throw Error('3D-Werkzeugprüfung überschreitet das Berechnungsbudget. Gröbere Auflösung oder größere Bahnabstände wählen.');const h=heights[j*nx+i];if(!Number.isFinite(h))continue;const dist=Math.max(0,rectDistance(a,b,i*dx,j*dy,(i+1)*dx,(j+1)*dy)-margin),actualR=Number(tool.diameter)/2;if(dist<=actualR+EPS)z=Math.max(z,h-toolRise(tool,Math.min(dist,actualR))+allowance);}return z;}
+function envelope(field,tool,a,b,allowance=0,counter={work:0},margin=0){const r=Number(tool.diameter)/2+margin,{nx,ny,dx,dy,heights}=field,i0=Math.max(0,Math.floor((Math.min(a[0],b[0])-r)/dx)),i1=Math.min(nx-1,Math.floor((Math.max(a[0],b[0])+r)/dx)),j0=Math.max(0,Math.floor((Math.min(a[1],b[1])-r)/dy)),j1=Math.min(ny-1,Math.floor((Math.max(a[1],b[1])+r)/dy));let z=-Infinity;for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){if(++counter.work>35000000)throw Error('3D-Werkzeugprüfung überschreitet das Berechnungsbudget. Gröbere Auflösung oder größere Bahnabstände wählen.');const h=heights[j*nx+i];// Tool rise is non-negative. A lower cell cannot raise the current maximum.
+ if(!Number.isFinite(h)||h+allowance<=z)continue;
+ const dist=Math.max(0,rectDistance(a,b,i*dx,j*dy,(i+1)*dx,(j+1)*dy)-margin),actualR=Number(tool.diameter)/2;if(dist<=actualR+EPS)z=Math.max(z,h-toolRise(tool,Math.min(dist,actualR))+allowance);}return z;}
 function derivedSpacing(o){const mode=o.spacingMode??'manual';if(mode==='manual')return core.positive(o.engagement,'Bahnabstand');if(mode!=='scallop')throw Error('Ungültige 3D-Bahnabstandsberechnung.');if(!['3d-parallel','3d-cross','3d-radial','3d-spiral'].includes(o.id))throw Error('Rautiefen-Berechnung nur für Parallel-, Kreuz-, Radial- und Spiralschlichten.');const D=core.positive(o.tool?.diameter,'Werkzeugdurchmesser'),r=o.tool.type==='Kugelfräser'?D/2:o.tool.type==='Torusfräser'?Number(o.tool.radius):NaN;if(!(r>0&&r<=D/2))throw Error('Rautiefen-Berechnung benötigt einen Kugel- oder Torusfräser mit gültigem Radius.');const h=core.number(o.scallopHeight,'Theoretische Rautiefe',EPS,r),value=2*Math.sqrt(h*(2*r-h));return Math.min(D,value);}
 function paths(o,c,region=regions.compile(o)){o={...o,engagement:derivedSpacing(o)};const [sx,sy]=o.stock,spacing=core.positive(o.engagement,'Bahnabstand'),sample=core.positive(o.resolution,'Rasterauflösung'),bounds=o.bounds||[0,0,sx,sy];if(!Array.isArray(bounds)||bounds.length!==4||!bounds.every(Number.isFinite)||bounds[0]<0||bounds[1]<0||bounds[2]>sx||bounds[3]>sy||bounds[2]<=bounds[0]||bounds[3]<=bounds[1])throw Error('Ungültiger 3D-Bearbeitungsbereich.');const [x0,y0,x1,y1]=bounds,out=[];let nodes=0;const add=pts=>{nodes+=pts.length;if(nodes>85000)throw Error('Zu viele 3D-Abtastpunkte. Bahnabstand oder Rasterauflösung vergrößern.');out.push(pts);};
  function line(a,b){const n=Math.max(1,Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/sample));if(n>85000)throw Error('Zu feine 3D-Abtastung.');return Array.from({length:n+1},(_,i)=>a.map((v,k)=>v+(b[k]-v)*i/n));}
@@ -9181,9 +9218,28 @@ function field(o){const {g}=deps(),poly=g.normalize(o.points).points,islands=g.v
 if(!(D>0&&ae>0&&ae<=D/2&&Number.isFinite(r+ae)))fail('Ungültiger Fräser oder seitliche Zustellung / Invalid cutter or stepover');
 const xs=poly.map(p=>p[0]),ys=poly.map(p=>p[1]),xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys),h=Math.min(ae/4,D/12),nx=Math.ceil((xmax-xmin)/h)+1,ny=Math.ceil((ymax-ymin)/h)+1,N=nx*ny;
 if(N>240000||N*(poly.length+islands.reduce((n,r)=>n+r.length,0))>100000000)fail('Taschenraster zu groß. Seitliche Zustellung oder Werkzeug vergrößern / Pocket grid too large; increase stepover or tool');
-const xy=i=>[xmin+(i%nx)*h,ymin+Math.floor(i/nx)*h],free=new Uint8Array(N),spaces=new Float32Array(N),times=new Float64Array(N).fill(Infinity),done=new Uint8Array(N),margin=.003+h*.05,r2=(r+margin)**2,clear=(a,b)=>g.clearSegment(a,b,poly,(r+.001)**2,islands);let seed=-1,best=-Infinity,valid=0;
+// Local broad phase. The final path replay still checks every island.
+const indexed=islands.map(ring=>{
+ const xs=ring.map(p=>p[0]),ys=ring.map(p=>p[1]);
+ return {ring,x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)};
+});
+function nearIslands(a,b,padding){
+ if(!indexed.length)return islands;
+ const x=Math.min(a[0],b[0])-padding,X=Math.max(a[0],b[0])+padding;
+ const y=Math.min(a[1],b[1])-padding,Y=Math.max(a[1],b[1])+padding;
+ const rings=[];
+ for(const item of indexed)if(item.x1>=x&&item.x0<=X&&item.y1>=y&&item.y0<=Y)rings.push(item.ring);
+ return rings;
+}
+const xy=i=>[xmin+(i%nx)*h,ymin+Math.floor(i/nx)*h],free=new Uint8Array(N),spaces=new Float32Array(N),times=new Float64Array(N).fill(Infinity),done=new Uint8Array(N),margin=.003+h*.05,r2=(r+margin)**2,clear=(a,b)=>g.clearSegment(a,b,poly,(r+.001)**2,nearIslands(a,b,r+.001+EPS));let seed=-1,best=-Infinity,valid=0;
 const segdist=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy);};
-for(let i=0;i<N;i++){const p=xy(i);if(!g.clearPoint(p,poly,r2,islands))continue;free[i]=1;valid++;let space=Infinity;for(const ring of [poly,...islands])for(let k=0;k<ring.length;k++)space=Math.min(space,segdist(p,ring[k],ring[(k+1)%ring.length]));spaces[i]=space;const score=space-1e-8*Math.hypot(p[0]-(xmin+xmax)/2,p[1]-(ymin+ymax)/2);if(score>best){best=score;seed=i;}}
+for(let i=0;i<N;i++){const p=xy(i);if(!g.clearPoint(p,poly,r2,nearIslands(p,p,r+margin+EPS)))continue;free[i]=1;valid++;let space=Infinity;
+ for(let k=0;k<poly.length;k++)space=Math.min(space,segdist(p,poly[k],poly[(k+1)%poly.length]));
+ for(const {ring,x0,x1,y0,y1} of indexed){
+  if(p[0]+space+EPS<x0||p[0]-space-EPS>x1||p[1]+space+EPS<y0||p[1]-space-EPS>y1)continue;
+  for(let k=0;k<ring.length;k++)space=Math.min(space,segdist(p,ring[k],ring[(k+1)%ring.length]));
+ }
+ spaces[i]=space;const score=space-1e-8*Math.hypot(p[0]-(xmin+xmax)/2,p[1]-(ymin+ymax)/2);if(score>best){best=score;seed=i;}}
 if(seed<0)fail('Keine freie Eintrittsstelle für diesen Fräser / No free entry position');
 const neighbours=i=>[i%nx?i-1:-1,i%nx<nx-1?i+1:-1,i>=nx?i-nx:-1,i+nx<N?i+nx:-1],heap=new Heap();times[seed]=0;heap.push(seed,0);
 function estimate(i){const x=i%nx,y=Math.floor(i/nx),a=Math.min(x&&done[i-1]?times[i-1]:Infinity,x<nx-1&&done[i+1]?times[i+1]:Infinity),b=Math.min(y&&done[i-nx]?times[i-nx]:Infinity,y<ny-1&&done[i+nx]?times[i+nx]:Infinity),lo=Math.min(a,b),hi=Math.max(a,b);return hi-lo>=h?lo+h:(a+b+Math.sqrt(Math.max(0,2*h*h-(a-b)**2)))/2;}
@@ -9191,7 +9247,11 @@ let max=0,reached=0;while(heap.a.length){const [i,t]=heap.pop();if(done[i]||t>ti
 if(reached!==valid)fail('Tasche hat getrennte oder für den Fräser unpassierbare Bereiche / Pocket contains disconnected or impassable regions');
 return {poly,islands,D,ae,r,h,nx,ny,N,xy,free,spaces,times,seed,max,clear,seedSpace:best};}
 function contours(f,level){const {nx,ny,xy,times,free}=f,edges=[],vertices=new Map(),add=(a,b)=>{const k=p=>p.map(x=>Math.round(x/1e-6)).join(','),ka=k(a),kb=k(b);if(ka===kb||!f.clear(a,b))return;const id=edges.length;edges.push({a,b,ka,kb});for(const key of [ka,kb]){if(!vertices.has(key))vertices.set(key,[]);vertices.get(key).push(id);}};
-for(let y=0;y<ny-1;y++)for(let x=0;x<nx-1;x++){const ids=[y*nx+x,y*nx+x+1,(y+1)*nx+x+1,(y+1)*nx+x];if(ids.some(i=>!free[i]||!Number.isFinite(times[i])))continue;const hits=[];for(let k=0;k<4;k++){const a=ids[k],b=ids[(k+1)%4],A=times[a],B=times[b];if((A<level)===(B<level))continue;const t=(level-A)/(B-A),p=xy(a),q=xy(b);hits.push({edge:k,p:[p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])]});}if(hits.length===2)add(hits[0].p,hits[1].p);else if(hits.length===4){const center=ids.reduce((s,i)=>s+times[i],0)/4;for(const pair of center<level?[[0,1],[2,3]]:[[0,3],[1,2]])add(hits[pair[0]].p,hits[pair[1]].p);}}
+for(let y=0;y<ny-1;y++)for(let x=0;x<nx-1;x++){
+ const i=y*nx+x;
+ if(Math.min(times[i],times[i+1],times[i+nx],times[i+nx+1])>=level||
+    Math.max(times[i],times[i+1],times[i+nx],times[i+nx+1])<level)continue;
+ const ids=[i,i+1,i+nx+1,i+nx];if(ids.some(i=>!free[i]||!Number.isFinite(times[i])))continue;const hits=[];for(let k=0;k<4;k++){const a=ids[k],b=ids[(k+1)%4],A=times[a],B=times[b];if((A<level)===(B<level))continue;const t=(level-A)/(B-A),p=xy(a),q=xy(b);hits.push({edge:k,p:[p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])]});}if(hits.length===2)add(hits[0].p,hits[1].p);else if(hits.length===4){const center=ids.reduce((s,i)=>s+times[i],0)/4;for(const pair of center<level?[[0,1],[2,3]]:[[0,3],[1,2]])add(hits[pair[0]].p,hits[pair[1]].p);}}
 const used=new Uint8Array(edges.length),paths=[];function walk(id,key){const path=[];let current=key;while(id!==undefined&&!used[id]){used[id]=1;const e=edges[id],forward=current===e.ka,a=forward?e.a:e.b,b=forward?e.b:e.a;if(!path.length)path.push(a);path.push(b);current=forward?e.kb:e.ka;id=vertices.get(current).find(i=>!used[i]);}if(path.length>1)paths.push(path);}
 for(const [key,ids]of vertices)if(ids.length===1&&!used[ids[0]])walk(ids[0],key);for(let i=0;i<edges.length;i++)if(!used[i])walk(i,edges[i].ka);
 // Orient each wave with cleared material on the left (M3 climb); never alternate serpentine directions.
@@ -9202,9 +9262,15 @@ return paths;}
 function scheduleRegions(templates,f,seed){const {m}=deps(),cell=f.D*2,bins=new Map(),records=[],tasks=[],counts={bulk:0,gap:0,access:0,boundary:0,seed:0},space=p=>{const origin=f.xy(0),x=Math.max(0,Math.min(f.nx-1,Math.round((p[0]-origin[0])/f.h))),y=Math.max(0,Math.min(f.ny-1,Math.round((p[1]-origin[1])/f.h)));return f.spaces[y*f.nx+x];};let work=0;
 function add(a,b,id,band){const record={a,b,id,band,x:Math.min(a[0],b[0]),X:Math.max(a[0],b[0]),y:Math.min(a[1],b[1]),Y:Math.max(a[1],b[1])};records.push(record);for(let x=Math.floor(record.x/cell);x<=Math.floor(record.X/cell);x++)for(let y=Math.floor(record.y/cell);y<=Math.floor(record.Y/cell);y++){const key=x+','+y;if(!bins.has(key))bins.set(key,[]);bins.get(key).push(record);}}
 function nearby(a,b,r,band){const out=new Set();for(let x=Math.floor((Math.min(a[0],b[0])-r)/cell);x<=Math.floor((Math.max(a[0],b[0])+r)/cell);x++)for(let y=Math.floor((Math.min(a[1],b[1])-r)/cell);y<=Math.floor((Math.max(a[1],b[1])+r)/cell);y++)for(const record of bins.get(x+','+y)||[])if(record.band<band)out.add(record);return out;}
-function proof(a,b,r,band){const intervals=[];for(const record of nearby(a,b,r,band)){if(++work>18000000)fail('Bereichsplanung zu aufwendig / Region planning too costly');const q=m.interval(a,b,record.a,record.b,r+EPS);if(q)intervals.push({q,id:record.id});}let at=0;const deps=new Set();while(at<1-EPS){let best=null;for(const p of intervals)if(p.q[0]<=at+EPS&&p.q[1]>at+EPS&&(!best||p.q[1]>best.q[1]+EPS))best=p;if(!best)return null;if(best.id>=0)deps.add(best.id);at=best.q[1];}return deps;}
+function proof(a,b,r,band){const intervals=[];for(const record of nearby(a,b,r,band)){if(++work>18000000)fail('Bereichsplanung zu aufwendig / Region planning too costly');
+ // Skip disjoint bounding boxes before evaluating the swept interval.
+ const reach=r+3*EPS;
+ if(record.X<Math.min(a[0],b[0])-reach||record.x>Math.max(a[0],b[0])+reach||
+    record.Y<Math.min(a[1],b[1])-reach||record.y>Math.max(a[1],b[1])+reach)continue;
+ const q=m.interval(a,b,record.a,record.b,r+EPS);if(q)intervals.push({q,id:record.id});}let at=0;const deps=new Set();while(at<1-EPS){let best=null;for(const p of intervals)if(p.q[0]<=at+EPS&&p.q[1]>at+EPS&&(!best||p.q[1]>best.q[1]+EPS))best=p;if(!best)return null;if(best.id>=0)deps.add(best.id);at=best.q[1];}return deps;}
 function split(t){if(t.kind!=='front')return [{points:t.points.slice(1),kind:t.kind,phase:t.kind==='boundary'?'boundary':'seed',originalBand:t.band}];const points=t.points.slice(1),out=[];let current=null;for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i],mid=[(a[0]+b[0])/2,(a[1]+b[1])/2],phase=space(mid)>=f.r+f.D*.75?'bulk':'gap';if(!current||current.phase!==phase){current={points:[a,b],kind:t.kind,phase,originalBand:t.band};out.push(current);}else current.points.push(b);}if(out.length>1&&distance(points[0],points.at(-1))<1e-5&&out[0].phase===out.at(-1).phase){const last=out.pop();out[0].points=[...last.points.slice(0,-1),...out[0].points];}return out;}
-add(seed,seed,-1,-1);const bands=[...new Set(templates.map(t=>t.band))];for(const band of bands){const group=templates.filter(t=>t.band===band).flatMap(split);for(const t of group){t.id=tasks.length;t.requires=new Set();const start=t.points[0];let nearest=null;for(const record of nearby(start,start,f.ae,band)){const dx=record.b[0]-record.a[0],dy=record.b[1]-record.a[1],u=Math.max(0,Math.min(1,((start[0]-record.a[0])*dx+(start[1]-record.a[1])*dy)/(dx*dx+dy*dy||1))),p=[record.a[0]+u*dx,record.a[1]+u*dy],d=distance(p,start);if(d<=f.ae+EPS&&(!nearest||d<nearest.d)&&f.clear(p,start))nearest={p,d,id:record.id};}if(!nearest)fail('Bereich ohne geprüfte Anfahrt / Region has no verified approach');if(nearest.id>=0)t.requires.add(nearest.id);t.points=[nearest.p,...t.points];t.length=0;const requireProof=q=>{if(!q)fail('Reihenfolge kann nicht materialgeprüft werden / Cannot verify region ordering');for(const id of q)t.requires.add(id);};for(let i=1;i<t.points.length;i++){const a=t.points[i-1],b=t.points[i];requireProof(proof(a,b,f.ae,band));const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);t.length+=len;if(t.kind!=='seed-front'&&len>EPS){const n=Math.max(1,Math.ceil(len/Math.min(f.ae/2,f.D/8)));for(let k=0;k<=n;k++){const u=k/n,p=[a[0]+dx*u,a[1]+dy*u],r=f.D*.49,L=[p[0]-dy/len*r,p[1]+dx/len*r],R=[p[0]+dy/len*r,p[1]-dx/len*r],left=proof(L,L,f.D/2,band),right=proof(R,R,f.D/2,band);requireProof(left&&right?(left.size<=right.size?left:right):left||right);}}}tasks.push(t);}for(const t of group)for(let i=1;i<t.points.length;i++)add(t.points[i-1],t.points[i],t.id,band);}
+add(seed,seed,-1,-1);const bands=[...new Set(templates.map(t=>t.band))];for(const band of bands){const group=templates.filter(t=>t.band===band).flatMap(split);for(const t of group){t.id=tasks.length;t.requires=new Set();const start=t.points[0];let nearest=null;for(const record of nearby(start,start,f.ae,band)){const dx=record.b[0]-record.a[0],dy=record.b[1]-record.a[1],u=Math.max(0,Math.min(1,((start[0]-record.a[0])*dx+(start[1]-record.a[1])*dy)/(dx*dx+dy*dy||1))),p=[record.a[0]+u*dx,record.a[1]+u*dy],d=distance(p,start);if(d<=f.ae+EPS&&(!nearest||d<nearest.d)&&f.clear(p,start))nearest={p,d,id:record.id};}if(!nearest)fail('Bereich ohne geprüfte Anfahrt / Region has no verified approach');if(nearest.id>=0)t.requires.add(nearest.id);t.points=[nearest.p,...t.points];t.length=0;const requireProof=q=>{if(!q)fail('Reihenfolge kann nicht materialgeprüft werden / Cannot verify region ordering');for(const id of q)t.requires.add(id);};for(let i=1;i<t.points.length;i++){const a=t.points[i-1],b=t.points[i];requireProof(proof(a,b,f.ae,band));const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);t.length+=len;if(t.kind!=='seed-front'&&len>EPS){const n=Math.max(1,Math.ceil(len/Math.min(f.ae/2,f.D/8)));for(let k=0;k<=n;k++){const u=k/n,p=[a[0]+dx*u,a[1]+dy*u],r=f.D*.49,L=[p[0]-dy/len*r,p[1]+dx/len*r],R=[p[0]+dy/len*r,p[1]-dx/len*r],left=proof(L,L,f.D/2,band),right=proof(R,R,f.D/2,band);if(!left&&!right)fail('Seitlicher Eingriff nicht nachweisbar bei X '+p[0].toFixed(2)+' Y '+p[1].toFixed(2)+' mm. Keine Bahn ausgegeben / Unverified side engagement. No path generated');
+ requireProof(left&&right?(left.size<=right.size?left:right):left||right);}}}tasks.push(t);}for(const t of group)for(let i=1;i<t.points.length;i++)add(t.points[i-1],t.points[i],t.id,band);}
 // A narrow access pass is only advanced if a still-unfinished broad pass needs it.
 const needed=new Set();function requireAncestors(id){if(needed.has(id))return;needed.add(id);for(const dep of tasks[id].requires)requireAncestors(dep);}for(const t of tasks)if(t.phase==='bulk')requireAncestors(t.id);
 const done=new Set(),result=[];let current=seed;while(result.length<tasks.length){const ready=tasks.filter(t=>!done.has(t.id)&&[...t.requires].every(id=>done.has(id)));if(!ready.length)fail('Zyklische Bereichsreihenfolge / Cyclic region order');let pool=ready.filter(t=>t.phase==='seed');if(!pool.length)pool=ready.filter(t=>t.phase==='bulk');if(!pool.length&&tasks.some(t=>t.phase==='bulk'&&!done.has(t.id)))pool=ready.filter(t=>t.phase!=='boundary'&&needed.has(t.id));if(!pool.length)pool=ready.filter(t=>t.phase!=='boundary');if(!pool.length)pool=ready;let chosen=pool[0],score=-Infinity;for(const t of pool){const travel=distance(current,t.points[0]),value=t.length/(1+travel/f.D)**2;if(value>score){score=value;chosen=t;}}const stage=chosen.phase==='gap'&&tasks.some(t=>t.phase==='bulk'&&!done.has(t.id))?'access':chosen.phase;counts[stage]++;done.add(chosen.id);result.push({...chosen,band:result.length+1,stage});current=chosen.points.at(-1);}
