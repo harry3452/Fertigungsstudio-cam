@@ -1,5 +1,9 @@
 # Current status
 
+## 12.12.2026 · Setup orbit · [Deutsch](STATUS.md)
+
+Right-drag to orbit around screen axes in setup, turning operations and with round stock. Both tilt directions and pan checked in a browser. User verification pending.
+
 ## 12.12.2026 · Turning navigation · [Deutsch](STATUS.md)
 
 Drag to pan turning paths in XZ, zoom at the cursor and double-click to fit. Browser checks passed for XZ, 3D and material removal. User verification pending.

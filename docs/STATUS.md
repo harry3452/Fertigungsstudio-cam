@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 12.12.2026 · Drehen beim Einrichten · [English](STATUS.en.md)
+
+Freies Drehen um die Bildschirmachsen mit rechter Maustaste in Setup, Drehstrategie und bei Rundmaterial. Horizontale und vertikale Drehung sowie Verschieben im Browser geprüft. Benutzertest offen.
+
 ## 12.12.2026 · Drehansicht · [English](STATUS.en.md)
 
 Bahnen · XZ beim Drehen mit der Maus verschieben, am Mauszeiger zoomen und per Doppelklick einpassen. Browserprüfung für XZ, 3D und Materialabtrag bestanden. Benutzertest offen.
