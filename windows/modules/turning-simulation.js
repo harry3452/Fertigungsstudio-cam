@@ -210,20 +210,30 @@ root.FertigungsstudioToolpath.clear=()=>{close();baseClear();};
 // Keep space below the free end for the insert. Orient the view in spindle
 // coordinates so the same starting pose works for X, Y and Z model axes.
 let framed=null;
+api.frameSetup=function(project,axisName){
+ framed=null;
+ const axis=['x','y','z'].indexOf(axisName);
+ if(axis<0)return false;
+ const axes=[axis,...[0,1,2].filter(i=>i!==axis)],s=project.stock,dims=[s.x,s.y,s.z];
+ return frameStock(project,axes,Math.max(dims[axes[1]],dims[axes[2]]),dims[axis],$('scene'),true,true);
+};
 api.frameTurning=function(force=false,stage=null){
  if(!active)return false;
- const {path,project}=active,cam=root.FertigungsstudioMaterialCamera,axes=cam.order(path);
- const canvas=stage||$('scene'),axis=axes[0],model=project.stlInfo;
+ const {path,project}=active,axes=root.FertigungsstudioMaterialCamera.order(path);
+ return frameStock(project,axes,2*path.stock.max[1],-path.stock.min[0],stage||$('scene'),force,false);
+};
+function frameStock(project,axes,D,L,canvas,force,setup){
+ const cam=root.FertigungsstudioMaterialCamera,axis=axes[0],model=project.stlInfo;
  if(!force&&framed?.project===project&&framed.model===model&&framed.axis===axis)return true;
  if(!canvas.clientWidth||!canvas.clientHeight)return false;
- const angle=17*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle),a=.48,b=Math.sqrt(1-a*a);
+ const angle=setup?0:17*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle),a=.48,b=Math.sqrt(1-a*a);
  const u=Math.cos(.40),v=Math.sin(.40);
  const axial=[b*c,b*s,a],normal=[-s,c,0],side=[-a*c,-a*s,b];
  const basis=[];
  basis[axis]=axial;
  basis[axes[1]]=normal.map((n,i)=>(n*u+side[i]*v)*cam.radialSign(axes));
  basis[axes[2]]=normal.map((n,i)=>(side[i]*u-n*v)*cam.insertSign(axes));
- const D=2*path.stock.max[1],L=-path.stock.min[0],extent=Math.max(D,L,1);
+ const extent=Math.max(D,L,1);
  const height=(L*Math.abs(axial[1])+D*Math.hypot(axial[0],a))/extent;
  const width=(L*axial[0]+D*Math.hypot(axial[1],a))/extent;
  const w=canvas.clientWidth,h=canvas.clientHeight,k=100*Math.min(w/170,h/145);

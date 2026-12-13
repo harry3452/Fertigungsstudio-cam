@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 13.12.2026 · Setupansicht · [English](STATUS.en.md)
+
+Setup übernehmen richtet die Kamera einmalig aus. Beim Fräsen zeigt die eingerichtete Seite nach oben, beim Drehen die positive Spindelrichtung nach rechts. Ohne Maschinenprofil entscheidet die Bearbeitung, ohne beides gilt Zylinderrohteil als Drehen. DXF und Laser starten in Draufsicht. Abbrechen löst keine Ausrichtung aus. Browserprüfung mit vier Drehwinkeln, Z-Umkehr und drei Drehachsen bestanden. Anwendertest offen.
+
 ## 13.12.2026 · Schrupphöhen · [English](STATUS.en.md)
 
 Flächenschruppen · Höhen. Start und Ende als Z ab Rohteilunterseite eingeben oder über Modellflächen und Kanten wählen. „Rohteil oben“ setzt den Start zurück. Erste Zustellung ab Start, letzte Bahn bei Endhöhe plus Bodenaufmaß. Ein tieferer Start setzt entsprechenden Vorabtrag voraus. Die Sicherheitshöhe bleibt auf die Rohteiloberseite bezogen. Automatisch, parallel zur langen Kante und Wirbelfräsen. Beispiel mit Z 10 bis Z 5, Zustellung 3 und Bodenaufmaß 0,2 mm im Browser geprüft. Anwendertest offen.

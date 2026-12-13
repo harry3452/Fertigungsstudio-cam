@@ -11,4 +11,32 @@ await input('su-name','Combined setup');await input('su-wcs','G55');await run('d
 await run('document.querySelector("[data-edit-op]").click()');await wait('!!document.getElementById("face-calculate")');await input('face-cutfeed',400);await input('face-plunge',100);await run('document.getElementById("face-calculate").disabled=false;document.getElementById("face-calculate").click()');await wait('!document.getElementById("studioDialog").open');assert(await run('FertigungsstudioOperationSimulation.isCurrent(100)'),'Facing path is current before draft cancellation');
 await run('window.__committed=JSON.stringify(FertigungsstudioStudio.project());camV3OpenSetupSection("Rohteil und Material")');await wait('!!document.getElementById("cpfSetupNext")');await input('st-top-allowance',9);await run('document.getElementById("cpfSetupNext").click()');await wait('!!document.getElementById("origin-x")');await input('origin-x',7);await run('document.getElementById("cpfSetupCancel").click()');assert(await run('JSON.stringify(FertigungsstudioStudio.project())===__committed&&!CPFSetupWorkflow.active'),'Cancel discards all tabs together');
 await run('camV3OpenSetupSection("Rohteil und Material")');await wait('!!document.getElementById("st-z-flip")');await run('window.__originalSize=FertigungsstudioSTLPicker.modelSize();document.getElementById("st-z-flip").click()');await wait('!!document.getElementById("cpfSetupCancel")');assert(await run('JSON.stringify(FertigungsstudioStudio.project())===__committed'),'Z reversal stays in the shared draft');await run('document.getElementById("cpfSetupCancel").click()');assert(await run('JSON.stringify(FertigungsstudioStudio.project())===__committed&&JSON.stringify(FertigungsstudioSTLPicker.modelSize())===JSON.stringify(__originalSize)'),'Cancel restores original orientation and model geometry');assert(await run('FertigungsstudioOperationSimulation.isCurrent(100)'),"Cancel retains the existing calculated toolpath");
-await run('camV3OpenSetupSection("Aufspannung");FertigungsstudioI18n.setLanguage("en")');await wait('document.getElementById("cpfSetupNext")?.textContent==="Next"');await run('document.getElementById("cpfSetupNext").click()');await wait('!!document.getElementById("st-x")');await run('document.getElementById("cpfSetupNext").click()');await wait('document.getElementById("cpfSetupNext")?.textContent==="Apply setup"');if(process.env.CPF_MILLING_REPORT_DIR){const shot=await call('Page.captureScreenshot',{format:'png'});require('fs').writeFileSync(path.join(process.env.CPF_MILLING_REPORT_DIR,'setup-single-apply.png'),Buffer.from(shot.data,'base64'));}await run('document.getElementById("studioDialogClose").click()');await wait('!CPFSetupWorkflow.active');assert(await run('JSON.stringify(FertigungsstudioStudio.project())===__committed'),'Closing X discards the setup draft');assert(errors.length===0,'No uncaught errors');await call('Browser.close');})().catch(e=>{console.error(e);process.exit(1)});
+await run('camV3OpenSetupSection("Aufspannung");FertigungsstudioI18n.setLanguage("en")');await wait('document.getElementById("cpfSetupNext")?.textContent==="Next"');await run('document.getElementById("cpfSetupNext").click()');await wait('!!document.getElementById("st-x")');await run('document.getElementById("cpfSetupNext").click()');await wait('document.getElementById("cpfSetupNext")?.textContent==="Apply setup"');if(process.env.CPF_MILLING_REPORT_DIR){const shot=await call('Page.captureScreenshot',{format:'png'});require('fs').writeFileSync(path.join(process.env.CPF_MILLING_REPORT_DIR,'setup-single-apply.png'),Buffer.from(shot.data,'base64'));}await run('document.getElementById("studioDialogClose").click()');await wait('!CPFSetupWorkflow.active');assert(await run('JSON.stringify(FertigungsstudioStudio.project())===__committed'),'Closing X discards the setup draft');
+// Applying a setup must frame the machining side once, even after free orbit.
+await run('FertigungsstudioI18n.setLanguage("de");window.__nav=FertigungsstudioNavigation;window.__dir=v=>{const a=__nav.project([0,0,0]),b=__nav.project(v);return [b.x-a.x,b.y-a.y,b.depth-a.depth]}');
+for(const reverse of [false,true])for(const angle of [0,90,180,270]){
+ await run('camV3OpenSetupSection("Nullpunkt und Achsausrichtung")');
+ await wait('!!document.getElementById("origin-angle")');
+ await input('origin-angle',angle);await input('origin-reverse',reverse?'yes':'no');
+ await run('__nav.orbit(190,230);__nav.pan(77,42);document.getElementById("cpfSetupNext").click()');
+ await wait('!CPFSetupWorkflow.active');
+ const good=await run('(()=>{const o=FertigungsstudioStudio.project().origin,t=o.rotation*Math.PI/180,d=__dir([0,0,o.reverseZ?-1:1]),x=__dir([Math.cos(t),Math.sin(t),0]);return d[1]<0&&d[2]>0&&x[0]>0&&x[1]<0&&__nav.state().panX===0})()');
+ assert(good,'Setup displays positive work Z upward and X towards the right at '+angle+' / reverse '+reverse);
+}
+await run('camV3OpenSetupSection("Aufspannung")');await wait('!!document.getElementById("cpfSetupApply")');
+await run('document.getElementById("su-machine").value=JSON.stringify(CPFMachineProfiles.seeds().find(p=>p.typeId==="lathe-2"));document.getElementById("cpfSetupApply").click()');
+await wait('!CPFSetupWorkflow.active');
+assert(await run('__dir([0,0,1])[0]>0&&Math.abs(__dir([0,0,1])[1])<1e-6'),'Lathe setup points axial Z horizontally right before first turning operation');
+for(const axis of ['x','y','z']){
+ await run('Object.assign(FertigungsstudioStudio.currentOperation(),{kind:"turning",strategy:{params:{axis:'+JSON.stringify(axis)+'}}});camV3OpenSetupSection("Aufspannung")');
+ await wait('!!document.getElementById("cpfSetupApply")');
+ await run('__nav.orbit(220,-200);document.getElementById("cpfSetupApply").click()');
+ await wait('!CPFSetupWorkflow.active');
+ const delta=await run('__dir('+JSON.stringify(['x','y','z'].map(k=>Number(k===axis)))+')');
+ assert(delta[0]>0&&Math.abs(delta[1])<1e-6,'Spindle positive points right along model '+axis);
+}
+await run('__nav.orbit(20,-12);window.__freePose=JSON.stringify(__nav.state());camV3OpenSetupSection("Aufspannung")');
+await wait('!!document.getElementById("cpfSetupCancel")');
+await run('document.getElementById("cpfSetupCancel").click()');
+assert(await run('JSON.stringify(__nav.state())===__freePose'),'Cancel leaves free camera untouched');
+assert(errors.length===0,'No uncaught errors');await call('Browser.close');})().catch(e=>{console.error(e);process.exit(1)});

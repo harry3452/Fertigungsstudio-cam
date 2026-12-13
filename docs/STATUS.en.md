@@ -1,5 +1,9 @@
 # Current status
 
+## 13.12.2026 · Setup view · [Deutsch](STATUS.md)
+
+Applying setup aligns the camera once. Milling shows the configured side up. Turning shows positive spindle travel to the right. Without a machine profile the operation determines the view. With neither, cylindrical stock implies turning. DXF and laser start in top view. Cancel does not trigger alignment. Browser checks passed for four rotations, reversed Z and three spindle axes. User test pending.
+
 ## 13.12.2026 · Roughing heights · [Deutsch](STATUS.md)
 
 Surface roughing · Heights. Enter start and end Z from the bottom of the stock or pick model faces and edges. Stock top resets the start. The first stepdown is measured from the start. The last pass is at end Z plus floor allowance. A lower start assumes prior clearing. Clearance remains relative to stock top. Applies to automatic, long-edge parallel and trochoidal roughing. Browser check from Z 10 to Z 5 with 3 mm stepdown and 0.2 mm floor allowance. User test pending.
