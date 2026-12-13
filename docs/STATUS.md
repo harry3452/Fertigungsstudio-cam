@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 13.12.2026 · Drehfutter und Ansichten · [English](STATUS.en.md)
+
+Beim Drehen zeigen Vorne und Hinten die freie Stirnseite und die Futterseite. Beide Ansichten folgen der Drehachse in Bearbeitung und Simulation.
+
 ## 13.12.2026 · Aufklappmenüs · [English](STATUS.en.md)
 
 Aufklappbare Bereiche erhalten einen Rahmen und einen Pfeil rechts. Die ganze Zeile lässt sich anklicken. Die bisherigen Voreinstellungen bleiben erhalten.

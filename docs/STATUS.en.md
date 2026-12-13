@@ -1,5 +1,9 @@
 # Current status
 
+## 13.12.2026 · Chuck views · [Deutsch](STATUS.md)
+
+For turning, Front and Back show the free end and the chuck end. Both views follow the spindle axis during editing and simulation.
+
 ## 13.12.2026 · Expandable sections · [Deutsch](STATUS.md)
 
 Expandable sections have a border and a chevron on the right. Click anywhere on the row to toggle it. Default states are unchanged.
