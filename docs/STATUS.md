@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 13.12.2026 · Werkzeugvorschau · [English](STATUS.en.md)
+
+Werkzeugvorschau beim Überfahren und im Strategiereiter. Metalloptik und schematische Schneiden in der Simulation. Bahnberechnung unverändert. Anwendertest offen.
+
 ## 13.12.2026 · Kugelfräser · [English](STATUS.en.md)
 
 Kugelfräser · Halbkugel mit gleichmäßigen Winkelschritten und radialen Normalen in 3D-Ansicht und Materialvorschau. Gespeicherte Werkzeugform auch bei fehlenden Schaftdaten berücksichtigen. Keine Änderung der Bahnberechnung. Anwendertest offen.

@@ -1,5 +1,9 @@
 # Current status
 
+## 13.12.2026 · Tool preview · [Deutsch](STATUS.md)
+
+Hover and strategy tool previews. Metallic finish and illustrative flutes in simulation. Toolpaths unchanged. User test pending.
+
 ## 13.12.2026 · Ball mill · [Deutsch](STATUS.md)
 
 Ball mill · Hemispherical tip with uniform angular sampling and radial normals in 3D and stock preview. Retain saved cutter shape even if shaft data is missing. No change to path calculation. User test pending.
