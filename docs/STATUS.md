@@ -2,7 +2,7 @@
 
 ## 13.12.2026 · Zylinderbahnen · [English](STATUS.en.md)
 
-Z-Rundmaterial beim Flächenschruppen, Wirbelfräsen, Planen, Schlichten, bei der Rohteil-Außenkontur und bei 3D-Flächenbahnen berücksichtigen. Werkzeugüberlauf und Anfahrwege bleiben möglich. Modellkonturen und Bohrpositionen bleiben maßgeblich. Gespeicherte Bahnen im Projekt neu berechnen. Nur Vorschau. Anwendertest offen.
+Z-Rundmaterial beim Flächenschruppen, Wirbelfräsen, Planen, Schlichten, bei der Rohteil-Außenkontur und bei 3D-Flächenbahnen berücksichtigen. Werkzeugüberlauf und Anfahrwege bleiben möglich. Modellkonturen und Bohrpositionen bleiben maßgeblich. Gespeicherte Bahnen im Projekt neu berechnen. Nur Vorschau. Der Anwender hat das Fräsbeispiel mit Rundmaterial in der installierten Version bestätigt.
 
 ## 13.12.2026 · DXF-Übernahme · [English](STATUS.en.md)
 

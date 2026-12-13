@@ -4,6 +4,8 @@ Bohren und Senken unterstützen die Materialvorschau. Ausgewählte Senkungen ble
 
 Im Entwicklungsstand zeigt die Werkzeugauswahl beim Überfahren eine Vorschau. Die 3D-Ansicht und der Materialabtrag zeigen das Schneidenprofil. Fehlt die Auskraglänge, erscheint das Werkzeug in voller Länge. [Details](docs/STATUS.md)
 
+Beim Flächenschruppen eines Flansches aus Rundmaterial berücksichtigt der Entwicklungsstand den runden Rohteilrand. Berechne vorhandene Bahnen nach dem Update neu.
+
 [Deutsch](README.md) · [English](README.en.md)
 
 CAM-Entwicklungsvorschau für Windows und Linux mit deutscher/englischer Oberfläche.

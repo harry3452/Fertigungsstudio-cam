@@ -2,7 +2,7 @@
 
 ## 13.12.2026 · Cylinder paths · [Deutsch](STATUS.md)
 
-Use cylindrical Z stock for open and trochoidal roughing, facing, finishing, stock perimeter and 3D surface paths. Tool overtravel and approach moves may extend beyond stock. Model contours and hole positions remain explicit. Recalculate saved paths. Preview only. User test pending.
+Use cylindrical Z stock for open and trochoidal roughing, facing, finishing, stock perimeter and 3D surface paths. Tool overtravel and approach moves may extend beyond stock. Model contours and hole positions remain explicit. Recalculate saved paths. Preview only. The user confirmed the round-stock milling example in the installed build.
 
 ## 13.12.2026 · DXF import · [Deutsch](STATUS.md)
 
