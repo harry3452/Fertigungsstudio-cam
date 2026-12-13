@@ -17,7 +17,19 @@ function near(a,b,r){
  }
  return found;
 }
-function outside(a,b){if(!stock)return [];const min=stock.min||[0,0,0],max=stock.max||stock,out=[];for(let axis=0;axis<2;axis++)for(const side of [-1,1]){const edge=side<0?min[axis]-radius+engagement:max[axis]+radius-engagement,delta=b[axis]-a[axis],valid=x=>side<0?x<=edge+EPS:x>=edge-EPS;if(valid(a[axis])&&valid(b[axis]))out.push([0,1]);else if(valid(a[axis])||valid(b[axis])){const t=(edge-a[axis])/delta;out.push(valid(a[axis])?[0,t]:[t,1]);}}return out;}
+function outside(a,b){if(!stock)return [];const min=stock.min||[0,0,0],max=stock.max||stock,out=[];
+ if(stock.shape==='cylinder'){
+  // Solve the whole segment against the disk. Two exterior ends can cross stock.
+  const x=a[0]-(min[0]+max[0])/2,y=a[1]-(min[1]+max[1])/2,dx=b[0]-a[0],dy=b[1]-a[1];
+  const R=(max[0]-min[0])/2+radius-engagement,A=dx*dx+dy*dy,B=x*dx+y*dy,C=x*x+y*y-R*R;
+  if(!A)return C>=0?[[0,1]]:[];
+  const disc=B*B-A*C;
+  if(disc<=0)return [[0,1]];
+  const lo=(-B-Math.sqrt(disc))/A,hi=(-B+Math.sqrt(disc))/A;
+  if(lo>0)out.push([0,Math.min(1,lo)]);
+  if(hi<1)out.push([Math.max(0,hi),1]);
+  return out;
+ }for(let axis=0;axis<2;axis++)for(const side of [-1,1]){const edge=side<0?min[axis]-radius+engagement:max[axis]+radius-engagement,delta=b[axis]-a[axis],valid=x=>side<0?x<=edge+EPS:x>=edge-EPS;if(valid(a[axis])&&valid(b[axis]))out.push([0,1]);else if(valid(a[axis])||valid(b[axis])){const t=(edge-a[axis])/delta;out.push(valid(a[axis])?[0,t]:[t,1]);}}return out;}
 function safe(a,b,z){if(work>=limit)return false;const ranges=outside(a,b),r=engagement+EPS;if(ranges.some(q=>q[0]<=EPS&&q[1]>=1-EPS))return true;for(const h of near(a,b,r)){if(h.z>z+EPS)continue;work++;if(work>limit)return false;if(h.X<Math.min(a[0],b[0])-r||h.x>Math.max(a[0],b[0])+r||h.Y<Math.min(a[1],b[1])-r||h.y>Math.max(a[1],b[1])+r)continue;const q=interval(a,b,h.a,h.b,r);if(q)ranges.push(q);}ranges.sort((a,b)=>a[0]-b[0]);let end=0;for(const q of ranges){if(q[0]>end+EPS)return false;end=Math.max(end,q[1]);if(end>=1-EPS)return true;}return false;}
 function add(a,b,m){if(m.motion!=='feed')return;let A=a.slice(0,2),B=b.slice(0,2);if(Math.abs(a[2]-b[2])>EPS){if(Math.hypot(A[0]-B[0],A[1]-B[1])>EPS)return;A=B;}const z=b[2];if(z>=Number(o.clearanceZ??Infinity)-EPS)return;const old=history.at(-1);if(old&&Math.abs(old.z-z)<EPS&&Math.hypot(old.b[0]-A[0],old.b[1]-A[1])<EPS&&dist(A,old.a,B)<EPS){old.b=B;old.x=Math.min(old.a[0],B[0]);old.X=Math.max(old.a[0],B[0]);old.y=Math.min(old.a[1],B[1]);old.Y=Math.max(old.a[1],B[1]);index(old);return;}const record={a:A,b:B,z,x:Math.min(A[0],B[0]),X:Math.max(A[0],B[0]),y:Math.min(A[1],B[1]),Y:Math.max(A[1],B[1])};history.push(record);index(record);}
 function route(a,b,z,geometry){const clear=(p,q)=>geometry(p,q)&&safe(p,q,z);if(clear(a,b))return [a.slice(0,2),b.slice(0,2)];if(!safe(b,b,z)||work>=limit)return null;

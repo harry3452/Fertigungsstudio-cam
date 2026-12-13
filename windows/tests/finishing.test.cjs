@@ -9,3 +9,11 @@ const small=finishing.plan({...o,diameter:2,engagement:.4,finishWalls:false,step
 const spring=finishing.plan({...o,source:{targetZ:3,sideAllowance:0,floorAllowance:0},finishWalls:false});assert.equal(spring.finishing.sections[0].depthLayers,1);
 assert.throws(()=>finishing.plan({...o,radialRemaining:.5}),/Restaufmaß/);assert.throws(()=>finishing.plan({...o,radialRemaining:NaN}),/Restaufmaß/);assert.throws(()=>finishing.plan({...o,targetZ:2.9}),/Zielhöhe/);assert.throws(()=>finishing.plan({...o,targetZ:3.2,floorRemaining:.2}),/Zielhöhe/);assert.throws(()=>finishing.plan({...o,finishFloor:false,finishWalls:false}),/auswählen/);assert.throws(()=>finishing.plan({...o,islands:[]}),/Aufbauten/);const bad=JSON.parse(JSON.stringify(data));bad.moves[bad.moves.findIndex(m=>m.motion==='feed'&&m.roughing_kind==='boundary')].to=[18,15,3];assert.throws(()=>finishing.verify(bad,{...o,stepdown:1}),/Konturabstand/);
 console.log('PASS separate finishing: independent tool/feed, thin floor layers, closed wall paths, floor-only/walls-only allowance preservation, residual allowance, smaller tool, spring pass and invalid/gouging input');
+
+{
+ const options={...o,stock:[40,40,12],stockShape:'cylinder'};
+ const disk=finishing.plan(options);
+ assert.equal(disk.stock.shape,'cylinder');
+ finishing.verify(disk,options);
+ console.log('PASS linked floor and wall finishing on cylindrical stock');
+}

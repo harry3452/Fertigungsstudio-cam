@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 13.12.2026 · Zylinderbahnen · [English](STATUS.en.md)
+
+Z-Rundmaterial beim Flächenschruppen, Wirbelfräsen, Planen, Schlichten, bei der Rohteil-Außenkontur und bei 3D-Flächenbahnen berücksichtigen. Werkzeugüberlauf und Anfahrwege bleiben möglich. Modellkonturen und Bohrpositionen bleiben maßgeblich. Gespeicherte Bahnen im Projekt neu berechnen. Nur Vorschau. Anwendertest offen.
+
 ## 13.12.2026 · DXF-Übernahme · [English](STATUS.en.md)
 
 DXF-Vorschau und Prüfbestätigung lösen beim Übernehmen keine Speicherabfrage für ein unverändertes Projekt aus. Bei ungespeicherten Projektänderungen bleibt die Warnung aktiv. Abbrechen erhält die Vorschau. Anwendertest offen.

@@ -31,23 +31,28 @@ function profileWall(ring,center,R){
   });
  });
 }
-function profileRows(wall,[x,y],w,h,r,ae,passes){
+function profileRows(wall,[x,y],w,h,r,ae,passes,round){
+ // March from an expanded cylinder to the protected profile on the same rays.
+ // When the projection is off-centre, solve for each ray's positive intersection.
+ const cx=x-w/2,cy=y-h/2,outer=w/2+r+.2;
  let gap=0;
  const shifts=wall.map(([a,b])=>{
   const u=a-x,v=b-y,pad=r+.2;
-  const t=Math.max(0,Math.min(u?((u>0?w+pad:-pad)-x)/u:Infinity,v?((v>0?h+pad:-pad)-y)/v:Infinity)-1);
+  const dot=u*cx+v*cy,len2=u*u+v*v;
+  const t=round?Math.max(0,(Math.sqrt(dot*dot+len2*(outer*outer-cx*cx-cy*cy))-dot)/len2-1):Math.max(0,Math.min(u?((u>0?w+pad:-pad)-x)/u:Infinity,v?((v>0?h+pad:-pad)-y)/v:Infinity)-1);
   gap=Math.max(gap,Math.hypot(u,v)*t);return [u*t,v*t];
  });
  const count=Math.max(1,Math.ceil(gap/(.98*Math.min(ae,r))));
  if((count+1)*passes*wall.length>95000)throw Error('Zu viele Bahnsegmente.');
  return Array.from({length:count+1},(_,j)=>wall.map((p,i)=>p.map((a,k)=>a+shifts[i][k]*(1-j/count))));
 }
-function radialRows(ring,w,h,r,margin,R,ae,passes,progress){
+function radialRows(ring,w,h,r,margin,R,ae,passes,progress,round){
  const xs=ring.map(p=>p[0]),ys=ring.map(p=>p[1]),x=(Math.min(...xs)+Math.max(...xs))/2,y=(Math.min(...ys)+Math.max(...ys))/2;
  const radii=ring.map(p=>Math.hypot(p[0]-x,p[1]-y)),radius=Math.max(...radii);
  if(ring.length<24||radius-Math.min(...radii)>.0001)return null;
  const inner=radius+R+.001,dx=x>w/2?-x:w-x,dy=y>h/2?-y:h-y;
- const outer=Math.hypot(dx,dy)+r+.15,angle=Math.atan2(dy,dx);
+ if(round&&Math.hypot(x-w/2,y-h/2)>.0001)return null;
+  const outer=(round?w/2:Math.hypot(dx,dy))+r+.15,angle=Math.atan2(dy,dx);
  if(inner>=outer||Math.min(x,y,w-x,h-y)+margin<=inner+.02)return null;
  const count=Math.ceil((outer-inner)/(.99*Math.min(ae,r))),n=Math.max(48,Math.ceil(Math.PI/Math.acos(outer/(outer+Math.min(.01,ae*.05)))));
  if(count>2000||n>2048||(count+1)*n*passes>300000)throw Error('Zu viele Kreisbahnen / Too many circular passes');
@@ -80,6 +85,9 @@ function plan(o,progress=()=>{}){if(o.method==='parallel-long'){const swap=o.sto
  const diameter=num(o.diameter,'Durchmesser',.01),r=diameter/2,side=num(o.sideAllowance||0,'Seitliches Aufmaß',0,Math.max(diameter,o.allowanceLimit||0)),floor=num(o.floorAllowance||0,'Bodenaufmaß',0,top),target=num(o.targetZ,'Zielhöhe',0,top),bottom=target+floor,ap=num(o.stepdown,'Tiefenzustellung',.001,top),ae=num(o.engagement,'Seitliche Zustellung',diameter*.03,diameter*.8),clearance=num(o.clearance,'Sicherheit',.001),feed=num(o.feed,'Schnittvorschub',.001),plunge=num(o.plunge,'Eintauchvorschub',.001),length=num(o.cuttingLength,'Schneidenlänge',.001),cutTop=num(o.startZ??top,'Zielhöhe / Start der Bearbeitung',bottom,top),passes=Math.max(1,Math.ceil((cutTop-bottom)/ap-1e-9));
  if(!o.floorFinish&&cutTop<=bottom+1e-7)throw Error('Endhöhe mit Bodenaufmaß muss unter der Starthöhe liegen.');
  if(bottom>=top||top-bottom>length+1e-7||passes>200)throw Error('Zielhöhe, Tiefenzustellung oder Schneidenlänge passen nicht.');if(!Number.isInteger(o.toolNumber)||o.toolNumber<1||o.toolNumber>9999)throw Error('Werkzeugnummer ungültig.');
+ const round=o.stockShape==='cylinder';
+ if(round&&Math.abs(w-h)>1e-6)throw Error('Zylinderabmessungen stimmen nicht überein.');
+ const stock={min:[0,0,0],max:[w,h,top],...(round?{shape:'cylinder',axis:'z',diameter:w,length:top}:{})};
  const margin=r+side+1,envelope=[[-3*margin,-3*margin],[w+3*margin,-3*margin],[w+3*margin,h+3*margin],[-3*margin,h+3*margin]],R=r+side+.004;
  const center=o.recognition?.radialCenter,rings=g.validateIslands(o.recognition?.mode==='full-mesh-conservative-projection'||center?envelope:[[0,0],[w,0],[w,h],[0,h]],o.islands||[]);
  const index=rings.map(points=>({points,x:Math.min(...points.map(p=>p[0])),X:Math.max(...points.map(p=>p[0])),y:Math.min(...points.map(p=>p[1])),Y:Math.max(...points.map(p=>p[1]))}));
@@ -98,13 +106,14 @@ function plan(o,progress=()=>{}){if(o.method==='parallel-long'){const swap=o.sto
   }
  }
  const [C,S]=axis,project=([x,y])=>[x*C+y*S,-x*S+y*C];
- const local=rings.map(ring=>ring.map(project)),vs=[0,-w*S,h*C,h*C-w*S],vMin=Math.min(...vs),vMax=Math.max(...vs);
+ const local=rings.map(ring=>ring.map(project)),origin=project([w/2,h/2]),vs=round?[origin[1]-w/2,origin[1]+w/2]:[0,-w*S,h*C,h*C-w*S],vMin=Math.min(...vs),vMax=Math.max(...vs);
  const material=root.CPFMaterialLinks||(typeof require==='function'?require('./material-links.js'):null);
  if(!material)throw Error('Materialprüfung fehlt / Material check missing');
- const history=material.create({diameter,engagement:ae,stock:o.stock,clearanceZ:top+clearance});
+ const history=material.create({diameter,engagement:ae,stock,clearanceZ:top+clearance});
  const wall=center&&rings.length===1?profileWall(rings[0],center,R):null;
- const loops=automatic&&rings.length===1?wall?profileRows(wall,center,w,h,r,ae,passes):radialRows(rings[0],w,h,r,margin,R,ae,passes,progress):null;
- const startXY=(loops?loops[0][0]:[min,min]).map(v=>Math.round(v*1e8)/1e8),trace=[];let here=startXY,links=0;
+ const loops=automatic&&rings.length===1?wall?profileRows(wall,center,w,h,r,ae,passes,round):radialRows(rings[0],w,h,r,margin,R,ae,passes,progress,round):null;
+ const firstV=vMin-r,firstU=origin[0]-Math.sqrt((w/2+r+.2)**2-(w/2+r)**2);
+ const startXY=(loops?loops[0][0]:round?[firstU*C-firstV*S,firstU*S+firstV*C]:[min,min]).map(v=>Math.round(v*1e8)/1e8),trace=[];let here=startXY,links=0;
  function append(p,kind){const point=p.map(v=>Math.round(v*1e8)/1e8);if(Math.hypot(point[0]-here[0],point[1]-here[1])<1e-8)return;if(o.cutMode!=='walls')history.add([...here,bottom],[...point,bottom],{motion:'feed'});const last=trace.at(-1),prev=trace.length>1?trace.at(-2).point:startXY;if(last?.kind===kind){const a=[here[0]-prev[0],here[1]-prev[1]],b=[point[0]-here[0],point[1]-here[1]];if(Math.abs(a[0]*b[1]-a[1]*b[0])<1e-8&&a[0]*b[0]+a[1]*b[1]>=0){last.point=point;here=point;return;}}trace.push({point,kind});here=point;if((trace.length+2)*passes>95000)throw Error('Zu viele Bahnsegmente. Weniger Tiefenlagen oder groesseres Werkzeug waehlen.');}
  function anchor(p){const cx=Math.round((p[0]-min)/step),cy=Math.round((p[1]-min)/step),candidates=[];for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const x=cx+i,y=cy+j;if(x<0||y<0||x>=nx||y>=ny)continue;const id=y*nx+x,c=at(id);candidates.push({id,p:c,d:(c[0]-p[0])**2+(c[1]-p[1])**2});}candidates.sort((a,b)=>a.d-b.d);for(const q of candidates)if(validNode(q.id)&&safeSegment(p,q.p))return q.id;throw Error('Kein sicherer Verbindungsweg. Kleineres Werkzeug oder separate Taschenstrategie verwenden.');}
  function route(p){if(safeSegment(here,p)){append(p,'link');links++;return;}const from=anchor(here),to=anchor(p);generation++;let read=0,write=1;queue[0]=from;seen[from]=generation;parents[from]=-1;while(read<write&&seen[to]!==generation){const a=queue[read++],x=a%nx,y=Math.floor(a/nx);for(const b of [x? a-1:-1,x+1<nx?a+1:-1,y?a-nx:-1,y+1<ny?a+nx:-1])if(b>=0&&seen[b]!==generation&&validNode(b)&&edge(a,b)){seen[b]=generation;parents[b]=a;queue[write++]=b;}}if(seen[to]!==generation)throw Error('Kein sicherer Verbindungsweg. Kleineres Werkzeug oder separate Taschenstrategie verwenden.');const chain=[];for(let a=to;a!==from;a=parents[a])chain.push(a);append(at(from),'link');for(const a of chain.reverse())append(at(a),'link');append(p,'link');links++;}
@@ -136,6 +145,10 @@ function plan(o,progress=()=>{}){if(o.method==='parallel-long'){const swap=o.sto
     if(Math.abs(d)<1e-10)continue;
     const a=(-margin-offset)/d,b=(size+margin-offset)/d;
     lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b));
+   }
+   if(round){
+    const span=Math.sqrt(Math.max(0,(w/2+r+.2)**2-(v-origin[1])**2));
+    lo=origin[0]-span;hi=origin[0]+span;
    }
    const next=[];
    for(const [l,u] of intervals(v,lo,hi)){
@@ -179,13 +192,13 @@ function plan(o,progress=()=>{}){if(o.method==='parallel-long'){const swap=o.sto
  if(!loops&&o.finishBoundary!==false)for(let k=0;k<rings.length;k++){const points=wall||boundaryContour(rings[k],R,o.recognition?.gridCell);for(let i=0;i<points.length;i++)if(!safeSegment(points[i],points[(i+1)%points.length]))throw Error('Konturumfahrt nicht mit Werkzeug und Aufmaß erreichbar. Kleineres Werkzeug verwenden oder Kontur nachfahren ausschalten.');let first=0;for(let i=1;i<points.length;i++)if(Math.hypot(points[i][0]-here[0],points[i][1]-here[1])<Math.hypot(points[first][0]-here[0],points[first][1]-here[1]))first=i;const loop=points.slice(first).concat(points.slice(0,first));if(o.cutMode==='walls')route(loop[0]);else {const i=loop.findIndex(travel);if(i<0)throw Error('Konturumfahrt von außen nicht erreichbar.');loop.push(...loop.splice(0,i));}for(let i=1;i<loop.length;i++)append(loop[i],'boundary');append(loop[0],'boundary');boundaries.push({island:k,points:loop});}
  if(o.cutMode==='walls')route(startXY);if(!cuts&&!boundaries.length)throw Error('Keine erreichbare Bearbeitungsfläche gefunden.');
  const safe=top+clearance,start=[...startXY,safe],moves=[];for(let layer=1;layer<=passes;layer++){const z=Math.max(bottom,cutTop-layer*ap);moves.push({motion:'feed',to:[...startXY,z],feed:plunge,roughing_kind:'entry'});for(const m of trace)moves.push({motion:'feed',to:[...m.point,z],feed,roughing_kind:m.kind});moves.push({motion:'rapid',to:[...here,safe]});if(layer<passes&&(here[0]!==startXY[0]||here[1]!==startXY[1]))moves.push({motion:'rapid',to:[...startXY,safe]});}
- const data={format:'fertigungsstudio-toolpath-v1',operation:'pocket',units:'mm',stock:{min:[0,0,0],max:[w,h,top]},start,moves,tool_number:o.toolNumber,tool_diameter:diameter,cutting_length:length,cutting_feed:feed,plunge_feed:plunge,bottom_z:bottom,clearance_z:safe,geometry_source:'parallel-open-stock',preview_only:true,roughing:{method:'parallel',cutMode:o.cutMode==='walls'?'walls':'parallel',cutTop,boundaryPass:o.finishBoundary!==false,boundaryContours:boundaries,boundaryLoopsPerLayer:boundaries.length,boundaryProjectionCell:o.recognition?.gridCell||null,passes,axis:loops?null:axis,orientation:loops?'island-concentric':'parallel',outsideEntry:o.cutMode!=='walls',rows:loops?.length??(rows+1),cutsPerLayer:cuts,linksPerLayer:links,radialAllowance:side,floorAllowance:floor,targetZ:target,stepover:ae,envelope,constantEngagement:false}};const checked=material.apply(data,{engagement:ae});verify(checked,o);return checked;
+ const data={format:'fertigungsstudio-toolpath-v1',operation:'pocket',units:'mm',stock,start,moves,tool_number:o.toolNumber,tool_diameter:diameter,cutting_length:length,cutting_feed:feed,plunge_feed:plunge,bottom_z:bottom,clearance_z:safe,geometry_source:'parallel-open-stock',preview_only:true,roughing:{method:'parallel',cutMode:o.cutMode==='walls'?'walls':'parallel',cutTop,boundaryPass:o.finishBoundary!==false,boundaryContours:boundaries,boundaryLoopsPerLayer:boundaries.length,boundaryProjectionCell:o.recognition?.gridCell||null,passes,axis:loops?null:axis,orientation:loops?'island-concentric':'parallel',outsideEntry:o.cutMode!=='walls',rows:loops?.length??(rows+1),cutsPerLayer:cuts,linksPerLayer:links,radialAllowance:side,floorAllowance:floor,targetZ:target,stepover:ae,envelope,constantEngagement:false}};const checked=material.apply(data,{engagement:ae});verify(checked,o);return checked;
 }
 function verify(data,o){const g=root.CamPolygonPocket,meta=data.roughing;if(!meta||meta.method!=='parallel'||data.tool_diameter!==o.diameter)throw Error('Ungültige Schruppbahn.');g.verify({...data,tool_diameter:data.tool_diameter+2*(o.sideAllowance||0)},meta.envelope,o.islands||[]);for(const m of data.moves)if(m.to[2]<o.targetZ+(o.floorAllowance||0)-1e-6)throw Error('Bodenaufmaß unterschritten.');if(meta.outsideEntry){
  let prev=data.start;const [w,h]=data.stock.max;
  for(const {to} of data.moves){
   const [x,y,z]=to;
-  if(z<prev[2]&&(x!==prev[0]||y!==prev[1]||Math.hypot(Math.max(-x,x-w,0),Math.max(-y,y-h,0))<o.diameter/2))throw Error('Zustellung innerhalb des Rohteils gesperrt / Internal plunge blocked');
+  if(z<prev[2]&&(x!==prev[0]||y!==prev[1]||(o.stockShape==='cylinder'?Math.hypot(x-w/2,y-h/2)-w/2:Math.hypot(Math.max(-x,x-w,0),Math.max(-y,y-h,0)))<o.diameter/2))throw Error('Zustellung innerhalb des Rohteils gesperrt / Internal plunge blocked');
   prev=to;
  }
 }

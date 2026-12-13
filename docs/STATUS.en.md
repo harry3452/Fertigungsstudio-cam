@@ -1,5 +1,9 @@
 # Current status
 
+## 13.12.2026 · Cylinder paths · [Deutsch](STATUS.md)
+
+Use cylindrical Z stock for open and trochoidal roughing, facing, finishing, stock perimeter and 3D surface paths. Tool overtravel and approach moves may extend beyond stock. Model contours and hole positions remain explicit. Recalculate saved paths. Preview only. User test pending.
+
 ## 13.12.2026 · DXF import · [Deutsch](STATUS.md)
 
 DXF preview inputs no longer trigger a save prompt for an unchanged project. Unsaved project edits still trigger a warning. Cancelling preserves the preview. User test pending.

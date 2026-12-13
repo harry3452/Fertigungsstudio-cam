@@ -74,6 +74,10 @@ console.log('PASS outside entries, full stock coverage, protected boss and tilte
   const [x,y]=rim(i),k=Math.floor(i*ring.length/360),a=ring[k],b=ring[(k+1)%ring.length];
   assert((b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0])>=-1e-8);
  }
+ const roundPath=normal.plan({...flange,...shape,stockShape:'cylinder'});
+ assert.equal(roundPath.stock.shape,'cylinder');
+ assert.equal(roundPath.roughing.orientation,'island-concentric');
+ for(const {to} of roundPath.moves)assert(Math.hypot(to[0]-20,to[1]-20)<=20+flange.diameter/2+.24);
  const result=normal.plan({...flange,...shape});
  assert.equal(result.roughing.passes,3);
  assert.equal(result.bottom_z,3);
@@ -99,4 +103,17 @@ console.log('PASS outside entries, full stock coverage, protected boss and tilte
  }
  assert.throws(()=>global.CamPolygonPocket.validateIslands([[0,0],[40,0],[40,40],[0,40]],detected.islands));
  assert.throws(()=>require('../modules/adaptive-recognition.js').recognize({...base,stock:[39,40,9]}),/außerhalb/);
+}
+
+{
+ const round={...opts,stockShape:'cylinder',...detected};
+ for(const method of ['parallel','parallel-long']){
+  const path=normal.plan({...round,method});
+  assert.equal(path.stock.diameter,40);
+  for(const {to,roughing_kind} of path.moves)if(roughing_kind==='cut')assert(Math.hypot(to[0]-20,to[1]-20)<=23.21);
+ }
+ const links=require('../modules/material-links.js').create({stock:{min:[0,0,0],max:[40,40,9],shape:'cylinder'},diameter:6,engagement:1});
+ assert(links.safe([0,0],[1,1],3));
+ assert(!links.safe([0,0],[40,40],3));
+ console.log('PASS cylinder flange, concentric and parallel bounds, material links across cylinder');
 }

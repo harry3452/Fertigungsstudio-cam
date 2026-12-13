@@ -45,7 +45,25 @@ function paths(o,c,region=regions.compile(o)){o={...o,engagement:derivedSpacing(
   if(o.inward){out.reverse();for(const pts of out)pts.reverse();}
  }
 }
- return region?region.clipRuns(out):out;}
+ const runs=region?region.clipRuns(out):out;
+ if(o.stockShape!=='cylinder')return runs;
+ // Keep segments within cutter reach. Preserve disconnected runs separately.
+ const limit=(sx+Number(o.tool.diameter))/2,clipped=[];
+ for(const run of runs){
+  let chain=[];
+  for(let i=1;i<run.length;i++){
+   const a=run[i-1],b=run[i],x=a[0]-sx/2,y=a[1]-sy/2,u=b[0]-a[0],v=b[1]-a[1];
+   const A=u*u+v*v,B=x*u+y*v,D=B*B-A*(x*x+y*y-limit*limit);
+   if(!A)continue;
+   if(D<=0){chain=[];continue;}
+   const l=Math.max(0,(-B-Math.sqrt(D))/A),h=Math.min(1,(-B+Math.sqrt(D))/A);
+   if(h<=l){chain=[];continue;}
+   const point=t=>[a[0]+u*t,a[1]+v*t];
+   if(!chain.length||l>EPS){chain=[point(l)];clipped.push(chain);}
+   chain.push(point(h));if(h<1-EPS)chain=[];
+  }
+ }
+ return clipped;}
 
 function remainingStock(field,source,tool,progress=()=>{}){if(!source||!Array.isArray(source.moves)||source.moves.length>100000||!Array.isArray(source.start))throw Error('Berechnete Schruppquelle wählen.');const {nx,ny,dx,dy}=field,R=Number(tool.diameter)/2,levels=new Float64Array(nx*ny).fill(field.stock[2]);if(!(R>0))throw Error('Quellwerkzeug fehlt.');let from=source.start,work=0;for(let k=0;k<source.moves.length;k++){const move=source.moves[k],to=move.to;if(move.motion==='feed'){const count=Math.max(1,Math.ceil(Math.hypot(...to.map((v,i)=>v-from[i]))/(Math.min(dx,dy)/2)));if(count>100000)throw Error('Quellbahn enthält zu lange Einzelsegmente.');for(let n=0;n<=count;n++){const p=from.map((v,i)=>v+(to[i]-v)*n/count);if(p[2]>=field.stock[2])continue;const i0=Math.max(0,Math.floor((p[0]-R)/dx)),i1=Math.min(nx-1,Math.floor((p[0]+R)/dx)),j0=Math.max(0,Math.floor((p[1]-R)/dy)),j1=Math.min(ny-1,Math.floor((p[1]+R)/dy));for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){if(++work>35000000)throw Error('Restmaterial-Quelle zu groß. Gröbere Auflösung wählen.');const far=Math.max(...[[i*dx,j*dy],[(i+1)*dx,j*dy],[i*dx,(j+1)*dy],[(i+1)*dx,(j+1)*dy]].map(q=>Math.hypot(p[0]-q[0],p[1]-q[1])));if(far<=R)levels[j*nx+i]=Math.min(levels[j*nx+i],Math.max(0,p[2]+toolRise(tool,far)));}}}from=to;if(k%1000===0)progress({stage:'rest',done:k,total:source.moves.length});}return levels;}
 function potential(field,remaining,tool,a,b,z){const {nx,ny,dx,dy}=field,R=Number(tool.diameter)/2;for(let j=Math.max(0,Math.floor((Math.min(a[1],b[1])-R)/dy));j<=Math.min(ny-1,Math.floor((Math.max(a[1],b[1])+R)/dy));j++)for(let i=Math.max(0,Math.floor((Math.min(a[0],b[0])-R)/dx));i<=Math.min(nx-1,Math.floor((Math.max(a[0],b[0])+R)/dx));i++){const dist=rectDistance(a,b,i*dx,j*dy,(i+1)*dx,(j+1)*dy);if(dist<=R&&remaining[j*nx+i]>z+toolRise(tool,dist)+1e-6)return true;}return false;}
@@ -202,7 +220,7 @@ function rollClearance(o,depth,r){
   });
  };
 }
-function waterlines(o,c,field,b,progress,region=regions.compile(o)){const q=core.positive(o.stepdown,'Höhenabstand'),n=Math.ceil((c.top-c.bottom-Number(o.allowance||0))/q),counter={work:0},{nx,ny,dx,dy}=field;if(n<1||n>500||n*nx*ny>50000000)throw Error('Zu viele Wasserlinienhöhen.');const values=new Float64Array(nx*ny),eligible=new Uint8Array(nx*ny),margin=Math.hypot(dx,dy)/2;for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const p=[(i+.5)*dx,(j+.5)*dy];eligible[j*nx+i]=!region||region.allowed(p,margin)?1:0;values[j*nx+i]=envelope(field,o.tool,p,p,Number(o.allowance)||0,counter,margin+Number(o.sideAllowance||0));}let count=0;for(let layer=1;layer<=n;layer++){const z=Math.max(c.bottom+Number(o.allowance||0),c.top-layer*q),edges=[],free=(i,j)=>i>=0&&j>=0&&i<nx&&j<ny&&(!o.bounds||(i*dx>=o.bounds[0]-EPS&&j*dy>=o.bounds[1]-EPS&&(i+1)*dx<=o.bounds[2]+EPS&&(j+1)*dy<=o.bounds[3]+EPS))&&eligible[j*nx+i]===1&&Number.isFinite(values[j*nx+i])&&values[j*nx+i]<=z+EPS;for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)if(!free(i,j)){if(i&&free(i-1,j))edges.push([[i,j],[i,j+1]]);if(j&&free(i,j-1))edges.push([[i+1,j],[i,j]]);if(i+1<nx&&free(i+1,j))edges.push([[i+1,j+1],[i+1,j]]);if(j+1<ny&&free(i,j+1))edges.push([[i,j+1],[i+1,j+1]]);}if(o.reverseWaterline)for(const e of edges)e.reverse();const starts=new Map();edges.forEach((e,i)=>{const k=e[0].join(',');if(!starts.has(k))starts.set(k,[]);starts.get(k).push(i);});const seen=new Set();for(let start=0;start<edges.length;start++){if(seen.has(start))continue;let index=start,first=true;while(index!=null&&!seen.has(index)){seen.add(index);const e=edges[index],a=[e[0][0]*dx,e[0][1]*dy],to=[e[1][0]*dx,e[1][1]*dy];if(first){b.transfer(a[0],a[1]);b.add([...a,z],'feed',{feed:c.plunge});first=false;}const next=(starts.get(e[1].join(','))||[]).find(i=>!seen.has(i));
+function waterlines(o,c,field,b,progress,region=regions.compile(o)){const q=core.positive(o.stepdown,'Höhenabstand'),n=Math.ceil((c.top-c.bottom-Number(o.allowance||0))/q),counter={work:0},{nx,ny,dx,dy}=field;if(n<1||n>500||n*nx*ny>50000000)throw Error('Zu viele Wasserlinienhöhen.');const values=new Float64Array(nx*ny),eligible=new Uint8Array(nx*ny),margin=Math.hypot(dx,dy)/2;for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const p=[(i+.5)*dx,(j+.5)*dy];eligible[j*nx+i]=(o.stockShape!=='cylinder'||Math.hypot(p[0]-o.stock[0]/2,p[1]-o.stock[1]/2)<=(o.stock[0]+Number(o.tool.diameter))/2+margin)&&(!region||region.allowed(p,margin))?1:0;values[j*nx+i]=envelope(field,o.tool,p,p,Number(o.allowance)||0,counter,margin+Number(o.sideAllowance||0));}let count=0;for(let layer=1;layer<=n;layer++){const z=Math.max(c.bottom+Number(o.allowance||0),c.top-layer*q),edges=[],free=(i,j)=>i>=0&&j>=0&&i<nx&&j<ny&&(!o.bounds||(i*dx>=o.bounds[0]-EPS&&j*dy>=o.bounds[1]-EPS&&(i+1)*dx<=o.bounds[2]+EPS&&(j+1)*dy<=o.bounds[3]+EPS))&&eligible[j*nx+i]===1&&Number.isFinite(values[j*nx+i])&&values[j*nx+i]<=z+EPS;for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)if(!free(i,j)){if(i&&free(i-1,j))edges.push([[i,j],[i,j+1]]);if(j&&free(i,j-1))edges.push([[i+1,j],[i,j]]);if(i+1<nx&&free(i+1,j))edges.push([[i+1,j+1],[i+1,j]]);if(j+1<ny&&free(i,j+1))edges.push([[i,j+1],[i+1,j+1]]);}if(o.reverseWaterline)for(const e of edges)e.reverse();const starts=new Map();edges.forEach((e,i)=>{const k=e[0].join(',');if(!starts.has(k))starts.set(k,[]);starts.get(k).push(i);});const seen=new Set();for(let start=0;start<edges.length;start++){if(seen.has(start))continue;let index=start,first=true;while(index!=null&&!seen.has(index)){seen.add(index);const e=edges[index],a=[e[0][0]*dx,e[0][1]*dy],to=[e[1][0]*dx,e[1][1]*dy];if(first){b.transfer(a[0],a[1]);b.add([...a,z],'feed',{feed:c.plunge});first=false;}const next=(starts.get(e[1].join(','))||[]).find(i=>!seen.has(i));
  const nextEdge=edges[next];
  if(!nextEdge||nextEdge[1][0]-e[1][0]!==e[1][0]-e[0][0]||nextEdge[1][1]-e[1][1]!==e[1][1]-e[0][1]){
   b.add([...to,z],'feed',{feed:c.feed});count++;

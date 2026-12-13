@@ -48,3 +48,10 @@ const cone={...base,id:'3d-parallel',tool:{...base.tool,type:'Kegelfräser',cone
  face.triangles[0][1]=[14.25,10,5.75];
  assert.equal(surface.fillets(model,loops).length,0);
 }
+
+for(const id of ['3d-parallel','3d-cross','3d-radial','3d-spiral','3d-rough','3d-rest']){
+ const o={...base,id,tool:{...base.tool,type:'Torusfräser',radius:1},stockShape:'cylinder',stock:[24,24,14]};
+ const runs=surface.paths(o,core.common(o));
+ assert(runs.length>0);
+ for(const run of runs)for(const p of run)assert(Math.hypot(p[0]-12,p[1]-12)<=14.00001);
+}

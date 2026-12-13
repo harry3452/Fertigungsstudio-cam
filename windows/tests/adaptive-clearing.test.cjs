@@ -31,3 +31,13 @@ assert.equal(limited.adaptive.cutTop,7.5);
 assert.equal(limited.clearance_z,13);
 assert.throws(()=>adaptive.plan({...base,startZ:6}));
 console.log('PASS trochoidal start/end with floor allowance');
+
+{
+ const o={...base,stock:[20,20,8],stockShape:'cylinder'};
+ const disk=adaptive.plan(o);
+ adaptive.verify(disk,o);
+ assert.equal(disk.stock.diameter,20);
+ assert(Math.abs(disk.start[0]-10)<4&&disk.start[1]<-2);
+ assert(disk.adaptive.remainingAreaApprox<1);
+ console.log('PASS trochoidal entry and cleanup on cylinder');
+}

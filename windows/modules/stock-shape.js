@@ -9,5 +9,31 @@ function fit(triangles,size,materialId,minimum=null){let radius=0;if(!Array.isAr
 function edges(s,segments=96){valid(s);if(!Number.isInteger(segments)||segments<12||segments>720)throw Error('Ungültige Zylinderauflösung.');if(s.shape!=='cylinder'){const {x,y,z}=s,v=[[0,0,0],[x,0,0],[x,y,0],[0,y,0],[0,0,z],[x,0,z],[x,y,z],[0,y,z]];return [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].map(([a,b])=>[v[a],v[b]]);}const R=s.diameter/2,out=[],p=(i,z)=>[R+R*Math.cos(i*2*Math.PI/segments),R+R*Math.sin(i*2*Math.PI/segments),z];for(let i=0;i<segments;i++)for(const z of [0,s.z])out.push([p(i,z),p(i+1,z)]);for(let i=0;i<8;i++)out.push([p(i*segments/8,0),p(i*segments/8,s.z)]);return out;}
 function pathStock(stock,s){valid(s);return s.shape==='cylinder'?{...stock,shape:'cylinder',axis:'z',diameter:s.diameter,length:s.length}:stock;}
 function mask(stock,nx,ny){if(stock.shape!=='cylinder'){if(stock.shape&&stock.shape!=='box')throw Error('Unbekannte Rohteilform.');return null;}const size=stock.max.map((v,i)=>v-stock.min[i]),s=valid({...stock,x:size[0],y:size[1],z:size[2]}),out=new Uint8Array(nx*ny),dx=s.x/nx,dy=s.y/ny;for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)out[j*nx+i]=Math.hypot((i+.5)*dx-s.x/2,(j+.5)*dy-s.y/2)<=s.diameter/2?1:0;return out;}
-const api={valid,cylinder,center,contains,validateModel,fit,edges,pathStock,mask};root.CPFStockShape=api;if(typeof module==='object'&&module.exports)module.exports=api;
+// Tangent polygon for the stock edge. Keep its cardinal sides on the bounding box.
+function rim(d){
+ const R=d/2,n=Math.max(64,4*Math.ceil(Math.PI/(4*Math.acos(R/(R+.005)))));
+ if(!Number.isFinite(n)||n>1024)throw Error('Zylinderumfang zu groß / Cylinder perimeter too large');
+ const r=R/Math.cos(Math.PI/n);
+ return Array.from({length:n},(_,i)=>[Math.cos,Math.sin].map(fn=>Math.min(d,Math.max(0,R+r*fn((2*i+1)*Math.PI/n)))));
+}
+// Translate each outside arc as one piece so its tangent and radius survive.
+// The closest point of the row band to the centre sets the required clearance.
+function faceDisk(path){
+ const R=path.stock.max[0]/2,d=path.tool_diameter;
+ const points=[path.start,...path.moves.map(m=>m.to)];
+ for(let i=0;i<points.length;){
+  const right=points[i][0]>R;
+  let j=i,low=Infinity,high=-Infinity;
+  while(j<points.length&&(points[j][0]>R)===right){
+   const p=points[j++];
+   if(right?p[0]<2*R+d-1e-5:p[0]>-d+1e-5)throw Error('Unerwartete Planbahn / Unexpected facing pass');
+   low=Math.min(low,p[1]);high=Math.max(high,p[1]);
+  }
+  const dy=Math.max(0,low-R,R-high),span=Math.sqrt(Math.max(0,(R+d)**2-dy*dy));
+  const shift=(right?1:-1)*(span-R-d);
+  for(;i<j;i++)points[i][0]+=shift;
+ }
+ return path;
+}
+const api={rim,faceDisk,valid,cylinder,center,contains,validateModel,fit,edges,pathStock,mask};root.CPFStockShape=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
