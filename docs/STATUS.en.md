@@ -1,5 +1,9 @@
 # Current status
 
+## 13.12.2026 · Roughing heights · [Deutsch](STATUS.md)
+
+Surface roughing · Heights. Enter start and end Z from the bottom of the stock or pick model faces and edges. Stock top resets the start. The first stepdown is measured from the start. The last pass is at end Z plus floor allowance. A lower start assumes prior clearing. Clearance remains relative to stock top. Applies to automatic, long-edge parallel and trochoidal roughing. Browser check from Z 10 to Z 5 with 3 mm stepdown and 0.2 mm floor allowance. User test pending.
+
 ## 13.12.2026 · Chamfer edges · [Deutsch](STATUS.md)
 
 STEP edge selection. Horizontal rims of chamfers and side faces can also be selected individually on their Z level. The contour picker reconstructs unambiguous closed loops of up to 512 points when the material side can be identified. Hover a contour, cycle multiple hits with Tab or Shift+Tab, check Z and click. For individual edges select the matching Z level. Browser test with 0.1 mm chamfer passed. User test pending.

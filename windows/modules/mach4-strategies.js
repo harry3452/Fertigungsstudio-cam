@@ -1,4 +1,4 @@
-﻿/* Strategy identities and geometry checks for experimental 3-axis NC export. */
+/* Strategy identities and geometry checks for experimental 3-axis NC export. */
 (function(root){'use strict';
 const error=()=>{throw Error('Strategie und berechnete Bahn passen nicht zusammen. Bitte die Bearbeitung neu berechnen.');},close=(a,b)=>typeof a==='number'&&Number.isFinite(a)&&typeof b==='number'&&Number.isFinite(b)&&Math.abs(a-b)<1e-5;
 function config(op){if(op?.strategy)return null;if(op?.finishing){const c=op.finishing;return {...c,type:'finishing',cuttingFeed:c.feed,plungeFeed:c.plunge,spindle:c.spindle||c.sourceSnapshot?.spindle,allowPostSpindle:true};}if(op?.adaptive){const c=op.adaptive;return {...c,type:c.method==='trochoidal'?'trochoidal':'roughing',cuttingFeed:c.feed,plungeFeed:c.plunge,allowPostSpindle:true};}if(op?.kind==='drilling'){const c=op.drilling;return c?{...c,type:'drilling',toolId:Number(c.tool),cuttingFeed:Number(c.feed),plungeFeed:Number(c.feed),allowPostSpindle:true}:null;}const c=op?.[op?.kind];return c&&['facing','contour','pocket'].includes(op.kind)?{...c,type:op.kind,allowPostSpindle:op.kind==='pocket'}:null;}
@@ -11,7 +11,7 @@ function verify(input){const {operation:op,path:d,tool,project:p}=input,c=config
  if(d.preview_only!==undefined&&d.preview_only!==false&&!(extended&&d.preview_only===true))throw Error('Diese Bahn ist nur für Vorschau vorgesehen und wird nicht als NC ausgegeben.');
  if(c.type==='roughing'||c.type==='trochoidal'){
   const tro=c.type==='trochoidal',meta=tro?d.adaptive:d.roughing;
-  if(d.operation!=='pocket'||d.geometry_source!==(tro?'adaptive-open-stock-trochoidal':'parallel-open-stock')||!meta||!Array.isArray(c.islands)||!close(meta.targetZ,c.targetZ)||!close(meta.radialAllowance,c.sideAllowance||0)||!close(meta.floorAllowance,c.floorAllowance||0)||!close(d.bottom_z,c.targetZ+(c.floorAllowance||0)))error();
+  if(d.operation!=='pocket'||d.geometry_source!==(tro?'adaptive-open-stock-trochoidal':'parallel-open-stock')||!meta||!close(meta.cutTop??p.stock.z,c.startZ??p.stock.z)||!Array.isArray(c.islands)||!close(meta.targetZ,c.targetZ)||!close(meta.radialAllowance,c.sideAllowance||0)||!close(meta.floorAllowance,c.floorAllowance||0)||!close(d.bottom_z,c.targetZ+(c.floorAllowance||0)))error();
   dependency(tro?'FertigungsstudioAdaptive':'FertigungsstudioParallelRoughing').verify(d,{diameter:Number(tool.diameter),orbitRadius:c.orbitRadius,arcTolerance:c.arcTolerance,rotation:c.rotation,sideAllowance:c.sideAllowance||0,floorAllowance:c.floorAllowance||0,targetZ:c.targetZ,engagement:c.engagement,islands:c.islands.map(r=>r.points)});
  }else if(c.type==='finishing'){
   const meta=d.finishing,s=c.sourceSnapshot;

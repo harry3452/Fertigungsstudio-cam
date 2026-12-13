@@ -1,7 +1,7 @@
-﻿/* Portable, bounded derived-toolpath storage. Bump ENGINE when machining semantics change. */
+/* Portable, bounded derived-toolpath storage. Bump ENGINE when machining semantics change. */
 (function(root){'use strict';
 const ENGINE='cpf-cam-preview-20261206-cylinder-stock-1',FORMAT='cpf-saved-toolpaths-v1',MAX_MOVES=1000000,MAX_RAW=128000000;
-const transient=new Set(['stamp','floorStamp','sourceStamp','sourceSignature','meshVersion']);
+const transient=new Set(['stamp','startStamp','floorStamp','sourceStamp','sourceSignature','meshVersion']);
 function canonical(value,strip=false){if(Array.isArray(value))return value.map(v=>canonical(v,strip));if(value&&typeof value==='object'){const out={};for(const key of Object.keys(value).sort())if((!strip||!transient.has(key))&&value[key]!==undefined)out[key]=canonical(value[key],strip);return out;}return value;}
 const bytes=v=>v instanceof Uint8Array?v:v?new Uint8Array(v):new Uint8Array();
 async function sha(v){if(!root.crypto?.subtle)throw Error('Werkzeugbahn-Prüfung benötigt einen aktuellen Browser.');return [...new Uint8Array(await root.crypto.subtle.digest('SHA-256',bytes(v)))].map(n=>n.toString(16).padStart(2,'0')).join('');}

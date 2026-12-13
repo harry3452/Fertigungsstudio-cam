@@ -8,3 +8,14 @@ const tc={...roughCfg,method:'trochoidal'},tro={project,tool,operation:{id:3,nam
 const points=[[2,2],[38,2],[38,28],[2,28]],pc={toolId:2,source:'manual',startX:2,startY:2,sizeX:36,sizeY:26,depth:4,stepdown:2,stepover:1,clearance:5,cuttingFeed:400,plungeFeed:100,spindle:'M4',sideAllowance:0},pocket={project,tool,operation:{id:4,name:'Pocket',kind:'pocket',pocket:pc},path:CamPolygonPocket.calculateConcentric({points,islands:[],stock:[40,30,12],diameter:4,cuttingLength:20,toolNumber:2,depth:4,stepdown:2,stepover:1,clearance:5,feed:400,plunge:100})};assert(replay(pocket).code.includes('S5000 M4'));
 const dt={...tool,type:'Bohrer',pointAngle:118},holes=[{center:[8,8],diameter:4,z:12},{center:[30,20],diameter:4,z:12}];for(const mode of ['simple','peck']){const dp=drill.calculate({stock:[40,30,12],tool:dt,holes,depth:4,step:2,feed:100,clearance:5,mode});const source={project,tool:dt,operation:{id:5,name:'Drilling',kind:'drilling',drilling:{tool:'2',feed:'100',depth:'4',step:'2',mode,holes}},path:dp};replay(source);assert(!post.generate(source,opts).code.includes('G81'));}
 assert.throws(()=>post.generate(rough,{...opts,spindle:null}),/Spindelrichtung/);for(const source of [rough,finish,tro,pocket]){const bad=clone(source);bad.path.preview_only='true';assert.throws(()=>post.generate(bad,opts),/Vorschau/);}const collision=clone(rough);collision.path.moves[1].to=[18,15,3.2];assert.throws(()=>post.generate(collision,opts),/Konturabstand/);const stale=clone(finish);stale.path.finishing.sourceId=44;assert.throws(()=>post.generate(stale,opts),/Bahn/);const unknown=clone(pocket);unknown.path.geometry_source='unknown-preview';assert.throws(()=>post.generate(unknown,opts),/Bahn/);console.log('PASS actual roughing, open-stock finishing, trochoidal, concentric pocket and simple/peck drilling: every endpoint replayed, source/feed/direction checks and invalid experimental sources blocked');
+
+for(const method of ['parallel','parallel-long']){
+ const cfg={...roughCfg,method,startZ:8};
+ const bounded={...rough,operation:{...rough.operation,adaptive:cfg},path:FertigungsstudioParallelRoughing.plan({...base,method,startZ:8})};
+ assert.deepEqual(bounded.path.moves.filter(m=>m.roughing_kind==='entry').map(m=>m.to[2]),[5,3.2]);
+ assert.equal(bounded.path.clearance_z,17);
+ replay(bounded);
+ assert.throws(()=>post.generate({...bounded,operation:rough.operation},opts));
+ assert.throws(()=>FertigungsstudioParallelRoughing.plan({...base,method,startZ:3.2}));
+}
+console.log('PASS parallel start/end, allowance, clearance and stale post rejection');

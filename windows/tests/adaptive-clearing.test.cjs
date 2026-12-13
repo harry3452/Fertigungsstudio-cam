@@ -24,3 +24,10 @@ const reverse=adaptive.plan({...customOptions,rotation:'ccw'}),cw=custom.moves.f
 // Small axial increments are permitted when the actual total fits, without a 40-layer cap.
 const many=adaptive.plan({...base,stock:[4,4,8],targetZ:7,stepdown:.02});assert.equal(many.adaptive.passes,50);assert.equal(many.moves.length,many.adaptive.totalMoves);assert(many.moves.length<=490000);assert.equal(many.moves.at(-1).to[2],13);
 let budget;try{adaptive.plan({...largeOptions,stepdown:.05});}catch(e){budget=e.message;}assert.match(budget,/Tiefenlagen mit je.*490000.*mindestens/);const minimum=Number(budget.match(/mindestens ([\d.]+)/)[1]),retry=adaptive.plan({...largeOptions,stepdown:minimum});assert(retry.moves.length<=490000);assert.equal(retry.bottom_z,3);assert.equal(retry.moves.at(-1).to[2],17);console.log('PASS configurable real orbit geometry, both directions, chord tolerance, 50 layers, exact budget and suggested stepdown retry');
+
+const limited=adaptive.plan({...base,startZ:7.5,stepdown:1,floorAllowance:.2});
+assert.deepEqual(limited.moves.filter(m=>m.adaptive_kind==='entry').map(m=>m.to[2]),[6.5,6.2]);
+assert.equal(limited.adaptive.cutTop,7.5);
+assert.equal(limited.clearance_z,13);
+assert.throws(()=>adaptive.plan({...base,startZ:6}));
+console.log('PASS trochoidal start/end with floor allowance');
