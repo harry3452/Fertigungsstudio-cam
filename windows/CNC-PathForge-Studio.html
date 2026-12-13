@@ -8379,7 +8379,9 @@ function rollOverlay(data,mode,accept){
  };
  const escape=e=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();finish();}};
  function hit(e){
-  const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+  const rect=canvas.getBoundingClientRect();
+  if(!rect.width||!rect.height)return null;
+  const x=(e.clientX-rect.left)*canvas.clientWidth/rect.width,y=(e.clientY-rect.top)*canvas.clientHeight/rect.height;
   let found=null,best=Infinity;
   for(const item of items){
    if(mode==='face'){
@@ -8411,10 +8413,17 @@ function rollOverlay(data,mode,accept){
  function paint(){
   if(!form.isConnected||!$('studioDialog').open||form.querySelector('[data-lab-pane="geometry"]')?.hidden||mode&&document.body.dataset.cpfPickKind!=='roll-edge'){finish();return;}
   frame=requestAnimationFrame(paint);
-  const rect=canvas.getBoundingClientRect(),k=JSON.stringify([rect.x,rect.y,rect.width,rect.height,root.FertigungsstudioNavigation.state()]);
+  const rect=canvas.getBoundingClientRect(),ratio=Math.min(2,root.devicePixelRatio||1);
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  const k=JSON.stringify([rect.x,rect.y,rect.width,rect.height,w,h,ratio,root.FertigungsstudioNavigation.state()]);
   if(k===key)return;key=k;
-  overlay.width=rect.width;overlay.height=rect.height;overlay.style.left=rect.left+'px';overlay.style.top=rect.top+'px';
+  // Override the global full-window canvas size. Projection and picking
+  // both use the scene's client coordinates, independent of pixel density.
+  Object.assign(overlay.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});
+  overlay.width=Math.round(rect.width*ratio);overlay.height=Math.round(rect.height*ratio);
+  if(!w||!h||!overlay.width||!overlay.height)return;
   const ctx=overlay.getContext('2d');
+  ctx.setTransform(overlay.width/w,0,0,overlay.height/h,0,0);
   function stroke(ps,color,width){
    ctx.beginPath();for(const p of ps)ctx.lineTo(p.x,p.y);ctx.closePath();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
   }

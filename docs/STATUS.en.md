@@ -1,5 +1,9 @@
 # Current status
 
+## 13.12.2026 · Fillet preview · [Deutsch](STATUS.md)
+
+3D waterline · Fillet preview follows the model viewport position and dimensions. Upper rim, lower rim and face picks and viewport scaling at 100, 125 and 150 percent checked in browser. Path calculation unchanged. User test pending.
+
 ## 13.12.2026 · Fillet selection · [Deutsch](STATUS.md)
 
 3D Waterline · Trace outside fillet. Pick the upper rim, lower rim or curved face on Geometry. Reselect saved rims. STEP detection for pre-roughed constant-radius exterior quarter rounds made of circular arcs. Thin lines show nominal contact. Ball mill paths include 0.006 mm clearance normal to the approximate profile. Tested on 40 mounting plate faces between Z 6 and 5.5 with R 0.5 mm. Preview only, no fixture or holder check. User test pending.
