@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 13.12.2026 · DXF-Flansch · [English](STATUS.en.md)
+
+Zeichnung importieren erkennt versuchsweise runde Flanschplatten aus drei DXF-Ansichten in mm. Erforderlich sind zwei nebeneinander liegende Stirnansichten mit Lochkreis und regelmäßigen Ausnehmungen sowie die Seitenansicht unter der Oberseite. Die Erkennung verwendet Kreise, Bögen und gerade Segmente auf einer gemeinsamen Geometrieebene. Maßtexte werden nicht gelesen. Maßstab, Durchgangsbohrungen, durch Symmetrie ergänzte Übergänge, 45°-Fase und Stufen vor Übernahme oder STEP-Speicherung prüfen. Bei unklarem Maßstab selbst wählen. Die Vorschau beginnt auf der Unterseite. Die klassische Extrusion bleibt verfügbar. 21 Python-Tests und STEP-Vergleich am Beispiel Ø 38 × 9 mm bestanden. Browser mit eingespielten CAD-Antworten geprüft. Windows-Anwendertest offen.
+
 ## 13.12.2026 · Drehkamera · [English](STATUS.en.md)
 
 Die Drehsimulation startet mit Platz für Schneidplatte und Halter. Isometrisch stellt diesen Ausschnitt in 3D und Materialabtrag wieder her. Bei gleicher Drehachse bleibt der gewählte Blickwinkel zwischen Bearbeitungen erhalten.
