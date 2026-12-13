@@ -1,16 +1,20 @@
 # Current status
 
+## 13.12.2026 · Windows user feedback
+
+The user confirmed that the current Windows development build works in their workflow. This covers the features used together. Native Linux testing and machine approval remain separate.
+
 ## 13.12.2026 · Cylinder paths · [Deutsch](STATUS.md)
 
 Use cylindrical Z stock for open and trochoidal roughing, facing, finishing, stock perimeter and 3D surface paths. Tool overtravel and approach moves may extend beyond stock. Model contours and hole positions remain explicit. Recalculate saved paths. Preview only. The user confirmed the round-stock milling example in the installed build.
 
 ## 13.12.2026 · DXF import · [Deutsch](STATUS.md)
 
-DXF preview inputs no longer trigger a save prompt for an unchanged project. Unsaved project edits still trigger a warning. Cancelling preserves the preview. User test pending.
+DXF preview inputs no longer trigger a save prompt for an unchanged project. Unsaved project edits still trigger a warning. Cancelling preserves the preview. Confirmed in the overall Windows test.
 
 ## 13.12.2026 · Setup view · [Deutsch](STATUS.md)
 
-Choose the setup view per project. Milling shows Z+ up and turning shows the positive spindle axis to the right. Automatic preserves existing behavior. Camera only. User test pending.
+Choose the setup view per project. Milling shows Z+ up and turning shows the positive spindle axis to the right. Automatic preserves existing behavior. Camera only. Confirmed in the overall Windows test.
 
 ## 13.12.2026 · Tool shapes · [Deutsch](STATUS.md)
 
@@ -26,55 +30,55 @@ Ball mill · Hemispherical tip with uniform angular sampling and radial normals 
 
 ## 13.12.2026 · Fillet contact · [Deutsch](STATUS.md)
 
-Exterior fillet · Switch between surface contact and tool tip beside Cut. Green contact lines show the nominal surface without normal clearance. Tool, coordinates, approach and stock removal follow the calculated tip path. Tested with R 0.5 and a 4 mm ball mill. User test pending.
+Exterior fillet · Switch between surface contact and tool tip beside Cut. Green contact lines show the nominal surface without normal clearance. Tool, coordinates, approach and stock removal follow the calculated tip path. Tested with R 0.5 and a 4 mm ball mill. Confirmed in the overall Windows test.
 
 ## 13.12.2026 · Fillet preview · [Deutsch](STATUS.md)
 
-3D waterline · Fillet preview follows the model viewport position and dimensions. Upper rim, lower rim and face picks and viewport scaling at 100, 125 and 150 percent checked in browser. Path calculation unchanged. User test pending.
+3D waterline · Fillet preview follows the model viewport position and dimensions. Upper rim, lower rim and face picks and viewport scaling at 100, 125 and 150 percent checked in browser. Path calculation unchanged. Confirmed in the overall Windows test.
 
 ## 13.12.2026 · Fillet selection · [Deutsch](STATUS.md)
 
-3D Waterline · Trace outside fillet. Pick the upper rim, lower rim or curved face on Geometry. Reselect saved rims. STEP detection for pre-roughed constant-radius exterior quarter rounds made of circular arcs. Thin lines show nominal contact. Ball mill paths include 0.006 mm clearance normal to the approximate profile. Tested on 40 mounting plate faces between Z 6 and 5.5 with R 0.5 mm. Preview only, no fixture or holder check. User test pending.
+3D Waterline · Trace outside fillet. Pick the upper rim, lower rim or curved face on Geometry. Reselect saved rims. STEP detection for pre-roughed constant-radius exterior quarter rounds made of circular arcs. Thin lines show nominal contact. Ball mill paths include 0.006 mm clearance normal to the approximate profile. Tested on 40 mounting plate faces between Z 6 and 5.5 with R 0.5 mm. Preview only, no fixture or holder check. Confirmed in the overall Windows test.
 
 ## 13.12.2026 · Fillet passes · [Deutsch](STATUS.md)
 
-3D waterline · Select Trace outside fillet in Geometry and pick the closed upper exterior rim at the flat face. For pre-roughed constant-radius 90° outside fillets and ball mills. Check the radius under Heights and set both allowances to zero. Mounting plate R 0.5 mm, 0.08 mm arc spacing, eleven loops. Includes 0.009 mm normal offset to the approximate profile. Preview only, no holder or fixture check. User test pending.
+3D waterline · Select Trace outside fillet in Geometry and pick the closed upper exterior rim at the flat face. For pre-roughed constant-radius 90° outside fillets and ball mills. Check the radius under Heights and set both allowances to zero. Mounting plate R 0.5 mm, 0.08 mm arc spacing, eleven loops. Includes 0.009 mm normal offset to the approximate profile. Preview only, no holder or fixture check. Confirmed in the overall Windows test.
 
 ## 13.12.2026 · Open stock rim · [Deutsch](STATUS.md)
 
-Open stock roughing · Automatically detected islands may touch stock edges. Closed pockets retain wall checks. Mounting plate checked numerically from Z 3 to Z 0 in 1 mm steps with a 6 mm cutter. Recalculate existing paths. Simulation only, no fixture check. User test pending.
+Open stock roughing · Automatically detected islands may touch stock edges. Closed pockets retain wall checks. Mounting plate checked numerically from Z 3 to Z 0 in 1 mm steps with a 6 mm cutter. Recalculate existing paths. Simulation only, no fixture check. Confirmed in the overall Windows test.
 
 ## 13.12.2026 · Arc selection · [Deutsch](STATUS.md)
 
-Individual edges · Pick the plane on the model or select Z in the list. Select a circular arc, leave straight bridging unchecked and choose Close along arc. Inspect the orange preview before applying. Co-circular arcs with matching direction can be joined. Short segments approximate circular geometry. Check stock size and placement. User test pending, simulation only.
+Individual edges · Pick the plane on the model or select Z in the list. Select a circular arc, leave straight bridging unchecked and choose Close along arc. Inspect the orange preview before applying. Co-circular arcs with matching direction can be joined. Short segments approximate circular geometry. Check stock size and placement. Confirmed in the overall Windows test, simulation only.
 
 ## 13.12.2026 · Flange contour · [Deutsch](STATUS.md)
 
-Surface roughing · Dense star-shaped flange contours use a 240-point enclosing profile from the model projection. Recalculate saved paths. Numerical tests on the mounting plate from Z 6 to Z 3 at 1 mm steps with 3, 4, 6 and 8 mm tools. Narrow areas may retain stock. No fixture check. Simulation only, user test pending.
+Surface roughing · Dense star-shaped flange contours use a 240-point enclosing profile from the model projection. Recalculate saved paths. Numerical tests on the mounting plate from Z 6 to Z 3 at 1 mm steps with 3, 4, 6 and 8 mm tools. Narrow areas may retain stock. No fixture check. Simulation only, confirmed in the overall Windows test.
 
 ## 13.12.2026 · Setup view · [Deutsch](STATUS.md)
 
-Applying setup aligns the camera once. Milling shows the configured side up. Turning shows positive spindle travel to the right. Without a machine profile the operation determines the view. With neither, cylindrical stock implies turning. DXF and laser start in top view. Cancel does not trigger alignment. Browser checks passed for four rotations, reversed Z and three spindle axes. User test pending.
+Applying setup aligns the camera once. Milling shows the configured side up. Turning shows positive spindle travel to the right. Without a machine profile the operation determines the view. With neither, cylindrical stock implies turning. DXF and laser start in top view. Cancel does not trigger alignment. Browser checks passed for four rotations, reversed Z and three spindle axes. Confirmed in the overall Windows test.
 
 ## 13.12.2026 · Roughing heights · [Deutsch](STATUS.md)
 
-Surface roughing · Heights. Enter start and end Z from the bottom of the stock or pick model faces and edges. Stock top resets the start. The first stepdown is measured from the start. The last pass is at end Z plus floor allowance. A lower start assumes prior clearing. Clearance remains relative to stock top. Applies to automatic, long-edge parallel and trochoidal roughing. Browser check from Z 10 to Z 5 with 3 mm stepdown and 0.2 mm floor allowance. User test pending.
+Surface roughing · Heights. Enter start and end Z from the bottom of the stock or pick model faces and edges. Stock top resets the start. The first stepdown is measured from the start. The last pass is at end Z plus floor allowance. A lower start assumes prior clearing. Clearance remains relative to stock top. Applies to automatic, long-edge parallel and trochoidal roughing. Browser check from Z 10 to Z 5 with 3 mm stepdown and 0.2 mm floor allowance. Confirmed in the overall Windows test.
 
 ## 13.12.2026 · Chamfer edges · [Deutsch](STATUS.md)
 
-STEP edge selection. Horizontal rims of chamfers and side faces can also be selected individually on their Z level. The contour picker reconstructs unambiguous closed loops of up to 512 points when the material side can be identified. Hover a contour, cycle multiple hits with Tab or Shift+Tab, check Z and click. For individual edges select the matching Z level. Browser test with 0.1 mm chamfer passed. User test pending.
+STEP edge selection. Horizontal rims of chamfers and side faces can also be selected individually on their Z level. The contour picker reconstructs unambiguous closed loops of up to 512 points when the material side can be identified. Hover a contour, cycle multiple hits with Tab or Shift+Tab, check Z and click. For individual edges select the matching Z level. Browser test with 0.1 mm chamfer passed. Confirmed in the overall Windows test.
 
 ## 13.12.2026 · Full stock face · [Deutsch](STATUS.md)
 
-Surface roughing · Automatic by target height. The full stock face including corners is machined to target height with allowances. Passes around a round boss progress inward from outside. Recalculate saved paths. Numerical check on the mounting plate with a 6 mm tool, 40 × 40 × 9 mm stock and Z 6 mm target. All 122,636 grid points at radii of 11.02 mm and above reached, both entries outside. No holder or fixture check. User test pending, simulation only.
+Surface roughing · Automatic by target height. The full stock face including corners is machined to target height with allowances. Passes around a round boss progress inward from outside. Recalculate saved paths. Numerical check on the mounting plate with a 6 mm tool, 40 × 40 × 9 mm stock and Z 6 mm target. All 122,636 grid points at radii of 11.02 mm and above reached, both entries outside. No holder or fixture check. Confirmed in the overall Windows test, simulation only.
 
 ## 13.12.2026 · Target face roughing · [Deutsch](STATUS.md)
 
-Surface roughing · Automatic by target height. Select a target face and recalculate. Projection protects features above the plane. With one recognized round boss and a surrounding face, the inward spiral follows the outer envelope to the boss. It can extend beyond the selected face and across holes. Stock corners outside the face may remain. Otherwise parallel passes use verified links. Engagement is not actively regulated. Planning stops if no outside route is available. STEP test with a 6 mm cutter on 40 × 40 × 9 mm stock, target Z 6 mm, two layers, two outside entries. User simulation check pending. No machine approval.
+Surface roughing · Automatic by target height. Select a target face and recalculate. Projection protects features above the plane. With one recognized round boss and a surrounding face, the inward spiral follows the outer envelope to the boss. It can extend beyond the selected face and across holes. Stock corners outside the face may remain. Otherwise parallel passes use verified links. Engagement is not actively regulated. Planning stops if no outside route is available. STEP test with a 6 mm cutter on 40 × 40 × 9 mm stock, target Z 6 mm, two layers, two outside entries. Confirmed in the overall Windows test. No machine approval.
 
 ## 13.12.2026 · DXF flange · [Deutsch](STATUS.md)
 
-Import drawing experimentally recognizes circular flange plates from three DXF views in mm. It requires two side-by-side end views with a bolt circle and periodic notches, plus a side view below the top view. Detection uses circles, arcs and straight segments on a common geometry layer. Dimension text is not read. Check the scale, through holes, symmetry-inferred blends, 45° chamfer and steps before applying or saving STEP. Select ambiguous scales manually. The preview starts on the underside. Classic extrusion remains available. 21 Python tests and a STEP comparison on the Ø 38 × 9 mm sample passed. Browser tested with replayed CAD responses. Windows user test pending.
+Import drawing experimentally recognizes circular flange plates from three DXF views in mm. It requires two side-by-side end views with a bolt circle and periodic notches, plus a side view below the top view. Detection uses circles, arcs and straight segments on a common geometry layer. Dimension text is not read. Check the scale, through holes, symmetry-inferred blends, 45° chamfer and steps before applying or saving STEP. Select ambiguous scales manually. The preview starts on the underside. Classic extrusion remains available. 21 Python tests and a STEP comparison on the Ø 38 × 9 mm sample passed. Browser tested with replayed CAD responses. Confirmed in the overall Windows test.
 
 ## 13.12.2026 · Turning camera · [Deutsch](STATUS.md)
 

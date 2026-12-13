@@ -6,6 +6,8 @@ In the development build, hover over a tool to preview it. The 3D and stock view
 
 The development build uses the circular stock boundary when roughing a flange from a cylinder. Recalculate existing paths after updating.
 
+When importing a DXF, you can use the generated part directly and save the STEP geometry with the CAM project. The setup view can be set independently of the stock shape.
+
 [Deutsch](README.md) · [English](README.en.md)
 
 CAM development preview for Windows and Linux with German/English UI.

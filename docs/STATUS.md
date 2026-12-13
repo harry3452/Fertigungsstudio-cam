@@ -1,16 +1,20 @@
 # Aktueller Stand
 
+## 13.12.2026 · Rückmeldung zur Windows-Version
+
+Der Anwender hat den aktuellen Windows-Entwicklungsstand im eigenen Arbeitsablauf bestätigt. Die Rückmeldung gilt für die gemeinsam verwendeten Funktionen. Der native Linux-Test und die Maschinenfreigabe bleiben separat.
+
 ## 13.12.2026 · Zylinderbahnen · [English](STATUS.en.md)
 
 Z-Rundmaterial beim Flächenschruppen, Wirbelfräsen, Planen, Schlichten, bei der Rohteil-Außenkontur und bei 3D-Flächenbahnen berücksichtigen. Werkzeugüberlauf und Anfahrwege bleiben möglich. Modellkonturen und Bohrpositionen bleiben maßgeblich. Gespeicherte Bahnen im Projekt neu berechnen. Nur Vorschau. Der Anwender hat das Fräsbeispiel mit Rundmaterial in der installierten Version bestätigt.
 
 ## 13.12.2026 · DXF-Übernahme · [English](STATUS.en.md)
 
-DXF-Vorschau und Prüfbestätigung lösen beim Übernehmen keine Speicherabfrage für ein unverändertes Projekt aus. Bei ungespeicherten Projektänderungen bleibt die Warnung aktiv. Abbrechen erhält die Vorschau. Anwendertest offen.
+DXF-Vorschau und Prüfbestätigung lösen beim Übernehmen keine Speicherabfrage für ein unverändertes Projekt aus. Bei ungespeicherten Projektänderungen bleibt die Warnung aktiv. Abbrechen erhält die Vorschau. Im Windows-Gesamttest bestätigt.
 
 ## 13.12.2026 · Setup-Ansicht · [English](STATUS.en.md)
 
-Ansicht nach Übernahme im Setup pro Projekt wählen. Fräsen zeigt Z+ nach oben, Drehen die positive Spindelachse nach rechts. Automatisch behält das bisherige Verhalten. Die Auswahl betrifft nur die Kamera. Anwendertest offen.
+Ansicht nach Übernahme im Setup pro Projekt wählen. Fräsen zeigt Z+ nach oben, Drehen die positive Spindelachse nach rechts. Automatisch behält das bisherige Verhalten. Die Auswahl betrifft nur die Kamera. Im Windows-Gesamttest bestätigt.
 
 ## 13.12.2026 · Werkzeugformen · [English](STATUS.en.md)
 
@@ -26,55 +30,55 @@ Kugelfräser · Halbkugel mit gleichmäßigen Winkelschritten und radialen Norma
 
 ## 13.12.2026 · Sollkontakt · [English](STATUS.en.md)
 
-Außenrundung abzeilen · Neben Schnitt zwischen Sollkontakt und Werkzeugspitze wechseln. Die grüne Kontaktlinie zeigt die nominelle Rundung ohne Normalabstand. Werkzeug, Koordinaten, Anfahrt und Materialabtrag folgen der berechneten Spitzenbahn. Geprüft mit R 0,5 und Kugelfräser Ø 4 mm. Anwendertest offen.
+Außenrundung abzeilen · Neben Schnitt zwischen Sollkontakt und Werkzeugspitze wechseln. Die grüne Kontaktlinie zeigt die nominelle Rundung ohne Normalabstand. Werkzeug, Koordinaten, Anfahrt und Materialabtrag folgen der berechneten Spitzenbahn. Geprüft mit R 0,5 und Kugelfräser Ø 4 mm. Im Windows-Gesamttest bestätigt.
 
 ## 13.12.2026 · Rundungsvorschau · [English](STATUS.en.md)
 
-3D Wasserlinie · Die Rundungsvorschau folgt Größe und Position der Modellansicht. Auswahl per Oberkante, Unterkante und Fläche sowie Fenstergrößen bei 100, 125 und 150 Prozent im Browser geprüft. Bahnberechnung unverändert. Anwendertest offen.
+3D Wasserlinie · Die Rundungsvorschau folgt Größe und Position der Modellansicht. Auswahl per Oberkante, Unterkante und Fläche sowie Fenstergrößen bei 100, 125 und 150 Prozent im Browser geprüft. Bahnberechnung unverändert. Im Windows-Gesamttest bestätigt.
 
 ## 13.12.2026 · Rundungsauswahl · [English](STATUS.en.md)
 
-3D Wasserlinie · Außenrundung abzeilen. Unter Geometrie Oberkante, Unterkante oder Rundungsfläche anklicken. Alte Auswahl neu setzen. STEP-Erkennung für vorgeräumte 90°-Außenrundungen aus Kreisbögen mit einheitlichem Radius. Dünne Linien zeigen den Sollkontakt. Berechnung mit Kugelfräser und 0,006 mm Normalabstand zur angenäherten Kontur. Halteplatte mit 40 Flächen von Z 6 bis Z 5,5 und R 0,5 mm getestet. Nur Vorschau ohne Halter- und Spannmittelprüfung. Anwendertest offen.
+3D Wasserlinie · Außenrundung abzeilen. Unter Geometrie Oberkante, Unterkante oder Rundungsfläche anklicken. Alte Auswahl neu setzen. STEP-Erkennung für vorgeräumte 90°-Außenrundungen aus Kreisbögen mit einheitlichem Radius. Dünne Linien zeigen den Sollkontakt. Berechnung mit Kugelfräser und 0,006 mm Normalabstand zur angenäherten Kontur. Halteplatte mit 40 Flächen von Z 6 bis Z 5,5 und R 0,5 mm getestet. Nur Vorschau ohne Halter- und Spannmittelprüfung. Im Windows-Gesamttest bestätigt.
 
 ## 13.12.2026 · Abzeilen · [English](STATUS.en.md)
 
-3D Wasserlinie · Unter Geometrie Außenrundung abzeilen aktivieren und die obere, geschlossene Außenkante an der ebenen Fläche wählen. Für vorgeräumte 90°-Außenrundungen mit konstantem Radius und Kugelfräser. Kantenradius unter Höhen prüfen, beide Aufmaße auf 0 setzen. Halteplatte R 0,5 mm, Bogenabstand 0,08 mm, elf Umläufe. 0,009 mm zusätzlicher Normalabstand zur angenäherten Kontur. Nur Vorschau ohne Halter- und Spannmittelprüfung. Anwendertest offen.
+3D Wasserlinie · Unter Geometrie Außenrundung abzeilen aktivieren und die obere, geschlossene Außenkante an der ebenen Fläche wählen. Für vorgeräumte 90°-Außenrundungen mit konstantem Radius und Kugelfräser. Kantenradius unter Höhen prüfen, beide Aufmaße auf 0 setzen. Halteplatte R 0,5 mm, Bogenabstand 0,08 mm, elf Umläufe. 0,009 mm zusätzlicher Normalabstand zur angenäherten Kontur. Nur Vorschau ohne Halter- und Spannmittelprüfung. Im Windows-Gesamttest bestätigt.
 
 ## 13.12.2026 · Rohteilrand · [English](STATUS.en.md)
 
-Flächenschruppen am offenen Rohteilrand · Automatisch erkannte Aufbauten dürfen den Rand berühren. Geschlossene Taschen behalten ihre Wandprüfung. Halteplatte von Z 3 bis Z 0 mit 1 mm Zustellung und Ø 6 mm rechnerisch geprüft. Bestehende Bahnen neu berechnen. Nur Simulation, keine Spannmittelprüfung. Anwendertest offen.
+Flächenschruppen am offenen Rohteilrand · Automatisch erkannte Aufbauten dürfen den Rand berühren. Geschlossene Taschen behalten ihre Wandprüfung. Halteplatte von Z 3 bis Z 0 mit 1 mm Zustellung und Ø 6 mm rechnerisch geprüft. Bestehende Bahnen neu berechnen. Nur Simulation, keine Spannmittelprüfung. Im Windows-Gesamttest bestätigt.
 
 ## 13.12.2026 · Radiuskanten · [English](STATUS.en.md)
 
-Einzelkanten · Ebene am Modell wählen oder Z in der Liste einstellen. Einen Kreisbogen wählen, Lücken gerade verbinden ausgeschaltet lassen und Im Radius schließen anklicken. Orange Vorschau vor Übernahme prüfen. Gleichgerichtete Teilbögen auf gemeinsamem Kreis lassen sich verbinden. Kreise werden durch kurze Segmente angenähert. Rohteilmaß und Lage prüfen. Benutzertest offen, nur Simulation.
+Einzelkanten · Ebene am Modell wählen oder Z in der Liste einstellen. Einen Kreisbogen wählen, Lücken gerade verbinden ausgeschaltet lassen und Im Radius schließen anklicken. Orange Vorschau vor Übernahme prüfen. Gleichgerichtete Teilbögen auf gemeinsamem Kreis lassen sich verbinden. Kreise werden durch kurze Segmente angenähert. Rohteilmaß und Lage prüfen. Im Windows-Gesamttest bestätigt, nur Simulation.
 
 ## 13.12.2026 · Flanschkontur · [English](STATUS.en.md)
 
-Flächenschruppen · Dichte, sternförmige Flanschkonturen werden bei der Zielerkennung aus der Modellprojektion mit 240 Stützpunkten umschlossen. Alte Bahnen neu berechnen. Halteplatte mit Start Z 6, Ziel Z 3, 1 mm Zustellung und Ø 3, 4, 6 und 8 mm rechnerisch geprüft. Engstellen können Restmaterial enthalten. Keine Spannmittelprüfung. Nur Simulation, Anwendertest offen.
+Flächenschruppen · Dichte, sternförmige Flanschkonturen werden bei der Zielerkennung aus der Modellprojektion mit 240 Stützpunkten umschlossen. Alte Bahnen neu berechnen. Halteplatte mit Start Z 6, Ziel Z 3, 1 mm Zustellung und Ø 3, 4, 6 und 8 mm rechnerisch geprüft. Engstellen können Restmaterial enthalten. Keine Spannmittelprüfung. Nur Simulation, Im Windows-Gesamttest bestätigt.
 
 ## 13.12.2026 · Setupansicht · [English](STATUS.en.md)
 
-Setup übernehmen richtet die Kamera einmalig aus. Beim Fräsen zeigt die eingerichtete Seite nach oben, beim Drehen die positive Spindelrichtung nach rechts. Ohne Maschinenprofil entscheidet die Bearbeitung, ohne beides gilt Zylinderrohteil als Drehen. DXF und Laser starten in Draufsicht. Abbrechen löst keine Ausrichtung aus. Browserprüfung mit vier Drehwinkeln, Z-Umkehr und drei Drehachsen bestanden. Anwendertest offen.
+Setup übernehmen richtet die Kamera einmalig aus. Beim Fräsen zeigt die eingerichtete Seite nach oben, beim Drehen die positive Spindelrichtung nach rechts. Ohne Maschinenprofil entscheidet die Bearbeitung, ohne beides gilt Zylinderrohteil als Drehen. DXF und Laser starten in Draufsicht. Abbrechen löst keine Ausrichtung aus. Browserprüfung mit vier Drehwinkeln, Z-Umkehr und drei Drehachsen bestanden. Im Windows-Gesamttest bestätigt.
 
 ## 13.12.2026 · Schrupphöhen · [English](STATUS.en.md)
 
-Flächenschruppen · Höhen. Start und Ende als Z ab Rohteilunterseite eingeben oder über Modellflächen und Kanten wählen. „Rohteil oben“ setzt den Start zurück. Erste Zustellung ab Start, letzte Bahn bei Endhöhe plus Bodenaufmaß. Ein tieferer Start setzt entsprechenden Vorabtrag voraus. Die Sicherheitshöhe bleibt auf die Rohteiloberseite bezogen. Automatisch, parallel zur langen Kante und Wirbelfräsen. Beispiel mit Z 10 bis Z 5, Zustellung 3 und Bodenaufmaß 0,2 mm im Browser geprüft. Anwendertest offen.
+Flächenschruppen · Höhen. Start und Ende als Z ab Rohteilunterseite eingeben oder über Modellflächen und Kanten wählen. „Rohteil oben“ setzt den Start zurück. Erste Zustellung ab Start, letzte Bahn bei Endhöhe plus Bodenaufmaß. Ein tieferer Start setzt entsprechenden Vorabtrag voraus. Die Sicherheitshöhe bleibt auf die Rohteiloberseite bezogen. Automatisch, parallel zur langen Kante und Wirbelfräsen. Beispiel mit Z 10 bis Z 5, Zustellung 3 und Bodenaufmaß 0,2 mm im Browser geprüft. Im Windows-Gesamttest bestätigt.
 
 ## 13.12.2026 · Fasenkanten · [English](STATUS.en.md)
 
-STEP-Kantenauswahl. Waagerechte Ränder von Fasen und Seitenflächen stehen auch als Einzelkanten auf ihrer Z-Ebene bereit. Für geschlossene Konturen rekonstruiert die Auswahl eindeutige Ringe bis 512 Punkte bei erkannter Materialseite. Mit der Maus auf eine Kontur zeigen, bei mehreren Treffern mit Tab oder Umschalt+Tab wechseln, Z prüfen und klicken. Einzelkanten über die passende Z-Ebene wählen. Browserprüfung mit 0,1-mm-Fase bestanden. Anwendertest offen.
+STEP-Kantenauswahl. Waagerechte Ränder von Fasen und Seitenflächen stehen auch als Einzelkanten auf ihrer Z-Ebene bereit. Für geschlossene Konturen rekonstruiert die Auswahl eindeutige Ringe bis 512 Punkte bei erkannter Materialseite. Mit der Maus auf eine Kontur zeigen, bei mehreren Treffern mit Tab oder Umschalt+Tab wechseln, Z prüfen und klicken. Einzelkanten über die passende Z-Ebene wählen. Browserprüfung mit 0,1-mm-Fase bestanden. Im Windows-Gesamttest bestätigt.
 
 ## 13.12.2026 · Gesamte Rohteilfläche · [English](STATUS.en.md)
 
-Flächenschruppen · Automatisch nach Zielhöhe. Die gesamte Rohteilfläche einschließlich der Ecken wird bis zur Zielhöhe unter Berücksichtigung der Aufmaße bearbeitet. Bei einem runden Bund laufen die Bahnen von außen nach innen. Bestehende Bahnen neu berechnen. Halteplatte mit Ø 6 mm, Rohteil 40 × 40 × 9 mm und Ziel Z 6 mm rechnerisch geprüft. Alle 122.636 Rasterpunkte ab Radius 11,02 mm erreicht, beide Zustellungen außerhalb. Keine Halter- oder Spannmittelprüfung. Anwendertest offen, nur Simulation.
+Flächenschruppen · Automatisch nach Zielhöhe. Die gesamte Rohteilfläche einschließlich der Ecken wird bis zur Zielhöhe unter Berücksichtigung der Aufmaße bearbeitet. Bei einem runden Bund laufen die Bahnen von außen nach innen. Bestehende Bahnen neu berechnen. Halteplatte mit Ø 6 mm, Rohteil 40 × 40 × 9 mm und Ziel Z 6 mm rechnerisch geprüft. Alle 122.636 Rasterpunkte ab Radius 11,02 mm erreicht, beide Zustellungen außerhalb. Keine Halter- oder Spannmittelprüfung. Im Windows-Gesamttest bestätigt, nur Simulation.
 
 ## 13.12.2026 · Flächenschruppen nach Zielhöhe · [English](STATUS.en.md)
 
-Flächenschruppen · Automatisch nach Zielhöhe. Zielfläche wählen und Bahn neu berechnen. Die Projektion schützt Aufbauten oberhalb der Ebene. Bei einem einzelnen erkannten Rundbund mit umlaufender Fläche folgt die Spirale von außen der äußeren Hüllkurve bis zum Bund. Sie kann über die gewählte Fläche hinausreichen, auch über Bohrungen. Rohteilecken außerhalb der Fläche können stehen bleiben. Sonst parallele Bahnen mit geprüften Verbindungen. Keine konstante Eingriffsregelung. Bei fehlendem Außenweg bricht die Berechnung ab. STEP-Test mit Ø 6 mm auf 40 × 40 × 9 mm, Ziel Z 6 mm, zwei Lagen, zwei Außenanfahrten. Benutzerprüfung in der Simulation offen. Keine Maschinenfreigabe.
+Flächenschruppen · Automatisch nach Zielhöhe. Zielfläche wählen und Bahn neu berechnen. Die Projektion schützt Aufbauten oberhalb der Ebene. Bei einem einzelnen erkannten Rundbund mit umlaufender Fläche folgt die Spirale von außen der äußeren Hüllkurve bis zum Bund. Sie kann über die gewählte Fläche hinausreichen, auch über Bohrungen. Rohteilecken außerhalb der Fläche können stehen bleiben. Sonst parallele Bahnen mit geprüften Verbindungen. Keine konstante Eingriffsregelung. Bei fehlendem Außenweg bricht die Berechnung ab. STEP-Test mit Ø 6 mm auf 40 × 40 × 9 mm, Ziel Z 6 mm, zwei Lagen, zwei Außenanfahrten. Im Windows-Gesamttest bestätigt. Keine Maschinenfreigabe.
 
 ## 13.12.2026 · DXF-Flansch · [English](STATUS.en.md)
 
-Zeichnung importieren erkennt versuchsweise runde Flanschplatten aus drei DXF-Ansichten in mm. Erforderlich sind zwei nebeneinander liegende Stirnansichten mit Lochkreis und regelmäßigen Ausnehmungen sowie die Seitenansicht unter der Oberseite. Die Erkennung verwendet Kreise, Bögen und gerade Segmente auf einer gemeinsamen Geometrieebene. Maßtexte werden nicht gelesen. Maßstab, Durchgangsbohrungen, durch Symmetrie ergänzte Übergänge, 45°-Fase und Stufen vor Übernahme oder STEP-Speicherung prüfen. Bei unklarem Maßstab selbst wählen. Die Vorschau beginnt auf der Unterseite. Die klassische Extrusion bleibt verfügbar. 21 Python-Tests und STEP-Vergleich am Beispiel Ø 38 × 9 mm bestanden. Browser mit eingespielten CAD-Antworten geprüft. Windows-Anwendertest offen.
+Zeichnung importieren erkennt versuchsweise runde Flanschplatten aus drei DXF-Ansichten in mm. Erforderlich sind zwei nebeneinander liegende Stirnansichten mit Lochkreis und regelmäßigen Ausnehmungen sowie die Seitenansicht unter der Oberseite. Die Erkennung verwendet Kreise, Bögen und gerade Segmente auf einer gemeinsamen Geometrieebene. Maßtexte werden nicht gelesen. Maßstab, Durchgangsbohrungen, durch Symmetrie ergänzte Übergänge, 45°-Fase und Stufen vor Übernahme oder STEP-Speicherung prüfen. Bei unklarem Maßstab selbst wählen. Die Vorschau beginnt auf der Unterseite. Die klassische Extrusion bleibt verfügbar. 21 Python-Tests und STEP-Vergleich am Beispiel Ø 38 × 9 mm bestanden. Browser mit eingespielten CAD-Antworten geprüft. Im Windows-Gesamttest bestätigt.
 
 ## 13.12.2026 · Drehkamera · [English](STATUS.en.md)
 

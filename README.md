@@ -6,6 +6,8 @@ Im Entwicklungsstand zeigt die Werkzeugauswahl beim Überfahren eine Vorschau. D
 
 Beim Flächenschruppen eines Flansches aus Rundmaterial berücksichtigt der Entwicklungsstand den runden Rohteilrand. Berechne vorhandene Bahnen nach dem Update neu.
 
+Beim DXF-Import kannst du das Bauteil direkt übernehmen und die STEP-Geometrie später im CAM-Projekt speichern. Die Setup-Ansicht lässt sich unabhängig von der Rohteilform wählen.
+
 [Deutsch](README.md) · [English](README.en.md)
 
 CAM-Entwicklungsvorschau für Windows und Linux mit deutscher/englischer Oberfläche.
