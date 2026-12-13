@@ -1,5 +1,9 @@
 # Current status
 
+## 13.12.2026 · Turning view · [Deutsch](STATUS.md)
+
+Turning simulation: The default isometric view of the stepped shaft shows the insert and toolpath on the lower front side. 3D and stock removal share the orientation. Navigation and path coordinates are unchanged.
+
 ## 13.12.2026 · Planning and simulation · [Deutsch](STATUS.md)
 
 Pockets and 3D milling skip redundant geometry calculations. Identical paths in nine comparison cases. If lateral engagement cannot be verified, the path remains blocked and the message includes the XY position. WebGL adds wall reflections and distinguishes turned surfaces from stock by radius and face position. [Measurements](strategy-benchmark.en.md)
