@@ -7,3 +7,26 @@ assert.throws(()=>surface.plan({...base,id:'3d-parallel',resolution:.001}),/Rast
 const water={...base,id:'3d-waterline',stepdown:1,tool:{...base.tool,type:'Kugelfräser'}},waterPath=surface.plan(water);validate(waterPath);check(waterPath,water,plane);assert(waterPath.strategy_lab.waterlineGrid);const full={...base,id:'3d-parallel',bottomZ:3,allowance:.4,triangles:roof(()=>3),tool:{...base.tool,type:'Schaftfräser',diameter:8}},source=surface.plan(full),rest={...base,id:'3d-rest',bottomZ:3,stepdown:1,allowance:.1,triangles:roof(()=>3),tool:{...base.tool,diameter:4},sourcePath:source,sourceTool:full.tool,sourceId:7},restPath=surface.plan(rest);validate(restPath);check(restPath,rest,()=>3);assert.equal(restPath.strategy_lab.sourceId,7);assert(restPath.strategy_lab.remainingUpperBound);const field=surface.heightfield(rest),remaining=surface.remainingStock(field,source,full.tool);assert(remaining.every(z=>z>=3.4-1e-6&&z<=14));assert.throws(()=>surface.plan({...rest,sourcePath:null}),/Quelle/);console.log('PASS conservative waterlines, source-dependent rest roughing and upper-bound stock simulation');
 
 const cone={...base,id:'3d-parallel',tool:{...base.tool,type:'Kegelfräser',coneAngle:10,tipDiameter:2}},conePath=surface.plan(cone);let previous=conePath.start;for(const m of conePath.moves){if(m.motion==='feed')for(const f of [.25,.5,.75]){const p=previous.map((v,k)=>v+f*(m.to[k]-v));for(let a=0;a<8;a++){const d=1.5,x=p[0]+Math.cos(a*Math.PI/4)*d,y=p[1]+Math.sin(a*Math.PI/4)*d;if(x>=0&&y>=0&&x<=24&&y<=18)assert(p[2]+Math.max(0,d-1)/Math.tan(Math.PI/18)+1e-6>=plane(x,y)+.2);}}previous=m.to;}assert.throws(()=>surface.plan({...cone,tool:{...cone.tool,coneAngle:.1,tipDiameter:0}}),/Kegelmaße/);console.log('PASS explicit tapered cutter envelope and inconsistent-cone rejection');
+
+{
+ // A quarter round on a cylindrical boss, with the upper tangent at Z6.
+ const n=120,pt=(i,t)=>[10+(5+.5*Math.sin(t))*Math.cos(2*Math.PI*i/n),10+(5+.5*Math.sin(t))*Math.sin(2*Math.PI*i/n),5.5+.5*Math.cos(t)];
+ const contour=[],triangles=[];
+ for(let i=0;i<n;i++){
+  contour.push(pt(i,0).slice(0,2));
+  for(let j=0;j<10;j++){
+   const a=j*Math.PI/20,b=(j+1)*Math.PI/20;
+   triangles.push([pt(i,a),pt(i+1,a),pt(i,b)],[pt(i+1,b),pt(i+1,a),pt(i,b)]);
+  }
+ }
+ const o={id:'3d-waterline',topZ:6,bottomZ:4.5,stock:[20,20,9],rollEdge:true,rollStep:.08,rollRadius:.5,contour,triangles,feed:300,plunge:100,clearance:5,tool:{id:5,category:'mill',type:'Kugelfräser',diameter:2,cutLength:8}};
+ for(const reverseWaterline of [true,false]){
+  const path=surface.plan({...o,reverseWaterline});validate(path);
+  assert.equal(path.strategy_lab.passes,11);
+  assert.equal(path.bottom_z,4.5);
+  for(const {to:[x,y,z],motion} of path.moves)if(motion==='feed')
+   assert(Math.abs(Math.hypot(Math.hypot(x-10,y-10)-5,z-4.5)-1.509)<1e-6);
+ }
+ assert.throws(()=>surface.plan({...o,tool:{...o.tool,type:'Schaftfräser'}}),/Kugelfräser/);
+ assert.throws(()=>surface.plan({...o,triangles:[...triangles,[[15,10,7],[15,11,7],[15,9,7]]]}),/Werkzeugweg/);
+}

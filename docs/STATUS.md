@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 13.12.2026 · Abzeilen · [English](STATUS.en.md)
+
+3D Wasserlinie · Unter Geometrie Außenrundung abzeilen aktivieren und die obere, geschlossene Außenkante an der ebenen Fläche wählen. Für vorgeräumte 90°-Außenrundungen mit konstantem Radius und Kugelfräser. Kantenradius unter Höhen prüfen, beide Aufmaße auf 0 setzen. Halteplatte R 0,5 mm, Bogenabstand 0,08 mm, elf Umläufe. 0,009 mm zusätzlicher Normalabstand zur angenäherten Kontur. Nur Vorschau ohne Halter- und Spannmittelprüfung. Anwendertest offen.
+
 ## 13.12.2026 · Rohteilrand · [English](STATUS.en.md)
 
 Flächenschruppen am offenen Rohteilrand · Automatisch erkannte Aufbauten dürfen den Rand berühren. Geschlossene Taschen behalten ihre Wandprüfung. Halteplatte von Z 3 bis Z 0 mit 1 mm Zustellung und Ø 6 mm rechnerisch geprüft. Bestehende Bahnen neu berechnen. Nur Simulation, keine Spannmittelprüfung. Anwendertest offen.

@@ -1,5 +1,9 @@
 # Current status
 
+## 13.12.2026 · Fillet passes · [Deutsch](STATUS.md)
+
+3D waterline · Select Trace outside fillet in Geometry and pick the closed upper exterior rim at the flat face. For pre-roughed constant-radius 90° outside fillets and ball mills. Check the radius under Heights and set both allowances to zero. Mounting plate R 0.5 mm, 0.08 mm arc spacing, eleven loops. Includes 0.009 mm normal offset to the approximate profile. Preview only, no holder or fixture check. User test pending.
+
 ## 13.12.2026 · Open stock rim · [Deutsch](STATUS.md)
 
 Open stock roughing · Automatically detected islands may touch stock edges. Closed pockets retain wall checks. Mounting plate checked numerically from Z 3 to Z 0 in 1 mm steps with a 6 mm cutter. Recalculate existing paths. Simulation only, no fixture check. User test pending.
