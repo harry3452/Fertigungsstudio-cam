@@ -2,15 +2,15 @@
 
 ## 13.12.2026 · Werkzeugformen · [English](STATUS.en.md)
 
-3D und Materialabtrag zeigen auch Werkzeuge ohne hinterlegte Auskraglänge mit Schneidenprofil und Schaft. In diesem Fall wird die Gesamtlänge angezeigt. Gewinderillen schematisch. Maßprüfung und Bahnen unverändert. Anwendertest offen.
+3D und Materialabtrag zeigen auch Werkzeuge ohne hinterlegte Auskraglänge mit Schneidenprofil und Schaft. In diesem Fall wird die Gesamtlänge angezeigt. Gewinderillen schematisch. Maßprüfung und Bahnen unverändert. Darstellung in der installierten Version vom Anwender bestätigt.
 
 ## 13.12.2026 · Werkzeugvorschau · [English](STATUS.en.md)
 
-Werkzeugvorschau beim Überfahren und im Strategiereiter. Metalloptik und schematische Schneiden in der Simulation. Bahnberechnung unverändert. Anwendertest offen.
+Werkzeugvorschau beim Überfahren und im Strategiereiter. Metalloptik und schematische Schneiden in der Simulation. Bahnberechnung unverändert. Darstellung in der installierten Version vom Anwender bestätigt.
 
 ## 13.12.2026 · Kugelfräser · [English](STATUS.en.md)
 
-Kugelfräser · Halbkugel mit gleichmäßigen Winkelschritten und radialen Normalen in 3D-Ansicht und Materialvorschau. Gespeicherte Werkzeugform auch bei fehlenden Schaftdaten berücksichtigen. Keine Änderung der Bahnberechnung. Anwendertest offen.
+Kugelfräser · Halbkugel mit gleichmäßigen Winkelschritten und radialen Normalen in 3D-Ansicht und Materialvorschau. Gespeicherte Werkzeugform auch bei fehlenden Schaftdaten berücksichtigen. Keine Änderung der Bahnberechnung. Darstellung in der installierten Version vom Anwender bestätigt.
 
 ## 13.12.2026 · Sollkontakt · [English](STATUS.en.md)
 

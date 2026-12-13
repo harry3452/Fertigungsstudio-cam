@@ -2,15 +2,15 @@
 
 ## 13.12.2026 · Tool shapes · [Deutsch](STATUS.md)
 
-3D and stock views show cutter profiles and shafts even without stickout data, using full tool length for display. Illustrative thread grooves. Validation and paths unchanged. User test pending.
+3D and stock views show cutter profiles and shafts even without stickout data, using full tool length for display. Illustrative thread grooves. Validation and paths unchanged. User confirmed the display in the installed version.
 
 ## 13.12.2026 · Tool preview · [Deutsch](STATUS.md)
 
-Hover and strategy tool previews. Metallic finish and illustrative flutes in simulation. Toolpaths unchanged. User test pending.
+Hover and strategy tool previews. Metallic finish and illustrative flutes in simulation. Toolpaths unchanged. User confirmed the display in the installed version.
 
 ## 13.12.2026 · Ball mill · [Deutsch](STATUS.md)
 
-Ball mill · Hemispherical tip with uniform angular sampling and radial normals in 3D and stock preview. Retain saved cutter shape even if shaft data is missing. No change to path calculation. User test pending.
+Ball mill · Hemispherical tip with uniform angular sampling and radial normals in 3D and stock preview. Retain saved cutter shape even if shaft data is missing. No change to path calculation. User confirmed the display in the installed version.
 
 ## 13.12.2026 · Fillet contact · [Deutsch](STATUS.md)
 
