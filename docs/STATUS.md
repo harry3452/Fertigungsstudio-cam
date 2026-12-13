@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 13.12.2026 · Sollkontakt · [English](STATUS.en.md)
+
+Außenrundung abzeilen · Neben Schnitt zwischen Sollkontakt und Werkzeugspitze wechseln. Die grüne Kontaktlinie zeigt die nominelle Rundung ohne Normalabstand. Werkzeug, Koordinaten, Anfahrt und Materialabtrag folgen der berechneten Spitzenbahn. Geprüft mit R 0,5 und Kugelfräser Ø 4 mm. Anwendertest offen.
+
 ## 13.12.2026 · Rundungsvorschau · [English](STATUS.en.md)
 
 3D Wasserlinie · Die Rundungsvorschau folgt Größe und Position der Modellansicht. Auswahl per Oberkante, Unterkante und Fläche sowie Fenstergrößen bei 100, 125 und 150 Prozent im Browser geprüft. Bahnberechnung unverändert. Anwendertest offen.
