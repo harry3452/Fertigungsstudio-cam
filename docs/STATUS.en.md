@@ -1,5 +1,9 @@
 # Current status
 
+## 13.12.2026 · Fillet selection · [Deutsch](STATUS.md)
+
+3D Waterline · Trace outside fillet. Pick the upper rim, lower rim or curved face on Geometry. Reselect saved rims. STEP detection for pre-roughed constant-radius exterior quarter rounds made of circular arcs. Thin lines show nominal contact. Ball mill paths include 0.006 mm clearance normal to the approximate profile. Tested on 40 mounting plate faces between Z 6 and 5.5 with R 0.5 mm. Preview only, no fixture or holder check. User test pending.
+
 ## 13.12.2026 · Fillet passes · [Deutsch](STATUS.md)
 
 3D waterline · Select Trace outside fillet in Geometry and pick the closed upper exterior rim at the flat face. For pre-roughed constant-radius 90° outside fillets and ball mills. Check the radius under Heights and set both allowances to zero. Mounting plate R 0.5 mm, 0.08 mm arc spacing, eleven loops. Includes 0.009 mm normal offset to the approximate profile. Preview only, no holder or fixture check. User test pending.

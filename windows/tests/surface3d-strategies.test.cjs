@@ -30,3 +30,21 @@ const cone={...base,id:'3d-parallel',tool:{...base.tool,type:'Kegelfräser',cone
  assert.throws(()=>surface.plan({...o,tool:{...o.tool,type:'Schaftfräser'}}),/Kugelfräser/);
  assert.throws(()=>surface.plan({...o,triangles:[...triangles,[[15,10,7],[15,11,7],[15,9,7]]]}),/Werkzeugweg/);
 }
+
+{
+ // Upper rim shares its STEP edge ID with a curved face. An inclined flat
+ // strip at the same two heights must not be interpreted as a fillet.
+ const ring=Array.from({length:96},(_,i)=>[10+4*Math.cos(i*Math.PI/48),10+4*Math.sin(i*Math.PI/48)]);
+ const arc={id:'a',kind:'circle',center:[10,10,6],radius:4};
+ const face={id:'blend',surface:'other',triangles:[[[14,10,6],[14.4,10,5.8],[14.5,10,5.5]]]};
+ const model={faces:[face],wires:[
+  {id:'rim',faceId:'top',faceSurface:'plane',edgeIds:['a'],segments:[arc]},
+  {faceId:'blend',edgeIds:['a','b'],segments:[arc,{...arc,id:'b',center:[10,10,5.5],radius:4.5}]}
+ ]};
+ const loops=[{side:'outside',cadWireId:'rim',points:ring,z:6}];
+ const [f]=surface.fillets(model,loops);
+ assert.equal(f.R,.5);assert.equal(f.bottom,5.5);
+ assert(f.rim.every(([x,y,u,v])=>Math.abs(Math.hypot(x+.5*u-10,y+.5*v-10)-4.5)<1e-6));
+ face.triangles[0][1]=[14.25,10,5.75];
+ assert.equal(surface.fillets(model,loops).length,0);
+}

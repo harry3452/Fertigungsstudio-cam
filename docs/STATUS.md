@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 13.12.2026 · Rundungsauswahl · [English](STATUS.en.md)
+
+3D Wasserlinie · Außenrundung abzeilen. Unter Geometrie Oberkante, Unterkante oder Rundungsfläche anklicken. Alte Auswahl neu setzen. STEP-Erkennung für vorgeräumte 90°-Außenrundungen aus Kreisbögen mit einheitlichem Radius. Dünne Linien zeigen den Sollkontakt. Berechnung mit Kugelfräser und 0,006 mm Normalabstand zur angenäherten Kontur. Halteplatte mit 40 Flächen von Z 6 bis Z 5,5 und R 0,5 mm getestet. Nur Vorschau ohne Halter- und Spannmittelprüfung. Anwendertest offen.
+
 ## 13.12.2026 · Abzeilen · [English](STATUS.en.md)
 
 3D Wasserlinie · Unter Geometrie Außenrundung abzeilen aktivieren und die obere, geschlossene Außenkante an der ebenen Fläche wählen. Für vorgeräumte 90°-Außenrundungen mit konstantem Radius und Kugelfräser. Kantenradius unter Höhen prüfen, beide Aufmaße auf 0 setzen. Halteplatte R 0,5 mm, Bogenabstand 0,08 mm, elf Umläufe. 0,009 mm zusätzlicher Normalabstand zur angenäherten Kontur. Nur Vorschau ohne Halter- und Spannmittelprüfung. Anwendertest offen.

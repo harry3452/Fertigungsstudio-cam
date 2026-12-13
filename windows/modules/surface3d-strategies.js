@@ -51,26 +51,88 @@ function remainingStock(field,source,tool,progress=()=>{}){if(!source||!Array.is
 function potential(field,remaining,tool,a,b,z){const {nx,ny,dx,dy}=field,R=Number(tool.diameter)/2;for(let j=Math.max(0,Math.floor((Math.min(a[1],b[1])-R)/dy));j<=Math.min(ny-1,Math.floor((Math.max(a[1],b[1])+R)/dy));j++)for(let i=Math.max(0,Math.floor((Math.min(a[0],b[0])-R)/dx));i<=Math.min(nx-1,Math.floor((Math.max(a[0],b[0])+R)/dx));i++){const dist=rectDistance(a,b,i*dx,j*dy,(i+1)*dx,(j+1)*dy);if(dist<=R&&remaining[j*nx+i]>z+toolRise(tool,dist)+1e-6)return true;}return false;}
 // A ball end mill follows the exterior quarter round from the upper tangent
 // to the vertical wall. Z values in the path refer to the tip, not contact.
+// Pair each top edge with the opposite edge of the SAME STEP face.
+// Reject bevels and partial blends by checking the intervening profile.
+function fillets(source,loops){
+ const faces=new Map(source.faces.map(f=>[f.id,f])),byEdge=new Map(),result=[];
+ for(const wire of source.wires)for(const id of wire.edgeIds||[]){
+  if(!byEdge.has(id))byEdge.set(id,[]);
+  byEdge.get(id).push(wire);
+ }
+ const same=(x,y)=>Math.abs(x-y)<.00005;
+ for(const loop of loops){
+  if(loop.side!=='outside'||!loop.cadWireId)continue;
+  const wire=source.wires.find(w=>w.id===loop.cadWireId);
+  if(!wire?.segments?.length||wire.faceSurface!=='plane')continue;
+  const parts=[],ids=new Set(),top=loop.z;
+  for(const arc of wire.segments){
+   if(arc.kind!=='circle'||!arc.center||!same(arc.center[2],top))break;
+   const neighbors=(byEdge.get(arc.id)||[]).filter(w=>w.faceId!==wire.faceId);
+   if(neighbors.length!==1)break;
+   const side=neighbors[0],face=faces.get(side.faceId),[x,y]=arc.center;
+   const lower=side.segments.find(e=>e.kind==='circle'&&e.center&&same(e.center[0],x)&&same(e.center[1],y)&&e.center[2]<top-.0001);
+   if(!lower||!face?.triangles.length||face.surface==='plane')break;
+   const bottom=lower.center[2],R=top-bottom,sign=Math.sign(lower.radius-arc.radius);
+   if(!same(Math.abs(lower.radius-arc.radius),R)||parts.length&&!same(parts[0].R,R))break;
+   let middle=false,upper=false,base=false;
+   const valid=face.triangles.every(t=>t.every(([u,v,z])=>{
+    const radial=sign*(Math.hypot(u-x,v-y)-arc.radius),h=z-bottom;
+    if(h>R*.2&&h<R*.8)middle=true;
+    if(same(z,top))upper=true;
+    if(same(z,bottom))base=true;
+    return h>=-.00005&&radial>=-.00005&&same(Math.hypot(radial,h),R);
+   }));
+   if(!valid||!middle||!upper||!base)break;
+   ids.add(side.faceId);parts.push({x,y,R,sign,r:arc.radius});
+  }
+  if(parts.length!==wire.segments.length)continue;
+  const rim=[],points=loop.points;
+  for(let i=0;i<points.length;i++){
+   const [x,y]=points[i],b=points[(i+1)%points.length];
+   if(Math.hypot(x-b[0],y-b[1])<1e-7)continue;
+   const part=parts.find(p=>same(Math.hypot(x-p.x,y-p.y),p.r)&&same(Math.hypot(b[0]-p.x,b[1]-p.y),p.r));
+   if(!part)break;
+   const a=Math.atan2(y-part.y,x-part.x),end=Math.atan2(b[1]-part.y,b[0]-part.x);
+   const sweep=Math.atan2(Math.sin(end-a),Math.cos(end-a));
+   const steps=Math.max(1,Math.ceil(Math.abs(sweep)*Math.sqrt((part.r+part.R+5)/.006)));
+   for(let j=0;j<steps;j++){
+    const u=Math.cos(a+sweep*j/steps),v=Math.sin(a+sweep*j/steps);
+    rim.push([part.x+part.r*u,part.y+part.r*v,u*part.sign,v*part.sign,part.sign*part.r]);
+   }
+   if(i===points.length-1||i===points.length-2&&Math.hypot(b[0]-points[0][0],b[1]-points[0][1])<1e-7){
+    const R=parts[0].R;
+    result.push({loop,top,R,bottom:top-R,ids,rim,plane:wire.faceId});break;
+   }
+  }
+ }
+ return result;
+}
 function rollEdge(o,c,progress){
  if(o.tool.type!=='Kugelfräser')throw Error('Zum Abzeilen der Rundung einen Kugelfräser wählen.');
  const R=core.positive(o.rollRadius,'Kantenradius'),r=Number(o.tool.diameter)/2;
  const q=core.positive(o.rollStep,'Bogenabstand'),stock=c.stock,top=c.top;
- const pad=.009,reach=R+r,depth=top-reach;
+ const pad=o.rollRim?.length ? .006 : .009,reach=R+r,depth=top-reach;
  if(depth<0||reach>o.tool.cutLength||Math.abs(c.bottom-depth)>1e-5)throw Error('Kugelspitze unter Rohteil oder Schneidenlänge zu kurz.');
  if(o.islands?.length||o.allowance||o.sideAllowance)throw Error('Für die Rundung Aufmaße auf 0 setzen und Aussparungen entfernen.');
- const ring=o.contour.map(p=>p.slice(0,2));
+ const ring=(o.rollRim||o.contour).map(p=>p.slice(0,2));
  if(ring.length>2&&Math.hypot(ring[0][0]-ring.at(-1)[0],ring[0][1]-ring.at(-1)[1])<1e-6)ring.pop();
  const n=ring.length,passes=Math.max(2,Math.ceil(R*Math.PI/(2*q)));
  if(n<12||n>5000||passes>300||(passes+1)*(n+4)>95000)throw Error('Geschlossene, fein aufgelöste Rundung wählen und Bogenabstand prüfen.');
  const area=ring.reduce((s,[x,y],i)=>s+x*ring[(i+1)%n][1]-y*ring[(i+1)%n][0],0);
  if(!Number.isFinite(area)||Math.abs(area)<1e-5)throw Error('Ungültige Außenkante.');
  if(area<0)ring.reverse();
+ const exact=o.rollRim?.slice();if(exact&&area<0)exact.reverse();
  const directions=ring.map(([x,y],i)=>{
   const [u,v]=ring[(i+1)%n],len=Math.hypot(u-x,v-y);
   if(len<1e-7)throw Error('Doppelte Konturpunkte.');
   return [(v-y)/len,(x-u)/len,len];
  });
  const normals=ring.map((p,i)=>{
+  if(exact){
+   const [,,x,y,radius]=exact[i];
+   if(!Number.isFinite(radius)||Math.abs(Math.hypot(x,y)-1)>.00001||radius<0&&-radius<=reach+pad)throw Error('Kugelfräser zu groß für den Innenbogen.');
+   return [x,y];
+  }
   const a=directions[(i+n-1)%n],b=directions[i],cos=a[0]*b[0]+a[1]*b[1],sin=a[0]*b[1]-a[1]*b[0];
   if(cos<.95||sin<0&&-sin*reach>=(a[2]+b[2])*.51)throw Error('Kante nicht tangential oder Kugelfräser zu groß für den Innenbogen.');
   const x=a[0]*b[2]+b[0]*a[2],y=a[1]*b[2]+b[1]*a[2],len=Math.hypot(x,y);
@@ -178,5 +240,5 @@ function plan(o,progress=()=>{}){const c=core.common(o);if(c.d.kind!=='surface3d
  }
  if(o.id==='3d-rough'||rest){const q=core.positive(o.stepdown,'Tiefenzustellung'),layers=Math.ceil((c.top-safeFloor)/q);if(layers<1||layers>500)throw Error('Ungültige Anzahl 3D-Tiefenlagen.');for(let k=1;k<=layers;k++){const z=Math.max(safeFloor,c.top-k*q);for(const row of (o.reverseLayers&&k%2===0?evaluated.slice().reverse():evaluated)){const pts=row.run.map((p,i)=>Number.isFinite(Math.max(row.req[i-1]??-Infinity,row.req[i]??-Infinity))&&Math.max(row.req[i-1]??-Infinity,row.req[i]??-Infinity)<=z+EPS&&(!rest||potential(field,remaining,o.tool,row.run[Math.max(0,i-1)],row.run[Math.min(row.run.length-1,i+1)],z))?[...p,z]:null);finishRun(o.reverseLayers&&k%2===0?pts.reverse():pts);}progress({stage:'layers',done:k,total:layers});}}else for(const row of evaluated)finishRun(row.points);
  if(!covered)throw Error('Kein zugänglicher 3D-Abtrag in diesem Bereich.');const result=b.finish();result.strategy_lab.grid={nx:field.nx,ny:field.ny,dx:field.dx,dy:field.dy};result.strategy_lab.sweptEnvelope=true;result.strategy_lab.allowance=allowance;result.strategy_lab.sideAllowance=side;result.strategy_lab.angle=Number(o.angle??(o.direction==='y'?90:0));result.strategy_lab.cutDirection=o.cutDirection??'zigzag';result.strategy_lab.region=region?{boundaryMode:region.mode,margin:region.margin,outerPoints:region.outer.length,islands:region.islands.length}:null;result.strategy_lab.coverageSegments=covered;result.strategy_lab.lowLinks=links;result.strategy_lab.spacing={mode:o.spacingMode??'manual',stepoverMm:o.engagement,scallopHeight:o.spacingMode==='scallop'?Number(o.scallopHeight):null,reference:'horizontal-cross-section'};if(rest){result.strategy_lab.sourceId=o.sourceId;result.strategy_lab.remainingUpperBound=true;}if(entry)entry.finish(result);result.strategy_lab.limitations=['upper-height-envelope','no-undercuts','no-holder-collision','preview-only'];return result;}
-const api={spacing:derivedSpacing,remainingStock,potential,waterlines,heightfield,toolRise,rectDistance,envelope,paths,plan};root.CPFSurface3D=api;if(typeof module==='object'&&module.exports)module.exports=api;
+const api={fillets,spacing:derivedSpacing,remainingStock,potential,waterlines,heightfield,toolRise,rectDistance,envelope,paths,plan};root.CPFSurface3D=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);

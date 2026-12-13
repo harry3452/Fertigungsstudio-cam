@@ -3,7 +3,96 @@
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),clone=v=>JSON.parse(JSON.stringify(v));let bottomMarkers=[],sinkOwner=null,sinkSelection=[];let worker=null,url=null,unlock=null,runId=0,turnFrame=null,turnView=null;
 const style=document.createElement('style');style.textContent='#studioMenuPopup{max-height:calc(100vh - 175px);overflow-y:auto}#lab-form label{display:block;margin:10px 0}#lab-form input,#lab-form select,#lab-form textarea{display:block;box-sizing:border-box;width:100%;margin-top:5px;padding:8px;border:1px solid var(--studio-line);border-radius:6px;background:var(--studio-panel);color:var(--studio-ink)}#lab-form input[type=checkbox]{display:inline-block;width:auto;margin-right:6px}#lab-form textarea{min-height:130px;font-family:Consolas,monospace}#lab-form small{display:block;color:var(--studio-muted);font-size:12px;line-height:1.4;margin:5px 0}#lab-tabs{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:12px}#lab-tabs button{font-size:12px;padding:7px}#lab-tabs button[aria-selected=true]{border-color:var(--studio-accent);color:var(--studio-accent)}#lab-form section[hidden]{display:none}#lab-picks>div{display:flex;justify-content:space-between;align-items:center;margin:5px 0}#cpfTurningViewport{position:absolute;inset:0;z-index:16;background:var(--studio-panel);display:flex;flex-direction:column;overflow:hidden;padding:15px;box-sizing:border-box}#cpfTurningViewport[hidden]{display:none!important}#cpfTurningViewport svg{width:100%;min-height:220px;flex:1;background:var(--studio-bg);border-radius:8px}#cpfTurningViewport .turn-actions{display:flex;gap:8px;align-items:center;padding-top:10px;flex-wrap:wrap}#cpfTurningViewport input[type=range]{flex:1;min-width:100px}#cpfTurningViewport button,#cpfTurningViewport select{padding:7px;border:1px solid var(--studio-line);border-radius:5px;background:var(--studio-panel);color:var(--studio-ink)}';document.head.appendChild(style);
 const notice=(text,error=false)=>{const node=$('lab-message');if(node){node.textContent=text;node.className=error?'studio-error':'';}studio.status(text);if(error)root.FertigungsstudioNotices?.show(root.FertigungsstudioI18n?.translate(text)||text,node||$('studioInfo'));};
-function stop(){if(worker)worker.terminate();worker=null;if(url)URL.revokeObjectURL(url);url=null;runId++;if(unlock)unlock();unlock=null;if($('lab-run'))$('lab-run').disabled=false;if($('lab-stop'))$('lab-stop').disabled=true;}
+function rollModel(){
+ const picker=root.FertigungsstudioSTLPicker,src=picker.contourEdgeSource({surfaces:true});
+ if(!src?.faces)throw Error(tr('STEP-Modell mit Rundungsflächen erforderlich.','STEP model with fillet faces required.'));
+ const groups=root.CPFSurface3D.fillets(src,picker.loops());
+ if(!groups.length)throw Error(tr('Keine durchgehende 90°-Außenrundung aus STEP-Kreisbögen erkannt.','No continuous 90° exterior fillet made of STEP arcs found.'));
+ return {groups,src};
+}
+let endRoll=null;
+function rollOverlay(data,mode,accept){
+ if(endRoll)endRoll();
+ const canvas=$('scene'),form=$('lab-form'),view=root.FertigungsstudioPickingView;
+ const stock=studio.project().stock,dims=[stock.x,stock.y,stock.z],scale=100/Math.max(...dims,1);
+ const project=p=>root.FertigungsstudioNavigation.project(p.map((a,i)=>(a-dims[i]/2)*scale));
+ const overlay=document.createElement('canvas');
+ overlay.style.cssText='position:fixed;pointer-events:none;z-index:22';overlay.id='lab-roll-preview';
+ document.body.appendChild(overlay);
+ if(mode)view.enter('roll-edge');
+ let key='',items=[],frame,down,hover=null;
+ const finish=()=>{
+  cancelAnimationFrame(frame);overlay.remove();
+  for(const [k,fn]of events)canvas.removeEventListener(k,fn,true);
+  document.removeEventListener('keydown',escape,true);
+  if(mode&&document.body.dataset.cpfPickKind==='roll-edge')view.exit();
+  if(endRoll===finish)endRoll=null;
+ };
+ const escape=e=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();finish();}};
+ function hit(e){
+  const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+  let found=null,best=Infinity;
+  for(const item of items){
+   if(mode==='face'){
+    for(const [a,b,c] of item.tris){
+     const u=b.x-a.x,v=b.y-a.y,w=c.x-a.x,h=c.y-a.y,det=u*h-v*w;
+     if(Math.abs(det)<1e-8)continue;
+     const f=((x-a.x)*h-(y-a.y)*w)/det,g=(u*(y-a.y)-v*(x-a.x))/det;
+     if(f>=0&&g>=0&&f+g<=1)return item.group;
+    }
+   }else{
+    const points=mode==='lower'?item.lower:item.upper;
+    for(let i=0;i<points.length;i++){
+     const a=points[i],b=points[(i+1)%points.length],u=b.x-a.x,v=b.y-a.y;
+     const t=Math.min(1,Math.max(0,((x-a.x)*u+(y-a.y)*v)/(u*u+v*v||1)));
+     const d=Math.hypot(x-a.x-t*u,y-a.y-t*v);
+     if(d<10&&d<best){best=d;found=item.group;}
+    }
+   }
+  }
+  return found;
+ }
+ const events=[['pointerdown',e=>{if(e.button===0){down=[e.clientX,e.clientY];e.stopImmediatePropagation();}}],
+ ['pointermove',e=>{const next=hit(e);if(next!==hover){hover=next;key='';}}],
+ ['pointerup',e=>{if(!down||e.button!==0)return;e.stopImmediatePropagation();const d=down;down=null;
+  if(Math.hypot(e.clientX-d[0],e.clientY-d[1])>5)return;
+  const g=hit(e);if(g){finish();accept(g);}
+ }],['pointercancel',()=>{down=null;}]];
+ if(mode){for(const [k,fn]of events)canvas.addEventListener(k,fn,true);document.addEventListener('keydown',escape,true);}
+ function paint(){
+  if(!form.isConnected||!$('studioDialog').open||form.querySelector('[data-lab-pane="geometry"]')?.hidden||mode&&document.body.dataset.cpfPickKind!=='roll-edge'){finish();return;}
+  frame=requestAnimationFrame(paint);
+  const rect=canvas.getBoundingClientRect(),k=JSON.stringify([rect.x,rect.y,rect.width,rect.height,root.FertigungsstudioNavigation.state()]);
+  if(k===key)return;key=k;
+  overlay.width=rect.width;overlay.height=rect.height;overlay.style.left=rect.left+'px';overlay.style.top=rect.top+'px';
+  const ctx=overlay.getContext('2d');
+  function stroke(ps,color,width){
+   ctx.beginPath();for(const p of ps)ctx.lineTo(p.x,p.y);ctx.closePath();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+  }
+  items=data.groups.map(group=>{
+   const {rim,R,top,ids}=group;
+   const line=t=>rim.map(([x,y,u,v])=>project([x+u*R*Math.sin(t),y+v*R*Math.sin(t),top-R*(1-Math.cos(t))]));
+   const upper=line(0),lower=line(Math.PI/2),tris=[];
+   if(mode==='face'){
+    ctx.beginPath();
+    for(const f of data.src.faces)if(ids.has(f.id))for(const tri of f.triangles){
+     const ps=tri.map(project);tris.push(ps);
+     ctx.moveTo(ps[0].x,ps[0].y);ctx.lineTo(ps[1].x,ps[1].y);ctx.lineTo(ps[2].x,ps[2].y);ctx.closePath();
+    }
+    ctx.fillStyle=group===hover?'#ffbf5080':'#36deb962';ctx.fill();
+   }
+   if(!mode){
+    const count=Math.min(32,Math.max(2,Math.ceil(R*Math.PI/(2*data.step))));
+    for(let j=1;j<count;j++)stroke(line(j*Math.PI/(2*count)),'#27dfb4aa',1);
+   }
+   stroke(upper,mode==='upper'&&hover===group?'#ffe860':'#26e9bd',mode==='upper'?4:2);
+   stroke(lower,mode==='lower'&&hover===group?'#ffe860':'#ffaf40',mode==='lower'?4:2);
+   return {group,upper,lower,tris};
+  });
+ }
+ endRoll=finish;paint();
+}
+function stop(){if(endRoll)endRoll();if(worker)worker.terminate();worker=null;if(url)URL.revokeObjectURL(url);url=null;runId++;if(unlock)unlock();unlock=null;if($('lab-run'))$('lab-run').disabled=false;if($('lab-stop'))$('lab-stop').disabled=true;}
 function defaults(d,t,p){const rec=root.FertigungsstudioToolRecommendations?.propose(t,p.stock.materialId)||{},D=Number(t?.diameter)||8,outer=Math.max(p.stock.x,p.stock.y),L=p.stock.z,internal=d.id==='turn-bore',bore=Math.min(outer*.5,Math.max(4,Number(t?.shaftDiameter||t?.diameter||6)+4));return {method:'normal',orbitRadius:D*.375,rotation:'ccw',toolId:t?.id||0,toolTipDiameter:Number(t?.tipDiameter??Math.max(0,D-2*(Number(t?.cutLength)||2*D)*Math.tan((Number(t?.coneAngle)||3)*Math.PI/180))),toolConeAngle:Number(t?.coneAngle)||3,topZ:p.stock.z,bottomZ:Math.max(0,p.stock.z-Math.min(d.kind==='surface3d'?p.stock.z:3,Number(t?.cutLength)||3)),clearance:d.kind==='turning'?1:5,stepdown:Math.min(2,rec.ap||1),engagement:Math.min(D*.25,rec.ae||D*.25),resolution:Math.max(.25,D/8),allowance:0,sideAllowance:0,angle:0,cutDirection:'zigzag',spacingMode:'manual',scallopHeight:.02,entryType:'plunge',entryAngle:3,entryRadius:Math.max(.5,D*.4),boundaryMode:'tool',islands:[],islandRefs:[],feed:rec.feed||400,plunge:100,rpm:Math.round(rec.rpm||1000),fn:rec.fn||.1,tolerance:.03,pitch:Number(t?.threadPitch)||1.5,holes:[],contour:[],direction:'x',external:false,leftHand:false,chamferWidth:.5,sinkDiameter:Math.min(D,8),stockDiameter:outer,length:L,initialBore:internal?bore:0,sourceId:p.operations.slice(0,p.operations.findIndex(o=>o.id===studio.currentOperation()?.id)).filter(o=>o.kind!=='turning').at(-1)?.id||0,profile:internal?[[Math.min(outer-1,bore+2),0],[Math.min(outer-1,bore+2),-L]]:[[outer-2,0],[outer-2,-L]],axis:'z',centerA:p.stock.x/2,centerB:p.stock.y/2,samples:64,faceDepth:1,grooveZ:-Math.min(5,L/4),grooveWidth:4,insertWidth:2,radialDepth:1,threadLength:Math.min(L,20)};}
 function circle(ref){const pts=ref.points;if(!Array.isArray(pts)||pts.length<8)throw Error('Eine runde Bohrungskontur wählen.');const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x=(Math.min(...xs)+Math.max(...xs))/2,y=(Math.min(...ys)+Math.max(...ys))/2,rs=pts.map(p=>Math.hypot(p[0]-x,p[1]-y)),r=rs.reduce((a,b)=>a+b)/rs.length;if(r<=0||Math.max(...rs.map(v=>Math.abs(v-r)))>Math.max(.03,r*.012))throw Error('Die gewählte Kontur ist nicht kreisförmig.');return {x,y,diameter:2*r,ref:clone(ref)};}
 const context=op=>JSON.stringify([op.strategy,studio.project().stock,studio.project().tools.find(t=>t.id===op.strategy.params.toolId)]);
@@ -99,20 +188,32 @@ if(['thread-mill','tap'].includes(d.id))passes+='<small>'+tr('Gewinde als verein
 if(edge)passes=check(tr('Laufrichtung umkehren','Reverse direction'),'reverseEdge');
 
 if(d.id==='3d-waterline'){
- cfg.rollRadius??=.5;cfg.rollStep??=.08;
+ cfg.rollRadius??=0;cfg.rollStep??=.08;
  const mode=check(tr('Außenrundung abzeilen','Trace outside fillet'),'rollEdge');
  if(cfg.rollEdge){
   const z=cfg.contourRef?.z;
-  if(Number.isFinite(z)){cfg.topZ=z;cfg.bottomZ=z-cfg.rollRadius-Number(t?.diameter)/2;}
-  geometry=mode+button(tr('Obere Rundungskante wählen','Pick upper fillet rim'),'pick-contour')+
-   '<small>'+tr('Geschlossene Außenkante am Übergang von der ebenen Fläche zur Rundung wählen. Kugelfräser erforderlich. Nur für vorgeräumte Außenrundungen mit 90° Profil.','Pick the closed outer edge where the flat meets the fillet. Requires a ball mill. Pre-roughed 90° exterior fillets only.')+'</small><div id="lab-picks"></div>';
+  if(!cfg.rollWire)cfg.rollRadius=0;if(Number.isFinite(z)&&cfg.rollWire){cfg.topZ=z;cfg.bottomZ=z-cfg.rollRadius-Number(t?.diameter)/2;}
+  geometry=mode+button(tr('Oberkante wählen','Pick upper rim'),'roll-upper')+button(tr('Unterkante wählen','Pick lower rim'),'roll-lower')+button(tr('Rundungsfläche wählen','Pick fillet face'),'roll-face')+
+   '<small>'+tr('STEP · Ein Klick wählt die umlaufende 90°-Rundung. Grün oben, Orange unten. Die feinen Linien zeigen den Sollkontakt am Modell. Nur für vorgeräumte Außenrundungen mit Kugelfräser.','STEP · One click selects a continuous 90° fillet. Green top, orange bottom. Thin lines show nominal surface contact. Pre-roughed exterior fillets with ball mills only.')+'</small><p id="lab-roll-result"></p><div id="lab-picks"></div>';
   heights=field(tr('Kantenradius (mm)','Edge radius (mm)'),'rollRadius')+'<p id="lab-roll-info"></p>'+field('Sicherheit über Rohteil (mm)','clearance')+field('Aufmaß in Z (mm)','allowance')+field('Seitliches Aufmaß XY (mm)','sideAllowance');
   passes=field(tr('Abstand auf dem Rundungsbogen (mm)','Spacing along fillet (mm)'),'rollStep')+check(tr('Umlaufrichtung umkehren','Reverse contour direction'),'reverseWaterline');
  }else geometry=mode+geometry;
 }
 studio.showDialog('Strategie · '+d.label,'<div id="lab-form"><nav id="lab-tabs" role="tablist">'+tabs.map(([key,label])=>'<button type="button" role="tab" data-lab-tab="'+key+'">'+label+'</button>').join('')+'</nav><section data-lab-pane="tool"><label>Werkzeug aus Bibliothek<select id="lab-tool">'+tools.map(t=>'<option value="'+t.id+'" '+(t.id===cfg.toolId?'selected':'')+'>T'+t.id+' · '+esc(t.name)+'</option>').join('')+'</select></label>'+button('Werkzeugwerte übernehmen','tool-values')+button('Weitere Werkzeugvorlagen ergänzen','add-tools')+field('Drehzahl n (1/min)','rpm')+(surface&&t?.type==='Kegelfräser'?field('Spitzendurchmesser für Vorschau (mm)','toolTipDiameter')+field('Kegelhalbwinkel für Vorschau (°)','toolConeAngle')+'<small>D ist der größte Schneidendurchmesser. Spitze und Winkel für die Vorschau prüfen.</small>':'')+(turn?field('Vorschub f (mm/U)','fn'):field('Schnittvorschub (mm/min)','feed')+field('Eintauchvorschub (mm/min)','plunge'))+'</section><section data-lab-pane="geometry">'+geometry+'</section><section data-lab-pane="heights">'+heights+'</section><section data-lab-pane="passes">'+passes+'</section><section data-lab-pane="entry">'+((surface&&['3d-rough','3d-rest'].includes(d.id)||d.id==='slot')?select(d.id==='slot'?'Eintauchart':'3D-Eintauchart','entryType',[['plunge','Senkrecht'],['ramp','Rampe'],['helix','Helix']])+field('3D-Eintauchwinkel (°)','entryAngle')+field('3D-Helix-Bahnradius (mm)','entryRadius')+'<small>Rampe und Helix starten ab Rohteiloberseite. Modell, Aufmaß und Aussparungen werden geprüft; getrennte Bereiche werden erneut angefahren.</small>':'')+'<small>'+(turn?'XZ-Bahnvorschau mit radialem Rückzug und axialer Freifahrt. Keine Schneidplattenradius-Kompensation.':surface?'Die 3D-Berechnung verwendet eine obere Modellhülle und die Werkzeugform. Hinterschnitte und Halter werden nicht bearbeitet.':d.id==='slot'?tr('Normale Nut entlang der längsten Kante mit Randumlauf. Für Wirbel die Nutbegrenzung wählen.','Normal slot follows the longest edge with a perimeter pass. Pick the boundary for trochoidal milling.'):line&&cfg.openLine?tr('Offene Mittellinie, wechselnde Richtung je Tiefe.','Open centerline, alternating direction at each depth.'):line?'Konturgeführte Rampe mit abschließendem Umlauf auf Zieltiefe. Mittelpunktsbahn ohne Radiuskompensation.':d.id==='tap'?'Gewindebewegung mit n × Steigung. Synchronisierung und Spindelumkehr sind für einen späteren Post markiert.':'Bohr-/Helixbewegungen mit Rückzug zwischen den Positionen.')+'</small><small>'+(turn?'Dreh-NC über den separaten Mach4-Drehpost je Bearbeitung prüfen. Gewinde-NC bleibt gesperrt.':'Lokaler Prototyp · Bahnvorschau und Parameter. NC-Ausgabe für diese neuen Strategien ist gesperrt.')+'</small></section><p id="lab-message" role="status"></p><div class="studio-modal-actions">'+button('Parameter speichern','save')+button('Werkzeugbahn berechnen','run')+button('Berechnung abbrechen','stop')+button('Schließen','close')+'</div></div>');
 if(d.id==='countersink'){const en=root.FertigungsstudioI18n?.getLanguage?.()==='en',first=cfg.holes[0];if(first?.detected){const info=document.createElement('p');info.id='lab-sink-required';info.textContent=(en?'Required countersink: at least Ø ':'Benötigter Senker: mindestens Ø ')+Number(cfg.sinkDiameter).toFixed(3)+' mm · '+first.sinkAngle.toFixed(1)+'°';document.querySelector('[data-lab-pane="tool"]').prepend(info);}if(cfg.sinkAuto){for(const key of ['topZ','bottomZ'])$('lab-'+key).readOnly=true;for(const id of ['lab-pick-top','lab-pick-bottom'])$(id).hidden=true;$('lab-stepdown').closest('label').hidden=true;}}
-function showTab(key){tab=key;for(const pane of document.querySelectorAll('[data-lab-pane]'))pane.hidden=pane.dataset.labPane!==key;for(const el of document.querySelectorAll('[data-lab-tab]'))el.setAttribute('aria-selected',String(el.dataset.labTab===key));root.FertigungsstudioFieldHelp?.close();}showTab('tool');$('lab-tabs').onclick=e=>{const el=e.target.closest('[data-lab-tab]');if(el)showTab(el.dataset.labTab);};$('lab-stop').disabled=true;
+function showTab(key){if(endRoll)endRoll();tab=key;for(const pane of document.querySelectorAll('[data-lab-pane]'))pane.hidden=pane.dataset.labPane!==key;for(const el of document.querySelectorAll('[data-lab-tab]'))el.setAttribute('aria-selected',String(el.dataset.labTab===key));root.FertigungsstudioFieldHelp?.close();
+ if(key==='geometry'&&cfg.rollEdge&&$('lab-roll-result')){
+  const result=$('lab-roll-result');result.textContent=tr('Rundung am Modell wählen.','Select fillet on the model.');
+  if(cfg.rollWire)try{
+   const data=rollModel(),g=data.groups.find(v=>v.loop.cadWireId===cfg.rollWire&&Math.abs(v.top-cfg.topZ)<.00001);
+   if(!g)throw Error(tr('Rundung neu wählen.','Reselect the fillet.'));
+   if(g){
+    result.textContent='R '+Number(g.R.toFixed(5))+' mm · Z '+Number(g.top.toFixed(5))+' → '+Number(g.bottom.toFixed(5))+' mm · '+g.ids.size+tr(' Flächen',' faces');
+    rollOverlay({groups:[g],step:cfg.rollStep},null);
+   }
+  }catch(e){result.textContent=e.message;}
+ }
+}showTab('tool');$('lab-tabs').onclick=e=>{const el=e.target.closest('[data-lab-tab]');if(el)showTab(el.dataset.labTab);};$('lab-stop').disabled=true;
 if($('lab-method')){const methods=()=>{const orbit=$('lab-orbit-options');orbit.hidden=$('lab-method').value!=='trochoidal';for(const el of orbit.querySelectorAll('input,select'))el.disabled=orbit.hidden;entryFields();for(const key of ['entryType','entryAngle','entryRadius']){const el=$('lab-'+key);if(!el)continue;if(orbit.hidden){el.disabled=true;el.closest('label').hidden=true;}else if(key==='entryType'){el.disabled=false;el.closest('label').hidden=false;}}};$('lab-method').onchange=methods;methods();}
 function entryFields(){if(d.id==='slot'&&$('lab-method')?.value!=='trochoidal'){for(const k of ['entryType','entryAngle','entryRadius']){const el=$('lab-'+k);if(el){el.disabled=true;el.closest('label').hidden=true;}}return;}const type=$('lab-entryType')?.value;if(!type)return;for(const [key,visible]of [['entryAngle',type!=='plunge'],['entryRadius',type==='helix']]){const node=$('lab-'+key);node.closest('label').hidden=!visible;node.disabled=!visible;}root.FertigungsstudioFieldHelp?.close();}if($('lab-entryType')){$('lab-entryType').onchange=entryFields;entryFields();}
 let manualSpacing=Number(cfg.engagement);
@@ -395,13 +496,28 @@ if($('lab-rollEdge')){
    const oldHeights=cfg.rollSavedHeights;
    if(next.rollEdge)next.rollSavedHeights=[cfg.topZ,cfg.bottomZ];
    else if(oldHeights){[next.topZ,next.bottomZ]=oldHeights;delete next.rollSavedHeights;}
-   op.strategy.params=clone(next);studio.touch();open();showTab('geometry');
+   op.strategy.params=clone(next);studio.touch();open();$('lab-tabs').querySelector('[data-lab-tab=geometry]').click();
   }catch(e){$('lab-rollEdge').checked=!!cfg.rollEdge;notice(e.message,true);}
  };
  if(cfg.rollEdge){
+  for(const mode of ['upper','lower','face'])$('lab-roll-'+mode).onclick=()=>{
+   try{
+    const next=read(),data=rollModel();
+    notice(mode==='lower'?tr('Orange Unterkante anklicken.','Click the orange lower rim.'):mode==='face'?tr('Markierte Rundungsfläche anklicken.','Pick the highlighted fillet face.'):tr('Grüne Oberkante anklicken.','Click the green upper rim.'));
+    rollOverlay(data,mode,g=>{
+     if(studio.currentOperation()?.id!==op.id)return;
+     const l=g.loop;
+     next.contourRef={id:l.id,side:l.side,z:l.z,cadWireId:l.cadWireId,cadFaceId:l.cadFaceId,points:clone(l.points)};
+     next.contour=clone(l.points);next.rollRadius=g.R;next.rollWire=l.cadWireId;
+     next.topZ=g.top;next.bottomZ=g.bottom-Number(t?.diameter||0)/2;
+     op.strategy.params=next;studio.touch();open();$('lab-tabs').querySelector('[data-lab-tab=geometry]').click();
+    });
+   }catch(e){notice(e.message,true);}
+  };
+  $('lab-rollRadius').readOnly=true;
   const update=()=>{
    const z=cfg.contourRef?.z,R=Number($('lab-rollRadius').value),wall=z-R,tip=wall-Number(t?.diameter)/2;
-   $('lab-roll-info').textContent=!Number.isFinite(z)?tr('Zuerst obere Rundungskante wählen.','Pick the upper rim first.'):
+   $('lab-roll-info').textContent=!cfg.rollWire||!Number.isFinite(z)?tr('Zuerst Rundung wählen.','Pick fillet first.'):
     tr('Oberkante Z ','Top Z ')+Number(z.toFixed(4))+tr(' · Rundungsende Z ',' · End of fillet Z ')+Number(wall.toFixed(4))+tr(' · Tiefste Kugelspitze Z ',' · Lowest tip Z ')+Number(tip.toFixed(4))+' mm';
   };
   $('lab-rollRadius').oninput=update;update();
@@ -426,14 +542,16 @@ if(d.id==='chamfer'){synchronizeDepth();$('lab-bottomZ').readOnly=true;$('lab-pi
 $('lab-save').onclick=()=>{try{persist();notice('Strategieparameter gespeichert.');}catch(e){notice(e.message,true);}};
 $('lab-run').onclick=()=>{try{const options=persist(),tool=p.tools.find(t=>t.id===options.toolId);core.validateTool(tool,d.id);options.id=d.id;if(edge&&options.reverseEdge)options.contour=options.contour.slice().reverse();options.tool=clone(tool);
 if(d.id==='3d-waterline'&&options.rollEdge){
- if(!options.contourRef||options.contourRef.side==='inside')throw Error('Obere Außenkante der Rundung wählen.');
+ if(!options.rollWire||!options.contourRef)throw Error('STEP-Rundung über Oberkante, Unterkante oder Fläche wählen.');
 }
 if(d.id==='countersink'&&options.sinkAuto)for(const hole of options.holes){if(!hole.ref)continue;const live=root.FertigungsstudioSTLPicker.resolveLoop(hole.ref),fresh=root.CPFCountersinkModel.recognize(live,root.FertigungsstudioSTLPicker.contourEdgeSource({surfaces:true}));if(hole.detected&&(!fresh.detected||Math.abs(fresh.sinkAngle-hole.sinkAngle)>.01||Math.abs(fresh.sinkDiameter-hole.sinkDiameter)>.001))throw Error('Senkung passt nicht mehr zum Modell. Neu wählen.');}if(tool.type==='Kegelfräser'){options.tool.tipDiameter=options.toolTipDiameter;options.tool.coneAngle=options.toolConeAngle;}options.stock=[p.stock.x,p.stock.y,p.stock.z];if(d.id==='3d-waterline'&&options.rollEdge){
  // Compare the entire live rim without the 512-point pocket normalizer.
  const ref=options.contourRef;
  const rim=root.FertigungsstudioSTLPicker.loops().find(l=>l.id===ref.id&&l.side==='outside'&&Math.abs(l.z-ref.z)<.00001&&l.points.length===ref.points.length&&l.points.every((p,i)=>Math.hypot(p[0]-ref.points[i][0],p[1]-ref.points[i][1])<.00002));
  if(!rim)throw Error('Rundungskante neu wählen.');
- options.contour=clone(rim.points);
+ const roll=rollModel().groups.find(g=>g.loop.cadWireId===options.rollWire&&g.loop.id===rim.id);
+ if(!roll||Math.abs(roll.R-options.rollRadius)>.00001)throw Error('Rundung neu wählen. Modellprofil geändert.');
+ options.rollRim=roll.rim;options.contour=clone(rim.points);
 }else if(cfg.contourRef&&!root.FertigungsstudioSTLPicker.resolveLoop(cfg.contourRef))throw Error('Modellkontur ist nicht mehr aktuell. Neu wählen.');for(const h of cfg.holes)if(h.ref&&!root.FertigungsstudioSTLPicker.resolveLoop(h.ref))throw Error('Bohrung ist nicht mehr aktuell. Neu wählen.');if(surface){for(const ref of cfg.islandRefs||[])if(ref&&!root.FertigungsstudioSTLPicker.resolveLoop(ref))throw Error('Ausgesparter Bereich ist nicht mehr aktuell. Neu wählen.');options.triangles=root.FertigungsstudioSTLPicker.planningTriangles();if(cfg.contour?.length){const xs=cfg.contour.map(v=>v[0]),ys=cfg.contour.map(v=>v[1]);options.bounds=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)];}}if(d.id==='chamfer'&&cfg.chamferWidth>Number(tool.diameter)/2)throw Error('Fasenbreite ist größer als der Werkzeugradius.');if(d.id==='countersink'&&cfg.sinkDiameter>Number(tool.diameter))throw Error('Senkdurchmesser ist größer als das Werkzeug.');if(d.id==='3d-rest'){const source=root.FertigungsstudioOperationSimulation.getPreviewSource(options.sourceId);options.sourcePath=source.path;options.sourceTool=source.tool;options.sourceStamp=source.stamp;}const sourceStamp=options.sourceStamp;const mine=++runId,projectRef=studio.project(),version=root.FertigungsstudioSTLPicker?.modelVersion(),polygonSource=(()=>{const s=[...document.scripts].map(x=>x.textContent).find(x=>x.includes('root.CamPolygonPocket=')),end=s.indexOf('root.CamPolygonPocket='),begin=s.lastIndexOf('(function(root)',end),stop=s.indexOf("})(typeof globalThis==='object'?globalThis:this);",end)+"})(typeof globalThis==='object'?globalThis:this);".length;return s.slice(begin,stop);})(),entrySource=(()=>{const s=[...document.scripts].map(x=>x.textContent).find(x=>x.includes('root.CamPocketEntry=')),end=s.indexOf('root.CamPocketEntry='),begin=s.lastIndexOf('(function(root)',end),stop=s.indexOf('})(globalThis);',end)+'})(globalThis);'.length;return s.slice(begin,stop);})(),source=polygonSource+'\n'+entrySource+'\n'+['cpfMaterialLinks','cpfAdaptiveCore','cpfMillingRegion','cpfStrategyLabCore','cpfSurfaceEntry','cpfSurface3D','cpfTurningStrategies'].map(id=>$(id)?.textContent||'').join('\n');if(!source.includes('root.CPFStrategyLab='))throw Error('Strategiemodule fehlen.');url=URL.createObjectURL(new Blob([source,'\nonmessage=e=>{try{const o=e.data,d=CPFStrategyLab.def(o.id),progress=p=>postMessage({progress:p}),path=d.kind==="surface3d"?CPFSurface3D.plan(o,progress):d.kind==="turning"?CPFTurningStrategies.plan(o):CPFStrategyLab.plan(o);postMessage({path});}catch(e){postMessage({error:e.message});}};'],{type:'text/javascript'}));worker=new Worker(url);const controls=[...$('lab-form').querySelectorAll('input,select,textarea,button')].filter(n=>!n.dataset.labTab&&!['lab-stop','lab-close'].includes(n.id)),disabled=controls.map(n=>n.disabled);unlock=()=>controls.forEach((n,i)=>n.disabled=disabled[i]);controls.forEach(n=>n.disabled=true);$('lab-stop').disabled=false;notice('Werkzeugbahn wird berechnet …');worker.onmessage=e=>{if(mine!==runId)return;if(e.data.progress){const v=e.data.progress;notice('Berechnung: '+v.done+' / '+v.total);return;}const result=e.data;stop();if(result.error){notice(result.error,true);
 const key=[[/Kreuzwinkel/,'crossAngle'],[/Mitte X/,'centerX'],[/Mitte Y/,'centerY'],[/Raster|Auflösung/,'resolution'],[/Schruppquelle|Quelle/,'sourceId'],[/Bahnabstand/,'engagement'],[/Wasserlinienhöhen/,'stepdown'],[/Bezugsdurchmesser/,'referenceDiameter'],[/Bohrstange|Vorbohrung/,'initialBore'],[/Drehprofil|Innenprofil/,'profile'],[/Schlichtgänge/,'finishPasses'],[/Schlichtaufmaß/,'finishStock'],[/Spanbruch/,'chipRelief'],[/Planabtrag/,'faceDepth'],[/Schlichtabtrag/,'faceFinish'],[/Nutbreite/,'grooveWidth'],[/Gewindeanfang/,'threadStart'],[/Gewindetiefe/,'radialDepth'],[/Werkzeug|Schneidenlänge/,'tool'],[/Steigung|steigung/,'pitch'],[/Nenn/,'nominalDiameter'],[/Seitliche/,'engagement'],[/Rückzug/,'returnFeed'],[/Fasenbreite/,'chamferWidth'],[/Zielhöhe|Gravurtiefe/,'bottomZ'],[/Starthöhe/,'topZ'],[/Zustellung/,'stepdown'],[/Bohrung/,'pick-hole'],[/Nut|Kontur/,'pick-contour']].find(([r])=>r.test(result.error))?.[1];
 const el=key&&$('lab-'+key);if((precise||turn||surface)&&el&&el.closest('[data-lab-pane]')){showTab(el.closest('[data-lab-pane]').dataset.labPane);el.focus();el.select?.();}return;}if(studio.project()!==projectRef||studio.currentOperation()?.id!==op.id||root.FertigungsstudioSTLPicker?.modelVersion()!==version){notice('Projekt oder Modell wurde während der Berechnung geändert.',true);return;}try{if(d.id==='3d-rest'&&root.FertigungsstudioOperationSimulation.getPreviewSource(options.sourceId).stamp!==sourceStamp)throw Error('Schruppquelle wurde während der Berechnung geändert.');if(turn){op.turningPreview={context:context(op),path:result.path};root.CPFEditorWorkflow?.accept(op);studio.touch();showTurn(op);notice('Drehbahn berechnet. X wird als Durchmesser dargestellt.');}else{root.CamPathData.validate(result.path);const path=root.FertigungsstudioFacingModel.attachWorkCoordinates(result.path,p);root.loadCore(path);studio.enterSimulation();studio.closeDialog();studio.status(d.label+' · berechnete lokale Vorschau · '+path.moves.length+' Bewegungen');if(path.adaptive?.boundaryFinish?.incompleteSegments)root.FertigungsstudioNotices?.show(root.FertigungsstudioI18n?.translate("Konturumlauf: In engen oder getrennten Bereichen bleibt Restmaterial. Kleineren Fräser oder separate Restbearbeitung verwenden.")||"Konturumlauf: In engen oder getrennten Bereichen bleibt Restmaterial. Kleineren Fräser oder separate Restbearbeitung verwenden.");}}catch(e){notice(e.message,true);}};worker.onerror=e=>{stop();notice(e.message||'Strategieberechnung fehlgeschlagen.',true);};worker.postMessage(options);}catch(e){stop();notice(e.message,true);}};
