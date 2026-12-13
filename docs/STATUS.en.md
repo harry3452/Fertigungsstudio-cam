@@ -1,5 +1,9 @@
 # Current status
 
+## 13.12.2026 · Setup view · [Deutsch](STATUS.md)
+
+Choose the setup view per project. Milling shows Z+ up and turning shows the positive spindle axis to the right. Automatic preserves existing behavior. Camera only. User test pending.
+
 ## 13.12.2026 · Tool shapes · [Deutsch](STATUS.md)
 
 3D and stock views show cutter profiles and shafts even without stickout data, using full tool length for display. Illustrative thread grooves. Validation and paths unchanged. User confirmed the display in the installed version.

@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 13.12.2026 · Setup-Ansicht · [English](STATUS.en.md)
+
+Ansicht nach Übernahme im Setup pro Projekt wählen. Fräsen zeigt Z+ nach oben, Drehen die positive Spindelachse nach rechts. Automatisch behält das bisherige Verhalten. Die Auswahl betrifft nur die Kamera. Anwendertest offen.
+
 ## 13.12.2026 · Werkzeugformen · [English](STATUS.en.md)
 
 3D und Materialabtrag zeigen auch Werkzeuge ohne hinterlegte Auskraglänge mit Schneidenprofil und Schaft. In diesem Fall wird die Gesamtlänge angezeigt. Gewinderillen schematisch. Maßprüfung und Bahnen unverändert. Darstellung in der installierten Version vom Anwender bestätigt.
