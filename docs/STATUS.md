@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 13.12.2026 · Gesamte Rohteilfläche · [English](STATUS.en.md)
+
+Flächenschruppen · Automatisch nach Zielhöhe. Die gesamte Rohteilfläche einschließlich der Ecken wird bis zur Zielhöhe unter Berücksichtigung der Aufmaße bearbeitet. Bei einem runden Bund laufen die Bahnen von außen nach innen. Bestehende Bahnen neu berechnen. Halteplatte mit Ø 6 mm, Rohteil 40 × 40 × 9 mm und Ziel Z 6 mm rechnerisch geprüft. Alle 122.636 Rasterpunkte ab Radius 11,02 mm erreicht, beide Zustellungen außerhalb. Keine Halter- oder Spannmittelprüfung. Anwendertest offen, nur Simulation.
+
 ## 13.12.2026 · Flächenschruppen nach Zielhöhe · [English](STATUS.en.md)
 
 Flächenschruppen · Automatisch nach Zielhöhe. Zielfläche wählen und Bahn neu berechnen. Die Projektion schützt Aufbauten oberhalb der Ebene. Bei einem einzelnen erkannten Rundbund mit umlaufender Fläche folgt die Spirale von außen der äußeren Hüllkurve bis zum Bund. Sie kann über die gewählte Fläche hinausreichen, auch über Bohrungen. Rohteilecken außerhalb der Fläche können stehen bleiben. Sonst parallele Bahnen mit geprüften Verbindungen. Keine konstante Eingriffsregelung. Bei fehlendem Außenweg bricht die Berechnung ab. STEP-Test mit Ø 6 mm auf 40 × 40 × 9 mm, Ziel Z 6 mm, zwei Lagen, zwei Außenanfahrten. Benutzerprüfung in der Simulation offen. Keine Maschinenfreigabe.

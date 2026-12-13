@@ -25,7 +25,7 @@ const detected=require('../modules/adaptive-recognition.js').recognize(opts);
 assert.equal(detected.islands.length,1);
 assert(Math.abs(detected.recognition.circularBoss.radius-11)<1e-5);
 const paths=normal.plan({...opts,...detected});
-assert.equal(paths.roughing.orientation,'target-face-spiral');
+assert.equal(paths.roughing.orientation,'island-concentric');
 function outsideOnly(path){
  let from=path.start,entries=0;
  const [w,h]=path.stock.max;
@@ -50,7 +50,13 @@ for(const {to} of paths.moves){
 for(let i=0;i<180;i++)for(let r=11.03;r<=17+1.5*Math.cos(i*Math.PI/9);r+=.4){
  assert(segments.some(([a,b])=>pointSegmentDistance(polar(i,r,6),a,b)<=3),'Target ring is covered');
 }
+// Check the square stock including its corners and narrow edge strips.
+for(let ix=0;ix<=80;ix++)for(let iy=0;iy<=80;iy++){
+ const p=[ix/2,iy/2];
+ if(Math.hypot(p[0]-20,p[1]-20)<11.03)continue;
+ assert(segments.some(([a,b])=>pointSegmentDistance(p,a,b)<=3),'Uncut stock at '+p);
+}
 const tilted=normal.plan({...o,stepdown:3,islands:[[[12,9],[36,27],[33,31],[9,13]]]});
 outsideOnly(tilted);
 assert(Math.abs(tilted.roughing.axis[0]-.8)<1e-8);
-console.log('PASS outside entries, variable-radius spiral coverage, protected boss and tilted island');
+console.log('PASS outside entries, full stock coverage, protected boss and tilted island');

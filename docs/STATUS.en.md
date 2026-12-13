@@ -1,5 +1,9 @@
 # Current status
 
+## 13.12.2026 · Full stock face · [Deutsch](STATUS.md)
+
+Surface roughing · Automatic by target height. The full stock face including corners is machined to target height with allowances. Passes around a round boss progress inward from outside. Recalculate saved paths. Numerical check on the mounting plate with a 6 mm tool, 40 × 40 × 9 mm stock and Z 6 mm target. All 122,636 grid points at radii of 11.02 mm and above reached, both entries outside. No holder or fixture check. User test pending, simulation only.
+
 ## 13.12.2026 · Target face roughing · [Deutsch](STATUS.md)
 
 Surface roughing · Automatic by target height. Select a target face and recalculate. Projection protects features above the plane. With one recognized round boss and a surrounding face, the inward spiral follows the outer envelope to the boss. It can extend beyond the selected face and across holes. Stock corners outside the face may remain. Otherwise parallel passes use verified links. Engagement is not actively regulated. Planning stops if no outside route is available. STEP test with a 6 mm cutter on 40 × 40 × 9 mm stock, target Z 6 mm, two layers, two outside entries. User simulation check pending. No machine approval.
