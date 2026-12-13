@@ -1,5 +1,9 @@
 # Current status
 
+## 13.12.2026 · Turning camera · [Deutsch](STATUS.md)
+
+Turning previews reserve room for the insert and holder. Isometric restores this framing in 3D and stock removal. The chosen view persists between operations on the same axis.
+
 ## 13.12.2026 · Chuck views · [Deutsch](STATUS.md)
 
 For turning, Front and Back show the free end and the chuck end. Both views follow the spindle axis during editing and simulation.

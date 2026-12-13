@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 13.12.2026 · Drehkamera · [English](STATUS.en.md)
+
+Die Drehsimulation startet mit Platz für Schneidplatte und Halter. Isometrisch stellt diesen Ausschnitt in 3D und Materialabtrag wieder her. Bei gleicher Drehachse bleibt der gewählte Blickwinkel zwischen Bearbeitungen erhalten.
+
 ## 13.12.2026 · Drehfutter und Ansichten · [English](STATUS.en.md)
 
 Beim Drehen zeigen Vorne und Hinten die freie Stirnseite und die Futterseite. Beide Ansichten folgen der Drehachse in Bearbeitung und Simulation.

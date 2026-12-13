@@ -42,6 +42,15 @@ for(const id of ['turn-face','turn-rough','turn-finish','turn-bore','turn-groove
  }+')('+JSON.stringify(id)+')');
  await wait('CPFTurningSimulation.active()||FertigungsstudioNotices.isOpen()');
  assert(await run('CPFTurningSimulation.active()?.path.turning_source.strategy==='+JSON.stringify(id)),id+' '+await run('document.getElementById("studioInfo").textContent'));
+ if(id==='turn-face'){
+  assert(await run('('+function(){
+   const nav=FertigungsstudioNavigation,canvas=document.getElementById('scene');
+   const c=nav.project([0,0,0]),z=nav.project([50,0,0]),tip=nav.project([50,34,0]);
+   return c.y<canvas.clientHeight*.41&&z.x>c.x&&z.y>c.y&&tip.x<z.x&&tip.y>z.y&&tip.y<canvas.clientHeight*.8;
+  }+')()'),'free end right, insert below and clear of playback controls');
+  await run('FertigungsstudioNavigation.pan(15,25);window.__turnPose=JSON.stringify(FertigungsstudioNavigation.state())');
+ }
+ if(id==='turn-rough')assert(await run('__turnPose===JSON.stringify(FertigungsstudioNavigation.state())'),'preserve custom framing between operations');
  await run('document.getElementById("studioReturnEdit").click()');
 }
 await run('FertigungsstudioOperationSimulation.runSetup()');
@@ -49,6 +58,8 @@ assert(await run('new Set(CPFTurningSimulation.active().path.moves.map(m=>m.sim_
 await run('document.getElementById("studioViewMaterial").click();FertigungsstudioPlayback.seek(1)');
 await wait('FertigungsstudioMaterialView.stats()?.progress===1');
 assert(await run('FertigungsstudioMaterialView.stats().removedMm3>0'),'setup removal');
+await run('document.querySelector(".cpf-view-buttons [data-view-preset=iso]").click()');
+assert(await run('FertigungsstudioNavigation.state().panY<0&&FertigungsstudioNavigation.state().zoom<=.9'),'turning preset restored in material view');
 await wait('FertigungsstudioMaterialView.edgeStats()?.materialSegments>0');
 console.log(await run('JSON.stringify(FertigungsstudioMaterialView.edgeStats())'));
 const snapEdges=async()=> (await call('Page.captureScreenshot',{clip:{x:420,y:240,width:760,height:480,scale:1}})).data;

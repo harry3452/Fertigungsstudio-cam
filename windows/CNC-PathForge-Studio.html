@@ -181,6 +181,16 @@ function syncSceneFrame(){
 function reset(){yaw=ISO_YAW;pitch=ISO_PITCH;zoom=1;panX=0;panY=0;viewRoll=0;cpfViewAnchor=null;syncSceneFrame();}
 
 globalThis.FertigungsstudioNavigation={
+ // Set a shared orthographic pose from the three model basis vectors in screen space.
+ frameTurning(basis,scale,stage){
+  const [X,Y,Z]=basis,tilt=Math.hypot(X[2],Y[2]);
+  pitch=Math.atan2(tilt,Z[2]);
+  yaw=tilt<1e-10?0:Math.atan2(X[2],Y[2]);
+  viewRoll=tilt<1e-10?Math.atan2(X[1],X[0]):Math.atan2(Z[0],-Z[1]);
+  viewport(stage,true);
+  panX=-stage.clientWidth*.04;panY=-stage.clientHeight*.15;zoom=scale;
+  syncSceneFrame();
+ },
  viewport,orbit:orbitSetup,pan(dx,dy){panX+=dx;panY+=dy;},
  fit(el){zoom=1;panX=panY=0;viewport(el,true);syncSceneFrame();},
  wheel(delta,x,y){
@@ -2402,7 +2412,7 @@ $('progress')?.addEventListener('input',()=>{if(mode==='material')render();});
 new ResizeObserver(()=>{if(mode==='material')render();}).observe(panel);
 function frame(time){if(mode==='material'&&!panel.hidden&&time-lastTick>80){lastTick=time;const position=progressPosition();if(Math.abs(position-lastProgress)>1e-5||position===path?.moves.length&&position!==lastProgress)render();}root.requestAnimationFrame(frame);}
 root.requestAnimationFrame(frame);
-root.FertigungsstudioMaterialView={open:()=>setMode('material'),close:()=>{mode='3d';panel.hidden=true;btn.setAttribute('aria-pressed','false');pathView.view3D();},setView(name){if(!materialCamera.preset(name))return false;if(name==='iso')materialCamera.fit();camera=name;$('studioMaterialCamera').value=name;render();return true;},get:()=>sim,stats:()=>stats,edgeStats:()=>edgeStats,cameraState:()=>materialCamera.state()};
+root.FertigungsstudioMaterialView={open:()=>setMode('material'),close:()=>{mode='3d';panel.hidden=true;btn.setAttribute('aria-pressed','false');pathView.view3D();},setView(name){if(!(name==='iso'&&root.CPFTurningSimulation?.frameTurning?.(true,materialStage))){if(!materialCamera.preset(name))return false;if(name==='iso')materialCamera.fit();}camera=name;$('studioMaterialCamera').value=name;render();return true;},get:()=>sim,stats:()=>stats,edgeStats:()=>edgeStats,cameraState:()=>materialCamera.state()};
 })(typeof globalThis==='object'?globalThis:this);
 
 </script>
@@ -6508,7 +6518,15 @@ function refresh(){
 }
 for(const b of controls){
  const name=b.dataset.viewPreset,original=b.onclick;
- if(name==='iso')continue;
+ if(name==='iso'){
+  b.onclick=function(e){
+   if(bar.contains(this)&&root.CPFTurningSimulation?.frameTurning?.(true)){
+    return;
+   }
+   return original?.call(this,e);
+  };
+  continue;
+ }
  b.onclick=function(e){
   const target=directions(spindle())[name];
   if(!target)return original?.call(this,e);
@@ -8938,7 +8956,31 @@ const baseGet=root.FertigungsstudioToolpath.get,baseClear=root.FertigungsstudioT
 root.FertigungsstudioToolpath.get=()=>active?.path||baseGet();
 function close(){if(!active)return;active=null;drawModel=null;showTurning(false);root.FertigungsstudioPlayback.stop();root.FertigungsstudioPathView.onPathCleared();}
 root.FertigungsstudioToolpath.clear=()=>{close();baseClear();};
-api.open=function(op){const saved=op?.turningPreview,tool=studio.project().tools.find(t=>t.id===saved?.path.toolId);if(!saved||!tool)throw Error('Drehbahn zuerst berechnen.');const path=display(saved.path,tool,op.strategy.params);close();baseClear();active={path,opId:op.id,project:studio.project()};drawModel=create(path,{resolution:100});showTurning(true);root.FertigungsstudioPathView.onPathLoaded(path);root.FertigungsstudioPlayback.onPathLoaded();studio.enterSimulation();$('opTitle').textContent=op.name+' · berechnete Bahn';$('studioSimulationScope').textContent=op.name;studio.closeDialog();return true;};api.close=close;api.active=()=>active;const simAPI=root.FertigungsstudioOperationSimulation,previousCurrent=simAPI.isCurrent;simAPI.isCurrent=function(id){const op=studio.project().operations.find(o=>o.id===id);return op?.kind==='turning'?root.CPFStrategyLabUI.isTurningCurrent(op):previousCurrent.call(this,id);};
+// Keep space below the free end for the insert. Orient the view in spindle
+// coordinates so the same starting pose works for X, Y and Z model axes.
+let framed=null;
+api.frameTurning=function(force=false,stage=null){
+ if(!active)return false;
+ const {path,project}=active,cam=root.FertigungsstudioMaterialCamera,axes=cam.order(path);
+ const canvas=stage||$('scene'),axis=axes[0],model=project.stlInfo;
+ if(!force&&framed?.project===project&&framed.model===model&&framed.axis===axis)return true;
+ if(!canvas.clientWidth||!canvas.clientHeight)return false;
+ const angle=17*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle),a=.48,b=Math.sqrt(1-a*a);
+ const u=Math.cos(.40),v=Math.sin(.40);
+ const axial=[b*c,b*s,a],normal=[-s,c,0],side=[-a*c,-a*s,b];
+ const basis=[];
+ basis[axis]=axial;
+ basis[axes[1]]=normal.map((n,i)=>(n*u+side[i]*v)*cam.radialSign(axes));
+ basis[axes[2]]=normal.map((n,i)=>(side[i]*u-n*v)*cam.insertSign(axes));
+ const D=2*path.stock.max[1],L=-path.stock.min[0],extent=Math.max(D,L,1);
+ const height=(L*Math.abs(axial[1])+D*Math.hypot(axial[0],a))/extent;
+ const width=(L*axial[0]+D*Math.hypot(axial[1],a))/extent;
+ const w=canvas.clientWidth,h=canvas.clientHeight,k=100*Math.min(w/170,h/145);
+ root.FertigungsstudioNavigation.frameTurning(basis,Math.min(.9,.56*h/(height*k),.81*w/(width*k)),canvas);
+ framed={project,model,axis};
+ return true;
+};
+api.open=function(op){const saved=op?.turningPreview,tool=studio.project().tools.find(t=>t.id===saved?.path.toolId);if(!saved||!tool)throw Error('Drehbahn zuerst berechnen.');const path=display(saved.path,tool,op.strategy.params);close();baseClear();active={path,opId:op.id,project:studio.project()};drawModel=create(path,{resolution:100});showTurning(true);root.FertigungsstudioPathView.onPathLoaded(path);root.FertigungsstudioPlayback.onPathLoaded();studio.enterSimulation();$('opTitle').textContent=op.name+' · berechnete Bahn';$('studioSimulationScope').textContent=op.name;studio.closeDialog();api.frameTurning();return true;};api.close=close;api.active=()=>active;const simAPI=root.FertigungsstudioOperationSimulation,previousCurrent=simAPI.isCurrent;simAPI.isCurrent=function(id){const op=studio.project().operations.find(o=>o.id===id);return op?.kind==='turning'?root.CPFStrategyLabUI.isTurningCurrent(op):previousCurrent.call(this,id);};
 api.openSetup=function(){const ops=studio.project().operations;if(!ops.length||ops.some(o=>o.kind!=='turning'))throw Error('Dreh- und Fräsbearbeitungen getrennt simulieren.');const paths=ops.map(op=>{if(!root.CPFStrategyLabUI.isTurningCurrent(op))throw Error('Drehbahn zuerst berechnen.');return display(op.turningPreview.path,studio.project().tools.find(t=>t.id===op.turningPreview.path.toolId),op.strategy.params);});const first=paths[0],stock=first.turning_source.stock;
 for(let i=1;i<paths.length;i++){
  const other=paths[i].turning_source.stock,key=turn.stockDifference(stock,other);
@@ -8949,7 +8991,7 @@ for(let i=1;i<paths.length;i++){
 }
 const framePath=paths.find(p=>p.turning_params?.axis&&p.turning_source.profile)||first;
 const {axis,centerA,centerB}=framePath.turning_params;
-const combined={...first,turning_params:{...first.turning_params,axis,centerA,centerB},moves:[]};let here=first.start;for(let i=0;i<paths.length;i++){const p=paths[i],op=ops[i];if(i){const safe=Math.max(here[0],p.start[0]);for(const to of [[safe,here[1],0],[safe,p.start[1],0],p.start]){if(to.some((v,k)=>v!==here[k]))combined.moves.push({to:to.slice(),motion:'rapid',sim_rapid_feed:1800,sim_operation:op.id,sim_tool_number:p.tool_number});here=to;}}combined.moves.push(...p.moves.map(m=>({...m,sim_operation:op.id})));here=p.moves.at(-1).to;}if(combined.moves.length>100000)throw Error('Zu viele Drehbewegungen.');close();baseClear();active={path:combined,opId:null,project:studio.project()};drawModel=create(combined,{resolution:100});showTurning(true);root.FertigungsstudioPathView.onPathLoaded(combined);root.FertigungsstudioPlayback.onPathLoaded();studio.enterSimulation();studio.closeDialog();$('opTitle').textContent='Drehen · Gesamtes Setup';$('studioSimulationScope').textContent='Setup · '+ops.map(o=>o.name).join(' → ');return true;};
+const combined={...first,turning_params:{...first.turning_params,axis,centerA,centerB},moves:[]};let here=first.start;for(let i=0;i<paths.length;i++){const p=paths[i],op=ops[i];if(i){const safe=Math.max(here[0],p.start[0]);for(const to of [[safe,here[1],0],[safe,p.start[1],0],p.start]){if(to.some((v,k)=>v!==here[k]))combined.moves.push({to:to.slice(),motion:'rapid',sim_rapid_feed:1800,sim_operation:op.id,sim_tool_number:p.tool_number});here=to;}}combined.moves.push(...p.moves.map(m=>({...m,sim_operation:op.id})));here=p.moves.at(-1).to;}if(combined.moves.length>100000)throw Error('Zu viele Drehbewegungen.');close();baseClear();active={path:combined,opId:null,project:studio.project()};drawModel=create(combined,{resolution:100});showTurning(true);root.FertigungsstudioPathView.onPathLoaded(combined);root.FertigungsstudioPlayback.onPathLoaded();studio.enterSimulation();studio.closeDialog();api.frameTurning();$('opTitle').textContent='Drehen · Gesamtes Setup';$('studioSimulationScope').textContent='Setup · '+ops.map(o=>o.name).join(' → ');return true;};
 const leaveSimulation=studio.leaveSimulation;studio.leaveSimulation=function(){close();return leaveSimulation.apply(this,arguments);};$('studioReturnEdit').addEventListener('click',close,true);
 const baseLoad=root.loadCore;root.loadCore=function(d){close();return baseLoad(d);};
 const baseDraw=root.draw;root.draw=function(){if(!active)return baseDraw();if(studio.project()!==active.project||active.opId!=null&&!studio.project().operations.some(o=>o.id===active.opId)){root.FertigungsstudioToolpath.clear();return baseDraw();}const path=active.path,canvas=$('scene'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,R=path.stock.max[1],L=-path.stock.min[0],scale=100/Math.max(L,2*R,1),axes=root.FertigungsstudioMaterialCamera.order(path),radialScale=scale*root.FertigungsstudioMaterialCamera.radialSign(axes),insertScale=scale*root.FertigungsstudioMaterialCamera.insertSign(axes),map=p=>{const v=[];v[axes[0]]=(p[0]+L/2)*scale;v[axes[1]]=p[1]*radialScale;v[axes[2]]=p[2]*insertScale;return root.FertigungsstudioNavigation.project(v);};ctx.clearRect(0,0,w,h);const rims=[],surface=mesh(drawModel,true,rims),faces=[];for(let i=0;i<surface.length;i+=18){const points=[0,6,12].map(k=>map(Array.from(surface.slice(i+k,i+k+3)))),light=Math.abs(surface[i+4]*.4+surface[i+5]*.8);faces.push({points,depth:points.reduce((s,p)=>s+p.depth,0),shade:Math.round(115+60*light)});}faces.sort((a,b)=>a.depth-b.depth);for(const face of faces){ctx.beginPath();face.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle='rgb('+face.shade+','+(face.shade+15)+','+(face.shade+24)+')';ctx.fill();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.6;ctx.stroke();}if($('studioMaterialEdges')?.checked)paintOutlines(ctx,rims,map,faces);const pb=root.FertigungsstudioPlayback.getState();if($('paths').checked&&studio.currentOperation()?.visible!==false)root.FertigungsstudioPathRendering.render(ctx,path,map,{progress:pb.progress,viewKey:JSON.stringify([root.FertigungsstudioNavigation.state(),w,h,axes]),visibilityKey:JSON.stringify([studio.allowMove('rapid'),studio.allowMove('lead'),studio.allowMove('cut')]),visible:(_,category)=>studio.allowMove(category)});

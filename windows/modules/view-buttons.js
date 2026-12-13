@@ -51,7 +51,15 @@ function refresh(){
 }
 for(const b of controls){
  const name=b.dataset.viewPreset,original=b.onclick;
- if(name==='iso')continue;
+ if(name==='iso'){
+  b.onclick=function(e){
+   if(bar.contains(this)&&root.CPFTurningSimulation?.frameTurning?.(true)){
+    return;
+   }
+   return original?.call(this,e);
+  };
+  continue;
+ }
  b.onclick=function(e){
   const target=directions(spindle())[name];
   if(!target)return original?.call(this,e);
