@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 13.12.2026 · Kugelfräser · [English](STATUS.en.md)
+
+Kugelfräser · Halbkugel mit gleichmäßigen Winkelschritten und radialen Normalen in 3D-Ansicht und Materialvorschau. Gespeicherte Werkzeugform auch bei fehlenden Schaftdaten berücksichtigen. Keine Änderung der Bahnberechnung. Anwendertest offen.
+
 ## 13.12.2026 · Sollkontakt · [English](STATUS.en.md)
 
 Außenrundung abzeilen · Neben Schnitt zwischen Sollkontakt und Werkzeugspitze wechseln. Die grüne Kontaktlinie zeigt die nominelle Rundung ohne Normalabstand. Werkzeug, Koordinaten, Anfahrt und Materialabtrag folgen der berechneten Spitzenbahn. Geprüft mit R 0,5 und Kugelfräser Ø 4 mm. Anwendertest offen.

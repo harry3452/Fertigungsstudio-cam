@@ -1,5 +1,9 @@
 # Current status
 
+## 13.12.2026 · Ball mill · [Deutsch](STATUS.md)
+
+Ball mill · Hemispherical tip with uniform angular sampling and radial normals in 3D and stock preview. Retain saved cutter shape even if shaft data is missing. No change to path calculation. User test pending.
+
 ## 13.12.2026 · Fillet contact · [Deutsch](STATUS.md)
 
 Exterior fillet · Switch between surface contact and tool tip beside Cut. Green contact lines show the nominal surface without normal clearance. Tool, coordinates, approach and stock removal follow the calculated tip path. Tested with R 0.5 and a 4 mm ball mill. User test pending.

@@ -3,3 +3,25 @@
 const drillPreview=g.previewMilling({id:9,type:'Bohrer',diameter:8,cutLength:30,shaftDiameter:8,totalLength:60,pointAngle:118},null);assert.equal(drillPreview.previewOnly,true);assert.equal(drillPreview.parts[0].shape,'drill');assert.equal(g.radiusAt(drillPreview.parts[0],0),0);assert(Math.abs(g.radiusAt(drillPreview.parts[0],4/Math.tan(59*Math.PI/180))-4)<1e-10);const vertices=g.surface(drillPreview,[5,6,-3],'cutting');assert(vertices.every(Number.isFinite));assert(vertices.some((v,i)=>i%6===2&&Math.abs(v+3)<1e-10));assert.throws(()=>g.milling({id:9,type:'Bohrer',diameter:8,cutLength:30,pointAngle:118},null));console.log('PASS visible drill tip uses angle and actual tip position without weakening strict assembly validation');
 
 const longDrill=g.previewMilling({id:10,type:'Bohrer',diameter:6,cutLength:57,pointAngle:118},null),tipHeight=3/Math.tan(59*Math.PI/180),exitTip=-tipHeight-.2,mesh=g.surface(longDrill,[0,0,exitTip],'cutting');let firstFull=Infinity;for(let i=0;i<mesh.length;i+=6)if(Math.abs(Math.hypot(mesh[i],mesh[i+1])-3)<1e-8)firstFull=Math.min(firstFull,mesh[i+2]);assert(Math.abs(firstFull+.2)<1e-8);console.log('PASS rendered full-diameter shoulder exits 0.20 mm below underside at calculated final tip position');
+
+{
+ // A long flute must not reduce the tessellation of the ball to a cone.
+ const ball={...base,type:'Kugelfräser',diameter:4,cutLength:40,stickout:45,totalLength:70};
+ const saved={tool_geometry:{type:ball.type,diameter:4},cutting_length:40};
+ const paths=[g.previewMilling(ball),g.previewMilling(undefined,null,saved),
+  g.previewMilling(base,null,{surface_tools:{7:saved.tool_geometry}},{sim_operation:7,sim_cutting_length:40,sim_tool_diameter:4})];
+ for(const assembly of paths){
+  const mesh=g.surface(assembly,[3,4,5],'cutting'),levels=new Set();
+  for(let i=0;i<mesh.length;i+=6){
+   const [x,y,z,a,b,c]=mesh.subarray(i,i+6);
+   assert(z>=5&&z<=45);
+   if(z<7){
+    levels.add(z);
+    assert(Math.abs(Math.hypot(x-3,y-4,z-7)-2)<1e-5);
+    assert(Math.hypot(x-3-2*a,y-4-2*b,z-7-2*c)<1e-5);
+   }
+  }
+  assert(levels.has(5)&&levels.size===16);
+ }
+ assert.equal(g.milling(base).cuttingShape,'flat');
+}
