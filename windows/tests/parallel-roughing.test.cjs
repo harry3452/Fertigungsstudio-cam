@@ -11,3 +11,46 @@ const boundarySegments=[];let previousBoundary=data.start;const firstBoundaryZ=d
 const pointSegmentDistance=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy);};
 for(let y=13;y<25;y+=.17){const nearWall=[20-o.sideAllowance-.025,y],protectedWall=[20-o.sideAllowance+.025,y];assert(boundarySegments.some(([a,b])=>pointSegmentDistance(nearWall,a,b)<3),'Contour removes residual material close to the allowed wall');assert(boundarySegments.every(([a,b])=>pointSegmentDistance(protectedWall,a,b)>3),'Contour preserves the requested radial stock allowance');}
 assert.throws(()=>normal.plan({...o,stock:[45,40,12],islands:[[[10,10],[20,10],[20,28],[10,28]],[[25,10],[35,10],[35,28],[25,28]]]}),/Konturumfahrt/,'Unreachable complete circuit is rejected rather than silently omitted');console.log('PASS independent wall coverage, allowance preservation and unreachable-circuit rejection');
+
+// Wavy target with a raised round boss and a recessed triangle below the floor.
+const triangles=[],center=[20,20],polar=(i,r,z)=>[20+r*Math.cos(i*Math.PI/90),20+r*Math.sin(i*Math.PI/90),z];
+for(let i=0;i<180;i++){
+ const rim=j=>polar(j,17+1.5*Math.cos(j*Math.PI/9),6);
+ const a=polar(i,11,6),b=polar(i+1,11,6),c=polar(i,11,9),d=polar(i+1,11,9);
+ triangles.push([a,b,c],[b,c,d],[a,b,rim(i)],[b,rim(i),rim(i+1)]);
+}
+triangles.push([[5,5,4],[5,6,4],[6,5,4]]);
+const opts={...o,method:'parallel',stock:[40,40,9],triangles,targetZ:6,stepdown:2,sideAllowance:0,floorAllowance:0};
+const detected=require('../modules/adaptive-recognition.js').recognize(opts);
+assert.equal(detected.islands.length,1);
+assert(Math.abs(detected.recognition.circularBoss.radius-11)<1e-5);
+const paths=normal.plan({...opts,...detected});
+assert.equal(paths.roughing.orientation,'target-face-spiral');
+function outsideOnly(path){
+ let from=path.start,entries=0;
+ const [w,h]=path.stock.max;
+ for(const {to} of path.moves){
+  if(to[2]<from[2]){
+   entries++;assert.deepEqual(to.slice(0,2),from.slice(0,2));
+   assert(Math.hypot(Math.max(-to[0],to[0]-w,0),Math.max(-to[1],to[1]-h,0))>=path.tool_diameter/2);
+  }
+  from=to;
+ }
+ assert.equal(entries,path.roughing.passes);assert.equal(path.material_links.retracted,0);
+}
+outsideOnly(paths);
+const segments=[];let lastPoint=paths.start;
+for(const {to} of paths.moves){
+ if(to[2]===6&&lastPoint[2]===6){
+  segments.push([lastPoint,to]);
+  assert(pointSegmentDistance(center,lastPoint,to)>=14);
+ }
+ lastPoint=to;
+}
+for(let i=0;i<180;i++)for(let r=11.03;r<=17+1.5*Math.cos(i*Math.PI/9);r+=.4){
+ assert(segments.some(([a,b])=>pointSegmentDistance(polar(i,r,6),a,b)<=3),'Target ring is covered');
+}
+const tilted=normal.plan({...o,stepdown:3,islands:[[[12,9],[36,27],[33,31],[9,13]]]});
+outsideOnly(tilted);
+assert(Math.abs(tilted.roughing.axis[0]-.8)<1e-8);
+console.log('PASS outside entries, variable-radius spiral coverage, protected boss and tilted island');

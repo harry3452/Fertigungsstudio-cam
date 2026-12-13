@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 13.12.2026 · Flächenschruppen nach Zielhöhe · [English](STATUS.en.md)
+
+Flächenschruppen · Automatisch nach Zielhöhe. Zielfläche wählen und Bahn neu berechnen. Die Projektion schützt Aufbauten oberhalb der Ebene. Bei einem einzelnen erkannten Rundbund mit umlaufender Fläche folgt die Spirale von außen der äußeren Hüllkurve bis zum Bund. Sie kann über die gewählte Fläche hinausreichen, auch über Bohrungen. Rohteilecken außerhalb der Fläche können stehen bleiben. Sonst parallele Bahnen mit geprüften Verbindungen. Keine konstante Eingriffsregelung. Bei fehlendem Außenweg bricht die Berechnung ab. STEP-Test mit Ø 6 mm auf 40 × 40 × 9 mm, Ziel Z 6 mm, zwei Lagen, zwei Außenanfahrten. Benutzerprüfung in der Simulation offen. Keine Maschinenfreigabe.
+
 ## 13.12.2026 · DXF-Flansch · [English](STATUS.en.md)
 
 Zeichnung importieren erkennt versuchsweise runde Flanschplatten aus drei DXF-Ansichten in mm. Erforderlich sind zwei nebeneinander liegende Stirnansichten mit Lochkreis und regelmäßigen Ausnehmungen sowie die Seitenansicht unter der Oberseite. Die Erkennung verwendet Kreise, Bögen und gerade Segmente auf einer gemeinsamen Geometrieebene. Maßtexte werden nicht gelesen. Maßstab, Durchgangsbohrungen, durch Symmetrie ergänzte Übergänge, 45°-Fase und Stufen vor Übernahme oder STEP-Speicherung prüfen. Bei unklarem Maßstab selbst wählen. Die Vorschau beginnt auf der Unterseite. Die klassische Extrusion bleibt verfügbar. 21 Python-Tests und STEP-Vergleich am Beispiel Ø 38 × 9 mm bestanden. Browser mit eingespielten CAD-Antworten geprüft. Windows-Anwendertest offen.

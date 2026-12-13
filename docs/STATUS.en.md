@@ -1,5 +1,9 @@
 # Current status
 
+## 13.12.2026 · Target face roughing · [Deutsch](STATUS.md)
+
+Surface roughing · Automatic by target height. Select a target face and recalculate. Projection protects features above the plane. With one recognized round boss and a surrounding face, the inward spiral follows the outer envelope to the boss. It can extend beyond the selected face and across holes. Stock corners outside the face may remain. Otherwise parallel passes use verified links. Engagement is not actively regulated. Planning stops if no outside route is available. STEP test with a 6 mm cutter on 40 × 40 × 9 mm stock, target Z 6 mm, two layers, two outside entries. User simulation check pending. No machine approval.
+
 ## 13.12.2026 · DXF flange · [Deutsch](STATUS.md)
 
 Import drawing experimentally recognizes circular flange plates from three DXF views in mm. It requires two side-by-side end views with a bolt circle and periodic notches, plus a side view below the top view. Detection uses circles, arcs and straight segments on a common geometry layer. Dimension text is not read. Check the scale, through holes, symmetry-inferred blends, 45° chamfer and steps before applying or saving STEP. Select ambiguous scales manually. The preview starts on the underside. Classic extrusion remains available. 21 Python tests and a STEP comparison on the Ø 38 × 9 mm sample passed. Browser tested with replayed CAD responses. Windows user test pending.
