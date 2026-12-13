@@ -77,7 +77,7 @@ $('drawing-save').onclick=()=>{
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([s.result.bytes],{type:'application/step'}));
  a.href=url;a.download=s.name.replace(/\.dxf$/i,'')+'-PathForge.step';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
 };
-$('drawing-confirm').onchange=()=>{$('drawing-save').disabled=!s.result||!$('drawing-confirm').checked;$('drawing-apply').disabled=!s.result||!$('drawing-confirm').checked;};$('drawing-apply').onclick=async()=>{if(!s.result||!$('drawing-confirm').checked)return;const result=s.result;busy(s,true);try{await studio.importGeneratedStep(result.bytes,result.prepared,s.name.replace(/\.dxf$/i,'')+'.step');stop();studio.closeDialog();}catch(e){if(current(s)){message(e.message,true);busy(s,false);}}};$('drawing-cancel').onclick=()=>{stop();studio.closeDialog();};
+$('drawing-confirm').onchange=()=>{$('drawing-save').disabled=!s.result||!$('drawing-confirm').checked;$('drawing-apply').disabled=!s.result||!$('drawing-confirm').checked;};$('drawing-apply').onclick=async()=>{if(!s.result||!$('drawing-confirm').checked)return;const result=s.result;busy(s,true);try{const imported=await studio.importGeneratedStep(result.bytes,result.prepared,s.name.replace(/\.dxf$/i,'')+'.step');if(imported===false){if(current(s))busy(s,false);return;}stop();studio.closeDialog();}catch(e){if(current(s)){message(e.message,true);busy(s,false);}}};$('drawing-cancel').onclick=()=>{stop();studio.closeDialog();};
 }
 $('studioDialog').addEventListener('close',()=>{if(!$('studioDialog').open)stop();});new MutationObserver(()=>{if(active&&!$('drawing-form'))stop();}).observe($('studioDialogBody'),{childList:true});root.FertigungsstudioDrawing={open,close:stop};
 })(globalThis);

@@ -6,7 +6,8 @@
  const en=()=>document.documentElement.lang==='en';
  const text=(de,english)=>en()?english:de;
  const snapshot=()=>JSON.stringify(studio.project());
- const hasDraft=()=>!!draft?.isConnected&&document.getElementById('studioDialog')?.open;
+ // Drawing inputs describe a new part, never changes to the outgoing project.
+ const hasDraft=()=>!!draft?.isConnected&&!draft.closest('#drawing-form')&&document.getElementById('studioDialog')?.open;
  const hasChanges=()=>snapshot()!==baseline||hasDraft()||!!root.FertigungsstudioOperationSimulation?.hasUnsavedPaths?.();
  function ask(message,choices){
   return new Promise(resolve=>{const d=document.createElement('dialog');d.id='cpf-project-question';d.style.cssText='max-width:460px;width:calc(100vw - 48px);padding:24px;border:1px solid var(--accent,#69c9ad);border-radius:10px;background:var(--panel,#192b3a);color:var(--text,#e6eff4);box-shadow:0 12px 50px #0007';

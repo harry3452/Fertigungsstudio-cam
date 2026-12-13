@@ -6261,7 +6261,7 @@ $('drawing-save').onclick=()=>{
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([s.result.bytes],{type:'application/step'}));
  a.href=url;a.download=s.name.replace(/\.dxf$/i,'')+'-PathForge.step';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
 };
-$('drawing-confirm').onchange=()=>{$('drawing-save').disabled=!s.result||!$('drawing-confirm').checked;$('drawing-apply').disabled=!s.result||!$('drawing-confirm').checked;};$('drawing-apply').onclick=async()=>{if(!s.result||!$('drawing-confirm').checked)return;const result=s.result;busy(s,true);try{await studio.importGeneratedStep(result.bytes,result.prepared,s.name.replace(/\.dxf$/i,'')+'.step');stop();studio.closeDialog();}catch(e){if(current(s)){message(e.message,true);busy(s,false);}}};$('drawing-cancel').onclick=()=>{stop();studio.closeDialog();};
+$('drawing-confirm').onchange=()=>{$('drawing-save').disabled=!s.result||!$('drawing-confirm').checked;$('drawing-apply').disabled=!s.result||!$('drawing-confirm').checked;};$('drawing-apply').onclick=async()=>{if(!s.result||!$('drawing-confirm').checked)return;const result=s.result;busy(s,true);try{const imported=await studio.importGeneratedStep(result.bytes,result.prepared,s.name.replace(/\.dxf$/i,'')+'.step');if(imported===false){if(current(s))busy(s,false);return;}stop();studio.closeDialog();}catch(e){if(current(s)){message(e.message,true);busy(s,false);}}};$('drawing-cancel').onclick=()=>{stop();studio.closeDialog();};
 }
 $('studioDialog').addEventListener('close',()=>{if(!$('studioDialog').open)stop();});new MutationObserver(()=>{if(active&&!$('drawing-form'))stop();}).observe($('studioDialogBody'),{childList:true});root.FertigungsstudioDrawing={open,close:stop};
 })(globalThis);
@@ -7783,7 +7783,8 @@ try{const result=studio.seedStandardTools(false);if(result.added)studio.status(r
  const en=()=>document.documentElement.lang==='en';
  const text=(de,english)=>en()?english:de;
  const snapshot=()=>JSON.stringify(studio.project());
- const hasDraft=()=>!!draft?.isConnected&&document.getElementById('studioDialog')?.open;
+ // Drawing inputs describe a new part, never changes to the outgoing project.
+ const hasDraft=()=>!!draft?.isConnected&&!draft.closest('#drawing-form')&&document.getElementById('studioDialog')?.open;
  const hasChanges=()=>snapshot()!==baseline||hasDraft()||!!root.FertigungsstudioOperationSimulation?.hasUnsavedPaths?.();
  function ask(message,choices){
   return new Promise(resolve=>{const d=document.createElement('dialog');d.id='cpf-project-question';d.style.cssText='max-width:460px;width:calc(100vw - 48px);padding:24px;border:1px solid var(--accent,#69c9ad);border-radius:10px;background:var(--panel,#192b3a);color:var(--text,#e6eff4);box-shadow:0 12px 50px #0007';

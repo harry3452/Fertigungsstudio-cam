@@ -1,5 +1,9 @@
 # Current status
 
+## 13.12.2026 · DXF import · [Deutsch](STATUS.md)
+
+DXF preview inputs no longer trigger a save prompt for an unchanged project. Unsaved project edits still trigger a warning. Cancelling preserves the preview. User test pending.
+
 ## 13.12.2026 · Setup view · [Deutsch](STATUS.md)
 
 Choose the setup view per project. Milling shows Z+ up and turning shows the positive spindle axis to the right. Automatic preserves existing behavior. Camera only. User test pending.
