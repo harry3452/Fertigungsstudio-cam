@@ -1,5 +1,9 @@
 # Current status
 
+## 13.12.2026 · Open stock rim · [Deutsch](STATUS.md)
+
+Open stock roughing · Automatically detected islands may touch stock edges. Closed pockets retain wall checks. Mounting plate checked numerically from Z 3 to Z 0 in 1 mm steps with a 6 mm cutter. Recalculate existing paths. Simulation only, no fixture check. User test pending.
+
 ## 13.12.2026 · Arc selection · [Deutsch](STATUS.md)
 
 Individual edges · Pick the plane on the model or select Z in the list. Select a circular arc, leave straight bridging unchecked and choose Close along arc. Inspect the orange preview before applying. Co-circular arcs with matching direction can be joined. Short segments approximate circular geometry. Check stock size and placement. User test pending, simulation only.

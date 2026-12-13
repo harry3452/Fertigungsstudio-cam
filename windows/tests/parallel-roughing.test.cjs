@@ -80,3 +80,23 @@ console.log('PASS outside entries, full stock coverage, protected boss and tilte
  assert.equal(result.roughing.boundaryLoopsPerLayer,1);
  outsideOnly(result);
 }
+
+{
+ // The lower flange touches all four stock sides. The circumscribed
+ // polygon extends slightly beyond them, while the actual mesh fits.
+ const base={...opts,startZ:3,targetZ:0,stepdown:1,triangles:Array.from({length:180},(_,i)=>[[20,20,3],polar(i,20,3),polar(i+1,20,3)])};
+ const detected=require('../modules/adaptive-recognition.js').recognize(base);
+ assert(Math.abs(detected.recognition.circularBoss.radius-20)<1e-5);
+ const path=normal.plan({...base,...detected});
+ outsideOnly(path);
+ assert.equal(path.bottom_z,0);
+ assert.equal(path.roughing.passes,3);
+ assert.equal(path.roughing.orientation,'island-concentric');
+ let prev=path.start;
+ for(const {to} of path.moves){
+  if(prev[2]<=3&&to[2]<=3)assert(pointSegmentDistance([20,20],prev,to)>=20+base.diameter/2-1e-6);
+  prev=to;
+ }
+ assert.throws(()=>global.CamPolygonPocket.validateIslands([[0,0],[40,0],[40,40],[0,40]],detected.islands));
+ assert.throws(()=>require('../modules/adaptive-recognition.js').recognize({...base,stock:[39,40,9]}),/außerhalb/);
+}

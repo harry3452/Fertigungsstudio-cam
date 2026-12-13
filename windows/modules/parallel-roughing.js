@@ -81,7 +81,7 @@ function plan(o,progress=()=>{}){if(o.method==='parallel-long'){const swap=o.sto
  if(!o.floorFinish&&cutTop<=bottom+1e-7)throw Error('Endhöhe mit Bodenaufmaß muss unter der Starthöhe liegen.');
  if(bottom>=top||top-bottom>length+1e-7||passes>200)throw Error('Zielhöhe, Tiefenzustellung oder Schneidenlänge passen nicht.');if(!Number.isInteger(o.toolNumber)||o.toolNumber<1||o.toolNumber>9999)throw Error('Werkzeugnummer ungültig.');
  const margin=r+side+1,envelope=[[-3*margin,-3*margin],[w+3*margin,-3*margin],[w+3*margin,h+3*margin],[-3*margin,h+3*margin]],R=r+side+.004;
- const center=o.recognition?.radialCenter,rings=g.validateIslands(center?envelope:[[0,0],[w,0],[w,h],[0,h]],o.islands||[]);
+ const center=o.recognition?.radialCenter,rings=g.validateIslands(o.recognition?.mode==='full-mesh-conservative-projection'||center?envelope:[[0,0],[w,0],[w,h],[0,h]],o.islands||[]);
  const index=rings.map(points=>({points,x:Math.min(...points.map(p=>p[0])),X:Math.max(...points.map(p=>p[0])),y:Math.min(...points.map(p=>p[1])),Y:Math.max(...points.map(p=>p[1]))}));
  const nearby=(a,b,rad)=>index.filter(q=>q.X>=Math.min(a[0],b[0])-rad&&q.x<=Math.max(a[0],b[0])+rad&&q.Y>=Math.min(a[1],b[1])-rad&&q.y<=Math.max(a[1],b[1])+rad).map(q=>q.points);
  const safePoint=p=>g.clearPoint(p,envelope,R*R,nearby(p,p,R)),safeSegment=(a,b)=>g.clearSegment(a,b,envelope,R*R,nearby(a,b,R));

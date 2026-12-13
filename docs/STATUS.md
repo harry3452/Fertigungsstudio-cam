@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 13.12.2026 · Rohteilrand · [English](STATUS.en.md)
+
+Flächenschruppen am offenen Rohteilrand · Automatisch erkannte Aufbauten dürfen den Rand berühren. Geschlossene Taschen behalten ihre Wandprüfung. Halteplatte von Z 3 bis Z 0 mit 1 mm Zustellung und Ø 6 mm rechnerisch geprüft. Bestehende Bahnen neu berechnen. Nur Simulation, keine Spannmittelprüfung. Anwendertest offen.
+
 ## 13.12.2026 · Radiuskanten · [English](STATUS.en.md)
 
 Einzelkanten · Ebene am Modell wählen oder Z in der Liste einstellen. Einen Kreisbogen wählen, Lücken gerade verbinden ausgeschaltet lassen und Im Radius schließen anklicken. Orange Vorschau vor Übernahme prüfen. Gleichgerichtete Teilbögen auf gemeinsamem Kreis lassen sich verbinden. Kreise werden durch kurze Segmente angenähert. Rohteilmaß und Lage prüfen. Benutzertest offen, nur Simulation.

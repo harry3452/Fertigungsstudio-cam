@@ -13,16 +13,20 @@ function plan(options,progress=()=>{}){
  if(bottom>=top-1e-7||top-bottom>length+1e-7)throw Error('Zielhoehe/Aufmass oder Schneidenlaenge passen nicht.');
  if(!Number.isInteger(options.toolNumber)||options.toolNumber<1||options.toolNumber>9999)throw Error('Werkzeugnummer ungueltig.');
  const passes=Math.max(1,Math.ceil((cutTop-bottom)/stepdown-1e-9));if(passes>MAX_MOVES/3)throw Error('Zu viele Tiefenlagen: Tiefenzustellung erhoehen.');
- const closed=Array.isArray(options.boundary),stockRing=closed?g.normalize(options.boundary).points:[[0,0],[w,0],[w,h],[0,h]],islands=g.validateIslands(stockRing,options.islands||[]),rho=value(options.orbitRadius??r*.75,'Wirbelradius',r*.25,r*1.5),tolerance=value(options.arcTolerance??rho*(1-Math.cos(Math.PI/24)),'Sehnentoleranz',.0001,rho),segments=Math.max(12,Math.ceil(Math.PI/Math.acos(1-tolerance/rho))),rotation=options.rotation??'ccw',fullRadius=r+rho,clearRadius=r+rho*Math.cos(Math.PI/segments)-.003,gap=fullRadius-clearRadius;
+ const closed=Array.isArray(options.boundary),stockRing=closed?g.normalize(options.boundary).points:[[0,0],[w,0],[w,h],[0,h]],rho=value(options.orbitRadius??r*.75,'Wirbelradius',r*.25,r*1.5),tolerance=value(options.arcTolerance??rho*(1-Math.cos(Math.PI/24)),'Sehnentoleranz',.0001,rho),segments=Math.max(12,Math.ceil(Math.PI/Math.acos(1-tolerance/rho))),rotation=options.rotation??'ccw',fullRadius=r+rho,clearRadius=r+rho*Math.cos(Math.PI/segments)-.003,gap=fullRadius-clearRadius;
  if(closed&&rho>=r-.003)throw Error('Wirbelradius muss kleiner als der Fräserradius sein / Orbit radius must be smaller than cutter radius');if(segments>96)throw Error('Sehnentoleranz zu fein: mindestens '+(rho*(1-Math.cos(Math.PI/96))).toFixed(4)+' mm waehlen.');if(!['cw','ccw'].includes(rotation))throw Error('Wirbelrichtung ungueltig.');
  // A new orbit grows from a previously cleared disk. Its centre increment is
  // bounded both by radial penetration and a conservative circular contact angle.
  const cosine=1-ae/r,dmax=-r*cosine+Math.sqrt(clearRadius*clearRadius-r*r*(1-cosine*cosine)),step=Math.min(ae-gap,dmax-rho)*.85;
  if(step<diameter*.005)throw Error('Eingriff fuer diese Aufloesung zu klein.');
+ // Only closed pockets have a wall at their boundary. For open stock,
+ // check projected islands against the same envelope as the path verifier.
+ const margin=fullRadius+side+.01,envelope=closed?stockRing:[[-3*margin,-3*margin],[w+3*margin,-3*margin],[w+3*margin,h+3*margin],[-3*margin,h+3*margin]];
+ const islands=g.validateIslands(options.recognition?.mode==='full-mesh-conservative-projection'?envelope:stockRing,options.islands||[]);
  const index=obstacleIndex(islands),clearPoint=(p,poly,r2)=>g.clearPoint(p,poly,r2,nearRings(index,p,p,r2)),clearSegment=(a,b,poly,r2)=>g.clearSegment(a,b,poly,r2,nearRings(index,a,b,r2));
- const margin=fullRadius+side+.01,min=-margin-step,nx=Math.ceil((w+2*(margin+step))/step)+1,ny=Math.ceil((h+2*(margin+step))/step)+1,count=nx*ny;
+ const min=-margin-step,nx=Math.ceil((w+2*(margin+step))/step)+1,ny=Math.ceil((h+2*(margin+step))/step)+1,count=nx*ny;
  if(count>MAX_NODES||count*(4+islands.reduce((n,a)=>n+a.length,0))>100000000)throw Error('Berechnung zu gross. Groesseres Werkzeug oder mehr Eingriff waehlen.');
- const envelope=closed?stockRing:[[-3*margin,-3*margin],[w+3*margin,-3*margin],[w+3*margin,h+3*margin],[-3*margin,h+3*margin]],protect2=(fullRadius+side+.003)**2;
+ const protect2=(fullRadius+side+.003)**2;
  const at=id=>[min+(id%nx)*step,min+Math.floor(id/nx)*step],valid=new Int8Array(count),visited=new Uint8Array(count),status=id=>{if(!valid[id])valid[id]=clearPoint(at(id),envelope,protect2)?1:-1;return valid[id]===1;};
  const pitch=Math.max(Math.min(r/12,ae/3),Math.max(w,h)/700),sx=Math.ceil(w/pitch),sy=Math.ceil(h/pitch),dx=w/sx,dy=h/sy,diagonal=Math.hypot(dx,dy)/2;
  if(sx*sy>MAX_CELLS||diagonal>ae*.6)throw Error('Rohteil fuer das Werkzeug zu gross.');

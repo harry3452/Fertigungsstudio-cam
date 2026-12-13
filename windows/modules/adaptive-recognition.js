@@ -88,7 +88,8 @@ function bossCircle(ring){
  const n=4*Math.ceil(Math.max(24,Math.PI/Math.acos(radius/(radius+.002))/4));
  if(n>512)return null;
  const outer=(radius+.00002)/Math.cos(Math.PI/n);
- if(center.some((x,i)=>x<=outer||x+outer>=stock[i]))return null;
+ // The enclosing polygon can project just beyond a tangent stock edge.
+ // Actual mesh coordinates have already passed the stock bounds check.
  return {center,radius,ring:Array.from({length:n},(_,i)=>[center[0]+outer*Math.cos(i*2*Math.PI/n),center[1]+outer*Math.sin(i*2*Math.PI/n)])};
 }
 const boss=outerIslands.length===1?bossCircle(outerIslands[0]):null;
