@@ -9400,3 +9400,44 @@ function verify(path,o){const e=path.pocket_model_envelope;if(e&&Number.isFinite
 const api={VERSION,derive,verify,slice,clean,clip,signature};root.CPFPocketModelEnvelope=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
 </script>
+<style id="cpf-disclosure-rows">
+body.studio-ready details {
+  min-width:0;
+  margin:7px 0;
+}
+body.studio-ready details.cpf-editor-fold {border:0;background:transparent}
+body.studio-ready details > summary {
+  display:block;
+  position:relative;
+  list-style:none;
+  box-sizing:border-box;
+  width:100%;
+  min-height:35px;
+  padding:8px 34px 8px 10px;
+  border:1px solid var(--studio-line);
+  border-radius:7px;
+  background:var(--studio-panel);
+  color:var(--studio-ink);
+  line-height:1.35;
+  font-weight:500;
+  overflow-wrap:anywhere;
+  cursor:pointer;
+}
+body.studio-ready details > summary::-webkit-details-marker {display:none}
+body.studio-ready details > summary::after {
+  content:"";
+  position:absolute;
+  right:13px;
+  top:50%;
+  width:6px;
+  height:6px;
+  border:solid currentColor;
+  border-width:0 2px 2px 0;
+  transform:translateY(-70%) rotate(45deg);
+  pointer-events:none;
+}
+body.studio-ready details[open] > summary {margin-bottom:7px;border-color:var(--studio-accent)}
+body.studio-ready details[open] > summary::after {transform:translateY(-25%) rotate(225deg)}
+body.studio-ready details > summary:hover {border-color:var(--studio-accent);background:color-mix(in srgb,var(--studio-accent) 8%,var(--studio-panel))}
+body.studio-ready details > summary:focus-visible {outline:2px solid var(--studio-accent);outline-offset:1px}
+</style>

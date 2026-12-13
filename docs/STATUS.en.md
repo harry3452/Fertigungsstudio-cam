@@ -1,5 +1,9 @@
 # Current status
 
+## 13.12.2026 · Expandable sections · [Deutsch](STATUS.md)
+
+Expandable sections have a border and a chevron on the right. Click anywhere on the row to toggle it. Default states are unchanged.
+
 ## 13.12.2026 · Turning view · [Deutsch](STATUS.md)
 
 Turning simulation: The default isometric view of the stepped shaft shows the insert and toolpath on the lower front side. 3D and stock removal share the orientation. Navigation and path coordinates are unchanged.

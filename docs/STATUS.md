@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 13.12.2026 · Aufklappmenüs · [English](STATUS.en.md)
+
+Aufklappbare Bereiche erhalten einen Rahmen und einen Pfeil rechts. Die ganze Zeile lässt sich anklicken. Die bisherigen Voreinstellungen bleiben erhalten.
+
 ## 13.12.2026 · Drehansicht · [English](STATUS.en.md)
 
 Drehsimulation: In der isometrischen Standardansicht der Stufenwelle sind die Schneidplatte und die Bahnen vorne unten sichtbar. 3D und Materialabtrag verwenden dieselbe Ausrichtung. Kamerasteuerung und Bahnkoordinaten bleiben erhalten.
