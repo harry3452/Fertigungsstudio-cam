@@ -1,5 +1,9 @@
 # Current status
 
+## 13.12.2026 · Tool shapes · [Deutsch](STATUS.md)
+
+3D and stock views show cutter profiles and shafts even without stickout data, using full tool length for display. Illustrative thread grooves. Validation and paths unchanged. User test pending.
+
 ## 13.12.2026 · Tool preview · [Deutsch](STATUS.md)
 
 Hover and strategy tool previews. Metallic finish and illustrative flutes in simulation. Toolpaths unchanged. User test pending.

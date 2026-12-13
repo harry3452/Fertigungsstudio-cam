@@ -25,3 +25,37 @@ const longDrill=g.previewMilling({id:10,type:'Bohrer',diameter:6,cutLength:57,po
  }
  assert.equal(g.milling(base).cuttingShape,'flat');
 }
+
+{
+ const library=require('../modules/standard-tool-catalog.js').build();
+ const before=JSON.stringify(library);
+ for(const tool of library){
+  const tip=[7,11,-3];
+  if(tool.category==='turn'){
+   const mesh=g.viewMesh(g.turnView(tool),tip);
+   for(const v of [mesh.cuttingVertices,mesh.holderVertices])assert(v.length&&v.every(Number.isFinite),tool.name);
+   continue;
+  }
+  const assembly=g.previewMilling(tool),cut=assembly.parts[0];
+  assert.equal(assembly.flutes,Math.min(6,tool.teeth));
+  assert.equal(cut.z1,tool.cutLength);
+  if(!tool.stickout){assert(assembly.previewOnly);assert.throws(()=>g.milling(tool));}
+  for(const flutes of [0,assembly.flutes]){
+   const vertices=g.surface(assembly,tip,'cutting',flutes);
+   let min=Infinity,max=-Infinity;
+   for(let i=0;i<vertices.length;i+=6){
+    min=Math.min(min,vertices[i+2]);max=Math.max(max,vertices[i+2]);
+   }
+   assert(vertices.every(Number.isFinite)&&min===tip[2]&&Math.abs(max-tip[2]-tool.cutLength)<1e-4,tool.name);
+  }
+  if(tool.type==='Torusfräser')assert.equal(cut.shape,'torus');
+  if(tool.type.startsWith('Gewinde'))assert.equal(assembly.pitch,tool.threadPitch);
+ }
+ assert.equal(JSON.stringify(library),before);
+ const saved={surface_tools:{2:{type:'Torusfräser',diameter:8,cutLength:20,radius:1}}};
+ const a=g.previewMilling(undefined,null,saved,{sim_operation:2});
+ assert.equal(g.radiusAt(a.parts[0],0),3);
+ const withHolder=g.previewMilling({...base,stickout:undefined},{diameter:30,length:25});
+ assert(withHolder.holderKnown&&withHolder.previewOnly);
+ console.log('PASS display geometry and tip positions for '+library.length+' templates, combined tool change and display-only holder');
+}

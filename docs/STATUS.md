@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 13.12.2026 · Werkzeugformen · [English](STATUS.en.md)
+
+3D und Materialabtrag zeigen auch Werkzeuge ohne hinterlegte Auskraglänge mit Schneidenprofil und Schaft. In diesem Fall wird die Gesamtlänge angezeigt. Gewinderillen schematisch. Maßprüfung und Bahnen unverändert. Anwendertest offen.
+
 ## 13.12.2026 · Werkzeugvorschau · [English](STATUS.en.md)
 
 Werkzeugvorschau beim Überfahren und im Strategiereiter. Metalloptik und schematische Schneiden in der Simulation. Bahnberechnung unverändert. Anwendertest offen.
