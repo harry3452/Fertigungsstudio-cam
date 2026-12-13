@@ -1,5 +1,9 @@
 # Current status
 
+## 13.12.2026 · Arc selection · [Deutsch](STATUS.md)
+
+Individual edges · Pick the plane on the model or select Z in the list. Select a circular arc, leave straight bridging unchecked and choose Close along arc. Inspect the orange preview before applying. Co-circular arcs with matching direction can be joined. Short segments approximate circular geometry. Check stock size and placement. User test pending, simulation only.
+
 ## 13.12.2026 · Flange contour · [Deutsch](STATUS.md)
 
 Surface roughing · Dense star-shaped flange contours use a 240-point enclosing profile from the model projection. Recalculate saved paths. Numerical tests on the mounting plate from Z 6 to Z 3 at 1 mm steps with 3, 4, 6 and 8 mm tools. Narrow areas may retain stock. No fixture check. Simulation only, user test pending.

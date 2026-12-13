@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 13.12.2026 · Radiuskanten · [English](STATUS.en.md)
+
+Einzelkanten · Ebene am Modell wählen oder Z in der Liste einstellen. Einen Kreisbogen wählen, Lücken gerade verbinden ausgeschaltet lassen und Im Radius schließen anklicken. Orange Vorschau vor Übernahme prüfen. Gleichgerichtete Teilbögen auf gemeinsamem Kreis lassen sich verbinden. Kreise werden durch kurze Segmente angenähert. Rohteilmaß und Lage prüfen. Benutzertest offen, nur Simulation.
+
 ## 13.12.2026 · Flanschkontur · [English](STATUS.en.md)
 
 Flächenschruppen · Dichte, sternförmige Flanschkonturen werden bei der Zielerkennung aus der Modellprojektion mit 240 Stützpunkten umschlossen. Alte Bahnen neu berechnen. Halteplatte mit Start Z 6, Ziel Z 3, 1 mm Zustellung und Ø 3, 4, 6 und 8 mm rechnerisch geprüft. Engstellen können Restmaterial enthalten. Keine Spannmittelprüfung. Nur Simulation, Anwendertest offen.
