@@ -224,3 +224,5 @@ Werkzeuggrafiken nach Benutzerkritik überarbeitet: technische Prinzipzeichnunge
 - [Tasks before source sync / Aufgaben vor Quellcode-Synchronisierung](TASKS-before-sync-2026-12-11.md)
 
 - [Öffentliche Windows-/Linux-0.3.10](../release-0.3.10-2026-12-11.md)
+
+- [Öffentliche Vorschau 0.3.11](../release-0.3.11-2026-12-13.md)

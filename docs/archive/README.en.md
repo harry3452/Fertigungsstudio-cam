@@ -224,3 +224,5 @@ Tool illustrations revised after user feedback: technical principle views, dimen
 - [Tasks before source sync / Aufgaben vor Quellcode-Synchronisierung](TASKS-before-sync-2026-12-11.en.md)
 
 - [Public Windows/Linux0.3.10](../release-0.3.10-2026-12-11.en.md)
+
+- [Public preview 0.3.11](../release-0.3.11-2026-12-13.en.md)

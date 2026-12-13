@@ -1,5 +1,13 @@
 # Aktueller Stand
 
+## 13.12.2026 · Öffentliche Vorschau 0.3.11
+
+[Windows](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.11-preview.20261213) · [Linux](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.11-linux-preview.20261213) · [Details](release-0.3.11-2026-12-13.md) · [English](STATUS.en.md)
+
+Beide Pakete verwenden dieselbe Oberfläche. Alle 76 gemeinsamen Testreihen bestanden. Die automatisierten Windows-Tests umfassten Neuinstallation, Update von 0.3.10 und Deinstallation mit Erhalt eines Testprojekts. Linux bestand die nativen Desktoptests. Beide Updater aus 0.3.10 erkannten das passende Paket samt Prüfsumme. Der Anwender bestätigte den Windows-Entwicklungsstand im eigenen Arbeitsablauf. Öffentliche Pakete sperren den NC-Export. Keine Maschinentests.
+
+Ältere Einträge beschreiben den Stand zum Zeitpunkt der jeweiligen Änderung.
+
 ## 13.12.2026 · Rückmeldung zur Windows-Version
 
 Der Anwender hat den aktuellen Windows-Entwicklungsstand im eigenen Arbeitsablauf bestätigt. Die Rückmeldung gilt für die gemeinsam verwendeten Funktionen. Der native Linux-Test und die Maschinenfreigabe bleiben separat.

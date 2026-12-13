@@ -1,0 +1,46 @@
+{
+  "version": "0.3.11-preview.20261213",
+  "date": "2026-12-13",
+  "sourceRevision": "56dc7eab48e327180b9db2c6acda5173fa5271db",
+  "uiSha256": "23e5538439e9a2712d79922a8c14aa1a1374b63ac9ed9ddb9ba21391287a2cd9",
+  "buildVariant": "public-preview",
+  "machineUseAllowed": false,
+  "ncExportBlocked": true,
+  "releaseUrl": "https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.11-linux-preview.20261213",
+  "releaseId": 480535558,
+  "buildRun": 49125882488,
+  "publishRun": 49126640579,
+  "assets": [
+    {
+      "name": "BUILD-INFO-Linux.json",
+      "bytes": 4250,
+      "sha256": "4b7375b36f5739da0984dfcd7b100e600e906fce376186ef97844ed363a8759f",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.11-linux-preview.20261213/BUILD-INFO-Linux.json"
+    },
+    {
+      "name": "CNC-PathForge-Studio-0.3.11-Linux-x86_64.tar.gz",
+      "bytes": 990337027,
+      "sha256": "b3ce53517410ffddbb966fcf41163b8d8af95447f1c74af9212e0e1dfa54a69c",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.11-linux-preview.20261213/CNC-PathForge-Studio-0.3.11-Linux-x86_64.tar.gz"
+    },
+    {
+      "name": "SHA256SUMS-Linux.txt",
+      "bytes": 114,
+      "sha256": "ed0b97d9c642129edda0ece2ed8996d5096346258aa06236a24eea0784a70977",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.11-linux-preview.20261213/SHA256SUMS-Linux.txt"
+    },
+    {
+      "name": "verification.json",
+      "bytes": 365,
+      "sha256": "8389e221e85fe9117797c2ec0f30c687a43ed9077130d031e7d2d168dfab46a8",
+      "url": "https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.11-linux-preview.20261213/verification.json"
+    }
+  ],
+  "verification": {
+    "nativeLinuxQt": true,
+    "sharedJsSuites": 76,
+    "packageHead200": true,
+    "original0310UpdateDetection": true,
+    "humanFullAcceptance": false
+  }
+}

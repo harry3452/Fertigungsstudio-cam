@@ -1,5 +1,13 @@
 # Current status
 
+## 13.12.2026 · Public preview 0.3.11
+
+[Windows](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.11-preview.20261213) · [Linux](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.11-linux-preview.20261213) · [Details](release-0.3.11-2026-12-13.en.md) · [Deutsch](STATUS.md)
+
+Both packages use the same interface. All 76 shared test suites passed. Automated Windows tests covered a clean install, an upgrade from 0.3.10 and uninstall with a retained test project. The Linux build passed native desktop tests. Both 0.3.10 updaters selected the correct package and checksum. The user confirmed the Windows development build in their own workflow. Public packages block NC export. No machine use.
+
+Earlier entries describe the status at the time of each change.
+
 ## 13.12.2026 · Windows user feedback
 
 The user confirmed that the current Windows development build works in their workflow. This covers the features used together. Native Linux testing and machine approval remain separate.
