@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 13.12.2026 · Fasenkanten · [English](STATUS.en.md)
+
+STEP-Kantenauswahl. Waagerechte Ränder von Fasen und Seitenflächen stehen auch als Einzelkanten auf ihrer Z-Ebene bereit. Für geschlossene Konturen rekonstruiert die Auswahl eindeutige Ringe bis 512 Punkte bei erkannter Materialseite. Mit der Maus auf eine Kontur zeigen, bei mehreren Treffern mit Tab oder Umschalt+Tab wechseln, Z prüfen und klicken. Einzelkanten über die passende Z-Ebene wählen. Browserprüfung mit 0,1-mm-Fase bestanden. Anwendertest offen.
+
 ## 13.12.2026 · Gesamte Rohteilfläche · [English](STATUS.en.md)
 
 Flächenschruppen · Automatisch nach Zielhöhe. Die gesamte Rohteilfläche einschließlich der Ecken wird bis zur Zielhöhe unter Berücksichtigung der Aufmaße bearbeitet. Bei einem runden Bund laufen die Bahnen von außen nach innen. Bestehende Bahnen neu berechnen. Halteplatte mit Ø 6 mm, Rohteil 40 × 40 × 9 mm und Ziel Z 6 mm rechnerisch geprüft. Alle 122.636 Rasterpunkte ab Radius 11,02 mm erreicht, beide Zustellungen außerhalb. Keine Halter- oder Spannmittelprüfung. Anwendertest offen, nur Simulation.

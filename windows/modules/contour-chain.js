@@ -4,10 +4,93 @@ const VERSION='cpf-contour-chain-v1',EPS=1e-4,MAX_POINTS=2048,MAX_SEGMENTS=256;
 const fail=s=>{throw Error('Kantenkette / Edge chain: '+s)},copy=x=>JSON.parse(JSON.stringify(x)),dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),near=(a,b)=>dist(a,b)<=EPS;
 function point(p){if(!Array.isArray(p)||p.length!==2||!p.every(v=>Number.isFinite(v)&&Math.abs(v)<=1e6))fail('Ungültiger Punkt / Invalid point');return p.slice();}
 function hash(s){let n=2166136261;for(let i=0;i<s.length;i++)n=Math.imul(n^s.charCodeAt(i),16777619);return (n>>>0).toString(16);}
-function edges(source){const out=[],seen=new Set();for(const wire of source?.wires||[]){if(!Array.isArray(wire.points)||wire.points.length<2)continue;let ps=wire.points.map(p=>p.slice());if(ps.some(p=>p.length!==3||!p.every(Number.isFinite)))continue;const z=ps[0][2];if(ps.some(p=>Math.abs(p[2]-z)>EPS))continue;if(ps.length>2&&dist(ps[0],ps.at(-1))<1e-7)ps.pop();if(ps.length<2)continue;const curves=(wire.segments||[]).filter(s=>s.kind==='circle'&&s.center&&Number.isFinite(s.radius)&&s.radius>0),parts=[];
- for(let i=0;i<ps.length;i++){const a=ps[i],b=ps[(i+1)%ps.length];if(dist(a,b)<1e-7)continue;const circle=curves.find(c=>Math.abs(c.center[2]-z)<EPS&&[a,b].every(p=>Math.abs(dist(p,c.center)-c.radius)<EPS));parts.push({points:[a.slice(0,2),b.slice(0,2)],kind:circle?'arc':'line',circle:circle?circle.center.map(v=>v.toFixed(5)).join('/')+'/'+circle.radius.toFixed(5):null});}
+// A chamfer rim may belong only to sloping and vertical faces. Collect
+// horizontal spans of their wires without inventing closing chords.
+function levelRuns(wire){
+ const ps=wire.points||[],n=ps.length;
+ if(n<2||ps.some(p=>p.length!==3||!p.every(Number.isFinite)))return [];
+ const flat=i=>Math.abs(ps[i][2]-ps[(i+1)%n][2])<1e-6;
+ const start=ps.findIndex((_,i)=>!flat(i));
+ if(start<0)return [wire];
+ const runs=[];let run=null;
+ for(let j=1;j<n;j++){
+  const i=(start+j)%n;
+  if(!flat(i)){run=null;continue;}
+  if(!run){run={...wire,open:true,points:[ps[i]]};runs.push(run);}
+  run.points.push(ps[(i+1)%n]);
+ }
+ return runs;
+}
+const pointKey=p=>p.map(x=>Math.round(x*1e6)).join('/');
+function supplementalRings(wires,planar,triangles){
+ const nodes=new Map(),used=new Set(),rings=[];
+ for(const wire of wires)for(const run of levelRuns(wire)){
+  const ps=run.points;
+  for(let i=0;i<ps.length-(run.open?1:0);i++){
+   const p=ps[i],q=ps[(i+1)%ps.length],a=pointKey(p),b=pointKey(q);
+   if(a===b)continue;
+   if(!nodes.has(a))nodes.set(a,{p,next:new Set()});
+   if(!nodes.has(b))nodes.set(b,{p:q,next:new Set()});
+   nodes.get(a).next.add(b);nodes.get(b).next.add(a);
+  }
+ }
+ for(const loop of planar)for(const p of loop.points)used.add(pointKey([...p,loop.z]));
+ for(const start of nodes.keys()){
+  if(used.has(start))continue;
+  const points=[];let prev=null,id=start;
+  do{
+   if(used.has(id))break;
+   used.add(id);
+   const node=nodes.get(id);
+   if(node.next.size!==2)break;
+   points.push(node.p);
+   const [a,b]=node.next;[prev,id]=[id,a===prev?b:a];
+  }while(id!==start&&points.length<=512);
+  if(id!==start||points.length<3||points.length>512)continue;
+  const z=points[0][2],xy=points.map(p=>p.slice(0,2));
+  if(points.some(p=>Math.abs(p[2]-z)>1e-5))continue;
+  let normalized;
+  try{normalized=root.CamPolygonPocket.normalize(xy).points;}catch{continue;}
+  const side=sectionSide(normalized,z,triangles);
+  if(!side)continue;
+  rings.push({id:'step-level-'+hash(points.map(pointKey).join('|')),points:normalized,z,side});
+ }
+ return rings;
+}
+// Intersect a horizontal slice just below the rim with a scanline through
+// its left wall. Odd/even crossings distinguish a bore from an outer boss.
+function sectionSide(ps,z,triangles){
+ const ys=ps.map(p=>p[1]),y=Math.min(...ys)+.4731*(Math.max(...ys)-Math.min(...ys));
+ const cross=(a,b)=>a[0]+(y-a[1])*(b[0]-a[0])/(b[1]-a[1]);
+ let x=Infinity;
+ for(let i=0;i<ps.length;i++){
+  const a=ps[i],b=ps[(i+1)%ps.length];
+  if((a[1]>y)!==(b[1]>y))x=Math.min(x,cross(a,b));
+ }
+ for(const h of [z-.00001,z+.00001]){
+  const hits=[];
+  for(const t of triangles){
+   if(t.every(p=>p[2]>h)||t.every(p=>p[2]<=h))continue;
+   const line=[];
+   for(let i=0;i<3;i++){
+    const a=t[i],b=t[(i+1)%3];
+    if((a[2]>h)===(b[2]>h))continue;
+    const k=(h-a[2])/(b[2]-a[2]);
+    line.push([a[0]+k*(b[0]-a[0]),a[1]+k*(b[1]-a[1])]);
+   }
+   if(line.length===2&&(line[0][1]>y)!==(line[1][1]>y))hits.push(cross(...line));
+  }
+  if(!hits.length||hits.length%2)continue;
+  hits.sort((a,b)=>a-b);
+  const i=hits.reduce((best,p,j)=>Math.abs(p-x)<Math.abs(hits[best]-x)?j:best,0);
+  if(Math.abs(hits[i]-x)<.1)return i%2?'inside':'outside';
+ }
+ return null;
+}
+function edges(source){const out=[],seen=new Set();for(const wire of (source?.wires||[]).flatMap(levelRuns).sort((a,b)=>Number(!!a.open)-Number(!!b.open))){if(!Array.isArray(wire.points)||wire.points.length<2)continue;let ps=wire.points.map(p=>p.slice());if(ps.some(p=>p.length!==3||!p.every(Number.isFinite)))continue;const z=ps[0][2];if(ps.some(p=>Math.abs(p[2]-z)>EPS))continue;const closed=!wire.open||dist(ps[0],ps.at(-1))<1e-7;if(closed&&ps.length>2&&dist(ps[0],ps.at(-1))<1e-7)ps.pop();if(ps.length<2)continue;const curves=(wire.segments||[]).filter(s=>s.kind==='circle'&&s.center&&Number.isFinite(s.radius)&&s.radius>0),parts=[];
+ for(let i=0;i<ps.length-(closed?0:1);i++){const a=ps[i],b=ps[(i+1)%ps.length];if(dist(a,b)<1e-7)continue;const circle=curves.find(c=>Math.abs(c.center[2]-z)<EPS&&[a,b].every(p=>Math.abs(dist(p,c.center)-c.radius)<EPS));parts.push({points:[a.slice(0,2),b.slice(0,2)],kind:circle?'arc':'line',circle:circle?circle.center.map(v=>v.toFixed(5)).join('/')+'/'+circle.radius.toFixed(5):null});}
  const compatible=(a,b)=>{if(a.kind!==b.kind||a.circle!==b.circle)return false;if(a.kind==='arc')return true;const p=a.points.at(-2),q=a.points.at(-1),r=b.points[1],u=[q[0]-p[0],q[1]-p[1]],v=[r[0]-q[0],r[1]-q[1]];return Math.abs(u[0]*v[1]-u[1]*v[0])<1e-7*Math.max(1,Math.hypot(...u)*Math.hypot(...v))&&u[0]*v[0]+u[1]*v[1]>0;};
- const groups=[];for(const p of parts){const prev=groups.at(-1);if(prev&&compatible(prev,p))prev.points.push(...p.points.slice(1));else groups.push(copy(p));}if(groups.length>1&&compatible(groups.at(-1),groups[0])){groups[0]={...groups[0],points:[...groups.at(-1).points,...groups[0].points.slice(1)]};groups.pop();}
+ const groups=[];for(const p of parts){const prev=groups.at(-1);if(prev&&compatible(prev,p))prev.points.push(...p.points.slice(1));else groups.push(copy(p));}if(closed&&groups.length>1&&compatible(groups.at(-1),groups[0])){groups[0]={...groups[0],points:[...groups.at(-1).points,...groups[0].points.slice(1)]};groups.pop();}
  for(const group of groups){let points=group.points;if(group.kind==='line')points=[points[0],points.at(-1)];if(points.length>MAX_POINTS)continue;const forward=points.map(p=>p.map(v=>v.toFixed(5)).join('/')).join('|'),back=points.slice().reverse().map(p=>p.map(v=>v.toFixed(5)).join('/')).join('|'),key=z.toFixed(5)+'/'+(forward<back?forward:back);if(seen.has(key))continue;seen.add(key);out.push({id:'edge-'+hash(key),kind:group.kind,points:points.map(point),z,wireId:wire.id});}
  }if(out.length>4096)fail('Zu viele Einzelkanten / Too many individual edges');return out;}
 function empty(z){if(!Number.isFinite(z)||Math.abs(z)>1e6)fail('Ungültige Ebene / Invalid plane');return {version:VERSION,z,segments:[],closed:false};}
@@ -31,5 +114,5 @@ function outerDraft(source,reference){if(reference?.side!=='outside'||!Array.isA
  if(!count)fail('Keine gerade Taschenöffnung erkannt. Einzelkanten verwenden / No straight pocket opening detected; use individual edges');const draft={...empty(base.z),segments,closed:true};polygon(draft);return {draft,bridgeCount:draft.segments.filter(s=>s.kind==='bridge').length};}
 
 function assertHeight(ref,startZ){if(!ref)return true;const z=Number(ref.chain?.z??ref.z);if(!Number.isFinite(z)||!Number.isFinite(Number(ref.z))||Math.abs(Number(ref.z)-z)>1e-5||!Number.isFinite(Number(startZ))||Math.abs(Number(startZ)-z)>1e-5)fail('Modellhöhenbezug geändert. Kanten neu übernehmen und Bahn neu berechnen / Model height reference changed; reselect edges and recalculate');return true;}
-const api={assertHeight,outerDraft,VERSION,edges,empty,validate,append,close,reverse,polygon,reference,verifyReference,resolve};root.CPFContourChain=api;if(typeof module==='object'&&module.exports)module.exports=api;
+const api={supplementalRings,assertHeight,outerDraft,VERSION,edges,empty,validate,append,close,reverse,polygon,reference,verifyReference,resolve};root.CPFContourChain=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);

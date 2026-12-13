@@ -2733,7 +2733,9 @@ root.FertigungsstudioSTLRenderer={create};if(typeof module==='object'&&module.ex
    const rawTopo=globalThis.FertigungsstudioSTEP?.topology();const topo=globalThis.FertigungsstudioPartOrientation.topology(rawTopo,orientationState);
    if(topo){
     located.cad=globalThis.FertigungsstudioCADGeometry.locate(topo,mesh.size,stock,pos);
-    const cadLoops=located.cad.wires;
+    const base=located.cad.wires;
+    const extra=globalThis.CPFContourChain?.supplementalRings?.(located.cad.displayWires,base,located.cad.triangles)||[];
+    const cadLoops=base.concat(extra);
     const meshLoops=located.levelLoops||[];
     const bounds=pts=>[Math.min(...pts.map(p=>p[0])),Math.max(...pts.map(p=>p[0])),Math.min(...pts.map(p=>p[1])),Math.max(...pts.map(p=>p[1]))];
     const fallback=meshLoops.filter(loop=>{
@@ -2871,7 +2873,8 @@ function drawMesh(map,useGpu=false){
  const drillMarks=new Set([...(globalThis.FertigungsstudioDrillingUI?.markedIds()||[]),...(globalThis.CPFStrategyLabUI?.markedIds(picking)||[])]);
  // Draw chosen rings last, including while picking another concentric edge.
  const available=pickDrill||drillMarks.size?drillingLoops(loc):loc.pickLoops;
- const rings=picking&&drillMarks.size?[...available.filter(w=>!drillMarks.has(w.id)),...available.filter(w=>drillMarks.has(w.id))]:available;
+ const ordered=picking&&drillMarks.size?[...available.filter(w=>!drillMarks.has(w.id)),...available.filter(w=>drillMarks.has(w.id))]:available;
+ const rings=picking&&hover?[...ordered.filter(w=>w.id!==hover),...ordered.filter(w=>w.id===hover)]:ordered;
  if(pickingKind!=='axis'&&(picking||selected||drillMarks.size))for(const loop of rings){
   const isSelected=drillMarks.size?drillMarks.has(loop.id):loop.id===selected,active=picking&&loop.id===hover;if((!picking||pickingKind==='face')&&!isSelected)continue;
   const ps=loop.points.map(p=>map([p[0],p[1],(mesh.format==='dxf'?loc.partTopZ:(loop.z??loc.partTopZ))]));
@@ -2957,23 +2960,40 @@ function drillingLoops(loc){
  }
  return loc.drillLoops;
 }
-function candidate(x,y){const loc=current();if(!loc)return null;let closest=null,best=11,bestDepth=-Infinity;
+let edgeHoverPoint=null,edgeChoice=0;
+function candidate(x,y,cycle=0){
+ const loc=current();if(!loc)return null;
+ if(!edgeHoverPoint||Math.hypot(edgeHoverPoint.x-x,edgeHoverPoint.y-y)>2||!edgeChoice){
+  edgeHoverPoint={x,y};edgeChoice=0;
+ }else ({x,y}=edgeHoverPoint);
+ const hits=[];
  for(const loop of (pickDrill?drillingLoops(loc):loc.pickLoops)){
-  // During floor-edge selection ignore all upper wires (especially concentric STEP circles).
   if(Number.isFinite(edgePickMaxZ)&&(!Number.isFinite(loop.z)||loop.z>=edgePickMaxZ))continue;
-  const ps=projectLoop(loop,loc);
+  const ps=projectLoop(loop,loc);let best=11,depth=-Infinity;
   for(let i=0;i<ps.length;i++){
    const a=ps[i],b=ps[(i+1)%ps.length],d=distance({x,y},a,b);
-   const depth=(a.depth+b.depth)/2;
-   // At a shared XY boundary, prefer the front edge for the current camera
-   // (top from above, floor/underside from below), not the array order.
-   if(d<best-.75||(d<11&&Math.abs(d-best)<=.75&&depth>bestDepth)){
-    best=d;bestDepth=depth;closest=loop;
-   }
+   if(d>=best)continue;
+   const u=b.x-a.x,v=b.y-a.y,t=Math.max(0,Math.min(1,((x-a.x)*u+(y-a.y)*v)/(u*u+v*v||1)));
+   best=d;depth=a.depth+t*(b.depth-a.depth);
   }
+  if(best<11)hits.push({loop,best,depth});
  }
- return closest;
-}function candidateFace(x,y,precise=false){const loc=current();if(!loc||!faceTools)return null;
+ if(!hits.length||(cycle&&hits.length<2))return null;
+ hits.sort((a,b)=>Math.round(a.best*10)-Math.round(b.best*10)||b.depth-a.depth);
+ edgeChoice=(edgeChoice+cycle+hits.length)%hits.length;
+ const loop=hits[edgeChoice].loop;
+ const en=globalThis.FertigungsstudioI18n?.getLanguage()==='en';
+ hint.textContent=(loop.meshFallback?'Mesh · ':'')+(loop.side==='inside'?(en?'Inner edge':'Innenkante'):(en?'Outer edge':'Außenkante'))+' · Z '+Number((loop.z??loc.partTopZ).toFixed(4))+' mm'+(hits.length>1?' · '+(edgeChoice+1)+'/'+hits.length+(en?' · Tab switches edges':' · Tab wechselt Kante'):'');
+ return loop;
+}
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Tab'||!picking||down||pickingKind!=='edge'||!edgeHoverPoint||!hover||e.ctrlKey||e.altKey||e.metaKey)return;
+ const loop=candidate(edgeHoverPoint.x,edgeHoverPoint.y,e.shiftKey?-1:1);
+ if(!loop)return;
+ e.preventDefault();e.stopImmediatePropagation();hover=loop.id;draw();
+},true);
+scene.addEventListener('pointerleave',()=>{edgeHoverPoint=null;edgeChoice=0;});
+function candidateFace(x,y,precise=false){const loc=current();if(!loc||!faceTools)return null;
  const map=p=>mapPoint(p,loc.stock);
  if(loc.cad){
   const hit=faceTools.pickVisible(loc.cad.triangles,t=>t.map(v=>project(map(v))),{x,y},loc.stock[2]);
@@ -3000,7 +3020,7 @@ scene.addEventListener('pointermove',e=>{
   return;
  }
  const loop=candidate(x,y);const next=loop?.id||null;
- if(next!==hover){hover=next;scene.style.cursor=hover?'crosshair':'default';if(loop)hint.textContent='Kontur auf Z '+Number(loop.z.toFixed(3))+' mm · '+(loop.meshFallback?'Mesh-Ersatzkontur (prüfen) · ':'CAD-Kante · ')+(loop.side==='inside'?'Innenkante':'Außenkante')+' · anklicken';draw();}
+ if(next!==hover){hover=next;scene.style.cursor=hover?'crosshair':'default';draw();}
 });scene.addEventListener('pointerup',e=>{if(!picking||!down)return;const drag=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(drag>6)return;const rect=scene.getBoundingClientRect();if(pickingKind==='axis'){const edge=axisCandidate(e.clientX-rect.left,e.clientY-rect.top);if(!edge){hint.textContent='Bitte eine gerade Modellkante anklicken, keine Rundung.';return;}const callback=onSelect;axisCancel=null;end();callback(edge);return;}if(pickingKind==='face'){
  const loc=current(),face=candidateFace(e.clientX-rect.left,e.clientY-rect.top,true);
  if(!face){hint.textContent='Keine sichtbare Modellfläche getroffen. Bitte auf die Bodenfläche klicken.';return;}
@@ -3008,7 +3028,7 @@ scene.addEventListener('pointermove',e=>{
  const detail={kind:'plane-xy',z:face.z,point:face.xyz.slice(),triangleIndex:face.index,cadFaceId:face.cadFaceId||null,meshVersion,stockTop:loc.stock[2],modelTop:loc.partTopZ};
  const callback=onSelect;end();if(typeof callback==='function')callback(detail);return;
  }
- const loop=candidate(e.clientX-rect.left,e.clientY-rect.top);if(!loop){hint.textContent='Keine geschlossene Kontur getroffen. Bitte näher auf eine markierte Modellkante klicken.';return;}selected=loop.id;const detail={id:loop.id,side:loop.side,points:loop.points.map(p=>p.slice()),cadWireId:loop.cadWireId||null,cadFaceId:loop.cadFaceId||null,z:loop.z??current().partTopZ,analyticCircle:loop.analyticCircle||null,size:current().size,meshVersion};const callback=onSelect;end();if(typeof callback==='function')callback(detail);});scene.addEventListener('pointercancel',()=>{down=null});function end(){const cancel=axisCancel;axisCancel=null;axisHover=null;if(faceHoverTimer!==null){clearTimeout(faceHoverTimer);faceHoverTimer=null;}picking=false;onSelect=null;hover=null;hoverFace=-1;down=null;faceOptions={};edgePickMaxZ=null;pickDrill=false;pickingKind='edge';overlay.hidden=true;scene.style.cursor='';globalThis.FertigungsstudioPickingView?.exit();if(cancel)cancel();}function begin(callback,options={}){if(!mesh)throw Error('Zuerst ein STL- oder DXF-Modell über Datei → Bauteil laden importieren.');if(!current().pickLoops.length)throw Error('Keine geschlossenen wählbaren Konturen im Modell gefunden.');if(typeof callback!=='function')throw Error('Konturauswahl benötigt einen Empfänger.');globalThis.FertigungsstudioToolpath?.clear();onSelect=callback;picking=true;pickingKind='edge';globalThis.FertigungsstudioPickingView?.enter('edge');pickDrill=options.drilling===true;edgePickMaxZ=Number.isFinite(options.maxZ)?options.maxZ:null;hover=null;overlay.hidden=false;hint.textContent=current().cad?'Obere oder untere geschlossene Kontur anklicken · Hellblau: echte CAD-Kanten; Mesh-Ersatzkonturen gesondert gekennzeichnet':mesh.format==='dxf'?'Geschlossene DXF-Kontur anklicken · Ziehen dreht die Ansicht':'STL-Kanten auf allen waagerechten Ebenen anklicken · aktuelle Ansicht bleibt erhalten';}function beginFace(callback,options={}){
+ const loop=candidate(e.clientX-rect.left,e.clientY-rect.top);if(!loop){hint.textContent='Keine geschlossene Kontur getroffen. Bitte näher auf eine markierte Modellkante klicken.';return;}selected=loop.id;const detail={id:loop.id,side:loop.side,points:loop.points.map(p=>p.slice()),cadWireId:loop.cadWireId||null,cadFaceId:loop.cadFaceId||null,z:loop.z??current().partTopZ,analyticCircle:loop.analyticCircle||null,size:current().size,meshVersion};const callback=onSelect;end();if(typeof callback==='function')callback(detail);});scene.addEventListener('pointercancel',()=>{down=null});function end(){const cancel=axisCancel;axisCancel=null;axisHover=null;if(faceHoverTimer!==null){clearTimeout(faceHoverTimer);faceHoverTimer=null;}picking=false;onSelect=null;hover=null;edgeHoverPoint=null;edgeChoice=0;hoverFace=-1;down=null;faceOptions={};edgePickMaxZ=null;pickDrill=false;pickingKind='edge';overlay.hidden=true;scene.style.cursor='';globalThis.FertigungsstudioPickingView?.exit();if(cancel)cancel();}function begin(callback,options={}){if(!mesh)throw Error('Zuerst ein STL- oder DXF-Modell über Datei → Bauteil laden importieren.');if(!current().pickLoops.length)throw Error('Keine geschlossenen wählbaren Konturen im Modell gefunden.');if(typeof callback!=='function')throw Error('Konturauswahl benötigt einen Empfänger.');globalThis.FertigungsstudioToolpath?.clear();onSelect=callback;picking=true;pickingKind='edge';globalThis.FertigungsstudioPickingView?.enter('edge');pickDrill=options.drilling===true;edgePickMaxZ=Number.isFinite(options.maxZ)?options.maxZ:null;hover=null;overlay.hidden=false;hint.textContent=current().cad?'Kontur anklicken · Bei eng benachbarten Kanten mit Tab wechseln':mesh.format==='dxf'?'Geschlossene DXF-Kontur anklicken · Ziehen dreht die Ansicht':'STL-Kanten auf allen waagerechten Ebenen anklicken · aktuelle Ansicht bleibt erhalten';}function beginFace(callback,options={}){
  if(mesh?.format==='dxf')throw Error('DXF-2D enthält keine Bodenhöhe: Frästiefe im Reiter einstellen.');
  if(!mesh)throw Error('Zuerst ein STL-Bauteil importieren.');
  if(typeof callback!=='function')throw Error('Flächenauswahl benötigt einen Empfänger.');
@@ -9471,10 +9491,93 @@ const VERSION='cpf-contour-chain-v1',EPS=1e-4,MAX_POINTS=2048,MAX_SEGMENTS=256;
 const fail=s=>{throw Error('Kantenkette / Edge chain: '+s)},copy=x=>JSON.parse(JSON.stringify(x)),dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),near=(a,b)=>dist(a,b)<=EPS;
 function point(p){if(!Array.isArray(p)||p.length!==2||!p.every(v=>Number.isFinite(v)&&Math.abs(v)<=1e6))fail('Ungültiger Punkt / Invalid point');return p.slice();}
 function hash(s){let n=2166136261;for(let i=0;i<s.length;i++)n=Math.imul(n^s.charCodeAt(i),16777619);return (n>>>0).toString(16);}
-function edges(source){const out=[],seen=new Set();for(const wire of source?.wires||[]){if(!Array.isArray(wire.points)||wire.points.length<2)continue;let ps=wire.points.map(p=>p.slice());if(ps.some(p=>p.length!==3||!p.every(Number.isFinite)))continue;const z=ps[0][2];if(ps.some(p=>Math.abs(p[2]-z)>EPS))continue;if(ps.length>2&&dist(ps[0],ps.at(-1))<1e-7)ps.pop();if(ps.length<2)continue;const curves=(wire.segments||[]).filter(s=>s.kind==='circle'&&s.center&&Number.isFinite(s.radius)&&s.radius>0),parts=[];
- for(let i=0;i<ps.length;i++){const a=ps[i],b=ps[(i+1)%ps.length];if(dist(a,b)<1e-7)continue;const circle=curves.find(c=>Math.abs(c.center[2]-z)<EPS&&[a,b].every(p=>Math.abs(dist(p,c.center)-c.radius)<EPS));parts.push({points:[a.slice(0,2),b.slice(0,2)],kind:circle?'arc':'line',circle:circle?circle.center.map(v=>v.toFixed(5)).join('/')+'/'+circle.radius.toFixed(5):null});}
+// A chamfer rim may belong only to sloping and vertical faces. Collect
+// horizontal spans of their wires without inventing closing chords.
+function levelRuns(wire){
+ const ps=wire.points||[],n=ps.length;
+ if(n<2||ps.some(p=>p.length!==3||!p.every(Number.isFinite)))return [];
+ const flat=i=>Math.abs(ps[i][2]-ps[(i+1)%n][2])<1e-6;
+ const start=ps.findIndex((_,i)=>!flat(i));
+ if(start<0)return [wire];
+ const runs=[];let run=null;
+ for(let j=1;j<n;j++){
+  const i=(start+j)%n;
+  if(!flat(i)){run=null;continue;}
+  if(!run){run={...wire,open:true,points:[ps[i]]};runs.push(run);}
+  run.points.push(ps[(i+1)%n]);
+ }
+ return runs;
+}
+const pointKey=p=>p.map(x=>Math.round(x*1e6)).join('/');
+function supplementalRings(wires,planar,triangles){
+ const nodes=new Map(),used=new Set(),rings=[];
+ for(const wire of wires)for(const run of levelRuns(wire)){
+  const ps=run.points;
+  for(let i=0;i<ps.length-(run.open?1:0);i++){
+   const p=ps[i],q=ps[(i+1)%ps.length],a=pointKey(p),b=pointKey(q);
+   if(a===b)continue;
+   if(!nodes.has(a))nodes.set(a,{p,next:new Set()});
+   if(!nodes.has(b))nodes.set(b,{p:q,next:new Set()});
+   nodes.get(a).next.add(b);nodes.get(b).next.add(a);
+  }
+ }
+ for(const loop of planar)for(const p of loop.points)used.add(pointKey([...p,loop.z]));
+ for(const start of nodes.keys()){
+  if(used.has(start))continue;
+  const points=[];let prev=null,id=start;
+  do{
+   if(used.has(id))break;
+   used.add(id);
+   const node=nodes.get(id);
+   if(node.next.size!==2)break;
+   points.push(node.p);
+   const [a,b]=node.next;[prev,id]=[id,a===prev?b:a];
+  }while(id!==start&&points.length<=512);
+  if(id!==start||points.length<3||points.length>512)continue;
+  const z=points[0][2],xy=points.map(p=>p.slice(0,2));
+  if(points.some(p=>Math.abs(p[2]-z)>1e-5))continue;
+  let normalized;
+  try{normalized=root.CamPolygonPocket.normalize(xy).points;}catch{continue;}
+  const side=sectionSide(normalized,z,triangles);
+  if(!side)continue;
+  rings.push({id:'step-level-'+hash(points.map(pointKey).join('|')),points:normalized,z,side});
+ }
+ return rings;
+}
+// Intersect a horizontal slice just below the rim with a scanline through
+// its left wall. Odd/even crossings distinguish a bore from an outer boss.
+function sectionSide(ps,z,triangles){
+ const ys=ps.map(p=>p[1]),y=Math.min(...ys)+.4731*(Math.max(...ys)-Math.min(...ys));
+ const cross=(a,b)=>a[0]+(y-a[1])*(b[0]-a[0])/(b[1]-a[1]);
+ let x=Infinity;
+ for(let i=0;i<ps.length;i++){
+  const a=ps[i],b=ps[(i+1)%ps.length];
+  if((a[1]>y)!==(b[1]>y))x=Math.min(x,cross(a,b));
+ }
+ for(const h of [z-.00001,z+.00001]){
+  const hits=[];
+  for(const t of triangles){
+   if(t.every(p=>p[2]>h)||t.every(p=>p[2]<=h))continue;
+   const line=[];
+   for(let i=0;i<3;i++){
+    const a=t[i],b=t[(i+1)%3];
+    if((a[2]>h)===(b[2]>h))continue;
+    const k=(h-a[2])/(b[2]-a[2]);
+    line.push([a[0]+k*(b[0]-a[0]),a[1]+k*(b[1]-a[1])]);
+   }
+   if(line.length===2&&(line[0][1]>y)!==(line[1][1]>y))hits.push(cross(...line));
+  }
+  if(!hits.length||hits.length%2)continue;
+  hits.sort((a,b)=>a-b);
+  const i=hits.reduce((best,p,j)=>Math.abs(p-x)<Math.abs(hits[best]-x)?j:best,0);
+  if(Math.abs(hits[i]-x)<.1)return i%2?'inside':'outside';
+ }
+ return null;
+}
+function edges(source){const out=[],seen=new Set();for(const wire of (source?.wires||[]).flatMap(levelRuns).sort((a,b)=>Number(!!a.open)-Number(!!b.open))){if(!Array.isArray(wire.points)||wire.points.length<2)continue;let ps=wire.points.map(p=>p.slice());if(ps.some(p=>p.length!==3||!p.every(Number.isFinite)))continue;const z=ps[0][2];if(ps.some(p=>Math.abs(p[2]-z)>EPS))continue;const closed=!wire.open||dist(ps[0],ps.at(-1))<1e-7;if(closed&&ps.length>2&&dist(ps[0],ps.at(-1))<1e-7)ps.pop();if(ps.length<2)continue;const curves=(wire.segments||[]).filter(s=>s.kind==='circle'&&s.center&&Number.isFinite(s.radius)&&s.radius>0),parts=[];
+ for(let i=0;i<ps.length-(closed?0:1);i++){const a=ps[i],b=ps[(i+1)%ps.length];if(dist(a,b)<1e-7)continue;const circle=curves.find(c=>Math.abs(c.center[2]-z)<EPS&&[a,b].every(p=>Math.abs(dist(p,c.center)-c.radius)<EPS));parts.push({points:[a.slice(0,2),b.slice(0,2)],kind:circle?'arc':'line',circle:circle?circle.center.map(v=>v.toFixed(5)).join('/')+'/'+circle.radius.toFixed(5):null});}
  const compatible=(a,b)=>{if(a.kind!==b.kind||a.circle!==b.circle)return false;if(a.kind==='arc')return true;const p=a.points.at(-2),q=a.points.at(-1),r=b.points[1],u=[q[0]-p[0],q[1]-p[1]],v=[r[0]-q[0],r[1]-q[1]];return Math.abs(u[0]*v[1]-u[1]*v[0])<1e-7*Math.max(1,Math.hypot(...u)*Math.hypot(...v))&&u[0]*v[0]+u[1]*v[1]>0;};
- const groups=[];for(const p of parts){const prev=groups.at(-1);if(prev&&compatible(prev,p))prev.points.push(...p.points.slice(1));else groups.push(copy(p));}if(groups.length>1&&compatible(groups.at(-1),groups[0])){groups[0]={...groups[0],points:[...groups.at(-1).points,...groups[0].points.slice(1)]};groups.pop();}
+ const groups=[];for(const p of parts){const prev=groups.at(-1);if(prev&&compatible(prev,p))prev.points.push(...p.points.slice(1));else groups.push(copy(p));}if(closed&&groups.length>1&&compatible(groups.at(-1),groups[0])){groups[0]={...groups[0],points:[...groups.at(-1).points,...groups[0].points.slice(1)]};groups.pop();}
  for(const group of groups){let points=group.points;if(group.kind==='line')points=[points[0],points.at(-1)];if(points.length>MAX_POINTS)continue;const forward=points.map(p=>p.map(v=>v.toFixed(5)).join('/')).join('|'),back=points.slice().reverse().map(p=>p.map(v=>v.toFixed(5)).join('/')).join('|'),key=z.toFixed(5)+'/'+(forward<back?forward:back);if(seen.has(key))continue;seen.add(key);out.push({id:'edge-'+hash(key),kind:group.kind,points:points.map(point),z,wireId:wire.id});}
  }if(out.length>4096)fail('Zu viele Einzelkanten / Too many individual edges');return out;}
 function empty(z){if(!Number.isFinite(z)||Math.abs(z)>1e6)fail('Ungültige Ebene / Invalid plane');return {version:VERSION,z,segments:[],closed:false};}
@@ -9498,7 +9601,7 @@ function outerDraft(source,reference){if(reference?.side!=='outside'||!Array.isA
  if(!count)fail('Keine gerade Taschenöffnung erkannt. Einzelkanten verwenden / No straight pocket opening detected; use individual edges');const draft={...empty(base.z),segments,closed:true};polygon(draft);return {draft,bridgeCount:draft.segments.filter(s=>s.kind==='bridge').length};}
 
 function assertHeight(ref,startZ){if(!ref)return true;const z=Number(ref.chain?.z??ref.z);if(!Number.isFinite(z)||!Number.isFinite(Number(ref.z))||Math.abs(Number(ref.z)-z)>1e-5||!Number.isFinite(Number(startZ))||Math.abs(Number(startZ)-z)>1e-5)fail('Modellhöhenbezug geändert. Kanten neu übernehmen und Bahn neu berechnen / Model height reference changed; reselect edges and recalculate');return true;}
-const api={assertHeight,outerDraft,VERSION,edges,empty,validate,append,close,reverse,polygon,reference,verifyReference,resolve};root.CPFContourChain=api;if(typeof module==='object'&&module.exports)module.exports=api;
+const api={supplementalRings,assertHeight,outerDraft,VERSION,edges,empty,validate,append,close,reverse,polygon,reference,verifyReference,resolve};root.CPFContourChain=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
 </script>
 <script id="cpfContourChainUI">

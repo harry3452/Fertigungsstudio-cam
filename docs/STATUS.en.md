@@ -1,5 +1,9 @@
 # Current status
 
+## 13.12.2026 · Chamfer edges · [Deutsch](STATUS.md)
+
+STEP edge selection. Horizontal rims of chamfers and side faces can also be selected individually on their Z level. The contour picker reconstructs unambiguous closed loops of up to 512 points when the material side can be identified. Hover a contour, cycle multiple hits with Tab or Shift+Tab, check Z and click. For individual edges select the matching Z level. Browser test with 0.1 mm chamfer passed. User test pending.
+
 ## 13.12.2026 · Full stock face · [Deutsch](STATUS.md)
 
 Surface roughing · Automatic by target height. The full stock face including corners is machined to target height with allowances. Passes around a round boss progress inward from outside. Recalculate saved paths. Numerical check on the mounting plate with a 6 mm tool, 40 × 40 × 9 mm stock and Z 6 mm target. All 122,636 grid points at radii of 11.02 mm and above reached, both entries outside. No holder or fixture check. User test pending, simulation only.
