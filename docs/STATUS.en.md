@@ -1,5 +1,7 @@
 # Current status
 
+Local development after 0.3.11 · [Collision review](collision-review-2026-12-13.en.md) · 77 automated suites passed. User testing pending.
+
 ## 13.12.2026 · Public preview 0.3.11
 
 [Windows](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.11-preview.20261213) · [Linux](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.11-linux-preview.20261213) · [Details](release-0.3.11-2026-12-13.en.md) · [Deutsch](STATUS.md)
