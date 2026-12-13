@@ -60,3 +60,23 @@ const tilted=normal.plan({...o,stepdown:3,islands:[[[12,9],[36,27],[33,31],[9,13
 outsideOnly(tilted);
 assert(Math.abs(tilted.roughing.axis[0]-.8)<1e-8);
 console.log('PASS outside entries, full stock coverage, protected boss and tilted island');
+
+// Dense Z projection from either a clicked end edge or a numeric target.
+{
+ const rim=j=>polar(j/2,17.75+1.25*Math.cos(j*Math.PI/18),6);
+ const flange={...opts,startZ:6,targetZ:3,stepdown:1,triangles:Array.from({length:360},(_,i)=>[[20,20,6],rim(i),rim(i+1)])};
+ const shape=require('../modules/adaptive-recognition.js').recognize(flange);
+ const ring=shape.islands[0];
+ assert(shape.recognition.radialCenter&&ring.length<=512);
+ const radius=([x,y])=>Math.hypot(x-20,y-20);
+ assert(Math.min(...ring.map(radius))<16.6);
+ for(let i=0;i<360;i++){
+  const [x,y]=rim(i),k=Math.floor(i*ring.length/360),a=ring[k],b=ring[(k+1)%ring.length];
+  assert((b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0])>=-1e-8);
+ }
+ const result=normal.plan({...flange,...shape});
+ assert.equal(result.roughing.passes,3);
+ assert.equal(result.bottom_z,3);
+ assert.equal(result.roughing.boundaryLoopsPerLayer,1);
+ outsideOnly(result);
+}

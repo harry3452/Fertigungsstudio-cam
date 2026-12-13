@@ -1,5 +1,9 @@
 # Current status
 
+## 13.12.2026 · Flange contour · [Deutsch](STATUS.md)
+
+Surface roughing · Dense star-shaped flange contours use a 240-point enclosing profile from the model projection. Recalculate saved paths. Numerical tests on the mounting plate from Z 6 to Z 3 at 1 mm steps with 3, 4, 6 and 8 mm tools. Narrow areas may retain stock. No fixture check. Simulation only, user test pending.
+
 ## 13.12.2026 · Setup view · [Deutsch](STATUS.md)
 
 Applying setup aligns the camera once. Milling shows the configured side up. Turning shows positive spindle travel to the right. Without a machine profile the operation determines the view. With neither, cylindrical stock implies turning. DXF and laser start in top view. Cancel does not trigger alignment. Browser checks passed for four rotations, reversed Z and three spindle axes. User test pending.

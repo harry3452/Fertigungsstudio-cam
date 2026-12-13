@@ -6247,6 +6247,35 @@ const api={plan,verify};root.FertigungsstudioAdaptive=api;if(typeof module==='ob
 <script id="cpfAdaptiveRecognition">
 ﻿/* Conservative full-mesh projection above selected stock-local Z. No display decimation. */
 (function(root){'use strict';
+// Enclose every projected edge. Split at ray crossings, then bound the
+// remaining endpoints inside each triangular sector by widening both rays.
+function radialCover([x,y],emit){
+ const n=240,step=Math.PI*2/n,s=Math.sin(step),r=new Float64Array(n),scale=new Float64Array(n).fill(1);
+ const rays=Array.from(r,(_,i)=>[Math.cos(i*step),Math.sin(i*step)]),vertices=[];
+ let budget=3000000;
+ function record(u,v,a){
+  const i=(Math.floor(a/step)+n)%n,j=(i+1)%n;
+  vertices.push(i,Math.max(0,(u*rays[j][1]-v*rays[j][0])/s),Math.max(0,(v*rays[i][0]-u*rays[i][1])/s));
+ }
+ emit((p,q)=>{
+  const u=p[0]-x,v=p[1]-y,d=q[0]-p[0],e=q[1]-p[1],cross=u*e-v*d;
+  const a=Math.atan2(v,u),b=a+Math.atan2(cross,u*(u+d)+v*(v+e));
+  if((budget-=1+Math.ceil(Math.abs(b-a)/step))<0||vertices.length>3600000)throw Error('Modell für die Konturprojektion zu komplex.');
+  record(u,v,a);record(u+d,v+e,b);
+  for(let k=Math.ceil(Math.min(a,b)/step-1e-8);k<=Math.max(a,b)/step+1e-8;k++){
+   const i=(k+n)%n,[c,h]=rays[i],den=c*e-h*d;
+   if(Math.abs(den)<1e-14)continue;
+   const t=(u*h-v*c)/den;
+   if(t>=-1e-8&&t<=1+1e-8)r[i]=Math.max(r[i],cross/den);
+  }
+ });
+ if(r.some(d=>d<1e-6))return null;
+ for(let k=0;k<vertices.length;k+=3){
+  const i=vertices[k],j=(i+1)%n,f=vertices[k+1]/r[i]+vertices[k+2]/r[j];
+  scale[i]=Math.max(scale[i],f);scale[j]=Math.max(scale[j],f);
+ }
+ return rays.map(([c,h],i)=>{const d=r[i]*scale[i]+.00002;return [x+c*d,y+h*d];});
+}
 function recognize({triangles,stock,targetZ},progress=()=>{}){
  if(!Array.isArray(triangles)||!triangles.length||triangles.length>2000000)throw Error('Kein auswertbares Volumenmodell vorhanden.');
  const [w,h,top]=stock||[];if(![w,h,top,targetZ].every(Number.isFinite)||w<=0||h<=0||targetZ<0||targetZ>=top)throw Error('Zielhöhe oder Rohteil ungültig.');
@@ -6337,9 +6366,26 @@ function smoothProjection(ring){
  return hull.length>=3&&ring.every(near)?hull:ring;
 }
 if(!boss)for(let i=0;i<outerIslands.length;i++)outerIslands[i]=smoothProjection(outerIslands[i]);
-return {islands:outerIslands,recognition:{circularBoss:boss?{center:boss.center,radius:boss.radius}:null,mode:'full-mesh-conservative-projection',targetZ,triangleCount:triangles.length,projectedTriangles:projected,gridCell:[dx,dy],cellDiagonal:Math.hypot(dx,dy),holesProtected:true}};
+let radialCenter=null;
+if(!boss&&outerIslands.length===1&&outerIslands[0].length>512){
+ const ring=outerIslands[0],center=[0,1].map(k=>{
+  const coords=ring.map(p=>p[k]);return (Math.min(...coords)+Math.max(...coords))/2;
+ });
+ const profile=radialCover(center,add=>{
+  for(const t of triangles){const poly=clip(t);poly.forEach((p,i)=>add(p,poly[(i+1)%poly.length]));}
+ });
+ // Reject shapes where a radial outline would fill deep recesses.
+ if(profile&&ring.every(p=>profile.some((a,i)=>{
+  const b=profile[(i+1)%profile.length],u=b[0]-a[0],v=b[1]-a[1];
+  const t=Math.max(0,Math.min(1,((p[0]-a[0])*u+(p[1]-a[1])*v)/(u*u+v*v)));
+  return Math.hypot(p[0]-a[0]-t*u,p[1]-a[1]-t*v)<3*Math.hypot(dx,dy);
+ }))){
+  radialCenter=center;outerIslands[0]=profile;
+ }
 }
-const api={recognize};root.FertigungsstudioAdaptiveRecognition=api;if(typeof module==='object'&&module.exports)module.exports=api;
+return {islands:outerIslands,recognition:{radialCenter,circularBoss:boss?{center:boss.center,radius:boss.radius}:null,mode:'full-mesh-conservative-projection',targetZ,triangleCount:triangles.length,projectedTriangles:projected,gridCell:[dx,dy],cellDiagonal:Math.hypot(dx,dy),holesProtected:true}};
+}
+const api={recognize,radialCover};root.FertigungsstudioAdaptiveRecognition=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
 
 </script>
@@ -6363,6 +6409,31 @@ function boundaryContour(raw,distance,gridCell){
 }
 // Successive complete offsets clipped against a clearance rectangle. The
 // seam follows the farthest corner, so its first descent is outside stock.
+function profileWall(ring,center,R){
+ const geometry=root.FertigungsstudioAdaptiveRecognition||(typeof require==='function'?require('./adaptive-recognition.js'):null);
+ const n=96,r=R/Math.cos(Math.PI/n);
+ const offsets=Array.from({length:n},(_,i)=>[r*Math.cos(i*2*Math.PI/n),r*Math.sin(i*2*Math.PI/n)]);
+ // Circumscribed tool discs and tangent lines bound each edge capsule.
+ return geometry.radialCover(center,add=>{
+  ring.forEach((a,i)=>{
+   const b=ring[(i+1)%ring.length],u=b[0]-a[0],v=b[1]-a[1],d=R/Math.hypot(u,v);
+   for(const f of [d,-d])add([a[0]-v*f,a[1]+u*f],[b[0]-v*f,b[1]+u*f]);
+   const circle=offsets.map(([x,y])=>[a[0]+x,a[1]+y]);
+   circle.forEach((p,j)=>add(p,circle[(j+1)%n]));
+  });
+ });
+}
+function profileRows(wall,[x,y],w,h,r,ae,passes){
+ let gap=0;
+ const shifts=wall.map(([a,b])=>{
+  const u=a-x,v=b-y,pad=r+.2;
+  const t=Math.max(0,Math.min(u?((u>0?w+pad:-pad)-x)/u:Infinity,v?((v>0?h+pad:-pad)-y)/v:Infinity)-1);
+  gap=Math.max(gap,Math.hypot(u,v)*t);return [u*t,v*t];
+ });
+ const count=Math.max(1,Math.ceil(gap/(.98*Math.min(ae,r))));
+ if((count+1)*passes*wall.length>95000)throw Error('Zu viele Bahnsegmente.');
+ return Array.from({length:count+1},(_,j)=>wall.map((p,i)=>p.map((a,k)=>a+shifts[i][k]*(1-j/count))));
+}
 function radialRows(ring,w,h,r,margin,R,ae,passes,progress){
  const xs=ring.map(p=>p[0]),ys=ring.map(p=>p[1]),x=(Math.min(...xs)+Math.max(...xs))/2,y=(Math.min(...ys)+Math.max(...ys))/2;
  const radii=ring.map(p=>Math.hypot(p[0]-x,p[1]-y)),radius=Math.max(...radii);
@@ -6394,14 +6465,15 @@ function radialRows(ring,w,h,r,margin,R,ae,passes,progress){
  }
  return loops;
 }
-function plan(o,progress=()=>{}){if(o.method==='parallel-long'){const swap=o.stock[1]>o.stock[0],xy=p=>[p[1],p[0],...p.slice(2)],options={...o,lockAxis:true,method:'parallel',stock:swap?[o.stock[1],o.stock[0],o.stock[2]]:o.stock,islands:swap?(o.islands||[]).map(r=>r.map(xy)):o.islands,recognition:swap&&o.recognition?{...o.recognition,gridCell:o.recognition.gridCell?.slice().reverse()}:o.recognition},out=plan(options,progress);if(swap){out.stock={min:xy(out.stock.min),max:xy(out.stock.max)};out.start=xy(out.start);out.moves=out.moves.map(m=>({...m,to:xy(m.to)}));out.roughing.envelope=out.roughing.envelope.map(xy);out.roughing.boundaryContours=out.roughing.boundaryContours.map(c=>({...c,points:c.points.map(xy)}));}out.roughing.orientation='long-edge';out.roughing.axis=swap?[0,1]:[1,0];verify(out,o);return out;}
+function plan(o,progress=()=>{}){if(o.method==='parallel-long'){const swap=o.stock[1]>o.stock[0],xy=p=>[p[1],p[0],...p.slice(2)],options={...o,lockAxis:true,method:'parallel',stock:swap?[o.stock[1],o.stock[0],o.stock[2]]:o.stock,islands:swap?(o.islands||[]).map(r=>r.map(xy)):o.islands,recognition:swap&&o.recognition?{...o.recognition,radialCenter:o.recognition.radialCenter?.slice().reverse(),gridCell:o.recognition.gridCell?.slice().reverse()}:o.recognition},out=plan(options,progress);if(swap){out.stock={min:xy(out.stock.min),max:xy(out.stock.max)};out.start=xy(out.start);out.moves=out.moves.map(m=>({...m,to:xy(m.to)}));out.roughing.envelope=out.roughing.envelope.map(xy);out.roughing.boundaryContours=out.roughing.boundaryContours.map(c=>({...c,points:c.points.map(xy)}));}out.roughing.orientation='long-edge';out.roughing.axis=swap?[0,1]:[1,0];verify(out,o);return out;}
  const g=root.CamPolygonPocket;if(!g)throw Error('Polygon-Geometrie fehlt.');
  const num=(x,label,min=0,max=100000)=>{if(!Number.isFinite(x)||x<min||x>max)throw Error(label+': ungültiger Wert.');return x;};
  const [w,h,top]=(o.stock||[]).map(x=>num(x,'Rohteil',.001));if(!w||!h||!top)throw Error('Rohteil fehlt.');
  const diameter=num(o.diameter,'Durchmesser',.01),r=diameter/2,side=num(o.sideAllowance||0,'Seitliches Aufmaß',0,Math.max(diameter,o.allowanceLimit||0)),floor=num(o.floorAllowance||0,'Bodenaufmaß',0,top),target=num(o.targetZ,'Zielhöhe',0,top),bottom=target+floor,ap=num(o.stepdown,'Tiefenzustellung',.001,top),ae=num(o.engagement,'Seitliche Zustellung',diameter*.03,diameter*.8),clearance=num(o.clearance,'Sicherheit',.001),feed=num(o.feed,'Schnittvorschub',.001),plunge=num(o.plunge,'Eintauchvorschub',.001),length=num(o.cuttingLength,'Schneidenlänge',.001),cutTop=num(o.startZ??top,'Zielhöhe / Start der Bearbeitung',bottom,top),passes=Math.max(1,Math.ceil((cutTop-bottom)/ap-1e-9));
  if(!o.floorFinish&&cutTop<=bottom+1e-7)throw Error('Endhöhe mit Bodenaufmaß muss unter der Starthöhe liegen.');
  if(bottom>=top||top-bottom>length+1e-7||passes>200)throw Error('Zielhöhe, Tiefenzustellung oder Schneidenlänge passen nicht.');if(!Number.isInteger(o.toolNumber)||o.toolNumber<1||o.toolNumber>9999)throw Error('Werkzeugnummer ungültig.');
- const rings=g.validateIslands([[0,0],[w,0],[w,h],[0,h]],o.islands||[]),margin=r+side+1,envelope=[[-3*margin,-3*margin],[w+3*margin,-3*margin],[w+3*margin,h+3*margin],[-3*margin,h+3*margin]],R=r+side+.004;
+ const margin=r+side+1,envelope=[[-3*margin,-3*margin],[w+3*margin,-3*margin],[w+3*margin,h+3*margin],[-3*margin,h+3*margin]],R=r+side+.004;
+ const center=o.recognition?.radialCenter,rings=g.validateIslands(center?envelope:[[0,0],[w,0],[w,h],[0,h]],o.islands||[]);
  const index=rings.map(points=>({points,x:Math.min(...points.map(p=>p[0])),X:Math.max(...points.map(p=>p[0])),y:Math.min(...points.map(p=>p[1])),Y:Math.max(...points.map(p=>p[1]))}));
  const nearby=(a,b,rad)=>index.filter(q=>q.X>=Math.min(a[0],b[0])-rad&&q.x<=Math.max(a[0],b[0])+rad&&q.Y>=Math.min(a[1],b[1])-rad&&q.y<=Math.max(a[1],b[1])+rad).map(q=>q.points);
  const safePoint=p=>g.clearPoint(p,envelope,R*R,nearby(p,p,R)),safeSegment=(a,b)=>g.clearSegment(a,b,envelope,R*R,nearby(a,b,R));
@@ -6422,7 +6494,8 @@ function plan(o,progress=()=>{}){if(o.method==='parallel-long'){const swap=o.sto
  const material=root.CPFMaterialLinks||(typeof require==='function'?require('./material-links.js'):null);
  if(!material)throw Error('Materialprüfung fehlt / Material check missing');
  const history=material.create({diameter,engagement:ae,stock:o.stock,clearanceZ:top+clearance});
- const loops=automatic&&rings.length===1?radialRows(rings[0],w,h,r,margin,R,ae,passes,progress):null;
+ const wall=center&&rings.length===1?profileWall(rings[0],center,R):null;
+ const loops=automatic&&rings.length===1?wall?profileRows(wall,center,w,h,r,ae,passes):radialRows(rings[0],w,h,r,margin,R,ae,passes,progress):null;
  const startXY=(loops?loops[0][0]:[min,min]).map(v=>Math.round(v*1e8)/1e8),trace=[];let here=startXY,links=0;
  function append(p,kind){const point=p.map(v=>Math.round(v*1e8)/1e8);if(Math.hypot(point[0]-here[0],point[1]-here[1])<1e-8)return;if(o.cutMode!=='walls')history.add([...here,bottom],[...point,bottom],{motion:'feed'});const last=trace.at(-1),prev=trace.length>1?trace.at(-2).point:startXY;if(last?.kind===kind){const a=[here[0]-prev[0],here[1]-prev[1]],b=[point[0]-here[0],point[1]-here[1]];if(Math.abs(a[0]*b[1]-a[1]*b[0])<1e-8&&a[0]*b[0]+a[1]*b[1]>=0){last.point=point;here=point;return;}}trace.push({point,kind});here=point;if((trace.length+2)*passes>95000)throw Error('Zu viele Bahnsegmente. Weniger Tiefenlagen oder groesseres Werkzeug waehlen.');}
  function anchor(p){const cx=Math.round((p[0]-min)/step),cy=Math.round((p[1]-min)/step),candidates=[];for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const x=cx+i,y=cy+j;if(x<0||y<0||x>=nx||y>=ny)continue;const id=y*nx+x,c=at(id);candidates.push({id,p:c,d:(c[0]-p[0])**2+(c[1]-p[1])**2});}candidates.sort((a,b)=>a.d-b.d);for(const q of candidates)if(validNode(q.id)&&safeSegment(p,q.p))return q.id;throw Error('Kein sicherer Verbindungsweg. Kleineres Werkzeug oder separate Taschenstrategie verwenden.');}
@@ -6495,7 +6568,7 @@ function plan(o,progress=()=>{}){if(o.method==='parallel-long'){const swap=o.sto
    if(isWall)boundaries.push({island:0,points:pts});else cuts++;
   }
  }else if(o.cutMode!=='walls')lanes();
- if(!loops&&o.finishBoundary!==false)for(let k=0;k<rings.length;k++){const points=boundaryContour(rings[k],R,o.recognition?.gridCell);for(let i=0;i<points.length;i++)if(!safeSegment(points[i],points[(i+1)%points.length]))throw Error('Konturumfahrt nicht mit Werkzeug und Aufmaß erreichbar. Kleineres Werkzeug verwenden oder Kontur nachfahren ausschalten.');let first=0;for(let i=1;i<points.length;i++)if(Math.hypot(points[i][0]-here[0],points[i][1]-here[1])<Math.hypot(points[first][0]-here[0],points[first][1]-here[1]))first=i;const loop=points.slice(first).concat(points.slice(0,first));if(o.cutMode==='walls')route(loop[0]);else {const i=loop.findIndex(travel);if(i<0)throw Error('Konturumfahrt von außen nicht erreichbar.');loop.push(...loop.splice(0,i));}for(let i=1;i<loop.length;i++)append(loop[i],'boundary');append(loop[0],'boundary');boundaries.push({island:k,points:loop});}
+ if(!loops&&o.finishBoundary!==false)for(let k=0;k<rings.length;k++){const points=wall||boundaryContour(rings[k],R,o.recognition?.gridCell);for(let i=0;i<points.length;i++)if(!safeSegment(points[i],points[(i+1)%points.length]))throw Error('Konturumfahrt nicht mit Werkzeug und Aufmaß erreichbar. Kleineres Werkzeug verwenden oder Kontur nachfahren ausschalten.');let first=0;for(let i=1;i<points.length;i++)if(Math.hypot(points[i][0]-here[0],points[i][1]-here[1])<Math.hypot(points[first][0]-here[0],points[first][1]-here[1]))first=i;const loop=points.slice(first).concat(points.slice(0,first));if(o.cutMode==='walls')route(loop[0]);else {const i=loop.findIndex(travel);if(i<0)throw Error('Konturumfahrt von außen nicht erreichbar.');loop.push(...loop.splice(0,i));}for(let i=1;i<loop.length;i++)append(loop[i],'boundary');append(loop[0],'boundary');boundaries.push({island:k,points:loop});}
  if(o.cutMode==='walls')route(startXY);if(!cuts&&!boundaries.length)throw Error('Keine erreichbare Bearbeitungsfläche gefunden.');
  const safe=top+clearance,start=[...startXY,safe],moves=[];for(let layer=1;layer<=passes;layer++){const z=Math.max(bottom,cutTop-layer*ap);moves.push({motion:'feed',to:[...startXY,z],feed:plunge,roughing_kind:'entry'});for(const m of trace)moves.push({motion:'feed',to:[...m.point,z],feed,roughing_kind:m.kind});moves.push({motion:'rapid',to:[...here,safe]});if(layer<passes&&(here[0]!==startXY[0]||here[1]!==startXY[1]))moves.push({motion:'rapid',to:[...startXY,safe]});}
  const data={format:'fertigungsstudio-toolpath-v1',operation:'pocket',units:'mm',stock:{min:[0,0,0],max:[w,h,top]},start,moves,tool_number:o.toolNumber,tool_diameter:diameter,cutting_length:length,cutting_feed:feed,plunge_feed:plunge,bottom_z:bottom,clearance_z:safe,geometry_source:'parallel-open-stock',preview_only:true,roughing:{method:'parallel',cutMode:o.cutMode==='walls'?'walls':'parallel',cutTop,boundaryPass:o.finishBoundary!==false,boundaryContours:boundaries,boundaryLoopsPerLayer:boundaries.length,boundaryProjectionCell:o.recognition?.gridCell||null,passes,axis:loops?null:axis,orientation:loops?'island-concentric':'parallel',outsideEntry:o.cutMode!=='walls',rows:loops?.length??(rows+1),cutsPerLayer:cuts,linksPerLayer:links,radialAllowance:side,floorAllowance:floor,targetZ:target,stepover:ae,envelope,constantEngagement:false}};const checked=material.apply(data,{engagement:ae});verify(checked,o);return checked;

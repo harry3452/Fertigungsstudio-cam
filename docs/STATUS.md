@@ -1,5 +1,9 @@
 # Aktueller Stand
 
+## 13.12.2026 · Flanschkontur · [English](STATUS.en.md)
+
+Flächenschruppen · Dichte, sternförmige Flanschkonturen werden bei der Zielerkennung aus der Modellprojektion mit 240 Stützpunkten umschlossen. Alte Bahnen neu berechnen. Halteplatte mit Start Z 6, Ziel Z 3, 1 mm Zustellung und Ø 3, 4, 6 und 8 mm rechnerisch geprüft. Engstellen können Restmaterial enthalten. Keine Spannmittelprüfung. Nur Simulation, Anwendertest offen.
+
 ## 13.12.2026 · Setupansicht · [English](STATUS.en.md)
 
 Setup übernehmen richtet die Kamera einmalig aus. Beim Fräsen zeigt die eingerichtete Seite nach oben, beim Drehen die positive Spindelrichtung nach rechts. Ohne Maschinenprofil entscheidet die Bearbeitung, ohne beides gilt Zylinderrohteil als Drehen. DXF und Laser starten in Draufsicht. Abbrechen löst keine Ausrichtung aus. Browserprüfung mit vier Drehwinkeln, Z-Umkehr und drei Drehachsen bestanden. Anwendertest offen.

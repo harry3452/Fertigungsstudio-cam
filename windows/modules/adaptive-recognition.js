@@ -1,5 +1,34 @@
 /* Conservative full-mesh projection above selected stock-local Z. No display decimation. */
 (function(root){'use strict';
+// Enclose every projected edge. Split at ray crossings, then bound the
+// remaining endpoints inside each triangular sector by widening both rays.
+function radialCover([x,y],emit){
+ const n=240,step=Math.PI*2/n,s=Math.sin(step),r=new Float64Array(n),scale=new Float64Array(n).fill(1);
+ const rays=Array.from(r,(_,i)=>[Math.cos(i*step),Math.sin(i*step)]),vertices=[];
+ let budget=3000000;
+ function record(u,v,a){
+  const i=(Math.floor(a/step)+n)%n,j=(i+1)%n;
+  vertices.push(i,Math.max(0,(u*rays[j][1]-v*rays[j][0])/s),Math.max(0,(v*rays[i][0]-u*rays[i][1])/s));
+ }
+ emit((p,q)=>{
+  const u=p[0]-x,v=p[1]-y,d=q[0]-p[0],e=q[1]-p[1],cross=u*e-v*d;
+  const a=Math.atan2(v,u),b=a+Math.atan2(cross,u*(u+d)+v*(v+e));
+  if((budget-=1+Math.ceil(Math.abs(b-a)/step))<0||vertices.length>3600000)throw Error('Modell für die Konturprojektion zu komplex.');
+  record(u,v,a);record(u+d,v+e,b);
+  for(let k=Math.ceil(Math.min(a,b)/step-1e-8);k<=Math.max(a,b)/step+1e-8;k++){
+   const i=(k+n)%n,[c,h]=rays[i],den=c*e-h*d;
+   if(Math.abs(den)<1e-14)continue;
+   const t=(u*h-v*c)/den;
+   if(t>=-1e-8&&t<=1+1e-8)r[i]=Math.max(r[i],cross/den);
+  }
+ });
+ if(r.some(d=>d<1e-6))return null;
+ for(let k=0;k<vertices.length;k+=3){
+  const i=vertices[k],j=(i+1)%n,f=vertices[k+1]/r[i]+vertices[k+2]/r[j];
+  scale[i]=Math.max(scale[i],f);scale[j]=Math.max(scale[j],f);
+ }
+ return rays.map(([c,h],i)=>{const d=r[i]*scale[i]+.00002;return [x+c*d,y+h*d];});
+}
 function recognize({triangles,stock,targetZ},progress=()=>{}){
  if(!Array.isArray(triangles)||!triangles.length||triangles.length>2000000)throw Error('Kein auswertbares Volumenmodell vorhanden.');
  const [w,h,top]=stock||[];if(![w,h,top,targetZ].every(Number.isFinite)||w<=0||h<=0||targetZ<0||targetZ>=top)throw Error('Zielhöhe oder Rohteil ungültig.');
@@ -90,7 +119,24 @@ function smoothProjection(ring){
  return hull.length>=3&&ring.every(near)?hull:ring;
 }
 if(!boss)for(let i=0;i<outerIslands.length;i++)outerIslands[i]=smoothProjection(outerIslands[i]);
-return {islands:outerIslands,recognition:{circularBoss:boss?{center:boss.center,radius:boss.radius}:null,mode:'full-mesh-conservative-projection',targetZ,triangleCount:triangles.length,projectedTriangles:projected,gridCell:[dx,dy],cellDiagonal:Math.hypot(dx,dy),holesProtected:true}};
+let radialCenter=null;
+if(!boss&&outerIslands.length===1&&outerIslands[0].length>512){
+ const ring=outerIslands[0],center=[0,1].map(k=>{
+  const coords=ring.map(p=>p[k]);return (Math.min(...coords)+Math.max(...coords))/2;
+ });
+ const profile=radialCover(center,add=>{
+  for(const t of triangles){const poly=clip(t);poly.forEach((p,i)=>add(p,poly[(i+1)%poly.length]));}
+ });
+ // Reject shapes where a radial outline would fill deep recesses.
+ if(profile&&ring.every(p=>profile.some((a,i)=>{
+  const b=profile[(i+1)%profile.length],u=b[0]-a[0],v=b[1]-a[1];
+  const t=Math.max(0,Math.min(1,((p[0]-a[0])*u+(p[1]-a[1])*v)/(u*u+v*v)));
+  return Math.hypot(p[0]-a[0]-t*u,p[1]-a[1]-t*v)<3*Math.hypot(dx,dy);
+ }))){
+  radialCenter=center;outerIslands[0]=profile;
+ }
 }
-const api={recognize};root.FertigungsstudioAdaptiveRecognition=api;if(typeof module==='object'&&module.exports)module.exports=api;
+return {islands:outerIslands,recognition:{radialCenter,circularBoss:boss?{center:boss.center,radius:boss.radius}:null,mode:'full-mesh-conservative-projection',targetZ,triangleCount:triangles.length,projectedTriangles:projected,gridCell:[dx,dy],cellDiagonal:Math.hypot(dx,dy),holesProtected:true}};
+}
+const api={recognize,radialCover};root.FertigungsstudioAdaptiveRecognition=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
