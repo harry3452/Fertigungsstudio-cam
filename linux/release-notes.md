@@ -1,23 +1,9 @@
-# CNC PathForge Studio 0.3.11 · Linux preview
+# CNC PathForge Studio 0.3.12 · Linux preview
 
-## Deutsch
+Die bisherige 3D-Ansicht spiegelte die horizontale Projektion. Navigation, Achsen, WebGL und Softwaredarstellung verwenden jetzt dieselbe rechtshändige Ausrichtung. Drehwerkzeug und Kollisionsgeometrie wurden aufeinander abgestimmt. Die Berechnung der Werkstücknullpunkte und NC-Koordinaten bleibt unverändert.
 
-Diese Vorschau ist ausschließlich für Softwaretests vorgesehen. Keine Maschinentests. Der NC-Export bleibt in den öffentlichen Paketen gesperrt.
+Zusätzliche geometrische Prüfungen für Werkzeug, Spannmittel und Verfahrwege. Projekte vor dem Update sichern, Nullpunkt und Ausrichtung kontrollieren und Bahnen neu berechnen. Nur Softwaretests. Keine Maschinentests. NC-Export gesperrt. Keine Garantie für Kollisionsfreiheit.
 
-- Rundmaterial beim Planfräsen, Flächenschruppen und Schlichten. Im Setup lässt sich die Ansicht für Fräsen oder Drehen unabhängig vom Rohteil wählen.
-- STEP-Kanten und Außenrundungen auswählen, Start- und Zielhöhe festlegen und den Sollkontakt beim Abzeilen prüfen.
-- Erweiterte Bohr-, Fräs-, Dreh- und Laserstrategien. Die Werkzeugauswahl zeigt beim Überfahren eine Vorschau. Die Simulation zeigt Schneidenprofile und den Materialabtrag.
-- DXF-Bauteile direkt übernehmen und die STEP-Geometrie im CAM-Projekt speichern.
+The previous 3D view mirrored the horizontal projection. Navigation, axes, WebGL and software rendering now share a right-handed orientation. Turning tool geometry and its collision representation were aligned. Work offsets and NC coordinate calculations are unchanged.
 
-Projekte vor dem Update separat sichern. Vorhandene Bahnen neu berechnen. Werkzeugdarstellung und Simulation sind Näherungen. Eine vollständige Kollisionsprüfung fehlt.
-
-## English
-
-This preview is for software testing only. Do not run machine tests. NC export remains locked in public packages.
-
-- Round stock for facing, roughing and finishing. Choose a milling or turning view independently of stock shape.
-- Select STEP edges and outer fillets, set start and end heights and inspect contact paths on rounded edges.
-- Expanded drilling, milling, turning and laser strategies. Hover over tools to preview them. Simulation shows cutting profiles and material removal.
-- Import a part from DXF and save its STEP geometry in the CAM project.
-
-Back up projects separately before updating. Recalculate existing paths. Tool graphics and simulation are approximate. Full collision detection is unavailable.
+Additional geometric checks for tools, fixtures and travel limits. Back up projects, check orientation and work offsets, and recalculate paths. Software testing only. Do not run machine tests. NC export remains locked. Collision checks are limited.
