@@ -1,4 +1,4 @@
-﻿/* Bounded swept nominal assembly checks. Conservative mesh envelopes and stock heightfield; no machine certification. */
+/* Bounded swept nominal assembly checks. Conservative mesh envelopes and stock heightfield; no machine certification. */
 (function(root){'use strict';const geo=root.CPFAssemblyGeometry||(typeof require==='function'?require('./assembly-geometry.js'):null),E=1e-7;
 const point=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite),overlap=(a,b)=>a.min.every((v,i)=>v<=b.max[i]+E&&a.max[i]>=b.min[i]-E);
 function tree(triangles){if(!Array.isArray(triangles)||triangles.length>200000)throw Error('Invalid model triangles');const entries=triangles.map(t=>{if(!Array.isArray(t)||t.length!==3||!t.every(point))throw Error('Invalid model triangle');return {tri:t,min:[0,1,2].map(i=>Math.min(...t.map(p=>p[i]))),max:[0,1,2].map(i=>Math.max(...t.map(p=>p[i])))};});function build(items){if(!items.length)return null;const min=[0,1,2].map(i=>items.reduce((v,e)=>Math.min(v,e.min[i]),Infinity)),max=[0,1,2].map(i=>items.reduce((v,e)=>Math.max(v,e.max[i]),-Infinity));if(items.length<=12)return {min,max,items};const axis=[0,1,2].sort((a,b)=>(max[b]-min[b])-(max[a]-min[a]))[0];items.sort((a,b)=>(a.min[axis]+a.max[axis])-(b.min[axis]+b.max[axis]));const mid=items.length>>1;return {min,max,left:build(items.slice(0,mid)),right:build(items.slice(mid))};}return build(entries);}
@@ -92,7 +92,7 @@ function turningCheck(input,options={}){
   try{geo.turning(t)}catch{warnings.push('Nominal turning dimensions T'+id)}
   // Same local axes as the renderer. The axial and cross-section bounds
   // include the full transverse thickness of the plate and boring bar.
-  const shapes=[['cutting',p.plate,-p.th,0],['head',p.head,-p.H,-p.th],['shank',p.shaft,p.roundShank?-p.w:-p.H,p.roundShank?0:-.2]];
+  const shapes=[['cutting',p.plate,0,p.th],['head',p.head,p.th,p.H],['shank',p.shaft,p.roundShank?0:.2,p.roundShank?p.w:p.H]];
   const result=shapes.map(([kind,poly,z0,z1])=>{
    const points=poly.map(([x,y])=>p.bar?[y,-x]:[x,y]);
    const min=[0,1].map(k=>Math.min(...points.map(v=>v[k]))),max=[0,1].map(k=>Math.max(...points.map(v=>v[k])));

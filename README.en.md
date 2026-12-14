@@ -1,5 +1,7 @@
 # CNC PathForge Studio
 
+[Coordinate check, 14 December 2026](docs/axes-audit-2026-12-14.en.md) · Local development build
+
 Drilling and countersinking support material preview. Selected countersinks stay highlighted while picking further rings. [Details](docs/countersink-2026-12-12.en.md)
 
 In 0.3.11, hover over a tool to preview it. The 3D and stock views show the cutter profile. If stickout is missing, the preview shows the full tool length. [Details](docs/STATUS.en.md)

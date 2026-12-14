@@ -1,5 +1,7 @@
 # CNC PathForge Studio
 
+[Achsenprüfung vom 14. Dezember 2026](docs/axes-audit-2026-12-14.md) · Lokaler Entwicklungsstand
+
 Bohren und Senken unterstützen die Materialvorschau. Ausgewählte Senkungen bleiben beim Auswählen weiterer Ringe markiert. [Details](docs/countersink-2026-12-12.md)
 
 In 0.3.11 zeigt die Werkzeugauswahl beim Überfahren eine Vorschau. Die 3D-Ansicht und der Materialabtrag zeigen das Schneidenprofil. Fehlt die Auskraglänge, erscheint das Werkzeug in voller Länge. [Details](docs/STATUS.md)

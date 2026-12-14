@@ -1,5 +1,7 @@
 # Current status
 
+[Coordinate check, 14 December 2026](axes-audit-2026-12-14.en.md) · Local development build
+
 Local development after 0.3.11 · [Collision review](collision-review-2026-12-13.en.md) · 77 automated suites passed. User testing pending.
 
 ## 13.12.2026 · Public preview 0.3.11

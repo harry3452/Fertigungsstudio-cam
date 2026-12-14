@@ -144,10 +144,10 @@ header{padding:12px 22px;gap:24px}.document-name{color:var(--muted)}.header-righ
 <aside class="panel right" aria-label="Bearbeitungsparameter"><button id="closeInspector" class="close-panel" aria-label="Einstellungen schließen">✕</button><div><div class="eyebrow">BEARBEITUNG EINSTELLEN</div><h2 id="paramTitle">Planen</h2><p id="opDescription" style="font-size:12px"></p></div><div class="field"><label for="tool">Werkzeug</label><select id="tool"><option>T1 · Planfräser Ø 32 mm</option><option>T2 · Schaftfräser Ø 8 mm</option><option>T3 · Bohrer Ø 6 mm</option></select></div><div class="twocol"><div class="field"><label for="feed">Vorschub · mm/min</label><input id="feed" type="number" min="1" max="30000" value="800"></div><div class="field"><label for="rpm">Drehzahl · 1/min</label><input id="rpm" type="number" min="1" max="60000" value="6000"></div></div><div class="field"><label for="depth">Darstellungstiefe <span id="depthValue">4 mm</span></label><input id="depth" type="range" min="1" max="12" value="4"></div><div class="field"><label for="angle">Werkzeugausrichtung <span id="angleValue">0°</span></label><input id="angle" type="range" min="-60" max="60" value="0" disabled></div><div><label class="check"><input id="stock" type="checkbox" checked>Rohteil einblenden</label><label class="check"><input id="paths" type="checkbox" checked>Beispielbahnen einblenden</label><label class="check"><input id="axes" type="checkbox" checked>Werkstückkoordinaten anzeigen</label></div><div class="info" id="explanation">Die Bahnen sind illustrative Muster. Keine Materialabtrags-, Kollisions- oder Maschinenprüfung. Schnittwerte sind Beispielwerte.</div></aside></main>
 <section class="timeline" aria-label="Simulationssteuerung"><button id="play" class="primary">▶ Start</button><button id="legacyPause" type="button">Ⅱ Pause</button><button id="legacyStop" type="button">■ Stopp</button><button id="legacyBack" type="button" title="Eine Bewegung zurück">◀</button><button id="legacyForward" type="button" title="Eine Bewegung vorwärts">▶</button><button id="restart" aria-label="Animation zurücksetzen" hidden>↺</button><input type="range" min="0" max="1000" value="0" id="progress" aria-label="Animationsfortschritt"><span class="time" id="progressText">0 % · Beispielablauf</span></section><footer class="status"><span id="status">Bereit · Planen ausgewählt</span><span>Konzeptvorschau · kein NC-Code · keine Maschinenverbindung</span></footer><div id="toast" class="toast hidden" role="status"></div>
 <script>
-'use strict';const $=id=>document.getElementById(id),canvas=$('scene'),ctx=canvas.getContext('2d');const ops=[{name:'Planen',tool:0,desc:'Rohteiloberseite in parallelen Bahnen bearbeiten.'},{name:'Tasche',tool:1,desc:'Rechtecktasche in mehreren Tiefen darstellen.'},{name:'Außenkontur',tool:1,desc:'Umlaufende Kontur mit mehreren Zustellungen.'},{name:'Bohren',tool:2,desc:'Vier Positionen mit Anfahren, Eintauchen und Rückzug.'}];const ISO_YAW=-Math.PI/4,ISO_PITCH=Math.acos(1/Math.sqrt(3));let selected=0,yaw=ISO_YAW,pitch=ISO_PITCH,zoom=1,panX=0,panY=0,viewRoll=0,progress=0,playing=false,last=0,drag=null,mode='3',path=[],timer;function toast(text){$('toast').textContent=text;$('toast').classList.remove('hidden');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.add('hidden'),5000)}function selectOperation(i){selected=i;progress=0;$('progress').value=0;$('opTitle').textContent=String(i+1).padStart(2,'0')+' · '+ops[i].name;$('paramTitle').textContent=ops[i].name;$('opDescription').textContent=ops[i].desc;$('tool').selectedIndex=ops[i].tool;document.querySelectorAll('.op').forEach((b,j)=>b.classList.toggle('active',i===j));$('status').textContent='Bereit · '+ops[i].name+' ausgewählt';makePath()}ops.forEach((op,i)=>{const b=document.createElement('button');b.className='op';b.innerHTML='<span class="num">'+(i+1)+'</span><span>'+op.name+'<small>'+['Parallele Bahnen','Mehrere Zustellungen','Umlaufend außen','4 Positionen'][i]+'</small></span>';b.onclick=()=>selectOperation(i);$('operations').appendChild(b)});function point(x,y,z,rapid=false){return {x,y,z,rapid}}function makePath(){path=[];const d=Number($('depth').value),safe=24;path.push(point(-55,-40,safe,true));if(selected===0){for(let y=-30,i=0;y<=30;y+=12,i++){const a=i%2?-45:45,b=-a;path.push(point(a,y,10,true),point(a,y,8),point(b,y,8))}}if(selected===1){for(let z=8-d/2;z>=8-d-.01;z-=d/2){path.push(point(-29,-18,safe,true),point(-29,-18,z));for(let k=0;k<3;k++){const x=29-k*7,y=18-k*5;path.push(point(-x,-y,z),point(x,-y,z),point(x,y,z),point(-x,y,z),point(-x,-y,z))}path.push(point(-15,-8,safe,true))}}if(selected===2){for(let z=6;z>=-8;z-=Math.max(2,d/2)){path.push(point(-52,-37,safe,true),point(-52,-37,z),point(52,-37,z),point(52,37,z),point(-52,37,z),point(-52,-37,z),point(-52,-37,safe,true))}}if(selected===3){for(const [x,y] of [[-40,-25],[40,-25],[40,25],[-40,25]])path.push(point(x,y,safe,true),point(x,y,9,true),point(x,y,-d),point(x,y,safe,true))}path.push(point(path.at(-1).x,path.at(-1).y,safe,true));}const sceneFrame={x:0,y:0,k:1};function project(v){const c=Math.cos(yaw),s=Math.sin(yaw),x=v.x*c-v.y*s,y=v.x*s+v.y*c;const f=Math.min(canvas.clientWidth/170,canvas.clientHeight/145)*zoom*sceneFrame.k;const xx=x*f,yy=(y*Math.cos(pitch)-v.z*Math.sin(pitch))*f,cr=Math.cos(viewRoll),sr=Math.sin(viewRoll);return {x:canvas.clientWidth/2+panX+sceneFrame.x+xx*cr-yy*sr,y:canvas.clientHeight*.56+panY+sceneFrame.y+xx*sr+yy*cr,depth:y*Math.sin(pitch)+v.z*Math.cos(pitch)}}function line(a,b,color,width=1,dash=[]){const p=project(a),q=project(b);ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();ctx.setLineDash([])}function polygon(vertices,fill,stroke='#91aabc'){ctx.beginPath();vertices.map(project).forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}}function box(x0,y0,z0,x1,y1,z1,colors){const p=(x,y,z)=>point(x,y,z);const faces=[{v:[p(x0,y0,z0),p(x1,y0,z0),p(x1,y0,z1),p(x0,y0,z1)],c:colors[1]},{v:[p(x1,y0,z0),p(x1,y1,z0),p(x1,y1,z1),p(x1,y0,z1)],c:colors[2]},{v:[p(x1,y1,z0),p(x0,y1,z0),p(x0,y1,z1),p(x1,y1,z1)],c:colors[1]},{v:[p(x0,y1,z0),p(x0,y0,z0),p(x0,y0,z1),p(x0,y1,z1)],c:colors[2]},{v:[p(x0,y0,z1),p(x1,y0,z1),p(x1,y1,z1),p(x0,y1,z1)],c:colors[0]}];faces.sort((a,b)=>a.v.reduce((s,v)=>s+project(v).depth,0)-b.v.reduce((s,v)=>s+project(v).depth,0));faces.forEach(f=>polygon(f.v,f.c))}function draw(){const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);box(-59,-43,-17,59,43,-12,['#3b4551','#222d38','#2a3541']);box(-50,-35,-10,50,35,8,['#b2c5cf','#6d8797','#839eae']);const pocket=[point(-30,-19,8),point(30,-19,8),point(30,19,8),point(-30,19,8)];polygon(pocket,'#385361','#6b8797');const d=Number($('depth').value);polygon([point(-27,-16,8-d),point(27,-16,8-d),point(27,16,8-d),point(-27,16,8-d)],'#54727e','#829ba6');for(const [x,y] of [[-40,-25],[40,-25],[40,25],[-40,25]]){const pts=[];for(let i=0;i<32;i++){const a=i/32*Math.PI*2;pts.push(point(x+3*Math.cos(a),y+3*Math.sin(a),8.1))}polygon(pts,'#152b39','#718d9c')}if($('stock').checked){const c='#dfbc6b88';for(const z of [-11,11]){const corners=[point(-53,-38,z),point(53,-38,z),point(53,38,z),point(-53,38,z)];corners.forEach((p,i)=>line(p,corners[(i+1)%4],c,1,[5,4]))}for(const x of [-53,53])for(const y of [-38,38])line(point(x,y,-11),point(x,y,11),c,1,[5,4])}if($('paths').checked){const end=progress*(path.length-1);for(let i=1;i<path.length;i++){const done=i<=end;(!globalThis.FertigungsstudioStudio||globalThis.FertigungsstudioStudio.activeVisible())&&(!globalThis.FertigungsstudioStudio||globalThis.FertigungsstudioStudio.allowMove(path[i].rapid?'rapid':'cut'))&&line(path[i-1],path[i],path[i].rapid?'#f08b8b':done?'#a5ffcf':'#50d7b38c',done?2.8:1.5,path[i].rapid?[4,5]:[])}}const at=progress*(path.length-1),idx=Math.min(path.length-2,Math.floor(at)),f=at-idx,a=path[idx],b=path[idx+1];if(a&&b){const tip=point(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f,a.z+(b.z-a.z)*f),ang=Number($('angle').value)*Math.PI/180;const head=point(tip.x+Math.sin(ang)*31,tip.y,tip.z+Math.cos(ang)*31);line(tip,head,'#c4d5e1',11);line(tip,point(tip.x+Math.sin(ang)*11,tip.y,tip.z+Math.cos(ang)*11),'#72e7bd',6);const holder=point(head.x+Math.sin(ang)*13,head.y,head.z+Math.cos(ang)*13);line(head,holder,'#475e74',21)}if($('axes').checked){const o=point(-50,-35,11);for(const [v,color,label] of [[point(-29,-35,11),'#fa7979','X'],[point(-50,-14,11),'#78d5a2','Y'],[point(-50,-35,32),'#70b7fa','Z']]){line(o,v,color,2.5);const p=project(v);ctx.fillStyle=color;ctx.font='bold 12px Segoe UI';ctx.fillText(label,p.x+5,p.y-4)}}$('progressText').textContent=Math.round(progress*100)+' % · Beispielablauf';}function resize(){syncSceneFrame();const ratio=devicePixelRatio||1;canvas.width=canvas.clientWidth*ratio;canvas.height=canvas.clientHeight*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);draw()}new ResizeObserver(resize).observe(canvas);// Maus: links CAD-Kanten/Flächen wählen; rechts drehen; Mitte verschieben.
+'use strict';const $=id=>document.getElementById(id),canvas=$('scene'),ctx=canvas.getContext('2d');const ops=[{name:'Planen',tool:0,desc:'Rohteiloberseite in parallelen Bahnen bearbeiten.'},{name:'Tasche',tool:1,desc:'Rechtecktasche in mehreren Tiefen darstellen.'},{name:'Außenkontur',tool:1,desc:'Umlaufende Kontur mit mehreren Zustellungen.'},{name:'Bohren',tool:2,desc:'Vier Positionen mit Anfahren, Eintauchen und Rückzug.'}];const ISO_YAW=3*Math.PI/4,ISO_PITCH=Math.acos(1/Math.sqrt(3));let selected=0,yaw=ISO_YAW,pitch=ISO_PITCH,zoom=1,panX=0,panY=0,viewRoll=0,progress=0,playing=false,last=0,drag=null,mode='3',path=[],timer;function toast(text){$('toast').textContent=text;$('toast').classList.remove('hidden');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.add('hidden'),5000)}function selectOperation(i){selected=i;progress=0;$('progress').value=0;$('opTitle').textContent=String(i+1).padStart(2,'0')+' · '+ops[i].name;$('paramTitle').textContent=ops[i].name;$('opDescription').textContent=ops[i].desc;$('tool').selectedIndex=ops[i].tool;document.querySelectorAll('.op').forEach((b,j)=>b.classList.toggle('active',i===j));$('status').textContent='Bereit · '+ops[i].name+' ausgewählt';makePath()}ops.forEach((op,i)=>{const b=document.createElement('button');b.className='op';b.innerHTML='<span class="num">'+(i+1)+'</span><span>'+op.name+'<small>'+['Parallele Bahnen','Mehrere Zustellungen','Umlaufend außen','4 Positionen'][i]+'</small></span>';b.onclick=()=>selectOperation(i);$('operations').appendChild(b)});function point(x,y,z,rapid=false){return {x,y,z,rapid}}function makePath(){path=[];const d=Number($('depth').value),safe=24;path.push(point(-55,-40,safe,true));if(selected===0){for(let y=-30,i=0;y<=30;y+=12,i++){const a=i%2?-45:45,b=-a;path.push(point(a,y,10,true),point(a,y,8),point(b,y,8))}}if(selected===1){for(let z=8-d/2;z>=8-d-.01;z-=d/2){path.push(point(-29,-18,safe,true),point(-29,-18,z));for(let k=0;k<3;k++){const x=29-k*7,y=18-k*5;path.push(point(-x,-y,z),point(x,-y,z),point(x,y,z),point(-x,y,z),point(-x,-y,z))}path.push(point(-15,-8,safe,true))}}if(selected===2){for(let z=6;z>=-8;z-=Math.max(2,d/2)){path.push(point(-52,-37,safe,true),point(-52,-37,z),point(52,-37,z),point(52,37,z),point(-52,37,z),point(-52,-37,z),point(-52,-37,safe,true))}}if(selected===3){for(const [x,y] of [[-40,-25],[40,-25],[40,25],[-40,25]])path.push(point(x,y,safe,true),point(x,y,9,true),point(x,y,-d),point(x,y,safe,true))}path.push(point(path.at(-1).x,path.at(-1).y,safe,true));}const sceneFrame={x:0,y:0,k:1};function project(v){const c=Math.cos(yaw),s=Math.sin(yaw),x=-v.x*c+v.y*s,y=v.x*s+v.y*c;const f=Math.min(canvas.clientWidth/170,canvas.clientHeight/145)*zoom*sceneFrame.k;const xx=x*f,yy=(y*Math.cos(pitch)-v.z*Math.sin(pitch))*f,cr=Math.cos(viewRoll),sr=Math.sin(viewRoll);return {x:canvas.clientWidth/2+panX+sceneFrame.x+xx*cr-yy*sr,y:canvas.clientHeight*.56+panY+sceneFrame.y+xx*sr+yy*cr,depth:y*Math.sin(pitch)+v.z*Math.cos(pitch)}}function line(a,b,color,width=1,dash=[]){const p=project(a),q=project(b);ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();ctx.setLineDash([])}function polygon(vertices,fill,stroke='#91aabc'){ctx.beginPath();vertices.map(project).forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}}function box(x0,y0,z0,x1,y1,z1,colors){const p=(x,y,z)=>point(x,y,z);const faces=[{v:[p(x0,y0,z0),p(x1,y0,z0),p(x1,y0,z1),p(x0,y0,z1)],c:colors[1]},{v:[p(x1,y0,z0),p(x1,y1,z0),p(x1,y1,z1),p(x1,y0,z1)],c:colors[2]},{v:[p(x1,y1,z0),p(x0,y1,z0),p(x0,y1,z1),p(x1,y1,z1)],c:colors[1]},{v:[p(x0,y1,z0),p(x0,y0,z0),p(x0,y0,z1),p(x0,y1,z1)],c:colors[2]},{v:[p(x0,y0,z1),p(x1,y0,z1),p(x1,y1,z1),p(x0,y1,z1)],c:colors[0]}];faces.sort((a,b)=>a.v.reduce((s,v)=>s+project(v).depth,0)-b.v.reduce((s,v)=>s+project(v).depth,0));faces.forEach(f=>polygon(f.v,f.c))}function draw(){const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);box(-59,-43,-17,59,43,-12,['#3b4551','#222d38','#2a3541']);box(-50,-35,-10,50,35,8,['#b2c5cf','#6d8797','#839eae']);const pocket=[point(-30,-19,8),point(30,-19,8),point(30,19,8),point(-30,19,8)];polygon(pocket,'#385361','#6b8797');const d=Number($('depth').value);polygon([point(-27,-16,8-d),point(27,-16,8-d),point(27,16,8-d),point(-27,16,8-d)],'#54727e','#829ba6');for(const [x,y] of [[-40,-25],[40,-25],[40,25],[-40,25]]){const pts=[];for(let i=0;i<32;i++){const a=i/32*Math.PI*2;pts.push(point(x+3*Math.cos(a),y+3*Math.sin(a),8.1))}polygon(pts,'#152b39','#718d9c')}if($('stock').checked){const c='#dfbc6b88';for(const z of [-11,11]){const corners=[point(-53,-38,z),point(53,-38,z),point(53,38,z),point(-53,38,z)];corners.forEach((p,i)=>line(p,corners[(i+1)%4],c,1,[5,4]))}for(const x of [-53,53])for(const y of [-38,38])line(point(x,y,-11),point(x,y,11),c,1,[5,4])}if($('paths').checked){const end=progress*(path.length-1);for(let i=1;i<path.length;i++){const done=i<=end;(!globalThis.FertigungsstudioStudio||globalThis.FertigungsstudioStudio.activeVisible())&&(!globalThis.FertigungsstudioStudio||globalThis.FertigungsstudioStudio.allowMove(path[i].rapid?'rapid':'cut'))&&line(path[i-1],path[i],path[i].rapid?'#f08b8b':done?'#a5ffcf':'#50d7b38c',done?2.8:1.5,path[i].rapid?[4,5]:[])}}const at=progress*(path.length-1),idx=Math.min(path.length-2,Math.floor(at)),f=at-idx,a=path[idx],b=path[idx+1];if(a&&b){const tip=point(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f,a.z+(b.z-a.z)*f),ang=Number($('angle').value)*Math.PI/180;const head=point(tip.x+Math.sin(ang)*31,tip.y,tip.z+Math.cos(ang)*31);line(tip,head,'#c4d5e1',11);line(tip,point(tip.x+Math.sin(ang)*11,tip.y,tip.z+Math.cos(ang)*11),'#72e7bd',6);const holder=point(head.x+Math.sin(ang)*13,head.y,head.z+Math.cos(ang)*13);line(head,holder,'#475e74',21)}if($('axes').checked){const o=point(-50,-35,11);for(const [v,color,label] of [[point(-29,-35,11),'#fa7979','X'],[point(-50,-14,11),'#78d5a2','Y'],[point(-50,-35,32),'#70b7fa','Z']]){line(o,v,color,2.5);const p=project(v);ctx.fillStyle=color;ctx.font='bold 12px Segoe UI';ctx.fillText(label,p.x+5,p.y-4)}}$('progressText').textContent=Math.round(progress*100)+' % · Beispielablauf';}function resize(){syncSceneFrame();const ratio=devicePixelRatio||1;canvas.width=canvas.clientWidth*ratio;canvas.height=canvas.clientHeight*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);draw()}new ResizeObserver(resize).observe(canvas);// Maus: links CAD-Kanten/Flächen wählen; rechts drehen; Mitte verschieben.
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 // Rotate around the visible screen axes, including at the poles of a round workpiece.
-// Renderer and picking both consume Rz(roll) Rx(pitch) Rz(yaw).
+// Screen Y grows downward. Right cross up points toward the viewer.
 function orbitSetup(dx,dy){
  const c=Math.cos(yaw),s=Math.sin(yaw),p=Math.cos(pitch),q=Math.sin(pitch),r=Math.cos(viewRoll),t=Math.sin(viewRoll);
  const horizontal=dx*.008,vertical=-dy*.008;
@@ -155,10 +155,10 @@ function orbitSetup(dx,dy){
   const a=x*Math.cos(horizontal)+z*Math.sin(horizontal),b=z*Math.cos(horizontal)-x*Math.sin(horizontal);
   return [a,y*Math.cos(vertical)-b*Math.sin(vertical),y*Math.sin(vertical)+b*Math.cos(vertical)];
  };
- const X=rotate([r*c-t*p*s,t*c+r*p*s,q*s]),Y=rotate([-r*s-t*p*c,-t*s+r*p*c,q*c]),Z=rotate([t*q,-r*q,p]);
+ const X=rotate([-r*c-t*p*s,-t*c+r*p*s,q*s]),Y=rotate([r*s-t*p*c,t*s+r*p*c,q*c]),Z=rotate([t*q,-r*q,p]);
  const tilt=Math.hypot(X[2],Y[2]);
  pitch=Math.atan2(tilt,Z[2]);
- if(tilt<1e-10){yaw=0;viewRoll=Math.atan2(X[1],X[0]);}
+ if(tilt<1e-10){yaw=Math.PI;viewRoll=Math.atan2(X[1],X[0]);}
  else{yaw=Math.atan2(X[2],Y[2]);viewRoll=Math.atan2(Z[0],-Z[1]);}
 }
 function freeSetupOrbit(){
@@ -182,7 +182,7 @@ canvas.onpointermove=e=>{
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
   if(chord||drag.button===1||e.shiftKey){panX+=dx;panY+=dy;}
   else if(freeSetupOrbit())orbitSetup(dx,dy);
-  else {yaw-=dx*.008;pitch-=dy*.008;if(Math.abs(pitch)>Math.PI*2)pitch%=Math.PI*2;}
+  else {yaw+=dx*.008;pitch-=dy*.008;if(Math.abs(pitch)>Math.PI*2)pitch%=Math.PI*2;}
   drag.x=e.clientX;drag.y=e.clientY;
 };
 canvas.onpointerup=e=>{if(drag&&e.pointerId===drag.pointerId)drag=null;};
@@ -210,7 +210,7 @@ globalThis.FertigungsstudioNavigation={
  // Compose the standard view with the inverse setup rotation. Camera only.
  frameSetup(origin,flat,stock){
   const reverse=!!origin.reverseZ;
-  yaw=(flat?0:reverse?-ISO_YAW:ISO_YAW)-Number(origin.rotation||0)*Math.PI/180;
+  yaw=(flat?Math.PI:reverse?-ISO_YAW:ISO_YAW)-Number(origin.rotation||0)*Math.PI/180;
   pitch=(flat?0:ISO_PITCH)+(reverse?Math.PI:0);
   viewRoll=0;
   this.fit(canvas);
@@ -226,7 +226,7 @@ globalThis.FertigungsstudioNavigation={
  frameTurning(basis,scale,stage){
   const [X,Y,Z]=basis,tilt=Math.hypot(X[2],Y[2]);
   pitch=Math.atan2(tilt,Z[2]);
-  yaw=tilt<1e-10?0:Math.atan2(X[2],Y[2]);
+  yaw=tilt<1e-10?Math.PI:Math.atan2(X[2],Y[2]);
   viewRoll=tilt<1e-10?Math.atan2(X[1],X[0]):Math.atan2(Z[0],-Z[1]);
   viewport(stage,true);
   panX=-stage.clientWidth*.04;panY=-stage.clientHeight*.15;zoom=scale;
@@ -239,11 +239,11 @@ globalThis.FertigungsstudioNavigation={
   panX=panX*ratio+x*(1-ratio);panY=panY*ratio+y*(1-ratio);zoom=next;
  },
  move(axes,seconds,lockRoll=true){if(!Array.isArray(axes)||axes.length!==6||!axes.every(Number.isFinite)||!Number.isFinite(seconds))return;const dt=Math.max(0,Math.min(.05,seconds));panX=Math.max(-10000,Math.min(10000,panX+axes[0]*360*dt));panY=Math.max(-10000,Math.min(10000,panY-axes[2]*360*dt));zoom=Math.max(.18,Math.min(7,zoom*Math.exp(axes[1]*1.8*dt)));pitch=(pitch+axes[3]*1.5*dt)%(Math.PI*2);yaw=(yaw+axes[5]*1.5*dt)%(Math.PI*2);if(!lockRoll)viewRoll=(viewRoll+axes[4]*1.5*dt)%(Math.PI*2);},
- setView(name){const views={top:[0,0],bottom:[0,Math.PI],left:[-Math.PI/2,Math.PI/2],right:[Math.PI/2,Math.PI/2],front:[Math.PI,Math.PI/2],back:[0,Math.PI/2]};if(name==='iso'){reset();return true;}const v=views[name];if(!v)return false;yaw=v[0];pitch=v[1];viewRoll=0;return true;},
+ setView(name){const views={top:[Math.PI,0],bottom:[Math.PI,Math.PI],left:[-Math.PI/2,Math.PI/2],right:[Math.PI/2,Math.PI/2],front:[Math.PI,Math.PI/2],back:[0,Math.PI/2]};if(name==='iso'){reset();return true;}const v=views[name];if(!v)return false;yaw=v[0];pitch=v[1];viewRoll=0;return true;},
  state:()=>({yaw,pitch,zoom,panX,panY,roll:viewRoll}),reset,
  project(p){return project(point(p[0],p[1],p[2]));}
 };
-$('iso').onclick=reset;$('reset').onclick=reset;$('top').onclick=()=>{yaw=0;pitch=0;viewRoll=0};$('bottom').onclick=()=>{yaw=0;pitch=Math.PI;viewRoll=0};document.querySelectorAll('.mode').forEach(btn=>btn.onclick=()=>{mode=btn.dataset.mode;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b===btn));$('angle').disabled=mode==='3';$('angle').value=mode==='3'?0:30;$('angleValue').textContent=$('angle').value+'°';$('setupName').textContent=mode==='3'?'Aufspannung 1 · Oberseite':'Aufspannung 1 · Ausrichtungsvorschau';$('explanation').textContent=mode==='3'?'Die Bahnen sind illustrative Muster. Keine Materialabtrags-, Kollisions- oder Maschinenprüfung. Schnittwerte sind Beispielwerte.':'3+2-Konzept: Der Regler zeigt nur die Werkzeugrichtung. Beispielbahnen werden nicht für den Winkel neu berechnet. Keine Kinematik oder sichere Schwenkbewegung simuliert.';});$('depth').oninput=()=>{$('depthValue').textContent=$('depth').value+' mm';makePath()};$('angle').oninput=()=>{$('angleValue').textContent=$('angle').value+'°'};$('tool').onchange=()=>toast('Werkzeugauswahl geändert. Die Beispielbahn wird dadurch nicht neu berechnet.');$('play').onclick=()=>{playing=!playing;if(progress>=1&&playing)progress=0;$('play').textContent=playing?'Ⅱ Pause':'▶ Abspielen'};$('restart').onclick=()=>{progress=0;$('progress').value=0};$('progress').oninput=()=>progress=Number($('progress').value)/1000;$('setupButton').onclick=()=>{document.querySelector('[data-mode="32"]').click();$('angle').focus();toast('Geschwenkte Ausrichtung geöffnet. Rechts kannst du den Winkel verändern.')};$('toolButton').onclick=()=>{$('tool').focus();toast('Wähle rechts das Werkzeug für die Konzeptdarstellung.')};$('export').onclick=()=>{const data={type:'CAM interface concept — not a machining program',operation:ops[selected].name,mode,tool:$('tool').value,feed:Number($('feed').value),rpm:Number($('rpm').value),illustrationDepth:Number($('depth').value),illustrationAngle:Number($('angle').value),warning:'Illustrative paths only. No verified toolpaths, collision checks or machine commands.'};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='cam-konzept.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Konzept gespeichert – keine NC-Datei.')};let sceneDirty=true,lastSceneKey='',lastPaintAt=-Infinity;
+$('iso').onclick=reset;$('reset').onclick=reset;$('top').onclick=()=>{yaw=Math.PI;pitch=0;viewRoll=0};$('bottom').onclick=()=>{yaw=Math.PI;pitch=Math.PI;viewRoll=0};document.querySelectorAll('.mode').forEach(btn=>btn.onclick=()=>{mode=btn.dataset.mode;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b===btn));$('angle').disabled=mode==='3';$('angle').value=mode==='3'?0:30;$('angleValue').textContent=$('angle').value+'°';$('setupName').textContent=mode==='3'?'Aufspannung 1 · Oberseite':'Aufspannung 1 · Ausrichtungsvorschau';$('explanation').textContent=mode==='3'?'Die Bahnen sind illustrative Muster. Keine Materialabtrags-, Kollisions- oder Maschinenprüfung. Schnittwerte sind Beispielwerte.':'3+2-Konzept: Der Regler zeigt nur die Werkzeugrichtung. Beispielbahnen werden nicht für den Winkel neu berechnet. Keine Kinematik oder sichere Schwenkbewegung simuliert.';});$('depth').oninput=()=>{$('depthValue').textContent=$('depth').value+' mm';makePath()};$('angle').oninput=()=>{$('angleValue').textContent=$('angle').value+'°'};$('tool').onchange=()=>toast('Werkzeugauswahl geändert. Die Beispielbahn wird dadurch nicht neu berechnet.');$('play').onclick=()=>{playing=!playing;if(progress>=1&&playing)progress=0;$('play').textContent=playing?'Ⅱ Pause':'▶ Abspielen'};$('restart').onclick=()=>{progress=0;$('progress').value=0};$('progress').oninput=()=>progress=Number($('progress').value)/1000;$('setupButton').onclick=()=>{document.querySelector('[data-mode="32"]').click();$('angle').focus();toast('Geschwenkte Ausrichtung geöffnet. Rechts kannst du den Winkel verändern.')};$('toolButton').onclick=()=>{$('tool').focus();toast('Wähle rechts das Werkzeug für die Konzeptdarstellung.')};$('export').onclick=()=>{const data={type:'CAM interface concept — not a machining program',operation:ops[selected].name,mode,tool:$('tool').value,feed:Number($('feed').value),rpm:Number($('rpm').value),illustrationDepth:Number($('depth').value),illustrationAngle:Number($('angle').value),warning:'Illustrative paths only. No verified toolpaths, collision checks or machine commands.'};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='cam-konzept.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Konzept gespeichert – keine NC-Datei.')};let sceneDirty=true,lastSceneKey='',lastPaintAt=-Infinity;
 for(const evt of ['click','input','change'])document.addEventListener(evt,()=>{sceneDirty=true;},true);
 function tick(time){
  if(playing){const dt=Math.max(0,Math.min(100,time-last))/1000;if(globalThis.FertigungsstudioPlayback?.advance)globalThis.FertigungsstudioPlayback.advance(dt);else{progress=Math.min(1,progress+dt/20);$('progress').value=Math.round(progress*1000);if(progress>=1)playing=false;}}
@@ -1988,15 +1988,15 @@ const api={mesh,assembly,cylinder,isTab};root.FertigungsstudioMaterialSurface=ap
 </script><script>
 ﻿/* Shared orthographic material camera; display coordinates only. */
 (function(root){'use strict';
-function create(){let yaw=Math.PI/4,pitch=Math.asin(1/Math.sqrt(3)),zoom=1,panX=0,panY=0;
- function preset(name){const views={iso:[Math.PI/4,Math.asin(1/Math.sqrt(3))],top:[0,Math.PI/2],bottom:[0,-Math.PI/2],left:[-Math.PI/2,0],right:[Math.PI/2,0],front:[Math.PI,0],back:[0,0]};const v=views[name];if(!v)return false;yaw=v[0];pitch=v[1];return true;}
+function create(){let yaw=3*Math.PI/4,pitch=Math.asin(1/Math.sqrt(3)),zoom=1,panX=0,panY=0;
+ function preset(name){const views={iso:[3*Math.PI/4,Math.asin(1/Math.sqrt(3))],top:[Math.PI,Math.PI/2],bottom:[Math.PI,-Math.PI/2],left:[-Math.PI/2,0],right:[Math.PI/2,0],front:[Math.PI,0],back:[0,0]};const v=views[name];if(!v)return false;yaw=v[0];pitch=v[1];return true;}
  function reset(name='iso'){preset(name);zoom=1;panX=panY=0;}
  function orbit(dx,dy){yaw+=dx*.008;pitch=Math.max(-Math.PI/2+.001,Math.min(Math.PI/2,pitch+dy*.008));}
  function pan(dx,dy){panX+=dx;panY+=dy;}
  function wheel(delta,x=0,y=0){const next=Math.max(.15,Math.min(15,zoom*Math.exp(-Math.max(-300,Math.min(300,delta))*.0015))),ratio=next/zoom;panX=panX*ratio+x*(1-ratio);panY=panY*ratio+y*(1-ratio);zoom=next;}
  function fit(){zoom=1;panX=panY=0;}
  function state(){return {yaw,pitch,zoom,panX,panY};}
- function frame(sim,w,h,upper){const s=Math.sin(yaw),c=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch),right=[c,-s,0],down=[s*sp,c*sp,-cp],forward=[s*cp,c*cp,sp],dot=(p,v)=>p.reduce((sum,n,i)=>sum+n*v[i],0),raw=p=>{const q=[p[0],p[1],p[2]-sim.bottom];return [dot(q,right),dot(q,down),dot(q,forward)];},corners=[];
+ function frame(sim,w,h,upper){const s=Math.sin(yaw),c=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch),right=[-c,s,0],down=[s*sp,c*sp,-cp],forward=[s*cp,c*cp,sp],dot=(p,v)=>p.reduce((sum,n,i)=>sum+n*v[i],0),raw=p=>{const q=[p[0],p[1],p[2]-sim.bottom];return [dot(q,right),dot(q,down),dot(q,forward)];},corners=[];
   for(const x of [sim.min[0],sim.max[0]])for(const y of [sim.min[1],sim.max[1]])for(const z of [sim.bottom,upper])corners.push(raw([x,y,z]));
   const lo=[0,1,2].map(i=>Math.min(...corners.map(p=>p[i]))),hi=[0,1,2].map(i=>Math.max(...corners.map(p=>p[i]))),scale=Math.max(.000001,Math.min(Math.max(10,w-85)/Math.max(1,hi[0]-lo[0]),Math.max(10,h-95)/Math.max(1,hi[1]-lo[1])))*zoom,cx=(lo[0]+hi[0])/2,cy=(lo[1]+hi[1])/2,bounds=[cx-w/scale/2-panX/scale,cx+w/scale/2-panX/scale,cy-h/scale/2-panY/scale,cy+h/scale/2-panY/scale];
   return {right,down,forward,bounds,depth:[lo[2]-1,Math.max(lo[2]+.001,hi[2])+1],project:p=>{const q=raw(p);return {x:(q[0]-bounds[0])*scale,y:(q[1]-bounds[2])*scale,depth:q[2]};}};
@@ -2020,7 +2020,7 @@ function shared(nav,stage){
   const {yaw,pitch,roll,panX,panY,zoom}=nav.state(),v=nav.viewport(stage);
   const c=Math.cos(yaw),s=Math.sin(yaw),p=Math.cos(pitch),q=Math.sin(pitch),r=Math.cos(roll),t=Math.sin(roll);
   const axes=order(sim.path),sign=radialSign(axes),permute=a=>[a[axes[0]],sign*a[axes[1]],insertSign(axes)*a[axes[2]]];
-  const right=permute([r*c-t*p*s,-r*s-t*p*c,t*q]),down=permute([t*c+r*p*s,-t*s+r*p*c,-r*q]),forward=permute([q*s,q*c,p]);
+  const right=permute([-r*c-t*p*s,r*s-t*p*c,t*q]),down=permute([-t*c+r*p*s,t*s+r*p*c,-r*q]),forward=permute([q*s,q*c,p]);
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   const dims=sim.max.map((x,i)=>x-sim.min[i]),center=dims.map((d,i)=>sim.min[i]+d/2);
   center[2]-=sim.bottom;
@@ -2627,20 +2627,20 @@ function createSoftware(canvas,surface){
   const dragging=typeof drag!=='undefined'&&drag!==null;
   const quality=dragging?.42:.78;
   const W=Math.max(160,Math.round(w*quality)),H=Math.max(130,Math.round(h*quality));
-  const key=[yaw,pitch,zoom,panX,panY,viewRoll,W,H,count].join('/');if(key===renderKey)return true;
+  const key=[yaw,pitch,zoom,panX,panY,viewRoll,sceneFrame.k,sceneFrame.x,sceneFrame.y,W,H,count].join('/');if(key===renderKey)return true;
   renderKey=key;
   surface.width=W;surface.height=H;renderWidth=W;renderHeight=H;
   const image=c.createImageData(W,H),rgba=image.data,zbuf=new Float32Array(W*H),picks=new Int32Array(W*H);
   zbuf.fill(-Infinity);
   const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
-  const f=Math.min(w/170,h/145)*zoom*quality;
+  const f=Math.min(w/170,h/145)*zoom*quality*sceneFrame.k;
   const X=new Float32Array(3),Y=new Float32Array(3),Z=new Float32Array(3);
   for(let i=0;i<count;i++){
    const base=i*9;
    for(let k=0;k<3;k++){
     const x=flat[base+k*3],y=flat[base+k*3+1],z=flat[base+k*3+2];
-    const xx=x*cy-y*sy,yy=x*sy+y*cy;
-    const sx=xx*f,syy=(yy*cp-z*sp)*f,cr=Math.cos(viewRoll),sr=Math.sin(viewRoll);X[k]=W/2+panX*quality+sx*cr-syy*sr;Y[k]=H*.56+panY*quality+sx*sr+syy*cr;Z[k]=yy*sp+z*cp;
+    const xx=-x*cy+y*sy,yy=x*sy+y*cy;
+    const sx=xx*f,syy=(yy*cp-z*sp)*f,cr=Math.cos(viewRoll),sr=Math.sin(viewRoll);X[k]=W/2+(panX+sceneFrame.x)*quality+sx*cr-syy*sr;Y[k]=H*.56+(panY+sceneFrame.y)*quality+sx*sr+syy*cr;Z[k]=yy*sp+z*cp;
    }
    let x0=Math.max(0,Math.floor(Math.min(X[0],X[1],X[2]))),x1=Math.min(W-1,Math.ceil(Math.max(X[0],X[1],X[2])));
    let y0=Math.max(0,Math.floor(Math.min(Y[0],Y[1],Y[2]))),y1=Math.min(H-1,Math.ceil(Math.max(Y[0],Y[1],Y[2])));
@@ -2682,7 +2682,7 @@ function create(canvas,view){
  const style=document.createElement('style');style.textContent='.view>.viewtitle,.view>.viewbuttons,.view>.legend,.view>.studio-model-pick-hint{z-index:3}';document.head.appendChild(style);
  const gl=surface.getContext('webgl',{alpha:true,depth:true,antialias:true,preserveDrawingBuffer:false})||surface.getContext('experimental-webgl',{alpha:true,depth:true,antialias:true});
  if(!gl)return createSoftware(canvas,surface);
- const vs='attribute vec3 aPos;attribute float aLight;attribute vec3 aId;uniform vec2 uSize;uniform float uScale;uniform float uYaw;uniform float uPitch;uniform vec2 uPan;uniform float uRoll;varying float vLight;varying vec3 vId;void main(){float cy=cos(uYaw),sy=sin(uYaw);float x=aPos.x*cy-aPos.y*sy;float y=aPos.x*sy+aPos.y*cy;float cp=cos(uPitch),sp=sin(uPitch);float xx=x*uScale,yy=(y*cp-aPos.z*sp)*uScale;float sx=uSize.x*.5+uPan.x+xx*cos(uRoll)-yy*sin(uRoll);float syy=uSize.y*.56+uPan.y+xx*sin(uRoll)+yy*cos(uRoll);float depth=y*sp+aPos.z*cp;gl_Position=vec4(sx*2.0/uSize.x-1.0,1.0-syy*2.0/uSize.y,-depth/250.0,1.0);vLight=aLight;vId=aId;}';
+ const vs='attribute vec3 aPos;attribute float aLight;attribute vec3 aId;uniform vec2 uSize;uniform float uScale;uniform float uYaw;uniform float uPitch;uniform vec2 uPan;uniform float uRoll;varying float vLight;varying vec3 vId;void main(){float cy=cos(uYaw),sy=sin(uYaw);float x=-aPos.x*cy+aPos.y*sy;float y=aPos.x*sy+aPos.y*cy;float cp=cos(uPitch),sp=sin(uPitch);float xx=x*uScale,yy=(y*cp-aPos.z*sp)*uScale;float sx=uSize.x*.5+uPan.x+xx*cos(uRoll)-yy*sin(uRoll);float syy=uSize.y*.56+uPan.y+xx*sin(uRoll)+yy*cos(uRoll);float depth=y*sp+aPos.z*cp;gl_Position=vec4(sx*2.0/uSize.x-1.0,1.0-syy*2.0/uSize.y,-depth/250.0,1.0);vLight=aLight;vId=aId;}';
  const fs='precision mediump float;varying float vLight;varying vec3 vId;uniform float uPick;uniform float uLines;void main(){if(uPick>.5){gl_FragColor=vec4(vId,1.0);}else if(uLines>.5){gl_FragColor=vec4(.16,.31,.39,1.0);}else{vec3 c=vec3(.51,.61,.67)*(0.73+vLight*.44);gl_FragColor=vec4(c,1.0);}}';
  function shader(type,src){const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error('WebGL-Shader: '+gl.getShaderInfoLog(sh));return sh;}
  let program;
@@ -5576,15 +5576,12 @@ body.studio-ready .studio-scene {min-width:0}
  function axisTriad(){
    const context=viewCanvas.getContext('2d');
    const x=52,y=Math.max(50,viewCanvas.clientHeight-52);
-   const a=typeof yaw==='number'?yaw:-Math.PI/4;
-   const b=typeof pitch==='number'?pitch:0.95;
-   const length=27;
-   const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
-   const vectors=[
-     {name:'X',color:'#f78386',dx:length*ca,dy:-length*sa*cb},
-     {name:'Y',color:'#81dfac',dx:-length*sa,dy:-length*ca*cb},
-     {name:'Z',color:'#8fcbff',dx:0,dy:-length*sb}
-   ];
+   const nav=globalThis.FertigungsstudioNavigation;if(!nav)return;
+   const o=nav.project([0,0,0]),factor=27/Math.max(1e-9,Math.hypot(...[[1,0,0],[0,1,0],[0,0,1]].map(v=>nav.project(v).x-o.x)));
+   const vectors=['X','Y','Z'].map((name,k)=>{
+     const q=nav.project([0,1,2].map(j=>+(j===k)));
+     return {name,color:['#f78386','#81dfac','#8fcbff'][k],dx:(q.x-o.x)*factor,dy:(q.y-o.y)*factor};
+   });
    context.save();
    context.lineCap='round';context.lineJoin='round';
    context.fillStyle='rgba(12,30,49,.42)';
@@ -9839,8 +9836,8 @@ function drawTurnTool(ctx,tool,map,mode,holder){
  function outline(P,z,color){
   ctx.beginPath();P.forEach(([u,d],i)=>{const p=map([at[0]+(v.bar?d:u),at[1]+(v.bar?-u:d),at[2]+z]);if(i)ctx.lineTo(p.x,p.y);else ctx.moveTo(p.x,p.y);});ctx.closePath();if(P===v.plate||(!v.roundShank&&Math.hypot(map([at[0],at[1],1]).x-map(at).x,map([at[0],at[1],1]).y-map(at).y)<.001)){ctx.fillStyle=P===v.plate?'#ffda47':'#85939c';ctx.fill();}ctx.strokeStyle=color;ctx.lineWidth=1.2;ctx.stroke();
  }
- if(mode==='full'&&holder)outline([...v.head.slice(0,-1),v.shaft[1],v.shaft[2],v.shaft[3],v.shaft[0],v.head.at(-1)],-v.th,'#293948');
- if(mode!=='off'&&front>0)outline(v.plate,0,'#614a13');
+ if(mode==='full'&&holder)outline([...v.head.slice(0,-1),v.shaft[1],v.shaft[2],v.shaft[3],v.shaft[0],v.head.at(-1)],v.th,'#293948');
+ if(mode!=='off'&&front<0)outline(v.plate,0,'#614a13');
 }
 // Canvas fallback: test line samples against nearby projected triangles, including the tool.
 function paintOutlines(ctx,lines,project,faces){
@@ -9919,7 +9916,7 @@ function frameStock(project,axes,D,L,canvas,force,setup){
  const basis=[];
  basis[axis]=axial;
  basis[axes[1]]=normal.map((n,i)=>(n*u+side[i]*v)*cam.radialSign(axes));
- basis[axes[2]]=normal.map((n,i)=>(side[i]*u-n*v)*cam.insertSign(axes));
+ basis[axes[2]]=normal.map((n,i)=>(n*v-side[i]*u)*cam.insertSign(axes));
  const extent=Math.max(D,L,1);
  const height=(L*Math.abs(axial[1])+D*Math.hypot(axial[0],a))/extent;
  const width=(L*axial[0]+D*Math.hypot(axial[1],a))/extent;
@@ -10076,6 +10073,11 @@ function viewMesh(profile,tip){
    for(const p of [d,c,[d[0],cy,cz]])holder.push(...p,1,0,0);
   }
  }
+ // Z axial, X radial, Y transverse. The insert face is on the -Y side.
+ for(const data of [cut,holder])for(let i=0;i<data.length;i+=18){
+  for(let k=i;k<i+18;k+=6){data[k+2]=2*tip[2]-data[k+2];data[k+5]*=-1}
+  for(let k=i+6;k<i+12;k++)[data[k],data[k+6]]=[data[k+6],data[k]];
+ }
  return {cuttingVertices:new Float32Array(cut),holderVertices:new Float32Array(holder),profile};
 }
 const api={turnView,viewMesh,milling,previewMilling,turning,radiusAt,surface,segments,turningMesh,paint};root.CPFAssemblyGeometry=api;if(typeof module==='object'&&module.exports)module.exports=api;
@@ -10177,7 +10179,7 @@ function turningCheck(input,options={}){
   try{geo.turning(t)}catch{warnings.push('Nominal turning dimensions T'+id)}
   // Same local axes as the renderer. The axial and cross-section bounds
   // include the full transverse thickness of the plate and boring bar.
-  const shapes=[['cutting',p.plate,-p.th,0],['head',p.head,-p.H,-p.th],['shank',p.shaft,p.roundShank?-p.w:-p.H,p.roundShank?0:-.2]];
+  const shapes=[['cutting',p.plate,0,p.th],['head',p.head,p.th,p.H],['shank',p.shaft,p.roundShank?0:.2,p.roundShank?p.w:p.H]];
   const result=shapes.map(([kind,poly,z0,z1])=>{
    const points=poly.map(([x,y])=>p.bar?[y,-x]:[x,y]);
    const min=[0,1].map(k=>Math.min(...points.map(v=>v[k]))),max=[0,1].map(k=>Math.max(...points.map(v=>v[k])));

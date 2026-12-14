@@ -152,8 +152,8 @@ function drawTurnTool(ctx,tool,map,mode,holder){
  function outline(P,z,color){
   ctx.beginPath();P.forEach(([u,d],i)=>{const p=map([at[0]+(v.bar?d:u),at[1]+(v.bar?-u:d),at[2]+z]);if(i)ctx.lineTo(p.x,p.y);else ctx.moveTo(p.x,p.y);});ctx.closePath();if(P===v.plate||(!v.roundShank&&Math.hypot(map([at[0],at[1],1]).x-map(at).x,map([at[0],at[1],1]).y-map(at).y)<.001)){ctx.fillStyle=P===v.plate?'#ffda47':'#85939c';ctx.fill();}ctx.strokeStyle=color;ctx.lineWidth=1.2;ctx.stroke();
  }
- if(mode==='full'&&holder)outline([...v.head.slice(0,-1),v.shaft[1],v.shaft[2],v.shaft[3],v.shaft[0],v.head.at(-1)],-v.th,'#293948');
- if(mode!=='off'&&front>0)outline(v.plate,0,'#614a13');
+ if(mode==='full'&&holder)outline([...v.head.slice(0,-1),v.shaft[1],v.shaft[2],v.shaft[3],v.shaft[0],v.head.at(-1)],v.th,'#293948');
+ if(mode!=='off'&&front<0)outline(v.plate,0,'#614a13');
 }
 // Canvas fallback: test line samples against nearby projected triangles, including the tool.
 function paintOutlines(ctx,lines,project,faces){
@@ -232,7 +232,7 @@ function frameStock(project,axes,D,L,canvas,force,setup){
  const basis=[];
  basis[axis]=axial;
  basis[axes[1]]=normal.map((n,i)=>(n*u+side[i]*v)*cam.radialSign(axes));
- basis[axes[2]]=normal.map((n,i)=>(side[i]*u-n*v)*cam.insertSign(axes));
+ basis[axes[2]]=normal.map((n,i)=>(n*v-side[i]*u)*cam.insertSign(axes));
  const extent=Math.max(D,L,1);
  const height=(L*Math.abs(axial[1])+D*Math.hypot(axial[0],a))/extent;
  const width=(L*axial[0]+D*Math.hypot(axial[1],a))/extent;

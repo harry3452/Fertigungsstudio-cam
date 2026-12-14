@@ -1,5 +1,7 @@
 # Aktueller Stand
 
+[Achsenprüfung vom 14. Dezember 2026](axes-audit-2026-12-14.md) · Lokaler Entwicklungsstand
+
 Lokale Entwicklung nach 0.3.11 · [Kollisionsprüfung](collision-review-2026-12-13.md) · 77 automatisierte Testreihen bestanden. Benutzertest offen.
 
 ## 13.12.2026 · Öffentliche Vorschau 0.3.11

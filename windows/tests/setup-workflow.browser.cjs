@@ -20,7 +20,7 @@ for(const reverse of [false,true])for(const angle of [0,90,180,270]){
  await input('origin-angle',angle);await input('origin-reverse',reverse?'yes':'no');
  await run('__nav.orbit(190,230);__nav.pan(77,42);document.getElementById("cpfSetupNext").click()');
  await wait('!CPFSetupWorkflow.active');
- const good=await run('(()=>{const o=FertigungsstudioStudio.project().origin,t=o.rotation*Math.PI/180,d=__dir([0,0,o.reverseZ?-1:1]),x=__dir([Math.cos(t),Math.sin(t),0]);return d[1]<0&&d[2]>0&&x[0]>0&&x[1]<0&&__nav.state().panX===0})()');
+ const good=await run('(()=>{const o=FertigungsstudioStudio.project().origin,t=o.rotation*Math.PI/180,d=__dir([0,0,o.reverseZ?-1:1]),x=__dir([Math.cos(t),Math.sin(t),0]);return d[1]<0&&d[2]>0&&x[0]>0&&x[1]>0&&__nav.state().panX===0})()');
  assert(good,'Setup displays positive work Z upward and X towards the right at '+angle+' / reverse '+reverse);
 }
 await run('camV3OpenSetupSection("Aufspannung")');await wait('!!document.getElementById("cpfSetupApply")');

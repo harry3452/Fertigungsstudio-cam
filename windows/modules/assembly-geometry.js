@@ -126,6 +126,11 @@ function viewMesh(profile,tip){
    for(const p of [d,c,[d[0],cy,cz]])holder.push(...p,1,0,0);
   }
  }
+ // Z axial, X radial, Y transverse. The insert face is on the -Y side.
+ for(const data of [cut,holder])for(let i=0;i<data.length;i+=18){
+  for(let k=i;k<i+18;k+=6){data[k+2]=2*tip[2]-data[k+2];data[k+5]*=-1}
+  for(let k=i+6;k<i+12;k++)[data[k],data[k+6]]=[data[k+6],data[k]];
+ }
  return {cuttingVertices:new Float32Array(cut),holderVertices:new Float32Array(holder),profile};
 }
 const api={turnView,viewMesh,milling,previewMilling,turning,radiusAt,surface,segments,turningMesh,paint};root.CPFAssemblyGeometry=api;if(typeof module==='object'&&module.exports)module.exports=api;
