@@ -1,8 +1,12 @@
 # Current status
 
-[Coordinate check, 14 December 2026](axes-audit-2026-12-14.en.md) · Local development build
+## 14.12.2026 · 0.3.12
 
-Local development after 0.3.11 · [Collision review](collision-review-2026-12-13.en.md) · 77 automated suites passed. User testing pending.
+**0.3.12 fixes a mirrored 3D view.** Check saved projects against a known work offset and recalculate paths.
+
+[Windows](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.12-preview.20261214) · [Linux](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.12-linux-preview.20261214) · [Details](release-0.3.12-2026-12-14.en.md)
+
+Both packages share the same public UI with NC export locked. All 78 shared test suites passed. Windows tests covered installation, upgrade from 0.3.11 and uninstall. Linux passed native package tests. Both 0.3.11 updaters selected the correct package and checksum. Offline verification only. No machine tests.
 
 ## 13.12.2026 · Public preview 0.3.11
 

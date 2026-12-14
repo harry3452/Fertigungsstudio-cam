@@ -1,8 +1,12 @@
 # Aktueller Stand
 
-[Achsenprüfung vom 14. Dezember 2026](axes-audit-2026-12-14.md) · Lokaler Entwicklungsstand
+## 14.12.2026 · 0.3.12
 
-Lokale Entwicklung nach 0.3.11 · [Kollisionsprüfung](collision-review-2026-12-13.md) · 77 automatisierte Testreihen bestanden. Benutzertest offen.
+**0.3.12 korrigiert die gespiegelte 3D-Ansicht.** Gespeicherte Projekte an einem bekannten Werkstücknullpunkt prüfen und Bahnen neu berechnen.
+
+[Windows](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.12-preview.20261214) · [Linux](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.12-linux-preview.20261214) · [Details](release-0.3.12-2026-12-14.md)
+
+Beide Pakete verwenden dieselbe öffentliche Oberfläche mit gesperrtem NC-Export. Alle 78 gemeinsamen Testsuiten bestanden. Unter Windows wurden Neuinstallation, Update von 0.3.11 und Deinstallation geprüft. Linux bestand die nativen Pakettests. Beide Updater aus 0.3.11 erkannten das passende Paket samt Prüfsumme. Nur Softwaretests. Keine Maschinentests.
 
 ## 13.12.2026 · Öffentliche Vorschau 0.3.11
 
