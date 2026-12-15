@@ -7,12 +7,11 @@ await wait('!document.documentElement.classList.contains("cpf-booting")');
 for(const lang of ['de','en']){
  await run('FertigungsstudioI18n.setLanguage('+JSON.stringify(lang)+')');
  await run('document.querySelector(\'[data-studio-menu="Setup"]\').click();[...document.querySelectorAll("#studioMenuPopup button")].find(b=>FertigungsstudioI18n.sourceText(b).includes("Nullpunkt")).click()');
- await wait('!!document.querySelector(".cam-v3-setup-tabs")&&!!document.getElementById("origin-level")');
- assert(await run('document.getElementById("origin-level").closest(".studio-origin-level").previousElementSibling.classList.contains("cam-v3-setup-tabs")'),'Plane selection directly below origin tabs ('+lang+')');
+ await wait('!!document.querySelector(".cam-v3-setup-tabs")&&!!document.getElementById("cpf-origin-pick")');
+ assert(await run('!document.getElementById("origin-level")'),'No plane filter ('+lang+')');
  assert(await run('document.querySelectorAll(".cam-v3-setup-tabs button").length===4&&![...document.querySelectorAll(".cam-v3-setup-tabs button")].some(b=>b.textContent.trim()==="Post")'),'Four setup tabs without Post ('+lang+')');
  assert(await run('!!document.getElementById("cpf-origin-pick")&&!document.querySelector("#studioDialog canvas,#studioDialog svg")&&!document.getElementById("studioDialog").matches(":modal")'),'Direct main-model setup preserved ('+lang+')');
- for(const [level,factor]of [['top',1],['middle',.5],['bottom',0]]){await run('document.getElementById("origin-level").value='+JSON.stringify(level)+';document.getElementById("origin-level").dispatchEvent(new Event("change",{bubbles:true}))');assert(await run('Number(document.getElementById("origin-z").value)===FertigungsstudioStudio.project().stock.z*'+factor),'Plane '+level+' updates Z ('+lang+')');}
- await run('document.getElementById("origin-z").value="3.25";document.getElementById("origin-level").value="custom";document.getElementById("origin-level").dispatchEvent(new Event("change",{bubbles:true}))');assert(await run('Number(document.getElementById("origin-z").value)===3.25'),'Custom plane retains entered Z ('+lang+')');
+ await run('document.getElementById("origin-z").value="3.25";document.getElementById("origin-z").dispatchEvent(new Event("change",{bubbles:true}))');assert(await run('Number(document.getElementById("origin-z").value)===3.25'),'Manual entry retains entered Z ('+lang+')');
 
  await run('[...document.querySelectorAll(".cam-v3-setup-tabs button")].find(b=>FertigungsstudioI18n.sourceText(b).trim()==="Material").click()');
  await wait('FertigungsstudioI18n.sourceText(document.getElementById("studioDialogTitle")).includes("Materialverwaltung")');

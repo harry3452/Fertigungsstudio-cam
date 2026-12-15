@@ -23,9 +23,17 @@ await run('FertigungsstudioStudio.closeDialog()');assert(await run('!Fertigungss
 await run('document.querySelector(\'[data-studio-menu="Setup"]\').click();[...document.querySelectorAll("#studioMenuPopup button")].find(b=>FertigungsstudioI18n.sourceText(b).includes("Nullpunkt")).click()');
 await wait('!!document.getElementById("cpf-origin-pick")');assert(await run('!document.querySelector("#studioDialog canvas,#studioDialog svg")&&!document.getElementById("studioDialog").matches(":modal")'),'Origin uses large model with no miniature');
 await run('window.__originBefore=JSON.stringify(FertigungsstudioStudio.project());document.getElementById("cpf-origin-pick").click()');
-const originTarget=await run('(()=>{const p=FertigungsstudioStudio.project(),s=p.stock,r=document.getElementById("scene").getBoundingClientRect();const candidates=[[s.x,s.y,s.z],[s.x,0,s.z],[0,s.y,s.z],[0,0,s.z]].map(point=>({point,q:FertigungsstudioSetupViewport.projectPoint(point,s)})).filter(({q})=>document.elementFromPoint(r.left+q.x,r.top+q.y)?.id==="scene");const hit=candidates[0];if(!hit)throw Error("No visible stock origin target");window.__originTarget=hit.point;return {x:r.left+hit.q.x,y:r.top+hit.q.y};})()');
+assert(await run('!document.getElementById("origin-x").getClientRects().length'),'Picking hides XYZ');
+await run('document.getElementById("cpf-origin-free").click()');
+assert(await run('!FertigungsstudioSetupViewport.isPicking()&&document.getElementById("origin-x").offsetWidth>0'),'Manual coordinates available');
+await run('document.getElementById("cpf-origin-pick").click()');
+assert(await run('FertigungsstudioSetupViewport.isPicking()&&!document.getElementById("origin-z").offsetWidth'),'Back to model hides XYZ');
+for(const factor of [0,.5,1]){
+if(factor)await run('document.getElementById("cpf-origin-pick").click()');
+const originTarget=await run('(()=>{const p=FertigungsstudioStudio.project(),s=p.stock,r=document.getElementById("scene").getBoundingClientRect();const z=s.z*'+factor+',candidates=[[s.x,s.y,z],[s.x,0,z],[0,s.y,z],[0,0,z]].map(point=>({point,q:FertigungsstudioSetupViewport.projectPoint(point,s)})).filter(({q})=>document.elementFromPoint(r.left+q.x,r.top+q.y)?.id==="scene");const hit=candidates[0];if(!hit)throw Error("No visible stock origin target");window.__originTarget=hit.point;return {x:r.left+hit.q.x,y:r.top+hit.q.y};})()');
 await call('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',buttons:1,clickCount:1,...originTarget});await call('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',buttons:0,clickCount:1,...originTarget});
-assert(await run('!FertigungsstudioSetupViewport.isPicking()&&["x","y","z"].every((a,i)=>Math.abs(Number(document.getElementById("origin-"+a).value)-__originTarget[i])<.001)'),'Actual main-model click fills origin coordinates');
+assert(await run('!FertigungsstudioSetupViewport.isPicking()&&["x","y","z"].every((a,i)=>Math.abs(Number(document.getElementById("origin-"+a).value)-__originTarget[i])<.001)'),'Actual main-model click fills origin coordinates at '+factor);
+}
 assert(await run('JSON.stringify(FertigungsstudioStudio.project())===__originBefore'),'Origin selection remains a draft until Apply');
 await run('document.getElementById("cpf-origin-pick").click()');await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape'});assert(await run('!FertigungsstudioSetupViewport.isPicking()&&document.getElementById("studioDialog").open'),'Escape cancels origin picking and keeps setup open');
 await run('document.querySelector(\'[data-studio-action="save-origin"]\').click()');assert(await run('["x","y","z"].every((a,i)=>Math.abs(FertigungsstudioStudio.project().origin[a]-__originTarget[i])<.001)'),'Apply saves picked work origin');
