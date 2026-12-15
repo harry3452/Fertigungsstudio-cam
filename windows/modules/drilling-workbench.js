@@ -61,8 +61,8 @@ function setTab(name){tab=name;
 }
 function open(){
  if(!op())return;if(editorOp!==op()){editorOp=op();pending=null;tab='tool';}
- const p=studio.project(),c={heightReference:config().version===2?'model':Object.keys(config()).length?'stock':'model',depth:'3',through:false,extra:'0.2',retract:'0.5',step:'2',feed:model.flatMill(tools()[0])?'':'100',clearance:'5',mode:'simple',tool:String(tools()[0]?.id||''),...config(),...(pending||{})};
- const available=tools();
+ const available=tools(),initial=globalThis.CPFProjectTools?.preferred(available)||available[0];
+ const p=studio.project(),c={heightReference:config().version===2?'model':Object.keys(config()).length?'stock':'model',depth:'3',through:false,extra:'0.2',retract:'0.5',step:'2',feed:model.flatMill(initial)?'':'100',clearance:'5',mode:'simple',tool:String(initial?.id||''),...config(),...(pending||{})};
  const nav=[['tool','Werkzeug'],['holes','Geometrie'],['params','Höhen'],['cycle','Bohrzyklus']];
  const pane=(id,body)=>'<section id="drill-pane-'+id+'" class="studio-op-pane" role="tabpanel"'+(id!=='holes'?' hidden':'')+'>'+body+'</section>';
  const entry=(label,id,value)=>'<label>'+label+'<input id="drill-'+id+'" type="number" required min="'+(id==='extra'?'0':'0.001')+'" step="any" value="'+esc(value)+'"></label>';
