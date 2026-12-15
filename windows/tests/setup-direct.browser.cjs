@@ -20,6 +20,7 @@ await wait('!!document.getElementById("st-x")');
 await run('window.__draftBefore=JSON.stringify(FertigungsstudioStudio.project());document.getElementById("st-x").value=Number(document.getElementById("st-x").value)+10;document.getElementById("st-x").dispatchEvent(new Event("input",{bubbles:true}))');
 assert(await run('FertigungsstudioSetupViewport.draft().stock.x===Number(document.getElementById("st-x").value)&&JSON.stringify(FertigungsstudioStudio.project())===__draftBefore'),'Stock draft updates main view without changing saved project');
 await run('FertigungsstudioStudio.closeDialog()');assert(await run('!FertigungsstudioSetupViewport.draft()&&JSON.stringify(FertigungsstudioStudio.project())===__draftBefore'),'Closing discards display draft');
+await run('{const p=FertigungsstudioStudio.project();p.stock={...p.stock,x:p.stock.x+16,y:p.stock.y+14,z:p.stock.z+12};p.partPlacement={x:4,y:3,z:2};FertigungsstudioSTLPicker.invalidatePlacement()}');
 await run('document.querySelector(\'[data-studio-menu="Setup"]\').click();[...document.querySelectorAll("#studioMenuPopup button")].find(b=>FertigungsstudioI18n.sourceText(b).includes("Nullpunkt")).click()');
 await wait('!!document.getElementById("cpf-origin-pick")');assert(await run('!document.querySelector("#studioDialog canvas,#studioDialog svg")&&!document.getElementById("studioDialog").matches(":modal")'),'Origin uses large model with no miniature');
 await run('window.__originBefore=JSON.stringify(FertigungsstudioStudio.project());document.getElementById("cpf-origin-pick").click()');
@@ -28,6 +29,15 @@ await run('document.getElementById("cpf-origin-free").click()');
 assert(await run('!FertigungsstudioSetupViewport.isPicking()&&document.getElementById("origin-x").offsetWidth>0'),'Manual coordinates available');
 await run('document.getElementById("cpf-origin-pick").click()');
 assert(await run('FertigungsstudioSetupViewport.isPicking()&&!document.getElementById("origin-z").offsetWidth'),'Back to model hides XYZ');
+await run('document.getElementById("cpf-origin-model").click()');
+assert(await run('document.getElementById("cpf-origin-model").getAttribute("aria-pressed")==="true"&&document.getElementById("cpf-origin-pick").getAttribute("aria-pressed")==="false"'),'Model frame replaces stock selection');
+for(const factor of [0,.5,1]){
+ if(factor)await run('document.getElementById("cpf-origin-model").click()');
+ const target=await run('(()=>{const d=FertigungsstudioSetupViewport.draft(),r=document.getElementById("scene").getBoundingClientRect(),size=FertigungsstudioSTLPicker.modelSize();window.__expected=[4+size[0]/2,3+size[1]/2,2+size[2]*'+factor+'];const q=FertigungsstudioSetupViewport.projectPoint(__expected,d.stock);return {x:r.left+q.x,y:r.top+q.y}})()');
+ for(const type of ['mousePressed','mouseReleased'])await call('Input.dispatchMouseEvent',{type,button:'left',buttons:type==='mousePressed'?1:0,clickCount:1,...target});
+ assert(await run('!FertigungsstudioSetupViewport.isPicking()&&["x","y","z"].every((a,i)=>Math.abs(Number(document.getElementById("origin-"+a).value)-__expected[i])<.001)'),'Offset model center at '+factor);
+}
+await run('document.getElementById("cpf-origin-pick").click()');
 for(const factor of [0,.5,1]){
 if(factor)await run('document.getElementById("cpf-origin-pick").click()');
 const originTarget=await run('(()=>{const p=FertigungsstudioStudio.project(),s=p.stock,r=document.getElementById("scene").getBoundingClientRect();const z=s.z*'+factor+',candidates=[[s.x,s.y,z],[s.x,0,z],[0,s.y,z],[0,0,z]].map(point=>({point,q:FertigungsstudioSetupViewport.projectPoint(point,s)})).filter(({q})=>document.elementFromPoint(r.left+q.x,r.top+q.y)?.id==="scene");const hit=candidates[0];if(!hit)throw Error("No visible stock origin target");window.__originTarget=hit.point;return {x:r.left+hit.q.x,y:r.top+hit.q.y};})()');
