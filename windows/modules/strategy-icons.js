@@ -53,6 +53,7 @@ bodies['tab-tool']=block()+drill()+arrow(46,27);
 bodies['tab-geometry']=block()+path('M12 23 37 17 51 24 26 31Z',colors.cut,2.4)+path('M23 23 35 20 41 24 29 27Z',colors.edge,1,colors.side);
 bodies['tab-heights']=block()+path('M8 12 41 4 57 12',colors.blue,1,'none','3 2')+path('M48 13v23m-4-18 4-5 4 5m-8 13 4 5 4-5',colors.cut,2);
 bodies['tab-passes']=bodies.facing;
+bodies['tab-strategy']=block()+path('M13 23 38 17l-5-2m5 2-4 4M50 24 25 30l4-4m-4 4 5 2',colors.cut,2.4)+path('M18 18Q25 5 39 9l-4-4m4 4-6 2',colors.blue,2.2);
 bodies['tab-entry']=block()+rect(28,1,9,10,colors.blue)+path('M32 11v9q-17 0-17 5t17 5 17-5-17-5q-11 0-11 4t11 4',colors.cut,1.8)+arrow(53,30);
 bodies['tab-tabs']=block()+path('M12 23 37 17 51 24 26 31Z',colors.cut,2)+path('M18 25v6l7 3v-6Zm21-7v6l7 3v-6Z',colors.edge,1,colors.tool);
 bodies['tab-stock']=block()+path('M4 20 40 11 62 22 25 35ZM4 20v17l21 9 37-9V22M25 35v11',colors.warn,1.3,'none','3 2');

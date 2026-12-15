@@ -1,6 +1,7 @@
 ﻿/* Compact editor tabs with original accessible labels and local help. Apache-2.0. */
 (function(root){'use strict';
 const definitions=[
+ ['strategy',/^(strategie|strategy)$/i,'M3 7h18l-4-4m4 14H3l4 4','Strategie','Strategy','Fräsrichtung und Spindeldrehrichtung einstellen.','Set milling direction and spindle rotation.'],
  ['tool',/werkzeug|tool/i,'M12 3v9m-4-9v9m8-9v9M7 12h10l-2 9H9Z','Werkzeug','Tool','Werkzeug auswählen und Schnittwerte einstellen.','Choose the tool and set cutting data.'],
  ['geometry',/geometr|kontur|contour|form|shape|tasch|pocket|bohrung|holes/i,'M4 5h16v14H4ZM8 9h8v6H8Z','Geometrie','Geometry','Bearbeitungsbereich, Konturen oder Bohrpositionen auswählen.','Select the machining region, contours or hole positions.'],
  ['heights',/höhe|hohe|height|tiefe|depth/i,'M5 4v16m-3-3 3 3 3-3M2 7l3-3 3 3M11 5h10M11 12h10M11 19h10','Höhen','Heights','Zielhöhe, Bearbeitungstiefe und Sicherheitshöhen festlegen.','Set target height, machining depth and clearance heights.'],
