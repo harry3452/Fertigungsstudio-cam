@@ -11,3 +11,7 @@ Complete the supplied test record for each setup. Compare model, stock, axes and
 The CAM check does not evaluate the complete emitted NC program. Compare the file separately in an independent simulator configured for the intended controller, including approaches, returns, tool changes, work offsets, units, axis directions and compensation. Record discrepancies with the project, profile, software version and affected line. A qualified review of the specific machine configuration is still required.
 
 All eight benchmark outputs had identical SHA-256 hashes compared with af33218. The German companion file lists local median timings in milliseconds. Material rendering speed was not measured.
+
+## Material simulation
+
+Each milling move uses fixed sample locations. During playback the last displayed cut may trail the tool by up to 0.35 grid cells. Vertical depth updates directly. Incremental volume and depth tracking reduced median model computation time from 1,061 to 302 ms for 200 positions at resolution 360, excluding rendering. The material-seek test compares stepped and rewound playback against the final state for rectangular and cylindrical stock.

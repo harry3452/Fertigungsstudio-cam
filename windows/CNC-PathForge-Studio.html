@@ -1689,7 +1689,15 @@ const maximumSamples=12000000;
  let activeMove=0,sloped=false;
  
  const drillIds=new Set(path.simulation_drill_ids||[]);
- let revision=0,lastMetrics=-1,removed=0,minHeight=top,modified=0;
+ let revision=0,removed=0,minHeight=top,modified=0;
+ // Within a forward pass each stock cell can only get lower.
+ function recordDepth(previous,current){
+  const before=previous===Math.fround(top)?0:top-previous,after=top-current;
+  if(after<=1e-6)return;
+  if(before<=1e-6)modified++;
+  removed+=(after-(before>1e-6?before:0))*cellArea;
+  minHeight=Math.min(current,minHeight);
+ }
  // An operation changes the finish only when it actually removes material.
  const owners=path.moves.some(m=>m.sim_operation!=null)?new Uint16Array(nx*ny):null;
  const operations=new Map();
@@ -1740,6 +1748,7 @@ const maximumSamples=12000000;
      if(level<levels[k]&&(!stockMask||stockMask[k])){
      const previous=levels[k];levels[k]=level;
      if(previous===levels[k])continue;
+     recordDepth(previous,levels[k]);
      revision++;
      const offset=4*k;
      let tag=finish;
@@ -1758,30 +1767,33 @@ const maximumSamples=12000000;
    }
   }
  }
- function cutSegment(a,b,radius,slope,finish){
+ function cutSegment(a,b,radius,slope,finish,begin,end){
   if(Math.min(a[2],b[2])>=top)return;
   const length=Math.hypot(b[0]-a[0],b[1]-a[1]);
   // Fine V grooves can lie between two samples. Include a half-cell
   // footprint for display and bound the work to the engaged cone.
   if(fineTip&&slope>0)radius=Math.min(radius,flatTip+(top-Math.min(a[2],b[2]))/slope+Math.max(dx,dy));
   const n=Math.max(1,Math.ceil(length/(Math.min(dx,dy)*.35)));
-  // Extremely large imported moves are rejected instead of freezing the browser.
-  if(sampleCount+n+1>maximumSamples)fail('Zu viele Rasterberechnungen. Auflösung reduzieren oder Bahn vereinfachen.');
-  sampleCount+=n+1;
-  for(let i=0;i<=n;i++){
-   const t=i/n;
+  // Use one lattice per complete CAM move, independent of animation frame timing.
+  // Vertical plunges have no XY spacing and must track the actual tip depth.
+  const first=begin===0?0:Math.floor(begin*n)+1,last=length===0?n:Math.floor(end*n);
+  const added=Math.max(0,last-first+1);
+  if(!Number.isSafeInteger(n)||sampleCount+added>maximumSamples)fail('Zu viele Rasterberechnungen. Auflösung reduzieren oder Bahn vereinfachen.');
+  sampleCount+=added;
+  for(let i=first;i<=last;i++){
+   const t=length===0&&i===n?end:i/n;
    dab(a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]),a[2]+t*(b[2]-a[2]),radius,slope,finish);
   }
  }
- function interpolate(a,b,t){return a.map((v,i)=>v+(b[i]-v)*t)}
- function restart(){initialize();rim.fill(0);perimeter?.fill(undefined);sourceMove.fill(0);inclined.fill(0);finishMap.fill(0);owners?.fill(0);lastPlane.fill(Infinity);revision++;cursor=0;sampleCount=0;}
+
+ function restart(){initialize();removed=0;modified=0;minHeight=top;rim.fill(0);perimeter?.fill(undefined);sourceMove.fill(0);inclined.fill(0);finishMap.fill(0);owners?.fill(0);lastPlane.fill(Infinity);revision++;cursor=0;sampleCount=0;}
  function seek(position){
   if(!finite(position)||position<0||position>path.moves.length)fail('Ungültige Simulationsposition.');
-  if(position+1e-9<cursor)restart();
+  if(position<cursor)restart();
   // Cursor may be fractional, so subsequent updates process only the unfinished
   // part of the same cutting motion, not the whole segment again.
-  while(cursor+1e-9<position){
-   const i=Math.floor(cursor+1e-9);
+  while(cursor<position){
+   const i=Math.floor(cursor);
    if(i>=path.moves.length)break;
    const end=Math.min(i+1,position);
    const start=i?path.moves[i-1].to:path.start;
@@ -1797,15 +1809,11 @@ const maximumSamples=12000000;
     const move=path.moves[i],drilled=move.sim_operation==null?path.operation==='drilling':drillIds.has(move.sim_operation);
     activeMove=i+1;sloped=start[2]!==stop[2]&&(start[0]!==stop[0]||start[1]!==stop[1]);
     planar=!drilled&&start[2]===stop[2]&&(start[0]!==stop[0]||start[1]!==stop[1]);
-    cutSegment(interpolate(start,stop,clamp(cursor-i,0,1)),interpolate(start,stop,end-i),width/2,slopeFor(move),drilled?255:128);
+    cutSegment(start,stop,width/2,slopeFor(move),drilled?255:128,clamp(cursor-i,0,1),end-i);
    }
    cursor=end;
   }
   cursor=position;
-  if(lastMetrics!==revision){
-   lastMetrics=revision;removed=0;minHeight=top;modified=0;
-  for(let k=0;k<levels.length;k++){if(stockMask&&!stockMask[k])continue;const z=levels[k],depth=top-z;if(depth>1e-6){modified++;removed+=depth*cellArea;minHeight=Math.min(z,minHeight);}}
-  }
   const stockVolume=activeCells*cellArea*height;
   return {
    position:cursor,progress:cursor/path.moves.length,

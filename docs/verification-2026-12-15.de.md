@@ -32,3 +32,7 @@ Bei acht lokalen Beispielen aus strategy-benchmark.cjs blieben die SHA-256-Werte
 | Adaptiv | 30 | 31 |
 
 Laufzeiten schwanken je nach Projekt und Rechner. Es wurde keine Beschleunigung der Materialdarstellung gemessen.
+
+## Materialsimulation
+
+Fräsbewegungen verwenden ein festes Abtastraster je Bewegung. Die letzte sichtbare Abtragstelle kann während der Bewegung um bis zu 0,35 Rasterzellen hinter der Werkzeugposition liegen. Die Tiefe senkrechter Bewegungen wird direkt aktualisiert. Volumen und tiefste Stelle werden bei Änderungen fortgeschrieben. Ein Vergleich bei 200 Positionswechseln im 360er Raster ergab für die Modellrechnung einen Median von 1.061 ms vorher und 302 ms jetzt, ohne Bildschirmdarstellung. Der Test material-seek vergleicht Quader und Rundmaterial nach Teilbewegungen und Rücksprüngen mit dem direkten Endzustand.
