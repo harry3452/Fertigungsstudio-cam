@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
+const {tool,affected}=require('../modules/recalculate.js');
+const ops=[{id:1,contour:{toolId:3}},{id:2,drilling:{tool:'4'}},{id:3,finishing:{sourceId:1,toolId:5}},{id:4,strategy:{id:'3d-rough',params:{toolId:7}}},{id:5,strategy:{id:'3d-rest',params:{sourceId:4,toolId:6}}}];
+assert.deepEqual(ops.map(tool),[3,4,5,7,6]);
+assert.deepEqual(affected(ops,[4,1,1]).map(o=>o.id),[1,3,4,5]);
+assert.deepEqual(affected(ops,[2]),[ops[1]]);
+assert.deepEqual(affected(ops,[3]),[ops[2]]);
+const h=fs.readFileSync(path.join(__dirname,'../CNC-PathForge-Studio.html'),'utf8');
+for(const name of ['recalculate','editor-workflow','setup-workflow','strategy-lab-ui','operation-simulation','finishing-workbench'])assert(h.includes(fs.readFileSync(path.join(__dirname,'../modules/'+name+'.js'),'utf8').trim()),name);
+console.log('PASS affected operations, finishing and rest dependency order, embedded UI');

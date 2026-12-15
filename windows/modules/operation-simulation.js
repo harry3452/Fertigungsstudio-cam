@@ -6,7 +6,10 @@
  const signatures=new Map();let pathRevision=0,savedPathRevision=0;let exportReport={operations:0,paths:0,missing:[]};
  let showSelectedRegardlessOfVisibility=false;
  let displayedOperationIds=[];
- const fingerprint=(op)=>{const {id,name,visible,...parameters}=op;return JSON.stringify({op:parameters,strategySource:op.strategy?.id==='3d-rest'?(()=>{const s=studio.project().operations.find(o=>o.id===Number(op.strategy.params.sourceId));if(!s)return null;const {id,name,visible,...v}=s;return v;})():null,finishingSource:op.finishing?root.FertigungsstudioFinishingSources?.signature(studio.project().operations.find(s=>s.id===op.finishing.sourceId))||null:null,stock:studio.project().stock,origin:studio.project().origin,wcs:studio.project().wcs,tools:studio.project().tools,holders:studio.project().tools.map(t=>[t.id,studio.holderForTool?.(t.id)]),partPlacement:studio.project().partPlacement,stlInfo:studio.project().stlInfo,partOrientation:studio.project().partOrientation});};
+ const fingerprint=(op)=>{const {id,name,visible,...parameters}=op;
+  const p=studio.project(),r=root.CPFRecalc,ids=new Set([r?.tool(op)]);
+  const parent=r?.source(op);if(parent)ids.add(r.tool(p.operations.find(o=>o.id===parent)||{}));
+  const tools=ids.has(undefined)||!r||!r.tool(op)?p.tools:p.tools.filter(t=>ids.has(t.id));return JSON.stringify({op:parameters,strategySource:op.strategy?.id==='3d-rest'?(()=>{const s=studio.project().operations.find(o=>o.id===Number(op.strategy.params.sourceId));if(!s)return null;const {id,name,visible,...v}=s;return v;})():null,finishingSource:op.finishing?root.FertigungsstudioFinishingSources?.signature(studio.project().operations.find(s=>s.id===op.finishing.sourceId))||null:null,stock:studio.project().stock,origin:studio.project().origin,wcs:studio.project().wcs,tools,holders:tools.map(t=>[t.id,studio.holderForTool?.(t.id)]),partPlacement:studio.project().partPlacement,stlInfo:studio.project().stlInfo,partOrientation:studio.project().partOrientation});};
  let activeProject=studio.project();
  let assembling=false;
  let sequence=null;let activeView={kind:'none'};
