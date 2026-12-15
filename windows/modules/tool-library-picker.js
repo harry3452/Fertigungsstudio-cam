@@ -5,6 +5,16 @@ const ids=['face-tool','contour-tool','pocket-tool','drill-tool','adaptive-tool'
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),tr=s=>root.FertigungsstudioI18n?.translate(s)||s,fold=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const records=new WeakMap();let session=null,queued=false;
 const style=document.createElement('style');style.textContent=`
+.studio-modal:has(#cpfLibraryPreview){width:min(1380px,97vw)}
+.cpf-tool-explorer:has(#cpfLibraryPreview){grid-template-columns:clamp(195px,18vw,250px) minmax(0,1fr) clamp(220px,21vw,290px)}
+.cpf-tool-explorer>section{min-width:0}
+#cpfLibraryPreview{align-self:start;padding:12px;border:1px solid var(--studio-line);border-radius:8px;background:var(--studio-bg);overflow-wrap:anywhere;min-width:0}
+#cpfLibraryPreview svg{display:block;width:100%;height:auto;max-height:47vh;pointer-events:none;border-radius:6px}
+#cpfLibraryPreview p{font-size:13px;margin:10px 0 0;color:var(--studio-muted)}
+.cpf-tool-table tbody tr:hover{background:color-mix(in srgb,var(--studio-accent) 12%,var(--studio-bg))}
+@media(max-width:980px){.cpf-tool-explorer:has(#cpfLibraryPreview){grid-template-columns:minmax(0,1fr) 205px}.cpf-tool-explorer:has(#cpfLibraryPreview)>aside{grid-column:1/-1;border-right:none}.cpf-tool-explorer:has(#cpfLibraryPreview) .cpf-library-list{max-height:120px}}
+@media(max-width:570px){.cpf-tool-explorer:has(#cpfLibraryPreview){grid-template-columns:minmax(0,1fr)}#cpfLibraryPreview svg{max-height:28vh}}
+
 .cpf-tool-pick-thumb{flex:0 0 74px}.cpf-tool-pick-thumb:empty{display:none}.cpf-tool-pick-thumb svg,#cpfToolPickerPreview svg{display:block;width:100%;height:auto;max-height:34vh;border-radius:6px;pointer-events:none}.cpf-tool-pick-thumb svg{max-height:102px}.cpf-tool-pick-summary{flex:1 1 120px}#cpfToolPickerRows tr:hover{background:var(--studio-bg)}
 .cpf-tool-pick-control{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}.cpf-tool-pick-control button{padding:9px 12px}.cpf-tool-pick-summary{font-size:12px;color:var(--studio-muted);overflow-wrap:anywhere}
 #cpfToolPicker{box-sizing:border-box;width:min(1240px,96vw);max-width:96vw;max-height:92vh;padding:18px;border:1px solid var(--studio-line);border-radius:10px;background:var(--studio-panel);color:var(--studio-ink)}#cpfToolPicker::backdrop{background:#07142399}#cpfToolPicker header,#cpfToolPicker footer{display:flex;align-items:center;justify-content:space-between;gap:12px}#cpfToolPicker h2{margin:0;font-size:18px}#cpfToolPicker h3{margin:10px 0;font-size:14px}#cpfToolPicker footer{margin-top:14px;justify-content:flex-end}#cpfToolPicker button{padding:8px 11px;background:var(--studio-bg);color:var(--studio-ink);border:1px solid var(--studio-line);border-radius:6px;cursor:pointer}#cpfToolPicker button:disabled{opacity:.45;cursor:default}#cpfToolPicker [aria-pressed=true],#cpfToolPicker tr[aria-selected=true]{background:color-mix(in srgb,var(--studio-accent) 18%,var(--studio-panel));outline:1px solid var(--studio-accent)}#cpfToolPickerUse{background:color-mix(in srgb,var(--studio-accent) 20%,var(--studio-panel))!important;border-color:var(--studio-accent)!important}
@@ -61,6 +71,40 @@ if(!chosen){chosen=document.createElement('strong');chosen.className='cpf-pick-c
 chosen.textContent=s.selected==null?'':'T'+s.selected;
 if(!t){host.textContent=tr('Kein passendes Werkzeug gewählt');return;}host.innerHTML='<h3 data-cpf-no-translate>'+esc(t.name)+'</h3>'+drawing(t,'picker')+'<dl>'+[[tr('Werkzeug'),'T'+t.id],[tr('Typ'),tr(t.type)],['Ø',t.diameter===undefined?'—':t.diameter+' mm'],[tr('Schneidenlänge'),t.cutLength===undefined?'—':t.cutLength+' mm'],[tr('Gesamtlänge'),t.totalLength===undefined?'—':t.totalLength+' mm'],[tr('Schneiden'),t.teeth??'—'],[tr('Halter'),t.holder||tr('Kein Halter')]].map(([k,v])=>'<dt>'+esc(k)+'</dt><dd data-cpf-no-translate>'+esc(v)+'</dd>').join('')+'</dl>';}
 root.addEventListener('keydown',e=>{if(session&&modal.open&&!document.getElementById('cpfOperationTool')&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close();}},true);document.getElementById('studioDialog').addEventListener('close',e=>{if(session&&!e.target.open)close();});modal.addEventListener('cancel',e=>{e.preventDefault();e.stopPropagation();close();});modal.addEventListener('close',()=>{if(!modal.open)session=null;});
-function attach(){for(const select of body.querySelectorAll(ids.map(id=>'select#'+id).join(',')+',select[data-cpf-tool-select]')){let record=records.get(select);if(!record){const wrapper=document.createElement('div');wrapper.className='cpf-tool-pick-control';const button=document.createElement('button'),summary=document.createElement('span');button.type='button';button.textContent='Werkzeugliste öffnen';button.dataset.cpfToolPickerFor=select.id;summary.className='cpf-tool-pick-summary';summary.dataset.cpfNoTranslate='';const thumb=document.createElement('span');thumb.className='cpf-tool-pick-thumb';wrapper.append(thumb,button,summary);select.after(wrapper);select.hidden=true;select.style.setProperty('display','none','important');select.tabIndex=-1;record={select,button,summary,thumb};records.set(select,record);button.onclick=e=>{e.preventDefault();e.stopPropagation();open(select);};select.addEventListener('change',()=>refresh(record));}refresh(record);}if(session&&(!session.select.isConnected||session.select.matches(':disabled')||session.project!==studio.project()))close();}
+
+function attachLibraryPreview(){
+ const panel=body.querySelector('.cpf-tool-explorer');
+ if(!panel||panel.querySelector('#cpfLibraryPreview'))return;
+ const rows=panel.querySelectorAll('tr[data-cpf-tool]');
+ if(!rows.length)return;
+ const selected=panel.querySelector('tr[aria-selected=true]')||rows[0];
+ const host=document.createElement('div');
+ host.id='cpfLibraryPreview';
+ host.setAttribute('role','region');
+ host.setAttribute('aria-label',root.FertigungsstudioI18n?.getLanguage()==='en'?'Tool preview':'Werkzeugvorschau');
+ panel.append(host);
+ const tools=new Map(studio.project().tools.map(t=>[String(t.id),t]));
+ function show(row){
+  const key=row.dataset.cpfTool,t=tools.get(key);
+  if(!t||host.dataset.tool===key)return;
+  host.dataset.tool=key;
+  const details=[tr(t.type),t.category==='turn'?t.insert:(t.diameter?'Ø '+t.diameter+' mm':''),t.totalLength?'L '+t.totalLength+' mm':''];
+  host.innerHTML='<h3 data-cpf-no-translate>T'+esc(key)+' · '+esc(t.name)+'</h3>'+drawing(t,'library')+'<p>'+esc(details.filter(Boolean).join(' · '))+'</p>';
+ }
+ for(const row of rows){
+  row.addEventListener('mouseenter',()=>show(row));
+  row.addEventListener('focusin',()=>show(row));
+ }
+ const table=panel.querySelector('.cpf-tool-table');
+ table.addEventListener('mouseleave',()=>show(selected));
+ table.addEventListener('focusout',e=>{if(!table.contains(e.relatedTarget))show(selected);});
+ show(selected);
+ const scroll=panel.querySelector('.cpf-tool-scroll');
+ if(scroll){
+  const y=selected.getBoundingClientRect().top-scroll.getBoundingClientRect().top;
+  if(y+selected.offsetHeight>scroll.clientHeight)scroll.scrollTop+=y-(scroll.clientHeight-selected.offsetHeight)/2;
+ }
+}
+function attach(){attachLibraryPreview();for(const select of body.querySelectorAll(ids.map(id=>'select#'+id).join(',')+',select[data-cpf-tool-select]')){let record=records.get(select);if(!record){const wrapper=document.createElement('div');wrapper.className='cpf-tool-pick-control';const button=document.createElement('button'),summary=document.createElement('span');button.type='button';button.textContent='Werkzeugliste öffnen';button.dataset.cpfToolPickerFor=select.id;summary.className='cpf-tool-pick-summary';summary.dataset.cpfNoTranslate='';const thumb=document.createElement('span');thumb.className='cpf-tool-pick-thumb';wrapper.append(thumb,button,summary);select.after(wrapper);select.hidden=true;select.style.setProperty('display','none','important');select.tabIndex=-1;record={select,button,summary,thumb};records.set(select,record);button.onclick=e=>{e.preventDefault();e.stopPropagation();open(select);};select.addEventListener('change',()=>refresh(record));}refresh(record);}if(session&&(!session.select.isConnected||session.select.matches(':disabled')||session.project!==studio.project()))close();}
 const queue=()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;attach();});};new MutationObserver(queue).observe(body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});document.addEventListener('cpf-language-change',queue);attach();root.CPFToolLibraryPicker={open,close,attach};
 })(globalThis);

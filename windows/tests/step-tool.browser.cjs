@@ -34,5 +34,14 @@ assert(await run('[...["tool-diameter","tool-shaftdiameter","tool-cutlength","to
 await click('[data-studio-action=save-tool]');
 await wait('FertigungsstudioStudio.project().tools.length===__n+1');
 assert(await run('FertigungsstudioStudio.project().tools.at(-1).name==="Imported"'),'Imported tool stored');
+await wait('!!document.querySelector("#cpfLibraryPreview svg[data-cpf-live-tool]")');
+assert(await run('document.querySelector("#cpfLibraryPreview").textContent.includes("Imported")&&document.querySelector("#cpfLibraryPreview svg").getBoundingClientRect().width>100'),'Imported tool appears in full-size library preview');
+await run('window.otherRow=document.querySelector("tr[data-cpf-tool][aria-selected=false]");otherRow.dispatchEvent(new MouseEvent("mouseenter"))');
+assert(await run('document.querySelector("#cpfLibraryPreview").dataset.tool===otherRow.dataset.cpfTool'),'Hover previews another tool');
+await run('document.querySelector(".cpf-tool-table").dispatchEvent(new MouseEvent("mouseleave"))');
+assert(await run('document.querySelector("#cpfLibraryPreview").textContent.includes("Imported")'),'Leaving table restores selected tool');
+await run('window.nextId=otherRow.dataset.cpfTool;otherRow.click()');
+await wait('document.querySelector("#cpfLibraryPreview")?.dataset.tool===nextId');
+assert(await run('document.querySelector("#cpfLibraryPreview svg").getBoundingClientRect().height>100'),'Click keeps new preview visible');
 if(errors.length)console.error(errors);
 assert(errors.length===0,'No uncaught browser errors');await call('Browser.close');})().catch(e=>{console.error(e);process.exit(1)});
