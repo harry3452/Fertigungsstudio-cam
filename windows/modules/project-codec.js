@@ -24,7 +24,7 @@ function safeProject(p){
  if(!obj(p)||typeof p.name!=='string'||!p.name.trim()||p.name.length>240)fail('Ungültiger Projektname.');
  if(!obj(p.stock)||![p.stock.x,p.stock.y,p.stock.z].every(x=>finite(x)&&x>0&&x<=100000))fail('Ungültige Rohteilabmessungen.');if(p.stock.shape!==undefined){const shape=root.CPFStockShape||(typeof require==='function'?require('./stock-shape.js'):null);if(!shape)fail('Rohteilform-Modul fehlt.');shape.valid(p.stock);}
  if(!obj(p.origin)||![p.origin.x,p.origin.y,p.origin.z].every(finite)||
-   p.origin.x<0||p.origin.x>p.stock.x||p.origin.y<0||p.origin.y>p.stock.y||p.origin.z<0||p.origin.z>p.stock.z||
+   [p.origin.x,p.origin.y,p.origin.z].some(n=>Math.abs(n)>1000000)||
    ![0,90,180,270].includes(p.origin.rotation)||typeof p.origin.reverseZ!=='boolean')fail('Ungültiger Werkstücknullpunkt.');
  if(!['G54','G55','G56','G57','G58','G59'].includes(p.wcs))fail('Unbekanntes Werkstückkoordinatensystem.');
  for(const [key,limit] of [['materials',MAX_MATERIALS],['tools',MAX_TOOLS],['operations',MAX_OPS]])if(!Array.isArray(p[key])||(key!=='operations'&&!p[key].length)||p[key].length>limit)fail('Ungültige Anzahl bei '+key+'.');

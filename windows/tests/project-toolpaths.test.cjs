@@ -1,6 +1,8 @@
 ﻿const assert=require('node:assert/strict'),codec=require('../modules/project-codec.js'),io=require('../modules/project-toolpaths.js');
 const clone=v=>JSON.parse(JSON.stringify(v));
 const project={name:'Persistence fixture',stock:{x:60,y:40,z:12,materialId:1},origin:{x:0,y:0,z:12,rotation:0,reverseZ:false},wcs:'G54',materials:[{id:1,name:'Aluminium'}],tools:[{id:1,name:'D8',diameter:8,cutLength:20}],operations:[{id:1,name:'Facing',kind:'facing',visible:true,facing:{toolId:1,depth:2,stamp:'session1'}}]};
+const vise=clone(project);Object.assign(vise.origin,{x:-12.5,y:76,z:-3});
+assert.deepEqual(codec.unpack(codec.pack(vise,null,1,1,null,null)).project.origin,vise.origin);
 (async()=>{
 const geometry={modelBytes:new Uint8Array([1,2,3]),previewBytes:new Uint8Array([4,5]),stepTopology:{faces:[{id:'F1',z:1}]}},sig=await io.signature(project,project.operations[0]),record={operationId:1,signature:sig,path:{moves:[{motion:'feed',to:[1,2,3]}]}},view={kind:'single',id:1};
 const descriptor=await io.encode([record],view,geometry),parsed={...descriptor,bytes:codec.decode(descriptor.base64,descriptor.byteLength)};assert.equal(descriptor.encoding,'gzip-base64');assert.deepEqual((await io.decode(parsed,geometry)).records,[record]);

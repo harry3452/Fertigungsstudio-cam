@@ -11,3 +11,10 @@ for(const value of [true,'true',null])rejects(f=>f.path.preview_only=value,/Vors
 for(const [key,value]of [['rpm',0],['rpm',NaN],['rpm',1.5],['lengthMode',''],['coolant','M8\nM6'],['spinup',NaN],['spinup',.0000001],['precision',2]])rejects((f,o)=>o[key]=value,/./);
 rejects((f,o)=>{o.lengthMode='table';o.offset='7 M0'},/H-Nummer/);rejects(f=>{f.path.clearance_z=5.00001;f.path.start[2]=5.00001;f.path.moves[0].to[2]=5.00001;f.path.moves.at(-1).to[2]=5.00001;},/Sicherheitshöhe/);rejects(f=>{f.operation.facing.plungeFeed=f.path.plunge_feed=.000001;},/Vorschübe/);
 const injection=fixture();injection.project.name='Bad)\nM6\n(G0 Z-999;%';injection.operation.name='Face\r\n%';const out=post.generate(injection,opts);assert(!out.code.includes('\r\nM6\r\n'));assert(!out.filename.includes('/')&&!out.filename.includes('\\'));assert(!/[^\x09\x0A\x0D\x20-\x7E]/.test(out.code));assert(!out.code.includes('e-'));console.log('PASS explicit tool-length modes, coolant/spindle/dwell, stale/preview/invalid rejection, rounding guards and comment/filename injection sanitization');
+
+for(const z of [-3,12]){
+ const f=fixture();Object.assign(f.project.origin,{x:-12.5,y:76,z});
+ const moves=parse(post.generate(f,opts).code);
+ assert.deepEqual(moves[2].to,[17.5,-71,8-z]);
+ assert.deepEqual(moves[3].to,[17.5,-71,4-z]);
+}

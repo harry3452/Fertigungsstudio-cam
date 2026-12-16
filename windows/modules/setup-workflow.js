@@ -10,8 +10,11 @@ function capture(){if(!session)return true;try{const d=session.draft,next={...d}
  if(view==='mill'||view==='turn')next.setupView=view;
  else if(view==='auto')delete next.setupView;
  if($('su-name')){next.setup=$('su-name').value.trim()||'Setup';next.wcs=$('su-wcs').value;const value=$('su-machine')?.value;if(value)next.machine=root.CPFMachineProfiles.clone(JSON.parse(value));else delete next.machine;}
- if($('st-x')){if(body.querySelector('[data-studio-action=save-stock]')?.disabled)throw Error($('st-stock-info')?.textContent||tr('Rohteil prüfen.','Check stock.'));next.stock=root.CPFStockShapeUI.read();if($('st-pos-z'))next.partPlacement=Object.fromEntries(['x','y','z'].map(a=>[a,number('st-pos-'+a)]));if(Math.abs(d.origin.z-d.stock.z)<1e-7)next.origin={...d.origin,z:next.stock.z};}
- if($('origin-x')){next.origin={x:number('origin-x'),y:number('origin-y'),z:number('origin-z'),rotation:number('origin-angle'),reverseZ:$('origin-reverse').value==='yes'};next.wcs=$('origin-wcs').value;}
+ if($('st-x')){if(body.querySelector('[data-studio-action=save-stock]')?.disabled)throw Error($('st-stock-info')?.textContent||tr('Rohteil prüfen.','Check stock.'));next.stock=root.CPFStockShapeUI.read();if($('st-pos-z'))next.partPlacement=Object.fromEntries(['x','y','z'].map(a=>[a,number('st-pos-'+a)]));if(['x','y'].every(k=>d.origin[k]>=0&&d.origin[k]<=d.stock[k])&&Math.abs(d.origin.z-d.stock.z)<1e-7)next.origin={...d.origin,z:next.stock.z};}
+ if($('origin-x')){for(const axis of ['x','y','z']){
+ const id='origin-'+axis;
+ if(Math.abs(number(id))>1000000)throw root.CPFFieldErrors.fail(tr('Nullpunkt außerhalb des Koordinatenbereichs (±1 000 000 mm).','Origin exceeds coordinate range (±1,000,000 mm).'),[id]);
+ }next.origin={x:number('origin-x'),y:number('origin-y'),z:number('origin-z'),rotation:number('origin-angle'),reverseZ:$('origin-reverse').value==='yes'};next.wcs=$('origin-wcs').value;}
  validate(next);session.draft=next;return true;}catch(e){error(e);return false;}}
 function cancel(){if(!session)return;const old=session;session=null;const picker=root.FertigungsstudioSTLPicker;if(old.base===studio.project()&&JSON.stringify(old.draft.partOrientation)!==old.orientation&&old.bytes){try{picker.load(old.bytes.buffer.slice(old.bytes.byteOffset,old.bytes.byteOffset+old.bytes.byteLength));}catch(e){error(e);}}root.FertigungsstudioSetupViewport?.refresh();}
 function alignAfterApply(project){
