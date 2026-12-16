@@ -6,7 +6,48 @@ function buildBody(tool,holder,displayOnly){const d=positive(tool.diameter,'diam
 const parts=[{kind:'cutting',z0:0,z1:lc,r0:d/2,r1:d/2,shape:kind,radius,angle,tip:tip/2,halfAngle:tool.type==='Kegelfräser'}],add=(kind,z,seg)=>parts.push({kind,z0:z,z1:z+seg.height,r0:seg.lowerDiameter/2,r1:seg.upperDiameter/2,shape:'frustum'});let z=lc;for(const seg of segments(tool.shaftSegments||[],'shaft')){if(z+seg.height>L+E)throw Error('Shank segments exceed tool length');if(z<so){const h=Math.min(seg.height,so-z),upper=seg.lowerDiameter+(seg.upperDiameter-seg.lowerDiameter)*h/seg.height;add('shank',z,{height:h,lowerDiameter:seg.lowerDiameter,upperDiameter:upper});}z+=seg.height;}if(z<so)add('shank',z,{height:so-z,lowerDiameter:shaft,upperDiameter:shaft});let hs=tool.holderSegments?.length?segments(tool.holderSegments,'holder'):holder?.segments?.length?segments(holder.segments,'holder'):holder?[{height:positive(holder.length,'holder.length'),lowerDiameter:positive(holder.diameter,'holder.diameter'),upperDiameter:holder.diameter}]:[];z=so;for(const seg of hs){add('holder',z,seg);z+=seg.height;}return {version:1,category:'mill',toolId:tool.id,parts,stickout:so,totalLength:L,height:Math.max(so,z),holderKnown:hs.length>0,cuttingShape:kind};}
 // Display only. Library templates often omit clamping dimensions. In that case
 // show the supplied body up to its full length without changing the tool record.
+// Display profile of coaxial STEP rings. Keep the collision envelope separate.
+function stepHolderProfile(bytes){
+ const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+ const n=v.getUint32(80,true);
+ if(!n||n>160000||84+n*50!==v.byteLength)return null;
+ const lo=[Infinity,Infinity,Infinity],hi=lo.map(()=>-Infinity),levels=lo.map(()=>new Set());
+ const coord=(i,k)=>v.getFloat32(96+50*Math.floor(i/3)+12*(i%3)+4*k,true);
+ for(let i=0;i<3*n;i++)for(let k=0;k<3;k++){
+  const x=coord(i,k);if(!Number.isFinite(x))return null;
+  lo[k]=Math.min(lo[k],x);hi[k]=Math.max(hi[k],x);
+  if(levels[k].size<=33)levels[k].add(x);
+ }
+ for(const a of [0,1,2].sort((i,j)=>levels[i].size-levels[j].size)){
+  const b=(a+1)%3,c=(a+2)%3,z=[...levels[a]].sort((x,y)=>x-y);
+  const D=hi[b]-lo[b],L=hi[a]-lo[a];
+  if(z.length<2||z.length>33||D<=0||L<=0||Math.abs(D-(hi[c]-lo[c]))>D*.01)continue;
+  const cx=(hi[b]+lo[b])/2,cy=(hi[c]+lo[c])/2;
+  const bins=z.slice(1).map((top,k)=>({height:top-z[k],lowerDiameter:0,upperDiameter:0,angles:new Set()}));
+  for(let i=0;i<3*n;i+=3){
+   const ps=[i,i+1,i+2].map(j=>[coord(j,a),coord(j,b)-cx,coord(j,c)-cy]).sort((p,q)=>p[0]-q[0]);
+   if(ps[0][0]===ps[2][0])continue;
+   for(let k=z.indexOf(ps[0][0]);k<bins.length&&z[k]<ps[2][0];k++){
+    const bin=bins[k];
+    for(const [p,q] of [[ps[0],ps[1]],[ps[1],ps[2]],[ps[0],ps[2]]]){
+     if(p[0]>z[k]||q[0]<z[k+1])continue;
+     for(const [plane,key] of [[z[k],'lowerDiameter'],[z[k+1],'upperDiameter']]){
+      const f=(plane-p[0])/(q[0]-p[0]),x=p[1]+f*(q[1]-p[1]),y=p[2]+f*(q[2]-p[2]);
+      bin[key]=Math.max(bin[key],2*Math.hypot(x,y));
+      bin.angles.add(Math.round(Math.atan2(y,x)*8/Math.PI));
+     }
+    }
+   }
+  }
+  if(bins.some(s=>s.angles.size<12||!(s.lowerDiameter>0&&s.upperDiameter>0)))continue;
+  const reverse=bins[0].lowerDiameter>bins.at(-1).upperDiameter;
+  const segments=(reverse?bins.reverse():bins).map(({height,lowerDiameter:l,upperDiameter:u})=>({height,lowerDiameter:reverse?u:l,upperDiameter:reverse?l:u}));
+  return {axis:'XYZ'[a],reverse,length:L,diameter:Math.max(...segments.flatMap(s=>[s.lowerDiameter,s.upperDiameter])),segments};
+ }
+ return null;
+}
 function previewMilling(tool,holder,path,move){
+ if(holder?.stepProfile&&!holder.segments?.length)holder=holder.stepProfile;
  const saved=move?.sim_operation!=null?path?.surface_tools?.[move.sim_operation]:path?.tool_geometry;
  const t={...tool,...saved};
  t.diameter=Number(move?.sim_tool_diameter??saved?.diameter??path?.tool_diameter??tool?.diameter);
@@ -133,5 +174,5 @@ function viewMesh(profile,tip){
  }
  return {cuttingVertices:new Float32Array(cut),holderVertices:new Float32Array(holder),profile};
 }
-const api={turnView,viewMesh,milling,previewMilling,turning,radiusAt,surface,segments,turningMesh,paint};root.CPFAssemblyGeometry=api;if(typeof module==='object'&&module.exports)module.exports=api;
+const api={stepHolderProfile,turnView,viewMesh,milling,previewMilling,turning,radiusAt,surface,segments,turningMesh,paint};root.CPFAssemblyGeometry=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
