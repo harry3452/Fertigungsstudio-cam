@@ -5,8 +5,13 @@ await call('Runtime.enable');await call('Page.enable');await call('Emulation.set
 await run('{const p=FertigungsstudioStudio.project();p.operations=[{id:200,kind:"facing",name:"Facing fixture",visible:true,facing:{toolId:100,depth:4,depthMode:"manual",stepdown:2,stepover:2,clearance:3,strategy:"climb",spindle:"M3",cuttingFeed:400,plungeFeed:100,floorAllowance:.2}}];FertigungsstudioStudio.render();document.querySelector("[data-edit-op]").click();}');await wait('!!document.getElementById("face-calculate")');await run('document.getElementById("face-calculate").click()');await wait('FertigungsstudioOperationSimulation.isCurrent(200)&&!document.getElementById("studioDialog").open');
 await run('document.querySelectorAll("button").forEach(b=>{if(b.dataset.studioMenu==="Post")b.click()})');await wait('!!document.getElementById("nc-form")');
 await wait('document.querySelector("#nc-stickout button")?.textContent.includes("T100")');
-await run('document.querySelector("#nc-stickout button").click()');
+await run('document.getElementById("nc-rpm").value=5100;document.getElementById("nc-length-mode").value="manual-zero";document.querySelector("#nc-stickout button").click()');
 await wait('document.activeElement.id==="tool-stickout"&&document.activeElement.closest("[data-tool-panel]").dataset.toolPanel==="holder"');
 await run('document.getElementById("tool-stickout").value="32";document.getElementById("tool-stickout").dispatchEvent(new Event("input",{bubbles:true}));document.querySelector("#cpfOperationTool [data-studio-action=save-tool]").click()');
-await wait('FertigungsstudioStudio.project().tools.find(t=>t.id===100).stickout===32&&!document.querySelector("#nc-stickout button")&&document.getElementById("nc-export").disabled');
+
+await wait('FertigungsstudioStudio.project().tools.find(t=>t.id===100).stickout===32&&FertigungsstudioOperationSimulation.isCurrent(200)&&document.getElementById("studioDialog").open&&document.getElementById("nc-form")&&!document.querySelector("#nc-stickout button")&&document.getElementById("nc-export").disabled');
+assert(await run('document.getElementById("nc-rpm").value==="5100"&&document.getElementById("nc-length-mode").value==="manual-zero"'),'Post inputs restored');
+await run('document.getElementById("nc-generate").click()');
+console.log(await run('document.getElementById("nc-message").textContent'));
+assert(await run('document.getElementById("nc-code").value.includes("T100")'),'New preview uses recalculated path');
 assert(errors.length===0,'No uncaught browser errors');await call('Browser.close');})().catch(e=>{console.error(e);process.exit(1)});

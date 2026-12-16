@@ -8,13 +8,42 @@ function source(s){const api=root.FertigungsstudioOperationSimulation;return s.s
 function sourceStamp(data){return JSON.stringify((Array.isArray(data)?data:[data]).map(x=>[x.operation.id,x.stamp,x.project?.machine??null,x.tool,x.holder??null]));}
 function apply(s,{post,...o}){if(post.change==='auto')o.toolChangeMode='same-tool';if(!validSession(s))throw Error('Bearbeitung gewechselt. Postprozessor erneut öffnen.');const p=s.project,op=s.scope==='setup'?p.operations[0]:p.operations.find(x=>x.id===s.id),toolId=root.CNCPathForgeMach4Strategies.config(op)?.toolId;if(!p.nc||p.nc.version!==1||p.nc.profile!==core.PROFILE||!p.nc.byOperation||Array.isArray(p.nc.byOperation)||typeof p.nc.byOperation!=='object')p.nc={version:1,profile:core.PROFILE,byOperation:{}};if(s.scope==='setup')p.nc.setup={toolId,materialId:p.stock.materialId,...o};else p.nc.byOperation[s.id]={toolId,materialId:p.stock.materialId,...o};studio.touch();}
 function failure(s,e){invalidate(s);message((e.operationName?e.operationName+': ':'')+(root.FertigungsstudioI18n?.translate('NC nicht erzeugt: '+e.message)||'NC nicht erzeugt: '+e.message),true);}
-function generate(s){try{if(!validSession(s))throw Error('Bearbeitung gewechselt. Postprozessor erneut öffnen.');if(s.scope==='setup'&&$('nc-tool-change').value==='same-tool'&&new Set(s.project.operations.map(op=>root.CNCPathForgeMach4Strategies.config(op)?.toolId).filter(id=>id!=null)).size>1){
+function generate(s){try{if(!validSession(s))throw Error('Bearbeitung gewechselt. Postprozessor erneut öffnen.');if(resumeAfterToolEdit(s))return;
+if(s.scope==='setup'&&$('nc-tool-change').value==='same-tool'&&new Set(s.project.operations.map(op=>root.CNCPathForgeMach4Strategies.config(op)?.toolId).filter(id=>id!=null)).size>1){
  $('nc-tool-change').focus();
  throw Error(root.CPFPostProfiles.tr('Mehrere Werkzeuge im Setup. Für manuellen Wechsel „Manuell mit M0“ wählen.','Multiple tools in setup. For manual changes select Manual change with M0.'));
 }
 const o=options(),data=source(s),result=s.scope==='setup'?core.generateSetup(data,o):core.generate(data,o);apply(s,o);if(s.scope==='setup'){$('nc-source-operations').innerHTML=data.map((x,i)=>esc((i+1)+'. '+x.operation.name)).join('<br>');$('nc-source-spindles').innerHTML=data.map((x,i)=>esc((i+1)+'. '+(root.CNCPathForgeMach4Strategies.config(x.operation)?.spindle||o.spindle))).join('<br>');}s.generated={result,stamp:sourceStamp(data),options:JSON.stringify(o)};$('nc-code').value=result.code;$('nc-export').disabled=true;$('nc-summary').textContent=describeScope(s)+' · '+result.lines+' Zeilen · '+result.moves+' Bahnbewegungen';if(result.reviewOnly){$('nc-export').disabled=true;message(root.CPFPostProfiles.tr('Entwurf · ausschließlich Textvorschau','Draft · text preview only'));return;}message('Nur Textvorschau erzeugt. Maschinenbetrieb und NC-Export sind gesperrt.');}catch(e){failure(s,e);}}
 function download(s){try{root.CPFPreviewSafety.assertMachineExportAllowed();}catch(e){failure(s,e);}}
 function machineInfo(p){const machine=p.machine,api=root.CPFMachineProfiles,tr=s=>root.FertigungsstudioI18n?.translate(s)||s;return '<div id="nc-machine-limits"><strong>'+tr('Maschine')+': '+esc(machine?.name||tr('Ohne Maschine'))+'</strong><p class="nc-note">'+(machine&&api?api.limitRows(machine).map(r=>esc(r.label)+': '+(r.value==null?tr('Nicht festgelegt'):esc(r.value)+' '+r.unit)).join('<br>'):tr('Keine Maschinengrenzen hinterlegt.'))+'</p></div>';}
+// Strategy editors share the post sidebar. Release it while recalculating,
+// then restore only inputs for the same project, operations and tools.
+function resumeAfterToolEdit(s){
+ const tr=root.CPFPostProfiles.tr,p=s.project,selected=studio.currentOperation()?.id;
+ const fields=['nc-length-mode','nc-offset','nc-rpm','nc-spindle','nc-coolant','nc-spinup','nc-precision','nc-tool-change'];
+ const values=fields.filter(id=>$(id)).map(id=>[id,$(id).value]);
+ const rows=[...s.form.querySelectorAll('[data-nc-setup-op]')].map(row=>[row.dataset.ncSetupOp,row.dataset.ncSetupTool,row.querySelector('[data-nc-rpm]').value,row.querySelector('[data-nc-h]').value]);
+ const controller=$('cpf-post-active').value;
+ const resume=()=>{
+  if(studio.project()!==p||$('studioDialog').open||document.querySelector('dialog[open]'))return;
+  if(selected!=null&&!studio.restorePostOperation(selected))return;
+  open(s.scope);
+  if(!active||!validSession(active)||$('cpf-post-active').value!==controller)return;
+  for(const [id,value] of values){
+   const el=$(id);
+   if(el&&(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===value)))el.value=value;
+  }
+  for(const row of active.form.querySelectorAll('[data-nc-setup-op]')){
+   const old=rows.find(([id,tool])=>id===row.dataset.ncSetupOp&&tool===row.dataset.ncSetupTool);
+   if(old){row.querySelector('[data-nc-rpm]').value=old[2];row.querySelector('[data-nc-h]').value=old[3];}
+  }
+  $('nc-length-mode').dispatchEvent(new Event('change',{bubbles:true}));
+  invalidate(active);
+  message(tr('Bahnen neu berechnet. Einstellungen prüfen und NC-Vorschau neu erzeugen.','Toolpaths recalculated. Review settings and regenerate the NC preview.'));
+ };
+ if(!root.CPFRecalc?.afterPending(resume))return false;
+ invalidate(s);studio.closeDialog();return true;
+}
 function stickoutPanel(s){
  const p=s.project,tr=root.CPFPostProfiles.tr,seen=new Set(),box=$('nc-stickout');
  box.replaceChildren();
@@ -30,7 +59,7 @@ function stickoutPanel(s){
    invalidate(s);
    studio.editInOperation(id,()=>{
     if(!validSession(s))return;
-    invalidate(s);stickoutPanel(s);
+    invalidate(s);if(resumeAfterToolEdit(s))return;stickoutPanel(s);
     message(tr('Werkzeug gespeichert. Nach der Bahnberechnung NC-Vorschau neu erzeugen.','Tool saved. Regenerate the NC preview after recalculation.'));
    });
    const dialog=$('cpfOperationTool');

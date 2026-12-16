@@ -13,10 +13,10 @@ if(typeof module==='object'&&module.exports){module.exports={settings,tool,sourc
 const studio=root.FertigungsstudioStudio,$=id=>document.getElementById(id),dialog=$('studioDialog'),body=$('studioDialogBody');
 if(!studio||!dialog)return;
 const tr=(de,en)=>root.FertigungsstudioI18n?.getLanguage()==='en'?en:de;
-let project=null,active=null,watch=null,timer=null,queued=new Set(),batch=0;
+let project=null,active=null,watch=null,timer=null,queued=new Set(),batch=0,afterQueue=null;
 function reset(){
  watch?.disconnect();watch=null;clearTimeout(timer);timer=null;
- active=null;batch=0;queued.clear();project=null;
+ active=null;batch=0;afterQueue=null;queued.clear();project=null;
 }
 function warn(message){
  studio.status(message);
@@ -71,7 +71,7 @@ function next(){
  const op=project.operations.find(x=>queued.has(x.id));
  if(!op){
   if(batch)studio.status(tr('Werkzeugbahnen neu berechnet · ','Toolpaths recalculated · ')+batch);
-  reset();return;
+  const done=afterQueue;reset();if(done)done();return;
  }
  queued.delete(op.id);
  const task=active={op,done:false};
@@ -119,6 +119,10 @@ document.addEventListener('click',e=>{
 },true);
 root.CPFRecalc={
  request,accepted,tool,source,
+ afterPending(done){
+  if(active||!queued.size||project!==studio.project()||afterQueue)return false;
+  afterQueue=done;later();return true;
+ },
  get running(){return !!active},
  all(){request(studio.project().operations.map(x=>x.id))},
  tools(ids){const set=new Set(ids);request(studio.project().operations.filter(op=>set.has(tool(op))).map(op=>op.id));}
