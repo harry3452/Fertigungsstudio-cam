@@ -32,7 +32,10 @@ function validate(){
  if(!hs.length)throw Error('Bitte zuerst mindestens eine Bohrungskante anklicken.');
  const t=tools().find(t=>String(t.id)===String(c.tool));
  if(!t)throw Error('Bohrer oder flachen Schaftfräser wählen.');
- if(model.flatMill(t))for(const h of hs){
+ const direct=hs.some(h=>Number(c.depth)>(c.heightReference==='model'?h.z:p.stock.z));
+ if(direct&&c.through)throw globalThis.CPFFieldErrors.fail(globalThis.FertigungsstudioI18n?.getLanguage?.()==='en'?'Enter either total depth or automatic breakthrough.':'Entweder Gesamttiefe oder automatischen Durchbruch wählen.',['drill-through']);
+ if(direct&&floorGeometry()?.z>0)throw globalThis.CPFFieldErrors.fail('Tiefe überschreitet den Modellboden.',['drill-depth']);
+ if(model.flatMill(t)||direct)for(const h of hs){
   const floor=picker()?.findBlindFloor?.(h);
   if(floor&&(c.through||(c.heightReference==="model"?h.z:studio.project().stock.z)-Number(c.depth)<floor.z-.001))throw globalThis.CPFFieldErrors.fail(globalThis.FertigungsstudioI18n?.getLanguage?.()==='en'?'Depth exceeds the model floor.':'Tiefe überschreitet den Modellboden.',['drill-depth']);
  }
@@ -72,7 +75,7 @@ function open(){
  const diameters=[...new Set(holes.map(h=>fmt(h.diameter)))];
  const summary=holes.length+' × '+(diameters.length===1?'Ø '+diameters[0]+' mm':(globalThis.FertigungsstudioI18n?.getLanguage?.()==='en'?'different diameters':'verschiedene Durchmesser'));
  const holePane='<p>Bohrungsinnenkanten direkt am Bauteil auswählen.</p><button type="button" id="drill-pick">Bohrung am Modell anklicken (+)</button>'+(holes.length?'<button type="button" id="drill-same">Gleiche Bohrungsgrößen auswählen</button><details id="drill-selection" style="margin:8px 0;border:1px solid var(--studio-line);border-radius:6px"><summary style="padding:9px;cursor:pointer;font-weight:600">'+esc(summary)+'</summary><div id="drill-picked">'+holeText+'</div><button type="button" id="drill-clear">Bohrungen löschen</button></details>':holeText);
- const paramPane='<div class="studio-modal-grid"><label>Höhenbezug<select id="drill-heightReference"><option value="model" '+(c.heightReference==='model'?'selected':'')+'>Gewählte Modelloberkante</option><option value="stock" '+(c.heightReference==='stock'?'selected':'')+'>Rohteiloberseite (bisheriger Bezug)</option></select></label>'+entry('Bohrtiefe ab gewähltem Bezug (mm)','depth',c.depth)+entry('Sicherheitshöhe über Rohteil (mm)','clearance',c.clearance)+'</div><div id="drill-breakthrough-controls" style="display:flex;flex-direction:column;gap:8px"><button type="button" id="drill-pick-bottom-edge">Untere Bohrungskante wählen</button><label style="display:flex;align-items:center;gap:8px"><input style="width:auto;flex:none" id="drill-through" type="checkbox" '+(c.through?'checked':'')+'><span id="drill-through-caption">Bohrerspitze durchfahren (voller Durchmesser)</span></label><div id="drill-extra-box">'+entry('Zusätzlicher Durchbruch (mm)','extra',c.extra)+'</div></div><button type="button" id="drill-pick-floor" '+(picker()?.modelFormat?.()==='dxf'?'disabled':'')+'>Bohrungsboden am Modell anklicken</button><p id="drill-floor-picked">'+(floor?'Boden Z '+fmt(floor.z)+' mm':'Kein Boden gewählt – Bohrtiefe manuell eingeben.')+'</p>';
+ const paramPane='<div class="studio-modal-grid"><label>Höhenbezug<select id="drill-heightReference"><option value="model" '+(c.heightReference==='model'?'selected':'')+'>Gewählte Modelloberkante</option><option value="stock" '+(c.heightReference==='stock'?'selected':'')+'>Rohteiloberseite (bisheriger Bezug)</option></select></label>'+entry('Bohrtiefe ab gewähltem Bezug (mm)','depth',c.depth)+entry('Sicherheitshöhe über Rohteil (mm)','clearance',c.clearance)+'</div><div id="drill-breakthrough-controls" style="display:flex;flex-direction:column;gap:8px"><button type="button" id="drill-pick-bottom-edge">Untere Bohrungskante wählen</button><label style="display:flex;align-items:center;gap:8px"><input style="width:auto;flex:none" id="drill-through" type="checkbox" '+(c.through?'checked':'')+'><span id="drill-through-caption">Bohrerspitze durchfahren (voller Durchmesser)</span></label><small id="drill-direct-info" hidden></small><div id="drill-extra-box">'+entry('Zusätzlicher Durchbruch (mm)','extra',c.extra)+'</div></div><button type="button" id="drill-pick-floor" '+(picker()?.modelFormat?.()==='dxf'?'disabled':'')+'>Bohrungsboden am Modell anklicken</button><p id="drill-floor-picked">'+(floor?'Boden Z '+fmt(floor.z)+' mm':'Kein Boden gewählt – Bohrtiefe manuell eingeben.')+'</p>';
  const english=globalThis.FertigungsstudioI18n?.getLanguage?.()==='en';
  const toolPane='<p id="drill-spot-note" hidden>'+(english?'Spot drilling · Enter the tip depth under Heights. Preview only.':'Zentrierbohren · Spitzentiefe unter Höhen eingeben. Nur Vorschau.')+'</p>'+'<p id="drill-flat-note" hidden>'+(english?'Use a center-cutting flat end mill matching the hole diameter. Enter plunge feed. Preview only.':'Nur über Mitte schneidende, flache Schaftfräser mit Bohrungs-Ø verwenden. Eintauchvorschub eingeben. Nur Vorschau.')+'</p>'+'<div class="studio-modal-grid"><label>Bohrwerkzeug<select id="drill-tool">'+(available.length?available.map(t=>'<option value="'+t.id+'" '+(String(c.tool)===String(t.id)?'selected':'')+'>T'+t.id+' · '+esc(t.name)+' · Ø '+fmt(t.diameter)+' · Schneide '+fmt(t.cutLength)+' mm</option>').join(''):'<option value="">Kein Bohrer in der Werkzeugliste</option>')+'</select></label></div>'+entry('Bohrvorschub (mm/min)','feed',c.feed);
  const cyclePane='<div class="studio-modal-grid"><label>Bohrablauf<select id="drill-mode"><option value="simple" '+(c.mode==='simple'?'selected':'')+'>Durchgehend eintauchen</option><option value="spot" '+(c.mode==='spot'?'selected':'')+'>'+(english?'Spot drilling':'Zentrierbohren')+'</option><option value="peck" '+(c.mode==='peck'?'selected':'')+'>' + (english?'Deep drilling · Full retract':'Tieflochbohren · voller Rückzug') + '</option><option value="chipbreak" '+(c.mode==='chipbreak'?'selected':'')+'>Spanbruch mit kurzem Rückzug</option></select></label><div id="drill-retract-box">'+entry('Kurzer Rückzug (mm)','retract',c.retract)+'</div><div id="drill-step-box">'+entry('Maximaler Bohrschritt (mm)','step',c.step)+'</div></div>';
@@ -89,6 +92,17 @@ function open(){
  const isSpot=t=>t?.type==='Zentrierbohrer';
  let wasSpot=c.mode==='spot',regularTool=wasSpot?null:select.value;
  const depths={spot:wasSpot?depth.value:'',regular:wasSpot?'':depth.value};
+ function showDepthMeaning(){
+  const note=$('drill-direct-info');
+  let top=p.stock.z;try{if($('drill-heightReference').value==='model')top=holeGeometry()[0]?.z;}catch{note.hidden=true;return;}
+  note.hidden=mode.value==='spot'||!(Number(depth.value)>top);
+  if(!note.hidden)note.textContent=$('drill-through').checked?
+   (english?'Choose total depth or automatic breakthrough.':'Gesamttiefe oder automatischen Durchbruch wählen.'):
+   model.flatMill(selected())?(english?'Total depth to flat cutting edge.':'Gesamttiefe bis zur flachen Schneide.'):
+   (english?'Depth to tip only. For full diameter use automatic breakthrough.':'Tiefe bis zur Spitze. Für den vollen Durchmesser automatischen Durchbruch nutzen.');
+ }
+ depth.addEventListener('input',showDepthMeaning);
+ $('drill-heightReference').addEventListener('change',showDepthMeaning);
  function updateCycle(){
   const spot=mode.value==='spot',flat=model.flatMill(selected()),single=spot||mode.value==='simple';
   if(spot!==wasSpot){
@@ -105,6 +119,7 @@ function open(){
   $('drill-extra').disabled=spot||!$('drill-through').checked;
   $('drill-extra-box').hidden=$('drill-extra').disabled;
   $('drill-pick-floor').hidden=spot;
+  showDepthMeaning();
   $('drill-floor-picked').hidden=spot;
   for(const [id,hide] of [['step',single],['retract',mode.value!=='chipbreak']]){
    const field=$('drill-'+id);field.disabled=hide;$('drill-'+id+'-box').hidden=hide;
