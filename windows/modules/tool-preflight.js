@@ -1,8 +1,9 @@
 /* Conservative dimensional NC preflight; not a collision detector. Apache-2.0. */
 (function(root){'use strict';
 const en=()=>root.FertigungsstudioI18n?.getLanguage?.()==='en'||root.document?.documentElement?.lang==='en';
+function needsStickout(t){return !Number.isFinite(t.stickout)||t.stickout<=0||t.stickout>100000||t.stickout<t.cutLength||t.stickout>=t.totalLength;}
 function check(input){const t=input.tool||{},d=input.path,p=input.project,errors=[],warnings=[],text=(de,english)=>en()?english:de,valid=v=>typeof v==='number'&&Number.isFinite(v)&&v>0&&v<=100000;
-for(const [key,de,english]of [['diameter','Schneidendurchmesser','Cutting diameter'],['shaftDiameter','Schaftdurchmesser','Shank diameter'],['cutLength','Schneidenlänge','Cutting length'],['totalLength','Gesamtlänge','Overall length'],['stickout','Auskragung ab Halter','Stickout from holder']])if(!valid(t[key]))errors.push(text(de,english)+text(': positive Maßangabe in mm fehlt.',': positive dimension in mm required.'));
+for(const [key,de,english]of [['diameter','Schneidendurchmesser','Cutting diameter'],['shaftDiameter','Schaftdurchmesser','Shank diameter'],['cutLength','Schneidenlänge','Cutting length'],['totalLength','Gesamtlänge','Overall length'],['stickout','Auskragung ab Halter','Stickout from holder']])if(!valid(t[key]))errors.push(key==='stickout'?text('Auskragung ab Halter fehlt oder ist ungültig. Im Reiter Halter das gemessene Maß in mm eintragen.','Stickout is missing or invalid. Enter the measured value in mm on the Holder tab.'):text(de,english)+text(': positive Maßangabe in mm fehlt.',': positive dimension in mm required.'));
 if(valid(t.cutLength)&&valid(t.totalLength)&&t.cutLength>t.totalLength)errors.push(text('Schneidenlänge ist größer als Gesamtlänge.','Cutting length exceeds overall length.'));
 if(valid(t.stickout)&&valid(t.totalLength)&&t.stickout>=t.totalLength)errors.push(text('Auskragung muss kleiner als Gesamtlänge sein; Einspannlänge fehlt.','Stickout must be less than overall length; no clamping length remains.'));
 if(valid(t.stickout)&&valid(t.cutLength)&&t.stickout<t.cutLength)errors.push(text('Auskragung ist kürzer als Schneidenlänge.','Stickout is shorter than cutting length.'));
@@ -10,8 +11,8 @@ let depth=0;if(d?.moves&&p?.stock){let z=Infinity;for(const m of d.moves)if(m.mo
 const geometry=root.CPFToolBodyPreview||(typeof require==='function'?require('./tool-body-preview.js'):null);if(geometry)errors.push(...Object.values(geometry.validate(t)));const h=input.holder;if(t.holderId!=null&&t.holderId!==''&&!h)errors.push(text('Zugeordneter Halter fehlt. Halterzuordnung prüfen.','Assigned holder is missing. Check holder assignment.'));
 if(h){for(const [key,de,english]of [['diameter','Halterdurchmesser','Holder diameter'],['length','Halterlänge','Holder length']])if(!valid(h[key]))errors.push(text(de,english)+text(': positive Maßangabe in mm fehlt.',': positive dimension in mm required.'));}else warnings.push(text('Kein Halter zugeordnet: Haltermaße nicht geprüft.','No holder assigned: holder dimensions not checked.'));
 warnings.push(text('Maßprüfung ab Rohteiloberseite; keine geometrische Kollisionsprüfung.','Dimensional check from stock top; no geometric collision check.'));
-if(t.category==='mill'&&t.type){try{const g=root.CPFAssemblyGeometry||(typeof require==='function'?require('./assembly-geometry.js'):null);if(!g)throw Error('Assembly geometry module missing');g.milling(t,h);}catch(e){errors.push(e.message);}}
+if(t.category==='mill'&&t.type){try{const g=root.CPFAssemblyGeometry||(typeof require==='function'?require('./assembly-geometry.js'):null);if(!g)throw Error('Assembly geometry module missing');g.milling(t,h);}catch(e){if(valid(t.stickout)||e.message!=='stickout: positive dimension required')errors.push(e.message);}}
 return {errors,warnings,depth};}
-function assert(input){const result=check(input);if(result.errors.length){const e=new Error((en()?'Tool check: ':'Werkzeugprüfung: ')+result.errors.join(' '));e.code='CPF_TOOL_PREFLIGHT';throw e;}return result;}
-const api={check,assert};root.CPFToolPreflight=api;if(typeof module==='object'&&module.exports)module.exports=api;
+function assert(input){const result=check(input);if(result.errors.length){const e=new Error((en()?'Tool check: ':'Werkzeugprüfung: ')+(Number.isInteger(input.tool?.id)?'T'+input.tool.id+' · ':'')+result.errors.join(' '));e.code='CPF_TOOL_PREFLIGHT';throw e;}return result;}
+const api={check,assert,needsStickout};root.CPFToolPreflight=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
