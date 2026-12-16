@@ -17,7 +17,18 @@ function restoreContourFrame(path,project,form){
  for(const move of path.moves)move.to[2]-=extra;
  path.contour_breakthrough_mm=extra;
 }
-const api={amount,read,restore,restoreContourFrame};root.FertigungsstudioStockAllowance=api;
+// Keep the nominal target at the stock bottom for tabs and stored operations.
+function contourDepth(form){
+ const start=Number(form.startZ),depth=Number(form.depth);
+ if(!(start>0&&Number.isFinite(depth)&&depth>start+1e-7))return form;
+ if(Number(form.floorAllowance??0)!==0){
+  const en=root.FertigungsstudioI18n?.getLanguage?.()==='en';
+  const msg=en?'For depth below stock, set floor allowance to 0.':'Bei Tiefe unter dem Rohteil Bodenaufmaß auf 0 setzen.';
+  throw root.CPFFieldErrors?.fail(msg,['contour-floor-allowance'])||Error(msg);
+ }
+ return {...form,depth:start,floorAllowance:Number((start-depth).toFixed(9)),directDepth:true};
+}
+const api={amount,read,restore,restoreContourFrame,contourDepth};root.FertigungsstudioStockAllowance=api;
 for(const [name,kind]of [['FertigungsstudioFacingModel','facing'],['FertigungsstudioContourModel','contour']]){const model=root[name];if(!model)continue;const original=model.prepare;model.prepare=function(project,tool,form){if(kind==='contour'&&project.stock.shape==='cylinder'&&form.source!=='model'&&form.side!=='inside'){
  if(Number(form.marginX||0)!==0||Number(form.marginY||0)!==0)throw Error('Außenkontur liegt auf dem Rohteilrand; Randabstände sind hier 0.');
  form={...form,source:'model',points:root.CPFStockShape.rim(project.stock.x)};
