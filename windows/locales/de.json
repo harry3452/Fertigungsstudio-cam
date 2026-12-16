@@ -1121,7 +1121,7 @@
   "nc.mach4.delayTitle": "Spindel-Anlaufzeit",
   "nc.setup.scope": "Ausgabeumfang",
   "nc.setup.single": "Ausgewählte Bearbeitung",
-  "nc.setup.setup": "Gesamtes Setup · ein Werkzeug",
+  "nc.setup.setup": "Gesamtes Setup",
   "nc.setup.label": "Mach4 · 3 Achsen",
   "nc.setup.info": "Alle Bearbeitungen in Baumreihenfolge, auch ausgeblendete. Eine gemeinsame Drehzahl, Kühlung und Werkzeuglänge.",
   "nc.setup.empty": "Das Setup enthält keine ausgebbaren Bearbeitungen oder zu viele Bearbeitungen.",

@@ -1121,7 +1121,7 @@
   "nc.mach4.delayTitle": "Spindle spin-up delay",
   "nc.setup.scope": "Output scope",
   "nc.setup.single": "Selected operation",
-  "nc.setup.setup": "Entire setup · one tool",
+  "nc.setup.setup": "Entire setup",
   "nc.setup.label": "Mach4 · 3 axes",
   "nc.setup.info": "All operations in tree order, including hidden ones. One shared spindle speed, coolant mode and tool length reference.",
   "nc.setup.empty": "The setup contains no exportable operations or too many operations.",
