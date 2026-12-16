@@ -37,7 +37,14 @@ function verify(input){const {operation:op,path:d,tool,project:p}=input,c=config
   if(d.finishing||d.roughing||d.adaptive||(d.operation!==c.type&&!(c.type==='facing'&&d.format==='fertigungsstudio-facing-v1'&&d.operation===undefined)))error();
  }
  const chainRef=c.type==='contour'?c.modelSelection:c.type==='pocket'?c.modelSelection?.outer:c.type==='finishing'&&c.sourceKind==='contour'?c.sourceSnapshot?.modelSelection:c.type==='finishing'&&c.sourceKind==='pocket'?c.sourceSnapshot?.modelSelection?.outer:null;if(chainRef?.chain){dependency('CPFContourChain').verifyReference(chainRef);dependency('CPFContourChain').assertHeight(chainRef,c.type==='finishing'?c.sourceSnapshot?.startZ:c.startZ);if(!root.FertigungsstudioSTLPicker?.resolveLoop(chainRef))throw Error('Kantenkette erneut am Modell prüfen / Recheck edge chain against the model');}
- if(c.type==='contour'){const entry=root.CPFContourEntry||(typeof require==='function'?require('./contour-entry.js'):null),tabs=root.CPFHoldingTabs||(typeof require==='function'?require('./holding-tabs.js'):null);if(!entry||!tabs)throw Error('Contour-entry verification missing');entry.verify(d,c,tabs.context(p,c,tool));}
+ if(c.type==='contour'){
+  const extra=-Number(c.floorAllowance||0);
+  if(extra>0||d.contour_breakthrough_mm!==undefined||d.bottom_z<d.stock.min[2]-1e-7){
+   if(!(extra>0)||d.contour_breakthrough_mm!==extra||d.stock_allowance?.floor!==-extra||
+    Math.abs(d.bottom_z+extra)>1e-7||!close(Number(c.startZ??p.stock.z)-Number(c.depth),0)||
+    !(Number(c.depth)+extra<=tool.cutLength))error();
+  }
+  const entry=root.CPFContourEntry||(typeof require==='function'?require('./contour-entry.js'):null),tabs=root.CPFHoldingTabs||(typeof require==='function'?require('./holding-tabs.js'):null);if(!entry||!tabs)throw Error('Contour-entry verification missing');entry.verify(d,c,tabs.context(p,c,tool));}
  if(c.type==='contour'||c.type==='finishing'&&c.sourceKind==='contour'){const tabs=root.CPFHoldingTabs||(typeof require==='function'?require('./holding-tabs.js'):null);if(!tabs)throw Error('Holding-tab verification missing');const source=c.type==='contour'?c:{...c.sourceSnapshot,sideAllowance:c.radialRemaining||0};tabs.verify(d,source.holdingTabs,tabs.context(p,source,tool));}else if(d.holding_tabs)error();
  return c;
 }

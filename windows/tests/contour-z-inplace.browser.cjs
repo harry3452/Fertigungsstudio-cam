@@ -17,4 +17,12 @@ await run('document.getElementById("contour-run").disabled=false;document.getEle
 assert(await run('!document.getElementById("studioDialog").open'),'Real Rust contour calculation succeeds: '+await run('document.getElementById("contour-message")?.textContent'));
 assert(await run('(()=>{const path=FertigungsstudioToolpath.get(),z=path.moves.filter(m=>m.motion==="feed").map(m=>m.to[2]);return Math.abs(Math.min(...z)-7)<.001&&path.stock.max[2]===14&&path.start[2]===19&&Math.max(...path.moves.filter(m=>m.motion==="rapid").map(m=>m.to[2]))===19;})()'),'Real toolpath cuts down to Z7 and retracts at full-stock clearance Z19');
 assert(await run('(()=>{const p=FertigungsstudioToolpath.get();return Math.abs(Math.min(...p.work_coordinates.moves.filter(m=>m.motion==="feed").map(m=>m.to[2]))+7)<.001;})()'),'G54 output derives from corrected stock-local depths');
+
+await run('document.querySelector("[data-edit-op]").click()');
+await wait('!!document.getElementById("contour-depth")');
+await run('for(const [id,value] of [["depth","9"],["floor-allowance","-0.2"]]){const e=document.getElementById("contour-"+id);e.value=value;e.dispatchEvent(new Event("input",{bubbles:true}))}');
+await run('document.getElementById("contour-run").click()');
+await wait('!document.getElementById("studioDialog").open||document.getElementById("contour-message")?.classList.contains("studio-error")');
+assert(await run('!document.getElementById("studioDialog").open'),'Negative contour allowance: '+await run('document.getElementById("contour-message")?.textContent'));
+assert(await run('(()=>{const d=FertigungsstudioToolpath.get();CamPathData.validate(d);return Math.abs(d.bottom_z+0.2)<1e-7&&d.stock.max[2]===14&&d.clearance_z===19&&Math.abs(Math.min(...d.work_coordinates.moves.map(m=>m.to[2]))+14.2)<1e-7})()'),'Through contour retains stock top, clearance and G54');
 assert(errors.length===0,'No uncaught errors');await call('Browser.close');})().catch(e=>{console.error(e);process.exit(1)});

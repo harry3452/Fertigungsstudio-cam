@@ -24,6 +24,15 @@ const two=m.calculate({...base,tool:drill,depth:10,through:true,extra:.2,holes:[
  const path=m.calculate({...base,tool});
  a.equal(path.bottom_z,6);a.equal(path.drill_tip_compensation_mm,0);a.equal(path.preview_only,true);
  for(const opts of [{through:true},{depth:10},{tool:{...tool,diameter:6}},{tool:{...tool,radius:.5}},{tool:{...tool,centerCutting:false}}])a.throws(()=>m.calculate({...base,tool,...opts}));
+ const through={...base,tool,depth:10,through:true,extra:.2};
+ for(const mode of ['simple','peck','chipbreak']){
+  const d=m.calculate({...through,mode});
+  a.equal(d.bottom_z,-.2);a.equal(d.drill_tip_compensation_mm,0);
+  a.equal(d.preview_only,true);a.equal(d.moves.at(-1).to[2],17);
+  const validate=require('../modules/path-contract.js').validate;
+  validate(d);a.throws(()=>validate({...d,drill_extra_mm:.1}));
+ }
+ for(const change of [{extra:0},{extra:-.1},{depth:10.1},{tool:{...tool,cutLength:10}}])a.throws(()=>m.calculate({...through,...change}));
  console.log('PASS flat mill blind depth and incompatible selections');
 }
 

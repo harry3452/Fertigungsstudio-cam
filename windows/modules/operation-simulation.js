@@ -89,7 +89,7 @@
   combined.simulation_fillets=Object.fromEntries(entries.filter(e=>e.data.strategy_lab?.roundEdge).map(e=>[e.op.id,e.data.strategy_lab]));
   combined.surface_tools=Object.fromEntries(entries.filter(e=>e.data.operation==='surface3d'&&e.data.tool_geometry).map(e=>[e.op.id,e.data.tool_geometry]));
   combined.simulation_drill_ids=entries.filter(e=>e.data.operation==='drilling').map(e=>e.op.id);
-  combined.simulation_drill_breakthrough=entries.filter(e=>e.data.operation==='drilling'&&e.data.drill_breakthrough===true).map(e=>({id:e.op.id,allowance:e.data.drill_tip_compensation_mm+e.data.drill_extra_mm}));
+  combined.simulation_drill_breakthrough=entries.filter(e=>e.data.operation==='drilling'&&e.data.drill_breakthrough===true).map(e=>({id:e.op.id,allowance:e.data.drill_tip_compensation_mm+e.data.drill_extra_mm})).concat(entries.filter(e=>e.data.operation==="contour"&&e.data.contour_breakthrough_mm>0&&e.data.stock_allowance?.floor===-e.data.contour_breakthrough_mm).map(e=>({id:e.op.id,allowance:e.data.contour_breakthrough_mm})));
   combined.holding_tab_regions=entries.flatMap(e=>e.data.holding_tabs?[e.data.holding_tabs]:[]);
   if(first.work_coordinates){
    const w=first.work_coordinates;
