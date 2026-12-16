@@ -2578,11 +2578,14 @@ function pickVisible(triangles,projectTri,screen,heightScale=100){
      screen.y<Math.min(a.y,b.y,c.y)-.001||screen.y>Math.max(a.y,b.y,c.y)+.001)continue;
   const weights=barycentric(screen,a,b,c);
   if(!weights)continue;
-  const depth=rendered.reduce((s,p)=>s+p.depth,0)/3;
+  // Orthographic projection: compare depth on the same ray for all faces.
+  const depth=rendered.reduce((sum,p,k)=>sum+p.depth*weights[k],0);
   if(!Number.isFinite(depth)||hit&&depth<=hit.screenDepth)continue;
   const xyz=[0,1,2].map(j=>tri.reduce((sum,p,k)=>sum+p[j]*weights[k],0));
   const eps=Math.max(0.00002,Math.abs(heightScale)*0.000005);
   const horizontal=tri.every(p=>Math.abs(p[2]-tri[0][2])<=eps);
+  // Preserve exact level coordinates instead of introducing round-off.
+  if(tri[0][2]===tri[1][2]&&tri[0][2]===tri[2][2])xyz[2]=tri[0][2];
   hit={index:i,xyz,z:xyz[2],horizontal,screenDepth:depth};
  }
  return hit;
@@ -2985,7 +2988,7 @@ function drawMesh(map,useGpu=false){
    }
   }else{
    // STL does not have CAD face ownership; a triangle remains the only hit target.
-   const tri=loc.fastTriangles?.[hoverFace];
+   const tri=loc.triangles?.[hoverFace];
    if(tri)polygon(tri.map(map),'rgba(84,238,177,.88)','');
   }
  }
@@ -3123,7 +3126,7 @@ document.addEventListener('keydown',e=>{
  e.preventDefault();e.stopImmediatePropagation();hover=loop.id;draw();
 },true);
 scene.addEventListener('pointerleave',()=>{edgeHoverPoint=null;edgeChoice=0;});
-function candidateFace(x,y,precise=false){const loc=current();if(!loc||!faceTools)return null;
+function candidateFace(x,y){const loc=current();if(!loc||!faceTools)return null;
  const map=p=>mapPoint(p,loc.stock);
  if(loc.cad){
   const hit=faceTools.pickVisible(loc.cad.triangles,t=>t.map(v=>project(map(v))),{x,y},loc.stock[2]);
@@ -3131,7 +3134,7 @@ function candidateFace(x,y,precise=false){const loc=current();if(!loc||!faceTool
   return {...hit,cadFaceId:f.id,horizontal:f.surface==='plane'&&f.z!==null,
    z:f.z??hit.z,xyz:f.z!==null?[hit.xyz[0],hit.xyz[1],f.z]:hit.xyz};
  }
- return faceTools.pickVisible(precise?loc.triangles:(loc.fastTriangles||loc.surfaceTriangles||loc.triangles),t=>t.map(v=>project(map(v))),{x,y},loc.stock[2]);}
+ return faceTools.pickVisible(loc.triangles,t=>t.map(v=>project(map(v))),{x,y},loc.stock[2]);}
 let down=null,faceHoverTimer=null,edgePickMaxZ=null;
 scene.addEventListener('pointerdown',e=>{if(picking&&e.button===0){down={x:e.clientX,y:e.clientY};if(faceHoverTimer!==null){clearTimeout(faceHoverTimer);faceHoverTimer=null;}}});
 scene.addEventListener('pointermove',e=>{
@@ -3152,7 +3155,7 @@ scene.addEventListener('pointermove',e=>{
  const loop=candidate(x,y);const next=loop?.id||null;
  if(next!==hover){hover=next;scene.style.cursor=hover?'crosshair':'default';draw();}
 });scene.addEventListener('pointerup',e=>{if(!picking||!down)return;const drag=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(drag>6)return;const rect=scene.getBoundingClientRect();if(pickingKind==='axis'){const edge=axisCandidate(e.clientX-rect.left,e.clientY-rect.top);if(!edge){hint.textContent='Bitte eine gerade Modellkante anklicken, keine Rundung.';return;}const callback=onSelect;axisCancel=null;end();callback(edge);return;}if(pickingKind==='face'){
- const loc=current(),face=candidateFace(e.clientX-rect.left,e.clientY-rect.top,true);
+ const loc=current(),face=candidateFace(e.clientX-rect.left,e.clientY-rect.top);
  if(!face){hint.textContent='Keine sichtbare Modellfläche getroffen. Bitte auf die Bodenfläche klicken.';return;}
  try{if(!(faceOptions.allowStockTop&&face.horizontal&&Math.abs(face.z-loc.stock[2])<1e-6))faceTools.faceDepth(face,loc.stock[2],loc.partTopZ,!!faceOptions.belowTop);}catch(error){hint.textContent=error.message;return;}
  const detail={kind:'plane-xy',z:face.z,point:face.xyz.slice(),triangleIndex:face.index,cadFaceId:face.cadFaceId||null,meshVersion,stockTop:loc.stock[2],modelTop:loc.partTopZ};
@@ -3223,7 +3226,7 @@ function resolveFace(reference){
  }
  return null;
 }
-globalThis.FertigungsstudioSTLPicker={contourEdgeSource,stockTriangles:()=>mesh?.triangles||null,planningTriangles:()=>current()?.triangles||null,materialEdges:()=>{const loc=current();if(!loc)return [];if(loc.cad?.displayWires)return loc.cad.displayWires;return [...(loc.pickLoops||[]).map(w=>({points:[...w.points,w.points[0]].map(p=>[p[0],p[1],w.z??loc.partTopZ])})),...axisEdges().map(e=>({points:[e.a,e.b]}))];},pickSurfacePoint:(x,y)=>candidateFace(x,y,true)?.xyz||null,load,loadDxf,beginAxis,orientToZ,axisEdges,modelFormat:()=>!mesh?null:(studio.project().stlInfo?.format==='step'?'step':mesh.format),begin,beginFace,end,clear,invalidatePlacement,hasModel:()=>!!mesh,modelVersion:()=>meshVersion,modelBytes:()=>meshFileBytes?.slice()||null,resolveLoop,resolveFace,findBlindFloor,fitStock:()=>mesh?geo.fitStock(mesh):null,modelSize:()=>mesh?.size.slice()||null,drawPathMesh,drawMesh,drawStock,selected:()=>selected,loops:(options={})=>{try{const loc=current();return loc&&options.drilling?drillingLoops(loc):loc?.pickLoops||[];}catch{return []}}};})();
+globalThis.FertigungsstudioSTLPicker={contourEdgeSource,stockTriangles:()=>mesh?.triangles||null,planningTriangles:()=>current()?.triangles||null,materialEdges:()=>{const loc=current();if(!loc)return [];if(loc.cad?.displayWires)return loc.cad.displayWires;return [...(loc.pickLoops||[]).map(w=>({points:[...w.points,w.points[0]].map(p=>[p[0],p[1],w.z??loc.partTopZ])})),...axisEdges().map(e=>({points:[e.a,e.b]}))];},pickSurfacePoint:(x,y)=>candidateFace(x,y)?.xyz||null,load,loadDxf,beginAxis,orientToZ,axisEdges,modelFormat:()=>!mesh?null:(studio.project().stlInfo?.format==='step'?'step':mesh.format),begin,beginFace,end,clear,invalidatePlacement,hasModel:()=>!!mesh,modelVersion:()=>meshVersion,modelBytes:()=>meshFileBytes?.slice()||null,resolveLoop,resolveFace,findBlindFloor,fitStock:()=>mesh?geo.fitStock(mesh):null,modelSize:()=>mesh?.size.slice()||null,drawPathMesh,drawMesh,drawStock,selected:()=>selected,loops:(options={})=>{try{const loc=current();return loc&&options.drilling?drillingLoops(loc):loc?.pickLoops||[];}catch{return []}}};})();
 
 
 
