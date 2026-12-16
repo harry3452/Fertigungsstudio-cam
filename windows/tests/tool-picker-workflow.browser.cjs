@@ -15,5 +15,11 @@ assert(await run('Number(document.getElementById("nc-rpm").value)===Math.round(_
 await run('document.getElementById("nc-length-mode").value="manual-zero";document.getElementById("nc-length-mode").dispatchEvent(new Event("change",{bubbles:true}));document.getElementById("nc-generate").click()');
 const result=await run('({code:document.getElementById("nc-code").value,feed:__expectedFeed,rpm:__expectedRpm,path:FertigungsstudioToolpath.get(),disabled:document.getElementById("nc-export").disabled})');
 assert(!result.disabled&&result.code.includes('TOOL T101')&&result.code.includes('S'+Math.round(result.rpm)+' M3')&&result.code.includes('F87')&&result.code.includes('F'+String(Number(result.feed.toFixed(4)))),'Mach4 NC contains selected T101, library RPM, cutting feed and manual plunge feed');
+const compared=require('../post-tools/compare-xyz.cjs').compare(result.code,{
+ path:result.path,profile:'mach4',origin:{x:0,y:0,z:12,rotation:0,reverseZ:false},
+ wcs:'G54',rpm:Math.round(result.rpm),spindle:'M3',coolant:'flood'
+});
+assert(compared.camMoves===result.path.moves.length&&compared.maxError<=0.000050001,'Separate reader matches XYZ, feeds, manual stop and return');
+console.log(JSON.stringify(compared));
 fs.writeFileSync(p.join(process.env.CPF_WORKFLOW_RESULTS,'tool-picker-workflow.nc'),result.code);fs.writeFileSync(p.join(process.env.CPF_WORKFLOW_RESULTS,'tool-picker-workflow.json'),JSON.stringify(result,null,2));
 assert(errors.length===0,'No uncaught browser errors');await call('Browser.close');})().catch(e=>{console.error(e);process.exit(1)});
