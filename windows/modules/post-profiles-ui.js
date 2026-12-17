@@ -130,7 +130,7 @@ function open(){
  dialog.addEventListener('input',clearTest);
  function show(){
   clearTest();
-  for(const [k,v] of Object.entries(basics(db.selected)))field(k).value=v;
+  for(const [k,v] of Object.entries(basics(db.selected)))field(k).value=v||({lengthMode:'manual-zero',spindle:'M3'}[k]??v);
   fill(select,db);status.textContent='';
   const p=db.list[db.selected],change=field('change');
   change.replaceChildren(new Option(tr('Nur ein Werkzeug','Single tool only'),'same-tool'),new Option(tr('Manuell','Manual'),'manual'));
