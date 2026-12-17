@@ -24,7 +24,7 @@ for(const id of ['chamfer','3d-waterline']){
  console.log(id,await run('[document.getElementById("studioInfo").textContent,document.getElementById("lab-message")?.textContent]'));
  assert(await run('FertigungsstudioOperationSimulation.isCurrent(FertigungsstudioStudio.currentOperation().id)'),id+' calculated');
 }
-await run('CNCPathForgePostUI.open("setup");document.getElementById("nc-length-mode").value="manual-zero";document.getElementById("nc-spindle").value="M3";document.getElementById("nc-tool-change").value="manual";document.querySelectorAll("[data-nc-rpm]").forEach(el=>el.value=4000);document.getElementById("nc-generate").click()');
+await run('CNCPathForgePostUI.open("setup");document.getElementById("nc-length-mode").value="manual-zero";document.getElementById("nc-spindle").value="M3";document.getElementById("nc-tool-change").value="manual";document.getElementById("nc-rpm").value=4000;document.getElementById("nc-generate").click()');
 console.log(await run('document.getElementById("nc-message").textContent'));
 assert(await run('document.getElementById("nc-code").value.includes("SETUP - 2 OPERATIONS")&&document.getElementById("nc-code").value.includes("MANUAL CHANGE TO TOOL T982")'),'Preview includes both operations and manual change');
 assert(errors.length===0,'No uncaught browser errors');await call('Browser.close');})().catch(e=>{console.error(e);process.exit(1)});

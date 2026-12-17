@@ -15,6 +15,24 @@ function note(p){
  if(api.custom(p)||p.change==='auto'||api.capability(p.id,'mill')==='review')text+=tr(' · Nur Textvorschau',' · Text preview only');
  return text;
 }
+const prefKey=id=>'cpf-post-basics-v1:'+id;
+function configured(id){try{return localStorage.getItem(prefKey(id))!==null}catch{return false}}
+function basics(id){
+ let v={};try{v=JSON.parse(localStorage.getItem(prefKey(id)))||{};}catch{}
+ return {rpm:Number.isInteger(v.rpm)&&v.rpm>0&&v.rpm<=1000000?v.rpm:'',
+  lengthMode:['table','manual-zero'].includes(v.lengthMode)?v.lengthMode:'',
+  spindle:['M3','M4'].includes(v.spindle)?v.spindle:'',
+  spinup:Number.isFinite(v.spinup)&&v.spinup>=0&&v.spinup<=600?v.spinup:0,
+  precision:[3,4,5,6].includes(v.precision)?v.precision:4};
+}
+function basicFields(){
+ return '<h3>'+tr('Lokale Grundeinstellungen','Local defaults')+'</h3><div class="ppgrid">'+
+ '<label>'+tr('Ersatzdrehzahl (1/min)','Fallback RPM')+'<input id="pp-rpm" type="number" min="1" max="1000000" step="1"></label>'+
+ '<label>'+tr('Werkzeuglängenbezug','Tool length mode')+'<select id="pp-lengthMode"><option value="">–</option><option value="manual-zero">'+tr('Werkzeugspitze · G49','Tool tip · G49')+'</option><option value="table">'+tr('Längentabelle · G43 H','Length table · G43 H')+'</option></select></label>'+
+ '<label>'+tr('Spindelrichtung ohne Vorgabe','Fallback spindle direction')+'<select id="pp-spindle"><option value="">–</option><option>M3</option><option>M4</option></select></label>'+
+ '<label>'+tr('Spindel-Anlaufzeit (s)','Spin-up (s)')+'<input id="pp-spinup" type="number" min="0" max="600" step="0.001"></label>'+
+ '<label>'+tr('Nachkommastellen','Decimal places')+'<select id="pp-precision"><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div>';
+}
 function current(){
  const db=api.library(),k=el('cpf-post-active')?.value||db.selected;
  if(!Object.hasOwn(db.list,k))throw Error(tr('Profil erneut wählen','Reselect profile'));
@@ -43,6 +61,37 @@ function attach(){
  };
  refresh(false);
 }
+function layoutProperties(dialog){
+ const head=dialog.querySelector('.studio-modal-head'),bar=dialog.querySelector('.pprow');
+ const scroller=document.createElement('section');scroller.className='pp-properties';
+ const header=document.createElement('div');header.className='pp-heading';
+ header.innerHTML='<span>'+tr('Eigenschaft','Property')+'</span><span>'+tr('Wert','Value')+'</span>';
+ scroller.append(header);
+ for(const item of [...dialog.children]){
+  if(item===el('pp-status'))break;
+  if(item===head||item===bar||item.tagName==='STYLE'||item.contains(el('pp-select')))continue;
+  if(item.tagName==='DETAILS')item.open=true;
+  scroller.append(item);
+ }
+ bar.after(scroller);
+ const style=document.createElement('style');
+ style.textContent=`
+ #cpf-post-library{display:flex;flex-direction:column;overflow:hidden!important;max-height:90vh!important;box-sizing:border-box}
+ #cpf-post-library:not([open]){display:none}
+ #cpf-post-library .pp-properties{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-gutter:stable;border:1px solid var(--studio-line);border-radius:6px;padding:0 10px 8px}
+ #cpf-post-library .pp-properties .ppgrid{display:block;margin:0!important}
+ #cpf-post-library .pp-properties label,#cpf-post-library .pp-heading{display:grid;grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:8px;min-height:34px;padding:3px 4px;border-bottom:1px solid var(--studio-line)}
+ #cpf-post-library .pp-heading{position:sticky;top:0;z-index:2;background:var(--studio-panel,#243447);font-weight:bold;font-size:13px}
+ #cpf-post-library .pp-properties :is(select,input:not([type=checkbox])){width:100%;padding:5px;box-sizing:border-box}
+ #cpf-post-library .pp-properties input[type=checkbox]{justify-self:start}
+ #cpf-post-library .pprow{margin:6px 0;gap:5px}
+ #cpf-post-library #pp-status{margin:3px 0;max-height:4em;overflow:auto}
+ #cpf-post-library .pp-properties :is(summary,h3){font-size:13px;margin:9px 0}
+ #nc-form .nc-source{font-size:12px}
+ #nc-form details>summary{cursor:pointer;padding:6px 4px;font-weight:600}
+ `;
+ dialog.append(style);
+}
 function open(){
  const db=api.library(),dialog=document.createElement('dialog');
  dialog.id='cpf-post-library';
@@ -67,9 +116,9 @@ function open(){
  '<small>'+tr('0 bedeutet keine zusätzliche Profilgrenze. Abweichende Regeln sind nur für Textvorschauen freigegeben.','0 means no extra profile limit. Modified rules are for text previews only.')+'</small></details>'+
  '<div class="pprow"><button id="pp-test">'+tr('Profil prüfen','Check profile')+'</button></div>'+
  '<pre data-cpf-no-translate id="pp-result" hidden style="max-height:180px;overflow:auto;font-size:12px"></pre>'+
- '<p id="pp-note"></p><small>'+tr('Änderungen an Standardprofilen werden als Kopie gespeichert. Kommentare nur ASCII ohne Klammern. Drehen hat einen eigenen Mach4-Post. Laser ist vorbereitet, ohne Ausgabe.','Changes to presets are saved as copies. ASCII comments without parentheses only. Turning uses its own Mach4 post. Laser is reserved, with no output.')+'</small>'+
+ basicFields()+'<p id="pp-note"></p><small>'+tr('Änderungen an Standardprofilen werden als Kopie gespeichert. Kommentare nur ASCII ohne Klammern. Drehen hat einen eigenen Mach4-Post. Laser ist vorbereitet, ohne Ausgabe.','Changes to presets are saved as copies. ASCII comments without parentheses only. Turning uses its own Mach4 post. Laser is reserved, with no output.')+'</small>'+
  '<p id="pp-status" role="alert"></p><div class="pprow"><button id="pp-cancel">'+tr('Abbrechen','Cancel')+'</button><button id="pp-save" style="background:#08775e;color:white">'+tr('Übernehmen','Apply')+'</button></div>';
- document.body.append(dialog);
+ document.body.append(dialog);layoutProperties(dialog);
  dialog.onclose=()=>dialog.remove();
  const select=el('pp-select'),status=el('pp-status'),fields=['name','ext','change','coolant','start','end','number','blocks'];
  const field=k=>el('pp-'+k);
@@ -81,6 +130,7 @@ function open(){
  dialog.addEventListener('input',clearTest);
  function show(){
   clearTest();
+  for(const [k,v] of Object.entries(basics(db.selected)))field(k).value=v;
   fill(select,db);status.textContent='';
   const p=db.list[db.selected],change=field('change');
   change.replaceChildren(new Option(tr('Nur ein Werkzeug','Single tool only'),'same-tool'),new Option(tr('Manuell','Manual'),'manual'));
@@ -141,16 +191,22 @@ function open(){
  });
  el('pp-close').onclick=el('pp-cancel').onclick=()=>dialog.close();
  el('pp-save').onclick=guard(()=>{
+  const values={};
+  for(const k of Object.keys(basics(db.selected))){
+   const input=field(k);
+   if(!input.reportValidity()){input.scrollIntoView({block:'center'});return;}
+   values[k]=['rpm','spinup','precision'].includes(k)&&input.value!==''?Number(input.value):input.value;
+  }
   const p=read();
   if(!db.selected.startsWith('copy-')&&JSON.stringify(p)!==JSON.stringify(defaults(p.id))){
    if(p.name===defaults(p.id).name)p.name+=' · '+tr('Eigene','Custom');
    copy(p);
   }else db.list[db.selected]=p;
-  api.save(db);dialog.close();
+  api.save(db);localStorage.setItem(prefKey(db.selected),JSON.stringify(values));dialog.close();
   if(el('cpf-post-active')){attach();el('cpf-post-active').dispatchEvent(new Event('change',{bubbles:true}));}
  });
  show();dialog.showModal();
 }
 document.addEventListener('click',e=>{if(e.target.closest('#cpf-post-manage,#cpf-post-edit'))open();});
-root.CPFPostLibrary={open,attach,current};
+root.CPFPostLibrary={open,attach,current,basics,configured};
 })(globalThis);

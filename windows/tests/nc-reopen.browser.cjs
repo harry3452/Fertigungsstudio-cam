@@ -14,7 +14,7 @@ const pause=ms=>new Promise(r=>setTimeout(r,ms));
 for(const scope of ['single','setup']){
  await run(clickPost);
  await run('document.getElementById("nc-scope").value="'+scope+'";document.getElementById("nc-scope").dispatchEvent(new Event("change",{bubbles:true}))');
- await run('document.getElementById("nc-length-mode").value="manual-zero";document.getElementById("nc-rpm").value=5100;document.querySelectorAll("[data-nc-rpm]").forEach(el=>el.value=5100);if(document.getElementById("nc-tool-change"))document.getElementById("nc-tool-change").value="manual"');
+ await run('document.getElementById("nc-length-mode").value="manual-zero";document.getElementById("nc-rpm").value=5100;document.getElementById("nc-rpm").value=5100;if(document.getElementById("nc-tool-change"))document.getElementById("nc-tool-change").value="manual"');
  for(let i=0;i<4;i++){
   if(i===1)await run('document.getElementById("nc-close").click()');
   if(i>0)await run(clickPost);
