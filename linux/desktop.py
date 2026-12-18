@@ -23,10 +23,10 @@ SHIM = r'''
  const listeners=new Set(),pending=[];let transport=null;
  globalThis.chrome=globalThis.chrome||{};
  chrome.webview={postMessage(m){if(transport)transport.postMessage(JSON.stringify(m));else pending.push(m);},addEventListener(k,f){if(k==='message')listeners.add(f);},removeEventListener(k,f){if(k==='message')listeners.delete(f);}};
- globalThis.CPFDesktopProtocol=1;globalThis.CPFDesktopUpdates=1;globalThis.CPFDesktopPlatform='linux';globalThis.CPFInstalledVersion='0.3.8-preview.20261207';
+ globalThis.CPFDesktopProtocol=1;globalThis.CPFDesktopUpdates=1;globalThis.CPFDesktopPlatform='linux';globalThis.CPFInstalledVersion=__CPF_VERSION__;
  new QWebChannel(qt.webChannelTransport,function(channel){transport=channel.objects.pathforge;transport.message.connect(function(text){const e={data:JSON.parse(text)};for(const listener of listeners)listener(e);});for(const m of pending)transport.postMessage(JSON.stringify(m));pending.length=0;});
 })();
-'''
+'''.replace('__CPF_VERSION__', json.dumps(updates.VERSION))
 
 class Page(QWebEnginePage):
     def __init__(self, profile, origin, parent):
@@ -238,7 +238,7 @@ class Window(QMainWindow):
             if not data and self.smoke_tries < 30:
                 QTimer.singleShot(500, self.smoke_check)
                 return
-            if not data or not data.get('standardExportAvailable') or data.get('language') != 'en' or not all(data.get(k) for k in ('toolpaths', 'simulation', 'drawing')):
+            if not data or data.get('version') != updates.VERSION or not data.get('standardExportAvailable') or data.get('language') != 'en' or not all(data.get(k) for k in ('toolpaths', 'simulation', 'drawing')):
                 self.fail('UI smoke failed: ' + str(data))
                 return
             self.view.grab().save(str(Path(self.smoke).with_suffix('.png')))
