@@ -11,7 +11,7 @@ import urllib.request
 import uuid
 
 REPO = 'harry3452/Fertigungsstudio-cam'
-VERSION = '0.3.12-preview.20261214'
+VERSION = '0.3.13-preview.20261218'
 TAG = re.compile(r'^v(\d+)\.(\d+)\.(\d+)-linux-preview\.(\d{8})$')
 
 def version(value):

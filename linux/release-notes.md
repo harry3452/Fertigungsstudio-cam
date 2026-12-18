@@ -1,9 +1,23 @@
-# CNC PathForge Studio 0.3.12 · Linux preview
+# CNC PathForge Studio 0.3.13
 
-Die bisherige 3D-Ansicht spiegelte die horizontale Projektion. Navigation, Achsen, WebGL und Softwaredarstellung verwenden jetzt dieselbe rechtshändige Ausrichtung. Drehwerkzeug und Kollisionsgeometrie wurden aufeinander abgestimmt. Die Berechnung der Werkstücknullpunkte und NC-Koordinaten bleibt unverändert.
+**Entwicklungsversion. Die Software ist noch nicht fertig. Tests erfolgen auf eigene Gefahr. Die Simulation ist keine Maschinenfreigabe.**
 
-Zusätzliche geometrische Prüfungen für Werkzeug, Spannmittel und Verfahrwege. Projekte vor dem Update sichern, Nullpunkt und Ausrichtung kontrollieren und Bahnen neu berechnen. Nur Softwaretests. Keine Maschinentests. NC-Export gesperrt. Keine Garantie für Kollisionsfreiheit.
+- Der 3-Achs-Post übernimmt Drehzahlen je Bearbeitung und verwendet ohne Vorgabe Rechtslauf M3 und Werkzeugspitze auf Nullpunkt G49. Die Wechselart gilt für das gesamte Setup. Eigene Drehbankprofile bleiben getrennt.
+- Der Post unterstützt zusätzlich Fasenfräsen und 3D-Wasserlinie. Bei Änderungen am Werkzeug aktualisiert sich die Bahnberechnung.
+- Die Werkzeugauswahl zeigt Projektwerkzeuge und Vorschauen. STEP-Werkzeuge lassen sich importieren und bearbeiten. Bei älteren Projekten die aus der Bibliothek ergänzte Auskragung und Halterzuordnung prüfen.
+- Der Nullpunkt ist auch außerhalb des Rohteils wählbar. Ausgewählte Frässtrategien erlauben Durchbrüche. Spannmittel und Abstand zur Unterlage prüfen.
+- Die Simulation berücksichtigt weitere Werkzeugabschnitte bei der Spannmittelprüfung. Die Prüfung deckt keine vollständige Maschine ab.
 
-The previous 3D view mirrored the horizontal projection. Navigation, axes, WebGL and software rendering now share a right-handed orientation. Turning tool geometry and its collision representation were aligned. Work offsets and NC coordinate calculations are unchanged.
+Nur Softwaretests. Keine Maschinentests. NC-Export gesperrt.
 
-Additional geometric checks for tools, fixtures and travel limits. Back up projects, check orientation and work offsets, and recalculate paths. Software testing only. Do not run machine tests. NC export remains locked. Collision checks are limited.
+# CNC PathForge Studio 0.3.13
+
+**Development build. The software is unfinished. Test at your own risk. Simulation does not authorize machine use.**
+
+- The three-axis post reads spindle speeds per operation. Defaults are M3 and manual zero G49. One tool change mode applies across the setup. Lathe profiles remain separate.
+- Chamfer milling and 3D waterline are now supported by the post. Tool edits trigger recalculation.
+- The tool picker shows project tools and previews. Import and edit STEP tools. Check restored holder and stickout values when loading older projects.
+- Work origins may lie outside the stock. Selected milling strategies support through cuts. Check fixtures and clearance below the part.
+- Fixture checks cover more tool sections. They do not model the entire machine.
+
+Software tests only. No machine tests. NC export locked.

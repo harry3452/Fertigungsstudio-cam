@@ -1,5 +1,7 @@
 # CNC PathForge Studio
 
+Lokaler Entwicklungsstand [0.3.13](docs/release-0.3.13-2026-12-18.md)
+
 **0.3.12 korrigiert die gespiegelte 3D-Ansicht.** Gespeicherte Projekte an einem bekannten Werkstücknullpunkt prüfen und Bahnen neu berechnen. [Details](docs/release-0.3.12-2026-12-14.md)
 
 Bohren und Senken unterstützen die Materialvorschau. Ausgewählte Senkungen bleiben beim Auswählen weiterer Ringe markiert. [Details](docs/countersink-2026-12-12.md)

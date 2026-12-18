@@ -1,5 +1,7 @@
 # Aktueller Stand
 
+Lokaler Entwicklungsstand [0.3.13](release-0.3.13-2026-12-18.md)
+
 ## 14.12.2026 · 0.3.12
 
 **0.3.12 korrigiert die gespiegelte 3D-Ansicht.** Gespeicherte Projekte an einem bekannten Werkstücknullpunkt prüfen und Bahnen neu berechnen.

@@ -1,5 +1,7 @@
 # Current status
 
+Local development build [0.3.13](release-0.3.13-2026-12-18.en.md)
+
 ## 14.12.2026 · 0.3.12
 
 **0.3.12 fixes a mirrored 3D view.** Check saved projects against a known work offset and recalculate paths.

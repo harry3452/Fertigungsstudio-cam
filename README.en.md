@@ -1,5 +1,7 @@
 # CNC PathForge Studio
 
+Local development build [0.3.13](docs/release-0.3.13-2026-12-18.en.md)
+
 **0.3.12 fixes a mirrored 3D view.** Check saved projects against a known work offset and recalculate paths. [Details](docs/release-0.3.12-2026-12-14.en.md)
 
 Drilling and countersinking support material preview. Selected countersinks stay highlighted while picking further rings. [Details](docs/countersink-2026-12-12.en.md)
