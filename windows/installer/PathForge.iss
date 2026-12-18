@@ -11,7 +11,7 @@
 AppId={code:GetInstallerId}
 AppName=CNC PathForge Studio
 AppVersion=0.3.13-preview.20261218
-AppVerName=CNC PathForge Studio 0.3.13 Preview
+AppVerName=CNC PathForge Studio 0.3.13
 AppPublisher=CNC PathForge Studio contributors
 AppPublisherURL=https://github.com/harry3452/Fertigungsstudio-cam
 AppSupportURL=https://github.com/harry3452/Fertigungsstudio-cam/issues

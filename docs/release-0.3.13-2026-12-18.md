@@ -1,5 +1,7 @@
 # CNC PathForge Studio 0.3.13
 
+NC-Export ist in der Standardversion enthalten. Eine Freischaltung oder ein Testpaket ist nicht erforderlich. Postentwürfe und automatische Werkzeugwechsel bleiben auf die Textvorschau beschränkt.
+
 **Entwicklungsversion. Die Software ist noch nicht fertig. Tests erfolgen auf eigene Gefahr. Die Simulation ist keine Maschinenfreigabe.**
 
 - Der 3-Achs-Post übernimmt Drehzahlen je Bearbeitung und verwendet ohne Vorgabe Rechtslauf M3 und Werkzeugspitze auf Nullpunkt G49. Die Wechselart gilt für das gesamte Setup. Eigene Drehbankprofile bleiben getrennt.

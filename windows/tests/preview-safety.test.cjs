@@ -1,2 +1,7 @@
 const assert=require('node:assert/strict'),policy=require('../modules/preview-safety.js');
-assert(Object.isFrozen(policy));assert.equal(policy.machineUseAllowed,false);assert.equal(policy.exportBlocked,true);assert.throws(()=>policy.assertMachineExportAllowed(),{code:'CPF_MACHINE_EXPORT_LOCKED'});const r=policy.protect({code:'%\r\nG0 Z5\r\nM30\r\n%\r\n',filename:'test.nc',parts:{raw:'G0'},rawCode:'G0',gcode:'G0',machineUseAllowed:true,exportBlocked:false,executable:true});assert(Object.isFrozen(r));assert.equal(r.machineUseAllowed,false);assert.equal(r.executable,false);assert.equal(r.exportBlocked,true);assert.equal(r.filename,'test.preview.txt');assert(!r.parts&&!r.rawCode&&!r.gcode);assert(!/^G0|^M30|^%/m.test(r.code));assert.equal(require('./helpers/preview-math.cjs').decode(r.code),'%\r\nG0 Z5\r\nM30\r\n%\r\n');require('../modules/nc-replay.js');assert.throws(()=>CPFNCReplay.inspect(r.code));console.log('PASS immutable locked policy, non-executable numbered review, removed raw parts, no parameter unlock and NC parser rejection');
+assert(Object.isFrozen(policy));assert.equal(policy.machineUseAllowed,false);assert.equal(policy.exportBlocked,false);
+const fs=require('fs'),vm=require('vm'),banner={},root={document:{createElement:()=>({...banner,setAttribute(){},style:{}}),querySelector:()=>({after(el){root.notice=el}})},addEventListener(_,fn){this.update=fn}};
+vm.runInNewContext(fs.readFileSync(require.resolve('../modules/preview-safety.js'),'utf8'),root);
+assert.match(root.notice.textContent,/Tests auf eigene Gefahr/);
+root.FertigungsstudioI18n={getLanguage:()=>'en'};root.update();assert.match(root.notice.textContent,/Tests at your own risk/);
+console.log('PASS standard export and bilingual notice');

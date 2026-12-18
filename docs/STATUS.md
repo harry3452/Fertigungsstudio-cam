@@ -1,6 +1,8 @@
 # Aktueller Stand
 
-Lokaler Entwicklungsstand [0.3.13](release-0.3.13-2026-12-18.md)
+## 18.12.2026 · [0.3.13](release-0.3.13-2026-12-18.md)
+
+NC-Export ist für unterstützte Fräs- und Drehbearbeitungen für alle verfügbar. Jedes Programm vor dem Einsatz prüfen. Tests auf eigene Gefahr.
 
 ## 14.12.2026 · 0.3.12
 

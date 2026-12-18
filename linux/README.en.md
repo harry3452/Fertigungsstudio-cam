@@ -1,10 +1,10 @@
-PUBLIC PREVIEW: No machine tests. Milling/turning NC export is locked. Calculation and simulation remain available.
+NC export is available to everyone for supported milling and turning operations. Check every program before use. Tests at your own risk.
 
 # Linux preview
 
 [Deutsch](README.md)
 
-Linux port of Windows preview **0.3.12**. UI, design, strategies, libraries,
+Linux port of Windows **0.3.13**. UI, design, strategies, libraries,
 simulation, project format and Mach4 output use the same source files.
 No separately maintained Linux UI.
 
@@ -43,4 +43,4 @@ platforms; do not edit a separate copy of the UI.
 
 ## Verification
 
-Native Linux build and complete frozen CAM/STEP/DXF/save-discard tests passed, including immutable payload verification. Seven protocol/update tests and 64 shared JS suites passed. Human acceptance is pending. [Verification report](../docs/release-0.3.12-2026-12-14.en.md) · [Test plan](TESTING.en.md). Same development-preview CAM limits as Windows apply; no machining approval or general collision certification.
+[0.3.13 notes](../docs/release-0.3.13-2026-12-18.en.md) · [Test plan](TESTING.md)

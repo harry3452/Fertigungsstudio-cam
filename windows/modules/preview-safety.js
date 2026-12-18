@@ -1,10 +1,22 @@
-﻿/* Permanent preview-only policy for this development build. No setting or acknowledgment unlocks machine output. */
-(function(root){'use strict';const ID='cpf-development-no-machine-use-20261208',PREFIX='| PREVIEW ',HEADER='CNC PATHFORGE STUDIO - SOFTWARE PREVIEW ONLY - NOT A MACHINE PROGRAM',EN='Development preview: machine tests are prohibited. NC export is locked.',DE='Entwicklungsvorschau: Keine Tests an Maschinen durchführen. NC-Export ist gesperrt.';
-const message=()=>root.FertigungsstudioI18n?.getLanguage?.()==='en'?EN:DE;
-function assertMachineExportAllowed(){const error=new Error(message());error.code='CPF_MACHINE_EXPORT_LOCKED';throw error;}
-function protect(result){if(!result||typeof result.code!=='string')throw Error('Missing preview text');const {code,filename,parts,rawCode,gcode,...rest}=result,lines=code.replace(/\r\n/g,'\n').trimEnd().split('\n'),text=[HEADER,'NO REAL MACHINE TESTS - REVIEW AND SIMULATION ONLY','NC EXPORT LOCKED - THIS NUMBERED TEXT IS NOT EXECUTABLE G-CODE','',...lines.map((line,i)=>PREFIX+String(i+1).padStart(6,'0')+' | '+line)].join('\r\n')+'\r\n';return Object.freeze({...rest,code:text,filename:String(filename||'preview').replace(/\.(nc|tap|gcode|cnc)$/i,'')+'.preview.txt',previewOnly:true,machineUseAllowed:false,exportBlocked:true,previewPolicy:ID,executable:false});}
-const policy=Object.freeze({id:ID,machineUseAllowed:false,exportBlocked:true,message,assertMachineExportAllowed,protect});Object.defineProperty(root,'CPFPreviewSafety',{value:policy,writable:false,configurable:false,enumerable:true});if(typeof module==='object'&&module.exports)module.exports=policy;
-if(!root.document)return;const banner=document.createElement('div');banner.id='cpfPreviewSafetyBanner';banner.setAttribute('role','note');banner.setAttribute('data-cpf-no-translate','');const style=document.createElement('style');style.textContent='#cpfPreviewSafetyBanner,.cpf-machine-use-warning{box-sizing:border-box;padding:5px 12px;background:#fff0cd;color:#702b00;border-bottom:1px solid #d56c00;font:600 12px/1.4 Segoe UI,sans-serif;white-space:normal}#cpfPreviewSafetyBanner{flex:none}.cpf-machine-use-warning{margin:8px 0}#nc-export:disabled,#turn-nc-save:disabled{opacity:.8;border-color:#d56c00;color:#8d4300}';document.head.appendChild(style);const ribbon=document.querySelector('.studio-ribbon');if(ribbon)ribbon.after(banner);else document.body.prepend(banner);
-function render(){const en=root.FertigungsstudioI18n?.getLanguage?.()==='en';const bannerText=en?'Unfinished software · Test at your own risk · NO MACHINE TESTS · NC export locked':'Software noch in Entwicklung · Tests auf eigene Gefahr · KEINE MASCHINENTESTS · NC-Export gesperrt';if(banner.textContent!==bannerText)banner.textContent=bannerText;for(const id of ['nc-export','turn-nc-save']){const button=document.getElementById(id);if(!button)continue;const text=en?'NC export locked':'NC-Export gesperrt';if(!button.disabled)button.disabled=true;if(button.textContent!==text)button.textContent=text;if(button.title!==message())button.title=message();}}
-let queued=false;const queue=()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;render();});};new MutationObserver(queue).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});root.addEventListener('cpf-language-change',render);render();
+/* Permanent bilingual notice for the standard desktop application. */
+(function(root){
+ 'use strict';
+ const policy=Object.freeze({exportBlocked:false,machineUseAllowed:false});
+ Object.defineProperty(root,'CPFPreviewSafety',{value:policy});
+ if(typeof module==='object'&&module.exports)module.exports=policy;
+ if(!root.document)return;
+ const banner=document.createElement('div');
+ banner.id='cpfPreviewSafetyBanner';
+ banner.setAttribute('role','note');
+ banner.setAttribute('data-cpf-no-translate','');
+ banner.style.cssText='flex:none;padding:5px 12px;background:#fff0cd;color:#702b00;border-bottom:1px solid #d56c00;font:600 12px/1.4 Segoe UI,sans-serif;white-space:normal';
+ const ribbon=document.querySelector('.studio-ribbon');
+ if(ribbon)ribbon.after(banner);else document.body.prepend(banner);
+ function render(){
+  banner.textContent=root.FertigungsstudioI18n?.getLanguage?.()==='en'
+   ?'Software still under development. Check NC code before use. Tests at your own risk.'
+   :'Software noch in Entwicklung. NC-Code vor Einsatz prüfen. Tests auf eigene Gefahr.';
+ }
+ root.addEventListener('cpf-language-change',render);
+ render();
 })(globalThis);

@@ -1,6 +1,6 @@
-PUBLIC PREVIEW: No machine tests. Milling/turning NC export is locked. Calculation and simulation remain available.
+NC export is available to everyone for supported milling and turning operations. Check every program before use. Tests at your own risk.
 
-﻿CNC PathForge Studio - Windows 10/11 x64 - development preview
+﻿CNC PathForge Studio - Windows 10/11 x64
 
 Run the Setup EXE and select installer language and destination.
 Launch from the Start menu or optional desktop shortcut.
@@ -14,9 +14,9 @@ LocalAppData/Fertigungsstudio CAM/DesktopProfile is retained on uninstall.
 Back up your project files separately. The app uses loopback port 47632;
 only one normal application window can run at a time.
 
-This is a development preview. Previously documented provisional Z/picking
+Previously documented provisional Z/picking
 behavior and incomplete features remain tracked in the GitHub project.
-No approved NC export or machine-safety validation is claimed.
+No machine-safety validation is claimed.
 
 Sources, tasks and documentation:
 https://github.com/harry3452/Fertigungsstudio-cam

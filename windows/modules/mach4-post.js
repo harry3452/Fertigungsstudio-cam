@@ -86,6 +86,5 @@ function emit(ops,setup,o){
 }
 function generate(data,o){return emit(prepare(data,o),false,o);}
 function generateSetup(data,o){return emit(setupProgram(data,o),true,o);}
-const policy=()=>root.CPFPreviewSafety||(typeof require==='function'?require('./preview-safety.js'):null),protect=result=>{const p=policy();if(!p)throw Error('Machine output locked: preview policy missing');return p.protect(result);};
-const api={PROFILE,MAX_MOVES,ERR,validateOptions,generate:(...args)=>protect(generate(...args)),generateSetup:(...args)=>protect(generateSetup(...args))};root.CNCPathForgeMach4Post=api;if(typeof module==='object'&&module.exports)module.exports=api;
+const api={PROFILE,MAX_MOVES,ERR,validateOptions,generate,generateSetup};root.CNCPathForgeMach4Post=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);

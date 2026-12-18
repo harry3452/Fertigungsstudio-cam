@@ -1,10 +1,10 @@
-OEFFENTLICHE VORSCHAU: Keine Maschinentests. Fraes-/Dreh-NC-Export gesperrt. Berechnung und Simulation bleiben nutzbar.
+NC-Export ist für unterstützte Fräs- und Drehbearbeitungen für alle verfügbar. Jedes Programm vor dem Einsatz prüfen. Tests auf eigene Gefahr.
 
 # Linux-Vorschau
 
 [English](README.en.md)
 
-Linux-Port der Windows-Vorschau **0.3.12**. Oberfläche, Design, Strategien,
+Linux-Port der Windows-Version **0.3.13**. Oberfläche, Design, Strategien,
 Bibliotheken, Simulation, Projektformat und Mach4-Ausgabe verwenden dieselben
 Quelldateien. Keine separat gepflegte Linux-Oberfläche.
 
@@ -44,4 +44,4 @@ für beide Plattformen gebaut; keine zweite Kopie der Oberfläche bearbeiten.
 
 ## Teststand
 
-Nativer Linux-Build und vollständige Pakettests mit CAM/STEP/DXF/Speichern-Verwerfen bestanden, einschließlich unveränderter Paket-Prüfsummen. Sieben Protokoll-/Updateprüfungen und 64 gemeinsame JS-Suiten bestanden. Menschliche Abnahme offen. [Prüfbericht](../docs/release-0.3.12-2026-12-14.md) · [Testplan](TESTING.md). Gleiche CAM-Grenzen wie die Windows-Entwicklungsvorschau; keine Maschinenfreigabe oder allgemeine Kollisionsprüfung.
+[Hinweise zu 0.3.13](../docs/release-0.3.13-2026-12-18.md) · [Testplan](TESTING.md)

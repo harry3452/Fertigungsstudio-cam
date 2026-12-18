@@ -22,13 +22,10 @@ individual update packages, Python installation or Rust toolchain is required.
 STEP import requires the installed application. Do not start the HTML in Chrome.
 Missing WebView2 Runtime is included in the installer for offline installation.
 
-Includes the 11 December 2026 public preview. No machine tests. Milling and turning
-NC export is locked; calculation and simulation remain available. See release notes for strategy
-scope, user confirmations and pending tests. New strategy previews do not
-generate NC output.
+NC export is available to everyone for supported milling and turning operations. Check every program before use. Tests at your own risk.
 
 No private models, libraries or browser profile included. Your own project files
-remain your responsibility. This unsigned development preview is not approved
+remain your responsibility. This unsigned package is not approved
 NC/machine-control software; documented feature limitations still apply.
 
 Sources and tasks: https://github.com/harry3452/Fertigungsstudio-cam
@@ -49,11 +46,8 @@ Kein Python/Rust-Werkzeug noetig. STEP-Import im installierten Programm nutzen,
 nicht die HTML aus einem Quellcode-ZIP direkt im Browser oeffnen.
 Fehlende WebView2-Laufzeit wird vom Setup offline mitgeliefert.
 
-Oeffentliche Vorschau vom 11.12.2026: Keine Maschinentests. Fraes-/Dreh-NC-Export
-gesperrt; Berechnung und Simulation bleiben nutzbar. Umfang und offene Tests stehen in
-den Releasehinweisen. Neue Strategievorschauen erzeugen keine NC-Ausgabe. Keine privaten Projekte,
-Bibliotheken oder Browserprofile enthalten. Eigene Projekte separat sichern.
-Unsignierte Entwicklungsvorschau, keine Maschinenfreigabe.
+NC-Export fuer unterstuetzte Fraes- und Drehbearbeitungen enthalten. Tests auf eigene Gefahr. Eigene Projekte separat sichern.
+Unsigniertes Paket, keine Maschinenfreigabe.
 
 Quellen: https://github.com/harry3452/Fertigungsstudio-cam
 Release/Pruefsummen/OCCT-Quellen:

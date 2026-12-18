@@ -29,7 +29,7 @@ def main():
     print(process.stdout)
     assert process.returncode == 0, 'Source native desktop exit ' + str(process.returncode)
     data = json.loads(report.read_text())
-    assert data['ui']['previewExportLocked'], data
+    assert data['ui']['standardExportAvailable'], data
     assert data['ok'] and data['ui']['language'] == 'en' and data['ui']['platform'] == 'linux' and data.get('closeGuardDiscard'), data
     print('PASS native source Qt UI and close guard before freezing')
 

@@ -90,7 +90,7 @@ def main():
             'backendSha256': digest(cam / 'preview_server'),
             'dependencies': sorted(lock, key=lambda x: x['name'].lower()),
             'minimumSystem': 'Ubuntu 24.04 x86_64 / glibc 2.39; X11 or Wayland, system graphics/audio libraries',
-            'humanLinuxAcceptance': False, 'buildVariant': 'public-preview', 'machineUseAllowed': False, 'ncExportBlocked': True}
+            'humanLinuxAcceptance': False, 'buildVariant': 'standard', 'machineUseAllowed': False, 'ncExportBlocked': False}
     (package / 'BUILD-INFO.json').write_text(json.dumps(info, indent=2) + '\n', encoding='utf-8')
     rows = [{'path': f.relative_to(package).as_posix(), 'bytes': f.stat().st_size, 'sha256': digest(f)} for f in sorted(package.rglob('*')) if f.is_file()]
     (package / 'PAYLOAD-MANIFEST.json').write_text(json.dumps(rows, indent=2) + '\n', encoding='utf-8')

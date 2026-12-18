@@ -1,6 +1,6 @@
-OEFFENTLICHE VORSCHAU: Keine Maschinentests. Fraes-/Dreh-NC-Export gesperrt. Berechnung und Simulation bleiben nutzbar.
+NC-Export ist fuer unterstuetzte Fraes- und Drehbearbeitungen fuer alle verfuegbar. Jedes Programm vor dem Einsatz pruefen. Tests auf eigene Gefahr.
 
-﻿CNC PathForge Studio - Windows 10/11 x64 - Entwicklungsfassung
+﻿CNC PathForge Studio - Windows 10/11 x64
 
 Installation: Setup-EXE starten, Sprache und Zielordner waehlen.
 Start ueber Startmenue oder optionales Desktopsymbol.
@@ -16,7 +16,7 @@ Die Anwendung braucht den lokalen Port 47632; nur ein Fenster gleichzeitig.
 
 Dies ist eine Testversion. Die zuletzt dokumentierten Z-/Auswahlprobleme
 und unvollstaendige Funktionen sind weiterhin im GitHub-Projekt beschrieben.
-Kein freigegebener NC-Export oder Maschinensicherheitsnachweis.
+Kein Maschinensicherheitsnachweis.
 
 Quellcode, offene Aufgaben und englische Dokumentation:
 https://github.com/harry3452/Fertigungsstudio-cam

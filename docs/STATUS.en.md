@@ -1,6 +1,8 @@
 # Current status
 
-Local development build [0.3.13](release-0.3.13-2026-12-18.en.md)
+## 18.12.2026 · [0.3.13](release-0.3.13-2026-12-18.en.md)
+
+NC export is available to everyone for supported milling and turning operations. Check every program before use. Tests at your own risk.
 
 ## 14.12.2026 · 0.3.12
 
