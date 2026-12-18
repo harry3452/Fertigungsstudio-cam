@@ -2,7 +2,7 @@
 
 NC-Export ist in der Standardversion enthalten. Eine Freischaltung oder ein Testpaket ist nicht erforderlich. Postentwürfe und automatische Werkzeugwechsel bleiben auf die Textvorschau beschränkt.
 
-**Entwicklungsversion. Die Software ist noch nicht fertig. Tests erfolgen auf eigene Gefahr. Die Simulation ist keine Maschinenfreigabe.**
+**Die Software ist noch nicht fertig. Tests erfolgen auf eigene Gefahr. Die Simulation ist keine Maschinenfreigabe.**
 
 - Der 3-Achs-Post übernimmt Drehzahlen je Bearbeitung und verwendet ohne Vorgabe Rechtslauf M3 und Werkzeugspitze auf Nullpunkt G49. Die Wechselart gilt für das gesamte Setup. Eigene Drehbankprofile bleiben getrennt.
 - Der Post unterstützt zusätzlich Fasenfräsen und 3D-Wasserlinie. Bei Änderungen am Werkzeug aktualisiert sich die Bahnberechnung.
@@ -14,7 +14,7 @@ NC-Export ist in der Standardversion enthalten. Eine Freischaltung oder ein Test
 
 NC export is included in the standard edition. No activation or separate test package is needed. Draft post profiles and automatic tool changes remain preview only.
 
-**Development build. The software is unfinished. Test at your own risk. Simulation does not authorize machine use.**
+**The software is unfinished. Test at your own risk. Simulation does not authorize machine use.**
 
 - The three-axis post reads spindle speeds per operation. Defaults are M3 and manual zero G49. One tool change mode applies across the setup. Lathe profiles remain separate.
 - Chamfer milling and 3D waterline are now supported by the post. Tool edits trigger recalculation.

@@ -10,9 +10,9 @@ Tool speeds come from the selected operations. Use one change mode for the setup
 
 ## Download and start
 
-**[Complete Windows 0.3.12 package](https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.12-preview.20261214/CNC-PathForge-Studio-0.3.12-Windows-x64-Full.zip)** · Windows 10/11 x64
+**[Complete Windows 0.3.13 package](https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.13-preview.20261218/CNC-PathForge-Studio-0.3.13-Windows-x64-Full.zip)** · Windows 10/11 x64
 
-[Linux 0.3.12](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.12-linux-preview.20261214) · Ubuntu 24.04 x86_64/glibc 2.39
+[Linux 0.3.13](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.13-linux-preview.20261218) · Ubuntu 24.04 x86_64/glibc 2.39
 
 Extract the full package. Windows: close PathForge and run **Start-Setup.cmd**; launch from the Start menu. Linux: launch **CNCPathForgeStudio**, optionally run **Installieren-Install.sh**. No earlier version or separate Python/Rust installation required. STEP uses the installed launcher, not a directly opened HTML. Language: **Settings → Language**.
 

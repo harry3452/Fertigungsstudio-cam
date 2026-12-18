@@ -4,6 +4,8 @@
 
 NC-Export ist für unterstützte Fräs- und Drehbearbeitungen für alle verfügbar. Jedes Programm vor dem Einsatz prüfen. Tests auf eigene Gefahr.
 
+[Windows](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.13-preview.20261218) · [Linux](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.13-linux-preview.20261218)
+
 ## 14.12.2026 · 0.3.12
 
 **0.3.12 korrigiert die gespiegelte 3D-Ansicht.** Gespeicherte Projekte an einem bekannten Werkstücknullpunkt prüfen und Bahnen neu berechnen.

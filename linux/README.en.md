@@ -1,6 +1,6 @@
 NC export is available to everyone for supported milling and turning operations. Check every program before use. Tests at your own risk.
 
-# Linux preview
+# Linux
 
 [Deutsch](README.md)
 
@@ -14,7 +14,7 @@ tests. Windows installation and updates are unchanged.
 
 ## Start
 
-[Download Linux preview 0.3.12](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.12-linux-preview.20261214). Extract the complete tar.gz and launch
+[Download Linux 0.3.13](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.13-linux-preview.20261218). Extract the complete tar.gz and launch
 CNCPathForgeStudio. Optionally run ./Installieren-Install.sh once and then use
 the application-menu entry. Choose Settings → Language.
 
@@ -30,7 +30,7 @@ transfer project/library files explicitly.
 
 ## Updates and development
 
-The Updates tile selects Linux packages only, using a separate Linux-preview
+The Updates tile selects Linux packages only, using a separate Linux
 channel. Size/SHA256 are checked. Installation follows save/discard consent;
 the old version and profile are retained.
 

@@ -10,9 +10,9 @@ Die Drehzahlen kommen aus den Bearbeitungen. Der Wechselmodus gilt für das gesa
 
 ## Herunterladen und starten
 
-**[Vollständiges Windows-Paket 0.3.12](https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.12-preview.20261214/CNC-PathForge-Studio-0.3.12-Windows-x64-Full.zip)** · Windows 10/11 x64
+**[Vollständiges Windows-Paket 0.3.13](https://github.com/harry3452/Fertigungsstudio-cam/releases/download/v0.3.13-preview.20261218/CNC-PathForge-Studio-0.3.13-Windows-x64-Full.zip)** · Windows 10/11 x64
 
-[Linux 0.3.12](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.12-linux-preview.20261214) · Ubuntu 24.04 x86_64/glibc 2.39
+[Linux 0.3.13](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.13-linux-preview.20261218) · Ubuntu 24.04 x86_64/glibc 2.39
 
 Vollständig entpacken. Windows: PathForge schließen und **Start-Setup.cmd** ausführen; anschließend aus dem Startmenü starten. Linux: **CNCPathForgeStudio** starten, optional **Installieren-Install.sh** ausführen. Keine Vorversion oder separate Python-/Rust-Installation erforderlich. STEP über den installierten Starter nutzen, nicht über direkt geöffnete HTML. Sprache: **Einstellungen → Sprache**.
 

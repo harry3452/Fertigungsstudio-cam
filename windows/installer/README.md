@@ -20,7 +20,7 @@ Der Test windows/installer/test-desktop.cjs verwendet zufaelligen Port, unsichtb
 
 Die normale Installation uebernimmt die bisherige Desktop-Installer-Kennung und den Standardpfad. Bibliotheks-/Sprachprofil unter LocalAppData/Fertigungsstudio CAM/DesktopProfile wird bei Deinstallation behalten. Die Anwendung und das Setup sind unsigniert; Microsoft-Komponenten behalten ihre Signaturen. Die fehlende-Runtime-Installation wird mitgeliefert, aber nicht durch Entfernen der gemeinsamen Laufzeit auf dem Benutzer-PC getestet.
 
-Als Vorschau veroeffentlichen; bestehende CAM-Grenzen und offene Tests bleiben erhalten.
+Als Standardversion veröffentlichen. Der Zusatz „preview“ bleibt für bestehende Updater in den technischen Namen erhalten.
 
 Für den vollständigen Funktionsstand 0.3.4 zusätzlich -DrawingRuntimeDir mit der gebauten portablen DXF-Komponente angeben. Der Builder gleicht beide Python-Helfer mit den aktuellen Projektquellen ab und legt Anforderungen sowie Drittanbieterhinweise im Paket ab. BUILD-INFO.json vermerkt die enthaltene DXF-Komponente.
 
@@ -28,6 +28,6 @@ Der isolierte Testmodus verwendet auch eine leere Setup-Instanzsperre. Dadurch k
 
 Optional beschleunigt vorhandenes Node.js die Manifestbildung mit vier parallelen Dateistreams. Ohne Node bleibt die PowerShell-Prüfung erhalten; Inhalt und SHA256-Prüfung bleiben gleich.
 
-## Vorschau-Updates ab 0.3.12
+## Updates ab 0.3.12
 
-Updates.cs prüft öffentliche Vorschau-Releases samt festem Setupnamen, Größe und SHA-256-Digest. Der native Starter lädt und prüft das Paket; Install-Update.ps1 wartet auf den gespeicherten/beendeten Host und aktualisiert im bestehenden Verzeichnis. Dokumentation und Prüfgrenzen: [Testerversion](../../docs/windows-distribution-2026-12-06.md). Jede neue Releaseversion muss in Updates.Current, distribution.js, Build-Installer.ps1, PathForge.iss, Pack-Distribution.ps1 und publish-release.cjs konsistent erhöht werden; HTML-Modul und DE/EN erneut einbetten. Das Setup-EXE neben dem Voll-ZIP veröffentlichen. Keine Assets veröffentlichen, bevor die Uploads vollständig sind.
+Updates.cs prüft öffentliche Releases samt festem Setupnamen, Größe und SHA-256-Digest. Der native Starter lädt und prüft das Paket; Install-Update.ps1 wartet auf den gespeicherten/beendeten Host und aktualisiert im bestehenden Verzeichnis. Dokumentation und Prüfgrenzen: [Bisheriges Verteilverfahren](../../docs/windows-distribution-2026-12-06.md). Jede neue Releaseversion muss in Updates.Current, distribution.js, Build-Installer.ps1, PathForge.iss, Pack-Distribution.ps1 und publish-release.cjs konsistent erhöht werden; HTML-Modul und DE/EN erneut einbetten. Das Setup-EXE neben dem Voll-ZIP veröffentlichen. Keine Assets veröffentlichen, bevor die Uploads vollständig sind.

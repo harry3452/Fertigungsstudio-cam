@@ -1,6 +1,6 @@
 NC-Export ist für unterstützte Fräs- und Drehbearbeitungen für alle verfügbar. Jedes Programm vor dem Einsatz prüfen. Tests auf eigene Gefahr.
 
-# Linux-Vorschau
+# Linux
 
 [English](README.en.md)
 
@@ -14,7 +14,7 @@ Windows-Installation und Windows-Updates bleiben unverändert.
 
 ## Starten
 
-[Linux-Vorschau 0.3.12 herunterladen](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.12-linux-preview.20261214). Vollständiges tar.gz entpacken und
+[Linux 0.3.13 herunterladen](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.13-linux-preview.20261218). Vollständiges tar.gz entpacken und
 CNCPathForgeStudio starten. Optional einmal ./Installieren-Install.sh ausführen;
 danach über das Startmenü öffnen. Sprache unter Einstellungen → Sprache.
 
@@ -32,7 +32,7 @@ synchronisiert; Projekt-/Bibliotheksdateien gezielt übertragen.
 ## Updates und Entwicklung
 
 Die Updates-Kachel wählt ausschließlich Linux-Pakete aus einem eigenen
-Linux-Vorschaukanal. Größe/SHA256 werden geprüft. Installation nach
+Linux-Updatekanal. Größe/SHA256 werden geprüft. Installation nach
 Speichern/Verwerfen; alte Version und Profil bleiben erhalten.
 
 Linux-Build: requirements-build.txt installieren,

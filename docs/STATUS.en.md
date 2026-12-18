@@ -4,6 +4,8 @@
 
 NC export is available to everyone for supported milling and turning operations. Check every program before use. Tests at your own risk.
 
+[Windows](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.13-preview.20261218) · [Linux](https://github.com/harry3452/Fertigungsstudio-cam/releases/tag/v0.3.13-linux-preview.20261218)
+
 ## 14.12.2026 · 0.3.12
 
 **0.3.12 fixes a mirrored 3D view.** Check saved projects against a known work offset and recalculate paths.

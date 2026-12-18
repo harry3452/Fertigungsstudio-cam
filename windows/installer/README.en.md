@@ -2,7 +2,7 @@
 
 [Deutsch](README.md) · English
 
-The installer packages the current bundled Windows HTML, a source-built WinForms/WebView2 desktop host, the existing CAM executable and the complete frozen Python/OCP STEP helper. It is an installer for the current desktop preview, not the older Rust/browser artifact.
+The installer packages the current bundled Windows HTML, a source-built WinForms/WebView2 desktop host, the existing CAM executable and the complete frozen Python/OCP STEP helper. The standard release keeps “preview” in technical names for existing updaters.
 
 ## Inputs
 
@@ -36,6 +36,6 @@ Isolated test mode also uses an empty setup instance mutex. The real user applic
 
 When available, Node.js accelerates manifest generation with four concurrent file streams. Without Node, the PowerShell fallback remains; file scope and SHA256 checks are unchanged.
 
-## Preview updates from 0.3.12
+## Updates from 0.3.12
 
-Updates.cs validates public preview releases, fixed setup name, size and SHA-256 digest. The native host downloads and verifies the installer; Install-Update.ps1 waits for the saved/exited host and updates its existing folder. [Distribution details and limitations](../../docs/windows-distribution-2026-12-06.en.md). Every release must consistently bump Updates.Current, distribution.js, Build-Installer.ps1, PathForge.iss, Pack-Distribution.ps1 and publish-release.cjs; re-embed HTML module/locales. Publish the standalone setup EXE alongside the full ZIP. Do not publish a release before all asset uploads finish.
+Updates.cs validates public releases, fixed setup name, size and SHA-256 digest. The native host downloads and verifies the installer; Install-Update.ps1 waits for the saved/exited host and updates its existing folder. [Distribution details and limitations](../../docs/windows-distribution-2026-12-06.en.md). Every release must consistently bump Updates.Current, distribution.js, Build-Installer.ps1, PathForge.iss, Pack-Distribution.ps1 and publish-release.cjs; re-embed HTML module/locales. Publish the standalone setup EXE alongside the full ZIP. Do not publish a release before all asset uploads finish.
